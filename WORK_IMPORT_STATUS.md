@@ -1,6 +1,6 @@
 # Vorratskompass Angebotsfeed – Übergabe an Work
 
-Stand: 2026-11-28  
+Stand: 2026-11-28 (aktualisiert nach Zieltermin-Implementierung)  
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)  
 Branch dieser Statusdatei: `codex/offer-feed-status` (vom aktuellen `main` abgezweigt)  
 Lokaler Integrationsarbeitsstand: `/workspace/kaufda-offer-evidence`, Branch `codex/offer-feed-integration`, HEAD `6d4671f1672b946b1f1f4f75d9c6dbb187464a79`.
@@ -26,15 +26,16 @@ Der Sicherheitsfix ist gegen den aktuellen GitHub-`main` in einem prüfbaren Dra
 
 Weitere Arbeiten aus dem älteren lokalen Integrationsstand liegen weiterhin lokal und sind noch nicht in PR #12 enthalten:
 
-- `.github/workflows/kaufda-offers.yml`: manueller Standard `all-check`; Push-Prüfung auf dem Parserbranch; optionaler Spread-Debuglauf; Marktlogs, Review-Fälle und Debugbilder als länger verfügbare Artefakte.
+- `.github/workflows/kaufda-offers.yml` (lokal): manueller Standard `all-check`; Push-Prüfung auf dem Parserbranch; optionale Eingaben für Spread-Diagnose und Zieltermin; Zieltermin wird an Parse, Merge und Verify weitergegeben; Marktlogs, Review-Fälle und Debugbilder als länger verfügbare Artefakte.
 - `kaufda-parser.config.json`: alle fünf Märkte auf Prospekterfassung umgestellt; Kaufland ausdrücklich auf Würzburg-Lengfeld, Industriestraße 3–5, 97076 gesetzt; Nürnberger Straße ausgeschlossen.
-- `src/index.mjs` (lokaler Zusatzstand): Location Matching um Straße/Hausnummer erweitert; mehrdeutige OCR-Zeilen an Kartenkanten werden verworfen; OCR-/Prospekt-Debugauswahl erweitert; Netto-Kandidatenfehler erhalten begrenzte Text-/Gültigkeitsbelege; Netto-Gültigkeitsauswertung zentralisiert; Lidl-Plus-Preisblöcke und starke Packungs-/Grundpreiswidersprüche werden zur Prüfung gehalten; doppelte identische Packungsvarianten werden entdoppelt; eigenständige Prospektpreise werden nur bei eindeutiger OCR-Zuordnung übernommen.
+- `src/index.mjs` (lokaler Zusatzstand): explizites Ziel-Datum wird für Prospekt-/Netto-Auswahl, Angebotsgültigkeit und Vollfeed-Verify benutzt; Location Matching um Straße/Hausnummer erweitert; mehrdeutige OCR-Zeilen an Kartenkanten werden verworfen; OCR-/Prospekt-Debugauswahl erweitert; Netto-Kandidatenfehler erhalten begrenzte Text-/Gültigkeitsbelege; Netto-Gültigkeitsauswertung zentralisiert; Lidl-Plus-Preisblöcke und starke Packungs-/Grundpreiswidersprüche werden zur Prüfung gehalten; doppelte identische Packungsvarianten werden entdoppelt; eigenständige Prospektpreise werden nur bei eindeutiger OCR-Zuordnung übernommen.
+- `src/cli.mjs` und `src/market-selection.mjs` (lokal): `--date YYYY-MM-DD` akzeptiert nur echte Kalendertage; Parse, Merge und Verify nutzen denselben Planungstag. Kommenden Wochenstart kann man so explizit auswählen.
 - `src/market-selection.mjs`: Datums- und Gültigkeitsparsing in Europe/Berlin, nächste Einkaufsmöglichkeit am Wochenende, Auswahl und Scoring von KaufDA-Treffern zentralisiert.
 - `src/aldi-official.mjs`: sicherer ALDI-Hostfilter, Auswahl des sichtbaren Prospekts der nächsten Woche, Viewer-Metadaten, Produkt-Hotspots, Seitenrouten und aus dem DOM gelesene Popup-Preise; noch nicht in den CLI-Erfassungslauf integriert.
 - Lokale Tests: `tests/parser.test.mjs`, `tests/market-selection.test.mjs`, `tests/aldi-official.test.mjs` decken zusätzlich Nachbarkarten-OCR, Datums-/Markttrefferauswahl, Preis-/Packungskonflikte und ALDI-Adapterfunktionen ab. Die zusätzlichen Tests/Adapter liegen nicht im Draft-PR.
 ## Lokale Prüfungen
 
-- `npm test`: bestanden, 3 Testdateien, keine fehlgeschlagenen Tests.
+- `npm test`: nach Ziel-Datum-Änderung bestanden, 3 Testdateien, keine fehlgeschlagenen Tests.
 - `node src/cli.mjs validate --config kaufda-parser.config.json`: bestanden, 5 Märkte.
 - `node src/cli.mjs verify --config kaufda-parser.config.json --input generated/offers.json --allow-empty`: erwartungsgemäß fehlgeschlagen wegen ungültiger Ready-Freigaben im alten Feed.
 - Live-CLI-Einstieg für ALDI wurde versucht, startete aber nicht: In der Runtime fehlt das Playwright-Chromium-Binary (`chromium_headless_shell-1255`). Damit sind Live-Quellen hier nicht überprüft.
