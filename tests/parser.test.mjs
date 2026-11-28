@@ -220,7 +220,7 @@ test('Prospektpreis mit massiv widersprüchlichem Pack-Grundpreis bleibt ungekl�
   const result = assessOffer({
     cardId: 'netto-ofenkaese-severe-price-mismatch',
     name: 'Ofenkäse',
-    text: 'Ofenkäse\\n3209 €\\n320 g\\n12,47 €/kg',
+    text: 'Ofenkäse\n3209 €\n320 g\n12,47 €/kg',
     priceText: '3209 €',
     packSizeText: '320 g',
     unitPriceText: '12,47 €/kg',
