@@ -101,7 +101,10 @@ jobs:
           MARKET_KEY: ${{ matrix.market }}
         run: |
           mkdir -p generated/parts
-          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" --output "generated/parts/$MARKET_KEY.json"
+          set +e
+          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" --output "generated/parts/$MARKET_KEY.json" 2>&1 | tee "generated/parts/$MARKET_KEY.log"
+          status=${PIPESTATUS[0]}
+          exit "$status"
       - name: Marktergebnis prüfen
         env:
           MARKET_KEY: ${{ matrix.market }}
@@ -131,10 +134,13 @@ jobs:
           console.log(JSON.stringify({ summary: d.summary, market: d.markets[0], offers, reviewItems }, null, 2));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
         with:
           name: market-${{ matrix.market }}
-          path: generated/parts/${{ matrix.market }}.json
-          if-no-files-found: error
+          path: |
+            generated/parts/${{ matrix.market }}.json
+            generated/parts/${{ matrix.market }}.log
+          if-no-files-found: warn
           retention-days: 30
 
   verify-feed:

@@ -261,6 +261,7 @@ test('Netto-Auswahl priorisiert gültige aktuelle Kachel und lehnt Online- und N
   assert.equal(selected.candidates[0].currentOffersLabel, false);
   assert.equal(selected.candidates[2].currentOffersLabel, true);
   assert.equal(selected.candidates[0].validity, 'active');
+  assert.equal(selected.candidates[0].textPreview.startsWith('Netto Marken-Discount'), true);
   assert.equal(selected.candidates[1].validity, 'upcoming');
   assert.equal(selected.candidates[2].validity, 'active');
 });
@@ -279,6 +280,8 @@ test('Netto-Auswahl lehnt Gleichstand und fehlende Angebotsbelege ab', () => {
   ], options);
   assert.equal(noEvidence.index, null);
   assert.equal(noEvidence.reason, 'no-current-offer-evidence');
+  assert.equal(noEvidence.candidates[0].labels.includes('netto-online.de - Exklusive Angebote'), true);
+  assert.match(noEvidence.candidates[0].textPreview, /Netto Marken-Discount/);
 });
 
 test('Netto-Auswahl erkennt Gültig ab trotz weiterer Datumsangabe', () => {
@@ -1919,6 +1922,30 @@ test('Veröffentlichte Angebote enthalten ausschließlich die vereinbarten Felde
   assert.deepEqual(Object.keys(document.offers[0]).sort(), [...PUBLISHED_OFFER_FIELDS].sort());
   assert.equal(Object.hasOwn(document.offers[0], 'rawText'), false);
   assert.equal(Object.hasOwn(document.offers[0], 'imageUrl'), false);
+});
+
+test('Fehler zu unzulässigem Ready-Status nennen kompakte Kartendiagnostik', () => {
+  const config = mergeConfig({ categoryScopeActive: false });
+  const base = normalizeOffer(fixture.cards[0], market, config);
+  const offer = {
+    ...base,
+    marketLocationStatus: 'matched',
+    status: 'verified',
+    reviewStatus: 'ready',
+    planningStatus: 'ready',
+    fieldStatus: { ...base.fieldStatus, packSize: 'visible', imageProduct: 'unverified' }
+  };
+  const document = buildOffersDocument({
+    config,
+    results: [{ marketKey: market.key, categoryScoped: false, completenessStatus: 'complete', errors: [] }],
+    offers: [offer],
+    fetchedAt: fixture.capturedAt
+  });
+  const diagnosticError = validateOutputDocument(document).errors.find((error) => /Prüffelder:/.test(error));
+  assert.ok(diagnosticError);
+  assert.match(diagnosticError, new RegExp(`product\\":\\"${offer.product}`));
+  assert.match(diagnosticError, /imageProductStatus":"unverified/);
+  assert.match(diagnosticError, /categoryScoped":false/);
 });
 
 test('Ausgabevertrag lehnt falsche Versionen und inkonsistente Summen ab', () => {

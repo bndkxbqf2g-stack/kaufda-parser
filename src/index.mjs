@@ -297,17 +297,18 @@ export function selectNettoMarketResult(values = [], { referenceDate = new Date(
   const evaluated = values.map((value, index) => {
     const candidate = typeof value === 'string' ? { text: value } : (value ?? {});
     const text = normalizeText(candidate.text ?? candidate.innerText ?? '');
+    const textPreview = text.replace(/\s+/gu, ' ').slice(0, 220);
     const labels = uniqueStrings([...(Array.isArray(candidate.imageLabels) ? candidate.imageLabels.flatMap((image) => [image?.alt, image?.title]) : []), candidate.alt, candidate.title].map((label) => normalizeText(label ?? '')).filter(Boolean));
     const validity = nettoSearchResultValidity(text, referenceDate);
     const combinedText = normalizeText([text, ...labels].join(' '));
     const onlineExclusive = /\b(?:online|exklusive\s+angebote)\b/iu.test(combinedText);
     const currentOffersLabel = labels.some((label) => /\baktuelle\s+angebote\b/iu.test(label));
-    if (validity !== 'active' || onlineExclusive) return { index, validity, labels, onlineExclusive, currentOffersLabel, foodMatches: [], score: null };
+    if (validity !== 'active' || onlineExclusive) return { index, validity, labels, textPreview, onlineExclusive, currentOffersLabel, foodMatches: [], score: null };
     const foodMatches = termsFound(combinedText, foodTerms);
     const nonFoodMatches = termsFound(combinedText, [...excludeTerms, ...nonFoodTerms]);
     const score = foodMatches.length - nonFoodMatches.length;
-    if (!(currentOffersLabel || (foodMatches.length > 0 && score > 0))) return { index, validity, labels, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score: null };
-    return { index, validity, labels, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score: (currentOffersLabel ? 1 : 0) + score };
+    if (!(currentOffersLabel || (foodMatches.length > 0 && score > 0))) return { index, validity, labels, textPreview, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score: null };
+    return { index, validity, labels, textPreview, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score: (currentOffersLabel ? 1 : 0) + score };
   });
   const eligible = evaluated.filter((candidate) => candidate.score != null);
   if (!eligible.length) return { index: null, reason: 'no-current-offer-evidence', candidates: evaluated };
@@ -2335,7 +2336,10 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
             const selection = selectNettoMarketResult(candidateTexts, { referenceDate: new Date(), foodTerms: [...config.classification.foodTerms, ...(market.includeTerms ?? [])], excludeTerms: config.excludeTerms, nonFoodTerms: config.classification.nonFoodTerms });
             if (selection.index == null) {
               const reason = selection.reason === 'ambiguous-current-offer-evidence' ? 'Mehrere aktuell gültige Netto-Angebotskacheln sind gleich plausibel.' : 'Kein aktuell gültiger Netto-Treffer mit eindeutigem Angebots- oder Lebensmittelbeleg gefunden.';
-              throw new Error(`${reason} Es wurde kein Treffer geöffnet.`);
+              const diagnostics = selection.candidates.map(({ index, validity, labels, textPreview, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score }) => ({
+                index, validity, labels, textPreview, onlineExclusive, currentOffersLabel, foodMatches, nonFoodMatches, score
+              }));
+              throw new Error(`${reason} Es wurde kein Treffer geöffnet. Kandidaten: ${JSON.stringify(diagnostics)}`);
             }
             selectedIndex = selection.index;
           } else {
@@ -2574,7 +2578,18 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
     if (unexpectedFields.length) errors.push(`${prefix} enthält nicht veröffentlichbare Felder: ${unexpectedFields.join(', ')}.`);
     if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || offer.fieldStatus?.packSize !== 'visible' || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
-      errors.push(`${prefix} darf nur mit gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs sind Packung und Bildbestätigung zusätzlich Pflicht.`);
+      const diagnostic = {
+        product: offer.product ?? null,
+        price: offer.price ?? null,
+        pack: offer.pack ?? offer.packSize ?? null,
+        packSizeStatus: offer.fieldStatus?.packSize ?? null,
+        imageProductStatus: offer.fieldStatus?.imageProduct ?? null,
+        status: offer.status ?? null,
+        marketLocationStatus: offer.marketLocationStatus ?? null,
+        categoryScoped,
+        sourceUrl: offer.sourceUrl ?? null
+      };
+      errors.push(`${prefix} darf nur mit gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs sind Packung und Bildbestätigung zusätzlich Pflicht. Prüffelder: ${JSON.stringify(diagnostic)}`);
     }
     if (offer.planningStatus !== 'ready' && offer.status === 'verified') errors.push(`${prefix} darf mit planningStatus=needs-review nicht verified sein.`);
     if (offer.marketKey && marketByKey.get(offer.marketKey)?.locationStatus === 'mismatch') errors.push(`${prefix} verweist auf einen nicht passenden Marktstandort.`);
