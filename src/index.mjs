@@ -1203,6 +1203,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     : priceArithmeticConflict ? 'Der sichtbare Sparbetrag passt nicht zum zugeordneten Vorpreis.'
       : aldiVariantPriceConflict ? 'Die Karte enthält mehrere benannte Varianten mit unterschiedlichen Preisen; die Preise werden nicht als Angebot/Vorpreis gepaart.'
         : packUnitDimensionConflict ? 'Grundpreiseinheit und Packungseinheit widersprechen sich; der Preis wird nicht dieser Produktkarte zugeordnet.'
+          : packUnitPriceConflict ? 'Angebotspreis, Grundpreis und Packungsgröße widersprechen sich deutlich; Preiszuordnung manuell prüfen.'
           : null;
   const priceBasis = activationRequired
     ? 'conditional-coupon'
