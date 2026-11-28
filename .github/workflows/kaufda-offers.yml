@@ -109,7 +109,7 @@ jobs:
 
   parse-market:
     needs: [test-and-validate, select-markets]
-    if: ${{ matrix.market != 'ALDI-PAUSED' }}
+    if: ${{ !contains(needs.select-markets.outputs.market_keys, 'ALDI-PAUSED') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
