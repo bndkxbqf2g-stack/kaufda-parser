@@ -1116,6 +1116,8 @@ test('Lidl-Kategorieangebote ohne eindeutige Packung bleiben sichtbar, aber revi
   assert.equal(packedHirsch.offer.classification.confidence, 'high');
   assert.equal(packedHirsch.offer.planningStatus, 'ready');
   assert.equal(cucumber.offer.pack, '1 Stück');
+  assert.equal(cucumber.offer.classification.label, 'food');
+  assert.equal(cucumber.offer.classification.confidence, 'high');
   assert.equal(cucumber.offer.fieldStatus.packSize, 'inferred');
   assert.deepEqual(cucumber.offer.evidence.packaging.inferenceSource, {
     type: 'visible-unit', visibleText: 'Je Stück', unit: 'stück'
