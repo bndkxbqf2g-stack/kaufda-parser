@@ -22,17 +22,16 @@ Feed für eine ausgewählte Angebotswoche der fünf Filialen: ALDI SÜD Zellinge
 
 ## Lokal umgesetzte Änderungen (noch nicht nach GitHub übertragen)
 
-Im Arbeitsverzeichnis wurden Änderungen an folgenden Dateien vorgenommen:
+Im Arbeitsverzeichnis wurden diese Änderungen vorgenommen (alle liegen noch lokal, nicht im GitHub-Codebranch):
 
-- `.github/workflows/kaufda-offers.yml`: optionale Prospekt-Spread-Diagnose und längere Artefaktaufbewahrung.
-- `kaufda-parser.config.json`: Prospektmodus für die fünf Märkte, explizite Kaufland-Filiale Lengfeld.
-- `src/index.mjs`: räumlich mehrdeutige OCR-Zeilen werden nicht willkürlich Nachbarkarten zugeteilt; Markt-/Gültigkeitsauswahl ausgelagert; Erzeugung und Verify benutzen dieselbe Food-/High-Confidence-Regel; klare Nonfood-Angebote werden auch im KaufDA-Lebensmittel-Reiter ausgeschlossen; Netto-Fehlerdiagnosen enthalten begrenzte Kandidatenbelege.
-- `src/market-selection.mjs`: gemeinsame Datums-/Gültigkeits- und Suchtrefferauswahl.
-- `src/aldi-official.mjs`: offizieller ALDI-Prospektadapter als lokaler Baustein.
-- `tests/parser.test.mjs`, `tests/market-selection.test.mjs`, `tests/aldi-official.test.mjs`: Regressionen für OCR-Kartenzuordnung, Freigabe/Verify, Filialauswahl und ALDI-Adapter.
+- `.github/workflows/kaufda-offers.yml`: manueller Standard `all-check`; Push-Prüfung auf dem Parserbranch; optionaler Spread-Debuglauf; Marktlogs, Review-Fälle und Debugbilder als länger verfügbare Artefakte.
+- `kaufda-parser.config.json`: alle fünf Märkte auf Prospekterfassung umgestellt; Kaufland ausdrücklich auf Würzburg-Lengfeld, Industriestraße 3–5, 97076 gesetzt; Nürnberger Straße ausgeschlossen.
+- `src/index.mjs`: deterministische Lebensmittel-Freigabe für Erzeugung und Verify vereinheitlicht (`food` + hohe Konfidenz); klares Nonfood auch bei Kategorieauswahl ausgeschlossen; zweifelhafte Klassifikation bleibt `needs-review`; Location Matching um Straße/Hausnummer erweitert; mehrdeutige OCR-Zeilen an Kartenkanten werden verworfen statt einer Nachbarkarte zugeordnet; OCR- und Prospekt-Debugauswahl erweitert; Netto-Kandidatenfehler geben begrenzte Text-/Gültigkeitsbelege aus; Netto-Gültigkeitsauswertung verwendet gemeinsames Modul; Lidl-Plus-Preisblöcke sowie erhebliche Packungs-/Grundpreiswidersprüche werden getrennt beziehungsweise zur Prüfung gehalten; doppelte identische Varianten in Packungsangaben werden entdoppelt; eigenständige Prospektpreiszeilen werden nur bei eindeutiger OCR-Zuordnung übernommen.
+- `src/market-selection.mjs`: Datums- und Gültigkeitsparsing in Europe/Berlin, nächste Einkaufsmöglichkeit am Wochenende, Auswahl und Scoring von KaufDA-Treffern zentralisiert.
+- `src/aldi-official.mjs`: sicherer ALDI-Hostfilter, Auswahl des sichtbaren Prospekts der nächsten Woche, Viewer-Metadaten, Produkt-Hotspots, Seitenrouten und aus dem DOM gelesene Popup-Preise; noch nicht in den CLI-Erfassungslauf integriert.
+- Tests: `tests/parser.test.mjs`, `tests/market-selection.test.mjs`, `tests/aldi-official.test.mjs` decken Lebensmittel-Freigabe/Verify, den Kaufland-Regressionsfall, Nachbarkarten-OCR, Datums-/Markttrefferauswahl, Preis-/Packungskonflikte und ALDI-Adapterfunktionen ab.
 
-Der ALDI-Adapter ist derzeit nicht als vollständiger offizieller Quellenpfad in den CLI-Lauf integriert. Die Arbeit belegt noch nicht, dass alle fünf Märkte bereits aus Händlerprospekten extrahiert werden.
-
+Es gibt derzeit keinen Commit oder PR mit diesen Codeänderungen.
 ## Lokale Prüfungen
 
 - `npm test`: bestanden, 3 Testdateien, keine fehlgeschlagenen Tests.
