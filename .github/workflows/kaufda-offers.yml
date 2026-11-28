@@ -62,8 +62,11 @@ jobs:
             ALDI_PAUSED=true
           fi
           if [[ "$ALDI_PAUSED" == "true" && "$RUN_SCOPE" == "aldi-sued" ]]; then
-            echo 'ALDI SÜD Abruf bis Montag, 30.11.2026, pausiert.' >&2
-            exit 78
+            echo 'market_keys=["ALDI-PAUSED"]' >> "$GITHUB_OUTPUT"
+            echo 'assemble_feed=false' >> "$GITHUB_OUTPUT"
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+            echo 'ALDI SÜD bis Montag, 30.11.2026, pausiert; dieser Lauf wird ohne Abruf fortgesetzt.'
+            exit 0
           fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
             if [ "$ALDI_PAUSED" = "true" ]; then
@@ -106,6 +109,7 @@ jobs:
 
   parse-market:
     needs: [test-and-validate, select-markets]
+    if: ${{ matrix.market != 'ALDI-PAUSED' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -136,12 +140,21 @@ jobs:
           set +e
           node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" "${debug_args[@]}" --output "generated/parts/$MARKET_KEY.json" 2>&1 | tee "generated/parts/$MARKET_KEY.log"
           status=${PIPESTATUS[0]}
-          exit "$status"
+          if [ "$status" -ne 0 ]; then
+            if [ "$MARKET_KEY" = "Aldi-Sued-Zellingen" ] && grep -Eiq 'Kein KaufDA-Suchergebnis|Prospektansicht war im ausgewählten Markt nicht sichtbar\\.' "generated/parts/$MARKET_KEY.log"; then
+              printf '%s\\n' 'KaufDA zeigt derzeit keinen ALDI-SÜD-Prospekt; Gesamtfeed bleibt unveröffentlicht.' > "generated/parts/$MARKET_KEY.unavailable"
+              echo 'ALDI SÜD ist auf KaufDA derzeit nicht sichtbar; andere Märkte laufen weiter.'
+              exit 0
+            fi
+            exit "$status"
+          fi
       - name: Marktergebnis prüfen
+        if: ${{ hashFiles(format('generated/parts/{0}.unavailable', matrix.market)) == '' }}
         env:
           MARKET_KEY: ${{ matrix.market }}
         run: node src/cli.mjs verify --config kaufda-parser.config.json --allow-empty --input "generated/parts/$MARKET_KEY.json"
       - name: Marktstatus ausgeben
+        if: ${{ hashFiles(format('generated/parts/{0}.unavailable', matrix.market)) == '' }}
         env:
           MARKET_KEY: ${{ matrix.market }}
         run: |
@@ -172,6 +185,7 @@ jobs:
           path: |
             generated/parts/${{ matrix.market }}.json
             generated/parts/${{ matrix.market }}.log
+            generated/parts/${{ matrix.market }}.unavailable
             generated/parts/debug/**
           if-no-files-found: warn
           retention-days: 30
@@ -179,6 +193,8 @@ jobs:
   verify-feed:
     needs: [parse-market, select-markets]
     if: needs.select-markets.outputs.assemble_feed == 'true'
+    outputs:
+      feed_ready: ${{ steps.availability.outputs.feed_ready }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -192,13 +208,26 @@ jobs:
           pattern: market-*
           path: generated/parts
           merge-multiple: true
+      - name: Vollständigkeit für Veröffentlichung prüfen
+        id: availability
+        run: |
+          if find generated/parts -name '*.unavailable' -print -quit | grep -q .; then
+            echo 'feed_ready=false' >> "$GITHUB_OUTPUT"
+            echo 'Gesamtfeed bleibt unveröffentlicht, weil ein Prospekt nicht verfügbar ist.'
+          else
+            echo 'feed_ready=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Märkte zusammenführen
+        if: ${{ steps.availability.outputs.feed_ready == 'true' }}
         run: node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
       - name: Gesamtfeed prüfen
+        if: ${{ steps.availability.outputs.feed_ready == 'true' }}
         run: node src/cli.mjs verify --config kaufda-parser.config.json --input generated/offers.next.json
       - name: Laufdaten ausgeben
+        if: ${{ steps.availability.outputs.feed_ready == 'true' }}
         run: node -e "const d=require('./generated/offers.next.json'); console.log(JSON.stringify({summary:d.summary,markets:d.markets.map(({market,marketKey,recognizedOfferCount,loadedCardCount,imageOcrAttempted,imageOcrVerified,ocrDiagnostics})=>({market,marketKey,recognizedOfferCount,loadedCardCount,imageOcrAttempted,imageOcrVerified,ocrDiagnostics}))}, null, 2));"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ steps.availability.outputs.feed_ready == 'true' }}
         with:
           name: verified-market-feed
           path: generated/offers.next.json
@@ -207,7 +236,7 @@ jobs:
 
   publish:
     needs: [verify-feed, select-markets]
-    if: needs.select-markets.outputs.publish == 'true'
+    if: needs.select-markets.outputs.publish == 'true' && needs.verify-feed.outputs.feed_ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
