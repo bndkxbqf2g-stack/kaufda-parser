@@ -214,6 +214,24 @@ test('Prospektangebot darf eine eindeutig OCR-erfasste große Preiszeile ohne Eu
   assert.equal(offer.fieldStatus.imageProduct, 'verified');
 });
 
+test('Prospektpreis mit massiv widersprüchlichem Pack-Grundpreis bleibt ungeklärt', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const netto = config.markets.find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const result = assessOffer({
+    cardId: 'netto-ofenkaese-severe-price-mismatch',
+    name: 'Ofenkäse',
+    text: 'Ofenkäse\\n3209 €\\n320 g\\n12,47 €/kg',
+    priceText: '3209 €',
+    packSizeText: '320 g',
+    unitPriceText: '12,47 €/kg',
+    sourceUrl: 'https://www.kaufda.de/contentViewer/static/netto-price-mismatch'
+  }, netto, mergeConfig(), '2026-11-28T22:00:00Z');
+
+  assert.equal(result.offer ?? null, null);
+  assert.equal(result.reviewItem.price, null);
+  assert.match(result.reviewItem.reasons.join(' '), /Grundpreis und Packungsgröße widersprechen sich deutlich/);
+});
+
 test('Prospekt-OCR weist zusammengeführte zeilenbreite OCR-Boxen keiner Produktkachel zu', () => {
   const [region] = assignOcrLinesToRegions([
     { text: '2,22 €', confidence: 92, box: { x: 85, y: 40, width: 50, height: 12 } },
