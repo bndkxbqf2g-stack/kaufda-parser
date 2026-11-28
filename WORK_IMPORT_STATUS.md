@@ -38,7 +38,8 @@ Der ALDI-Adapter ist derzeit nicht als vollständiger offizieller Quellenpfad in
 - `npm test`: bestanden, 3 Testdateien, keine fehlgeschlagenen Tests.
 - `node src/cli.mjs validate --config kaufda-parser.config.json`: bestanden, 5 Märkte.
 - `node src/cli.mjs verify --config kaufda-parser.config.json --input generated/offers.json --allow-empty`: erwartungsgemäß fehlgeschlagen wegen ungültiger Ready-Freigaben im alten Feed.
-- Vollständiger Live-CLI-Lauf, aktueller GitHub-`all-check`, manuelle vollständige Referenzseiten je Markt und Vergleich mit dem Original der privaten Lebensmittelreferenz sind noch nicht nachgewiesen.
+- Live-CLI-Einstieg für ALDI wurde versucht, startete aber nicht: In der Runtime fehlt das Playwright-Chromium-Binary (`chromium_headless_shell-1255`). Damit sind Live-Quellen hier nicht überprüft.
+- Aktueller GitHub-`all-check`, manuelle vollständige Referenzseiten je Markt und Vergleich mit dem Original der privaten Lebensmittelreferenz sind noch nicht nachgewiesen. Die verfügbaren GitHub-Werkzeuge bieten keinen Workflow-Dispatch-Aufruf.
 
 ## Offene Punkte und nächster Schritt
 
