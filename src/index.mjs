@@ -43,7 +43,7 @@ export const DEFAULT_FOOD_TERMS = [
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
-  'kartoffel', 'tomate', 'gurke', 'paprika', 'möhre', 'karotte', 'brokkoli',
+  'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
   'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
