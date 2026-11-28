@@ -57,13 +57,27 @@ jobs:
             echo 'debug_spread ist nur zusammen mit genau einem Markt auswählbar.' >&2
             exit 2
           fi
+          ALDI_PAUSED=false
+          if [[ "$(TZ=Europe/Berlin date +%F)" < "2026-11-30" ]]; then
+            ALDI_PAUSED=true
+          fi
+          if [[ "$ALDI_PAUSED" == "true" && "$RUN_SCOPE" == "aldi-sued" ]]; then
+            echo 'ALDI SÜD Abruf bis Montag, 30.11.2026, pausiert.' >&2
+            exit 78
+          fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
-            echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
-            echo 'assemble_feed=true' >> "$GITHUB_OUTPUT"
-            if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ]; then
-              echo 'publish=true' >> "$GITHUB_OUTPUT"
-            else
+            if [ "$ALDI_PAUSED" = "true" ]; then
+              echo 'market_keys=["Lidl-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
+              echo 'assemble_feed=false' >> "$GITHUB_OUTPUT"
               echo 'publish=false' >> "$GITHUB_OUTPUT"
+            else
+              echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
+              echo 'assemble_feed=true' >> "$GITHUB_OUTPUT"
+              if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ]; then
+                echo 'publish=true' >> "$GITHUB_OUTPUT"
+              else
+                echo 'publish=false' >> "$GITHUB_OUTPUT"
+              fi
             fi
           else
             case "$RUN_SCOPE" in
