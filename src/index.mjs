@@ -246,6 +246,11 @@ export function buildBrowserContextOptions(configInput = {}, market = {}) {
   for (const key of ['userAgent', 'isMobile', 'hasTouch', 'deviceScaleFactor', 'colorScheme', 'timezoneId']) {
     if (browser[key] != null) options[key] = browser[key];
   }
+  // Prospect prices are printed in small graphical price boxes. Higher device
+  // resolution preserves their digits for OCR without changing CSS geometry.
+  if (market.collectionMode === 'prospect') {
+    options.deviceScaleFactor = Math.max(Number(options.deviceScaleFactor) || 1, 2);
+  }
   return options;
 }
 
@@ -407,7 +412,8 @@ function isEdekaMarket(market = {}) {
 }
 
 function isProspectMarket(market = {}) {
-  return isKauflandMarket(market) || isAldiSuedMarket(market) || isEdekaMarket(market);
+  return isKauflandMarket(market) || isAldiSuedMarket(market) || isEdekaMarket(market)
+    || market.key === 'Lidl-Zellingen' || market.key === 'Netto-Thuengersheim';
 }
 
 function chooseLidlCardPriceDetails(detailPrice, cardPriceText) {
@@ -1095,6 +1101,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       ? raw.priceText ?? ''
       : raw.priceText || lines.join('\n');
   let detailPrice = edekaPriceBlocks ?? raw.priceDetails ?? parsePriceDetails(priceTextForParsing);
+  if (market.collectionMode === 'prospect' && !Number.isFinite(detailPrice.currentPrice) && Number.isFinite(raw.prospectPriceValue)) {
+    detailPrice = { currentPrice: Number(raw.prospectPriceValue), previousPrice: null, discountAmount: null, type: 'offer-price' };
+  }
   if (appPriceBlocks) {
     const currentPrice = appPriceBlocks.standard.amount;
     const previousPrice = appPriceBlocks.regular.amount;
@@ -1460,6 +1469,20 @@ export function dedupeOffers(offers = []) {
     seen.add(key);
     return true;
   });
+}
+
+export function findStandaloneProspectPriceLine(lines = [], { minHeight = 18, minConfidence = 40 } = {}) {
+  const candidates = (Array.isArray(lines) ? lines : []).flatMap((line) => {
+    const text = normalizeText(line?.text);
+    const match = text.match(/^(\d{1,3}(?:[,.]\d{2}))$/);
+    const height = Number(line?.box?.height);
+    const confidence = Number(line?.confidence);
+    if (!match || !Number.isFinite(height) || height < minHeight || !Number.isFinite(confidence) || confidence < minConfidence) return [];
+    const value = parseGermanNumber(match[1]);
+    return Number.isFinite(value) ? [{ text: match[1], value, height, confidence, box: line.box }] : [];
+  });
+  // Several prominent values may be a multi-price offer; preserve ambiguity.
+  return candidates.length === 1 ? candidates[0] : null;
 }
 
 async function readKaufdaSnapshot(page, market = {}) {
@@ -2043,7 +2066,7 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
             };
           })
           .filter((region) => region.visible && region.name.length >= 2 && region.width * region.height > 1200));
-        const screenshot = await page.screenshot({ type: 'png', scale: 'css' });
+        const screenshot = await page.screenshot({ type: 'png', scale: 'device' });
         if (debugProspect && pageNumber === debugSpread && debugScreenshotPath) {
           await fs.mkdir(path.dirname(debugScreenshotPath), { recursive: true });
           await fs.writeFile(debugScreenshotPath, screenshot);
@@ -2052,7 +2075,8 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
         const ocrLines = scaleOcrLinesToViewport(await reader.recognize(screenshot, { tessedit_pageseg_mode: '11' }), screenshot, viewport);
         const grouped = assignOcrLinesToRegions(ocrLines, regions);
         const assignedLines = grouped.flatMap((region) => region.ocrLines);
-        const isPriceLine = (line) => /\d+(?:[,.]\d{1,2})?\s*€/.test(line.text) && !UNIT_PRICE_LINE_RE.test(line.text);
+        const isPriceLine = (line) => (/\d+(?:[,.]\d{1,2})?\s*€/.test(line.text) && !UNIT_PRICE_LINE_RE.test(line.text))
+          || Boolean(findStandaloneProspectPriceLine([line]));
         const isPackLine = (line) => (PACK_RE.test(line.text) || PACK_RANGE_RE.test(line.text)) && !UNIT_PRICE_LINE_RE.test(line.text);
         const pageDetails = {
           firstPage: pageNumber,
@@ -2119,6 +2143,7 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
             ocrLines: region.ocrLines,
             minConfidence: config.imageOcr?.minConfidence
           });
+          const prospectPriceLine = findStandaloneProspectPriceLine(region.ocrLines);
           if (imageMatch.status === 'verified') pageDetails.verifiedProductRegionCount += 1;
           const productName = normalizeProspectProductName(region.name, imageMatch);
           const sourcePageNumber = Math.min(expectedPageCount, pageNumber + side);
@@ -2129,6 +2154,7 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
             name: productName,
             text: [region.name, region.text, validityText].filter(Boolean).join('\n'),
             priceText: region.text,
+            prospectPriceValue: prospectPriceLine?.value ?? null,
             validityText,
             sourceUrl: region.href && isKaufdaSourceUrl(region.href) ? region.href : pageUrl.href,
             sourcePage: sourcePage.href,
@@ -2513,7 +2539,7 @@ export function validateConfig(configInput) {
     if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
     const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
-    if (collectionMode === 'prospect' && !isProspectMarket(market)) errors.push(`markets[${index}].collectionMode=prospect ist nur für Kaufland, ALDI SÜD Zellingen oder EDEKA Zellingen zulässig`);
+    if (collectionMode === 'prospect' && !isProspectMarket(market)) errors.push(`markets[${index}].collectionMode=prospect ist für diesen Markt noch nicht freigegeben`);
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
     if (market.interpretationProfile && !profileAllowed) errors.push(`markets[${index}].interpretationProfile ist für diesen Markt nicht zulässig`);

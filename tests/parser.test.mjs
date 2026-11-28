@@ -13,6 +13,7 @@ import {
   dedupeOffers,
   extractKauflandGridCards,
   extractPriceText,
+  findStandaloneProspectPriceLine,
   isLikelyFood,
   kaufdaPageFailure,
   marketCollectionStatus,
@@ -83,7 +84,7 @@ test('Playwright-Lauf bleibt im einheitlichen KaufDA-Kartenlayout', () => {
   assert.equal(overridden.hasTouch, false);
 });
 
-test('Kaufland, EDEKA und ALDI SÜD verwenden Prospekt; Netto und Lidl bleiben Kacheln', () => {
+test('alle fünf Märkte verwenden den Prospektleser', () => {
   const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
   const kaufland = config.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
   const netto = config.markets.find((candidate) => candidate.key === 'Netto-Thuengersheim');
@@ -94,10 +95,13 @@ test('Kaufland, EDEKA und ALDI SÜD verwenden Prospekt; Netto und Lidl bleiben K
   assert.equal(kaufland.interpretationProfile, 'kaufland-v1');
   assert.equal(kaufland.browser, undefined);
   assert.deepEqual(buildBrowserContextOptions(config, kaufland).viewport, { width: 870, height: 675 });
+  assert.equal(buildBrowserContextOptions(config, kaufland).deviceScaleFactor, 2);
   assert.equal(kaufland.requirePackForPlanning, true);
   assert.equal(kaufland.requireFoodConfidenceForPlanning, true);
-  assert.equal(netto.collectionMode ?? 'tiles', 'tiles');
-  assert.equal(lidl.collectionMode ?? 'tiles', 'tiles');
+  assert.equal(netto.collectionMode, 'prospect');
+  assert.equal(lidl.collectionMode, 'prospect');
+  assert.equal(buildBrowserContextOptions(config, lidl).deviceScaleFactor, 2);
+  assert.equal(buildBrowserContextOptions(config, netto).deviceScaleFactor, 2);
   assert.equal(aldi.collectionMode, 'prospect');
   assert.equal(edeka.collectionMode, 'prospect');
   assert.equal(aldi.interpretationProfile, 'aldi-sued-v1');
@@ -106,14 +110,14 @@ test('Kaufland, EDEKA und ALDI SÜD verwenden Prospekt; Netto und Lidl bleiben K
   assert.equal(prospectDiagnostic.valid, true);
   const aldiProspectDiagnostic = validateConfig(config);
   assert.equal(aldiProspectDiagnostic.valid, true);
-  const invalidNettoProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === netto.key ? { ...candidate, collectionMode: 'prospect' } : candidate) });
-  assert.equal(invalidNettoProspect.valid, false);
+  const nettoProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === netto.key ? { ...candidate, collectionMode: 'prospect' } : candidate) });
+  assert.equal(nettoProspect.valid, true);
   const invalidNettoProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === netto.key ? { ...candidate, collectionMode: 'prospect', interpretationProfile: 'kaufland-v1' } : candidate) });
   assert.equal(invalidNettoProfile.valid, false);
   const invalidAldiProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, interpretationProfile: 'aldi-sued-v1' } : candidate) });
   assert.equal(invalidAldiProfile.valid, false);
-  const invalidLidlProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, collectionMode: 'prospect' } : candidate) });
-  assert.equal(invalidLidlProspect.valid, false);
+  const lidlProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, collectionMode: 'prospect' } : candidate) });
+  assert.equal(lidlProspect.valid, true);
 
   const assigned = assignOcrLinesToRegions([
     { text: 'MELITTA', box: { x: 20, y: 20, width: 30, height: 10 } },
@@ -179,6 +183,35 @@ test('Prospekt-OCR normalisiert Screenshot-Skalierung und ordnet überlappende Z
     { id: 'page-region', name: 'Kinder Riegel – Link', x: 0, y: 0, width: 100, height: 50 }
   ]);
   assert.equal(region.text, '2,22 €');
+});
+
+test('Prospekt-OCR übernimmt nur eine große, eindeutige Währungslos-Preiszeile', () => {
+  const currentPrice = { text: '1.88', confidence: 96, box: { x: 600, y: 200, width: 70, height: 32 } };
+  const smallOldPrice = { text: '3.29', confidence: 95, box: { x: 610, y: 170, width: 40, height: 11 } };
+  assert.equal(findStandaloneProspectPriceLine([currentPrice, smallOldPrice])?.value, 1.88);
+  assert.equal(findStandaloneProspectPriceLine([{ ...currentPrice, confidence: 22 }]), null);
+  assert.equal(findStandaloneProspectPriceLine([currentPrice, { ...currentPrice, text: '2.99', box: { ...currentPrice.box, x: 700 } }]), null);
+  assert.equal(findStandaloneProspectPriceLine([{ ...currentPrice, text: '8,74 €/kg' }]), null);
+});
+
+test('Prospektangebot darf eine eindeutig OCR-erfasste große Preiszeile ohne Eurozeichen nutzen', () => {
+  const kauflandProspect = {
+    key: 'Kaufland-Wuerzburg', label: 'Kaufland Würzburg', store: 'Kaufland',
+    collectionMode: 'prospect', interpretationProfile: 'kaufland-v1', requirePackForPlanning: true,
+    requireFoodConfidenceForPlanning: true, foodTerms: ['Kinder Bueno'], location: { city: 'Würzburg' }
+  };
+  const offer = assessOffer({
+    cardId: 'standalone-prospect-price', name: 'Kinder Bueno', imageProductName: 'Kinder Bueno',
+    imageProductStatus: 'verified', imageOcrConfidence: 96,
+    text: 'Kinder Bueno\n400 g Packung\nGültig 26.11.–28.11.2026',
+    priceText: 'Kinder Bueno 400 g Packung', prospectPriceValue: 1.88,
+    packSizeText: '400 g Packung', validityText: 'Gültig 26.11.–28.11.2026',
+    visibleLocation: '15,13 km · Nürnberger Straße 12, 97076 Würzburg', locationStatus: 'matched',
+    sourceUrl: 'https://www.kaufda.de/contentViewer/static/bueno?productId=bueno'
+  }, kauflandProspect, mergeConfig({ imageOcr: { enabled: true, required: true, blockPlanning: false } }), '2026-11-27T09:00:00.000Z').offer;
+  assert.equal(offer.price, 1.88);
+  assert.equal(offer.previousPrice, null);
+  assert.equal(offer.fieldStatus.imageProduct, 'verified');
 });
 
 test('Prospekt-OCR weist zusammengeführte zeilenbreite OCR-Boxen keiner Produktkachel zu', () => {
