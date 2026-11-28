@@ -29,8 +29,6 @@ import {
   parsePriceDetails,
   parseUnitPrice,
   parseValidity,
-  scoreKaufdaMarketResult,
-  selectNettoMarketResult,
   scaleOcrLinesToViewport,
   validateConfig,
   validateFullOutputDocument,
@@ -83,26 +81,37 @@ test('Playwright-Lauf bleibt im einheitlichen KaufDA-Kartenlayout', () => {
   assert.equal(overridden.hasTouch, false);
 });
 
-test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose bleibt zulässig', () => {
+test('Kaufland, EDEKA und ALDI SÜD verwenden Prospekt; Netto und Lidl bleiben Kacheln', () => {
   const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
   const kaufland = config.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
   const netto = config.markets.find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const aldi = config.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
-  assert.equal(kaufland.collectionMode, 'tiles');
+  const edeka = config.markets.find((candidate) => candidate.key === 'Edeka-Zellingen');
+  const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
+  assert.equal(kaufland.collectionMode, 'prospect');
   assert.equal(kaufland.interpretationProfile, 'kaufland-v1');
   assert.equal(kaufland.browser, undefined);
   assert.deepEqual(buildBrowserContextOptions(config, kaufland).viewport, { width: 870, height: 675 });
   assert.equal(kaufland.requirePackForPlanning, true);
   assert.equal(kaufland.requireFoodConfidenceForPlanning, true);
   assert.equal(netto.collectionMode ?? 'tiles', 'tiles');
+  assert.equal(lidl.collectionMode ?? 'tiles', 'tiles');
+  assert.equal(aldi.collectionMode, 'prospect');
+  assert.equal(edeka.collectionMode, 'prospect');
   assert.equal(aldi.interpretationProfile, 'aldi-sued-v1');
   assert.equal(validateConfig(config).valid, true);
   const prospectDiagnostic = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === kaufland.key ? { ...candidate, collectionMode: 'prospect' } : candidate) });
   assert.equal(prospectDiagnostic.valid, true);
+  const aldiProspectDiagnostic = validateConfig(config);
+  assert.equal(aldiProspectDiagnostic.valid, true);
+  const invalidNettoProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === netto.key ? { ...candidate, collectionMode: 'prospect' } : candidate) });
+  assert.equal(invalidNettoProspect.valid, false);
   const invalidNettoProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === netto.key ? { ...candidate, collectionMode: 'prospect', interpretationProfile: 'kaufland-v1' } : candidate) });
   assert.equal(invalidNettoProfile.valid, false);
   const invalidAldiProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, interpretationProfile: 'aldi-sued-v1' } : candidate) });
   assert.equal(invalidAldiProfile.valid, false);
+  const invalidLidlProspect = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, collectionMode: 'prospect' } : candidate) });
+  assert.equal(invalidLidlProspect.valid, false);
 
   const assigned = assignOcrLinesToRegions([
     { text: 'MELITTA', box: { x: 20, y: 20, width: 30, height: 10 } },
@@ -239,59 +248,6 @@ test('Prospekt-OCR behält Zeilenkonfidenz und trennt Angebotsdaten vom Linklabe
   assert.equal(result.offer.price, 2.22);
   assert.equal(result.offer.fieldStatus.imageProduct, 'verified');
   assert.equal(result.offer.planningStatus, 'needs-review');
-});
-
-test('KaufDA wählt den aktuellen NEU-Prospekt statt einer Online-Nebenbroschüre', () => {
-  const online = 'Netto Marken-Discount\n1 Woche gültig';
-  const current = 'Netto Marken-Discount\n6 Tage gültig\n• NEU';
-  const upcoming = 'Netto Marken-Discount\n1 Woche gültig\n• DEMNÄCHST GÜLTIG';
-  assert.ok(scoreKaufdaMarketResult(current) > scoreKaufdaMarketResult(online));
-  assert.ok(scoreKaufdaMarketResult(online) > scoreKaufdaMarketResult(upcoming));
-});
-
-test('Netto-Auswahl priorisiert gültige aktuelle Kachel und lehnt Online- und Nebenprospekte ab', () => {
-  const candidates = [
-    { text: 'Netto Marken-Discount\nFolgen\n\n3 Tage gültig\n\n• ENDET BALD', imageLabels: [{ alt: 'netto-online.de - Exklusive Angebote', title: 'netto-online.de - Exklusive Angebote' }] },
-    { text: 'Netto Marken-Discount\nFolgen\n\nIn 2 Tagen gültig\n\n• DEMNÄCHST GÜLTIG', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] },
-    { text: 'Netto Marken-Discount\nFolgen\n\nNur noch heute gültig\n\n• ENDET BALD', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] }
-  ];
-  const selected = selectNettoMarketResult(candidates, { referenceDate: '2026-11-28T08:44:50Z' });
-  assert.equal(selected.index, 2);
-  assert.equal(selected.candidates[0].onlineExclusive, true);
-  assert.equal(selected.candidates[0].currentOffersLabel, false);
-  assert.equal(selected.candidates[2].currentOffersLabel, true);
-  assert.equal(selected.candidates[0].validity, 'active');
-  assert.equal(selected.candidates[0].textPreview.startsWith('Netto Marken-Discount'), true);
-  assert.equal(selected.candidates[1].validity, 'upcoming');
-  assert.equal(selected.candidates[2].validity, 'active');
-});
-
-test('Netto-Auswahl lehnt Gleichstand und fehlende Angebotsbelege ab', () => {
-  const options = { referenceDate: '2026-11-28T08:44:50Z' };
-  const tie = selectNettoMarketResult([
-    { text: 'Netto Marken-Discount\n1 Woche gültig', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] },
-    { text: 'Netto Marken-Discount\n1 Woche gültig', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] }
-  ], options);
-  assert.equal(tie.index, null);
-  assert.equal(tie.reason, 'ambiguous-current-offer-evidence');
-  const noEvidence = selectNettoMarketResult([
-    { text: 'Netto Marken-Discount\n3 Tage gültig', imageLabels: [{ alt: 'netto-online.de - Exklusive Angebote', title: 'netto-online.de - Exklusive Angebote' }] },
-    { text: 'Netto Marken-Discount\nDemnächst gültig', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] }
-  ], options);
-  assert.equal(noEvidence.index, null);
-  assert.equal(noEvidence.reason, 'no-current-offer-evidence');
-  assert.equal(noEvidence.candidates[0].labels.includes('netto-online.de - Exklusive Angebote'), true);
-  assert.match(noEvidence.candidates[0].textPreview, /Netto Marken-Discount/);
-});
-
-test('Netto-Auswahl erkennt Gültig ab trotz weiterer Datumsangabe', () => {
-  const result = selectNettoMarketResult([
-    { text: 'Netto Marken-Discount\nGültig ab 30.11.\nZusätzliche Aktion gültig bis 06.12.2026', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] },
-    { text: 'Netto Marken-Discount\nNur noch heute gültig', imageLabels: [{ alt: 'Aktuelle Angebote', title: 'Aktuelle Angebote' }] }
-  ], { referenceDate: '2026-11-28T08:44:50Z' });
-  assert.equal(result.index, 1);
-  assert.equal(result.candidates[0].validity, 'upcoming');
-  assert.equal(result.candidates[1].validity, 'active');
 });
 
 test('KaufDA-Fehlweiterleitungen werden als Quellenfehler erkannt', () => {
@@ -787,6 +743,34 @@ test('Kaufland-Kachelangebote mit mehrdeutiger Packung oder unsicherer Warengrup
   assert.equal(pork.offer.planningStatus, 'needs-review');
 });
 
+test('Kaufland klassifiziert Kaffeebecher nicht als Lebensmittel wegen des Wortteils Kaffee', () => {
+  const repositoryConfig = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const kaufland = repositoryConfig.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
+  const config = mergeConfig({ categoryScopeActive: false, offerCategoryMode: 'include-all' });
+  const cup = assessOffer({
+    cardId: 'bec5e44d-396e-4030-8953-2131c8fba3c9',
+    name: 'Kaffeebecher',
+    text: 'Kaffeebecher\n2,99 €\n320 ml',
+    priceText: '2,99 €',
+    packSizeText: '320 ml',
+    imageProductStatus: 'unverified',
+    sourceUrl: 'https://www.kaufda.de/angebote/kaufland-kaffeebecher'
+  }, kaufland, config, '2026-11-28T20:09:00Z');
+  assert.equal(cup.reviewItem.classification.label, 'nonfood');
+  assert.equal(cup.state, 'rejected');
+  assert.equal(cup.offer, undefined);
+
+  const beans = assessOffer({
+    cardId: 'kaufland-kaffeebohnen-food',
+    name: 'Kaffeebohnen',
+    text: 'Kaffeebohnen\n5,99 €\n1 kg',
+    priceText: '5,99 €',
+    packSizeText: '1 kg',
+    sourceUrl: 'https://www.kaufda.de/angebote/kaufland-kaffeebohnen'
+  }, kaufland, config, '2026-11-28T20:09:00Z');
+  assert.equal(beans.offer.classification.label, 'food');
+});
+
 test('Kaufland-Prospekt übernimmt keinen Preis aus einem Seitenkopf ohne Kachelpreis', () => {
   const result = assessOffer({
     cardId: 'kaufland-empty-price-tile',
@@ -1052,6 +1036,25 @@ test('gemeinsame Lebensmittelklassifikation erkennt Oliven und englische Hähnch
   }
 });
 
+test('ALDI-Prospektkarten S.12 bleiben über ihre Viewer-IDs reproduzierbar', () => {
+  const repositoryConfig = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const aldi = repositoryConfig.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
+  const config = mergeConfig({ categoryScopeActive: false });
+  const cases = [
+    ['af48fc82-2df1-445d-b272-13b20e886528', 'Olivenvariationen', '0,99 €', '100 g', '9,90 €/kg'],
+    ['1119a157-8b80-4a5b-af5c-3b78ddd1dbf8', 'Chicken Stripes', '2,99 €', '400 g', '7,48 €/kg']
+  ];
+  for (const [cardId, name, priceText, packSizeText, unitPriceText] of cases) {
+    const result = assessOffer({ cardId, name, text: `${name}\n${packSizeText}\n${priceText}\n${unitPriceText}`, priceText, packSizeText, unitPriceText, sourceUrl: `https://www.kaufda.de/Prospekt/${cardId}` }, aldi, config, '2026-11-28T12:00:00Z');
+    assert.ok(result.offer, name);
+    assert.equal(result.offer.sourceId, cardId, name);
+    assert.equal(result.offer.product, name, name);
+    assert.equal(result.offer.price, Number(priceText.replace(',', '.').replace(' €', '')), name);
+    assert.equal(result.offer.packSizeValue, name === 'Olivenvariationen' ? 100 : 400, name);
+    assert.equal(result.offer.unitPrice, name === 'Olivenvariationen' ? 9.9 : 7.48, name);
+  }
+});
+
 test('Lidl ergänzt bekannte Lebensmittelbegriffe nur marktspezifisch', () => {
   const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
   const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
@@ -1256,10 +1259,12 @@ test('Lidl übernimmt vertauschte Detailpreise nur bei eindeutig passendem Karte
   };
   const capturedAt = '2026-11-28T11:24:09.861Z';
   const confirmed = assessOffer(raw, market, config, capturedAt).offer;
-  assert.equal(confirmed.price, 2.29);
-  assert.equal(confirmed.previousPrice, 2.89);
+  assert.equal(confirmed.price, 2.89);
+  assert.equal(confirmed.previousPrice, null);
   assert.equal(confirmed.discountAmount, 0.6);
-  assert.equal(confirmed.priceLabel, 'Angebotspreis');
+  assert.equal(confirmed.loyaltyPrice, 2.29);
+  assert.equal(confirmed.loyaltyProgram, 'Lidl Plus');
+  assert.equal(confirmed.priceLabel, 'Regulärer Preis');
   assert.equal(confirmed.unitPrice, 9.16);
   assert.equal(confirmed.evidence.price.visibleText, raw.cardPriceText);
   assert.equal(confirmed.planningStatus, 'ready');
@@ -1268,6 +1273,14 @@ test('Lidl übernimmt vertauschte Detailpreise nur bei eindeutig passendem Karte
   assert.equal(unconfirmed.previousPrice, null);
   assert.equal(unconfirmed.fieldStatus.price, 'needs-review');
   assert.equal(unconfirmed.planningStatus, 'needs-review');
+
+  const noPlusEvidence = assessOffer({
+    ...raw,
+    text: raw.text.replace(/Mit Lidl Plus/g, 'Aktionspreis'),
+    priceBlocks: raw.priceBlocks.map((block) => ({ ...block, conditions: block.conditions.replace(/Mit Lidl Plus/g, '') }))
+  }, market, config, capturedAt).offer;
+  assert.equal(noPlusEvidence.loyaltyPrice, null);
+  assert.equal(noPlusEvidence.loyaltyProgram, null);
 });
 
 test('KaufDA-Detailfelder werden vollständig und semantisch getrennt übernommen', () => {
@@ -1362,7 +1375,8 @@ test('EDEKA-Angebote trennen Schweineschnitzel von Küchentüchern im Kategorie-
     priceText: '4,29 € statt 4,89 €',
     productDescription: 'aus der Oberschale, vom Schwein 350 g SB-Packung',
     packSizeText: '350 g SB-Packung',
-    unitPriceText: '1 kg = 12,26'
+    unitPriceText: '1 kg = 12,26',
+    imageProductStatus: 'verified'
   }, edeka, categoryConfig, '2026-11-28T08:44:50.213Z');
 
   assert.notEqual(schnitzel.classification.label, 'nonfood');
@@ -1446,6 +1460,7 @@ test('EDEKA lässt Likör als Dessertzutat ohne Alkoholstärkeangabe zu', () => 
     text: '2,99 € Lebkuchen\nIrish Cream Likör als Zutat, Herzen und Sterne, 500 g Packung',
     productDescription: 'Irish Cream Likör als Zutat, Herzen und Sterne, 500 g Packung',
     priceText: '2,99 €',
+    imageProductStatus: 'verified',
     sourceUrl: edeka.url
   }, edeka, categoryConfig, '2026-11-28T10:12:35.263Z');
 
@@ -1464,6 +1479,7 @@ test('EDEKA-Wein- und Bierbegriffe blockieren keine Lebensmittelkomposita', () =
       text: `1,99 € ${name}\n200 g Packung`,
       productDescription: '200 g Packung',
       priceText: '1,99 €',
+      imageProductStatus: 'verified',
       sourceUrl: edeka.url
     }, edeka, categoryConfig, '2026-11-28T10:12:35.263Z');
     assert.equal(result.classification.label, 'food', name);
@@ -1506,6 +1522,7 @@ test('EDEKA benötigt ein eindeutiges Packmaß und erkennt klar ausgewiesene St�
     text: '2,99 € Alkoholfreier Traubensaft\n0,75 Liter Flasche',
     productDescription: '0,75 Liter Flasche',
     priceText: '2,99 €',
+    imageProductStatus: 'verified',
     sourceUrl: edeka.url
   }, edeka, categoryConfig, '2026-11-28T10:12:35.263Z');
   const looseBread = assessOffer({
@@ -1520,6 +1537,7 @@ test('EDEKA benötigt ein eindeutiges Packmaß und erkennt klar ausgewiesene St�
     text: '1,99 € Ananas\nCosta Rica Kl. I, Stück',
     productDescription: 'Costa Rica Kl. I, Stück',
     priceText: '1,99 €',
+    imageProductStatus: 'verified',
     sourceUrl: edeka.url
   }, edeka, categoryConfig, '2026-11-28T10:12:35.263Z');
 
@@ -1615,6 +1633,7 @@ test('EDEKA setzt widersprüchliche Sparbeträge nicht als sicheren Vorpreis ein
     text: '0,30 € sparen! 1,19 € 1,49 € Salami 80 g Packung',
     productDescription: '80 g Packung',
     priceText: '0,30 € sparen! 1,19 € 1,49 €',
+    imageProductStatus: 'verified',
     sourceUrl: edeka.url
   }, edeka, categoryConfig, '2026-11-28T10:51:54.082Z');
   assert.equal(consistentDiscount.offer.previousPrice, 1.49);

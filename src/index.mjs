@@ -1,6 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { formatKaufdaDate, kaufdaSearchResultValidity, parseDate, parseValidity, scoreKaufdaMarketResult } from './market-selection.mjs';
+
+export { parseDate, parseValidity, scoreKaufdaMarketResult } from './market-selection.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -116,9 +119,6 @@ export const DEFAULT_CONFIG = {
 };
 
 const PRICE_RE = /(?:ab\s*)?((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€/i;
-const DATE_TOKEN = '(\\d{1,2}\\.\\d{1,2}(?:\\.\\d{2,4})?\\.?)';
-const DATE_RE = new RegExp(`(?:gültig|gültigkeit)(?:\\s+bis)?\\s*[:\\-]?\\s*${DATE_TOKEN}`, 'i');
-const RANGE_RE = new RegExp(`${DATE_TOKEN}\\s*(?:-|–|bis)\\s*${DATE_TOKEN}`, 'i');
 const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
 const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
 const UNIT_PRICE_RE = /(?:1\s*)?(kg|g|l|ml|cl|stück|stk\.?)\s*=\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€?|((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€\s*\/\s*(100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)/i;
@@ -166,7 +166,6 @@ function isValidDateOnly(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-const kaufdaCalendarDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
 
 function isOutsideOfferPeriod(offer, date) {
   const end = offer.validUntil ?? offer.validTo;
@@ -263,43 +262,13 @@ export function normalizeText(value = '') {
 // aktuellen Prospekt und eine separate Online-/Nebenbroschüre. Die aktuelle
 // Kachelansicht ist in der Regel als „NEU“ und mit einer kurzen Gültigkeit
 // markiert. Der Parser darf deshalb nicht blind den ersten Treffer öffnen.
-export function scoreKaufdaMarketResult(value = '') {
-  const text = normalizeText(value).toLocaleLowerCase('de-DE');
-  let score = 0;
-  if (/\bneu\b/u.test(text)) score += 1000;
-  if (/demnächst\s+gültig/u.test(text)) score -= 1000;
-  if (/\b\d+\s+tage\s+gültig/u.test(text)) score += 100;
-  if (/\b\d+\s+woche(?:n)?\s+gültig/u.test(text)) score -= 10;
-  if (/online|exklusive\s+angebote/u.test(text)) score -= 200;
-  return score;
-}
-
-function nettoSearchResultValidity(value = '', referenceDate = new Date()) {
-  const text = normalizeText(value);
-  const upcoming = /\b(?:demnächst\s+gültig|in\s+\d+\s+tagen?\s+gültig|ab\s+morgen\s+gültig|ab\s+in\s+\d+\s+tagen?\s+gültig)\b/iu;
-  if (upcoming.test(text)) return 'upcoming';
-  const reference = new Date(referenceDate);
-  if (!Number.isFinite(reference.getTime())) return 'unknown';
-  const today = kaufdaCalendarDate.format(reference);
-  const startsOn = text.match(/\b(?:gültig\s+ab|ab)\s*(\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\.?)/i);
-  if (startsOn) {
-    const startDate = parseDate(`gültig bis ${startsOn[1]}`, reference);
-    if (startDate && startDate > today) return 'upcoming';
-  }
-  const validity = parseValidity(text, reference);
-  if (validity.validFrom && validity.validFrom > today) return 'upcoming';
-  if (validity.validUntil) return validity.validUntil >= today ? 'active' : 'expired';
-  if (/\b\d+\s+(?:tage?|wochen?)\s+gültig\b|\b(?:nur\s+noch\s+)?heute\s+gültig\b|\bnoch\s+bis\s+(?:heute|morgen)\s+gültig\b|\bendet\s+(?:heute|morgen|in\s+\d+\s+tagen?)\b/iu.test(text)) return 'active';
-  return 'unknown';
-}
-
 export function selectNettoMarketResult(values = [], { referenceDate = new Date(), foodTerms = DEFAULT_FOOD_TERMS, excludeTerms = DEFAULT_EXCLUDE_TERMS, nonFoodTerms = DEFAULT_NON_FOOD_TERMS } = {}) {
   const evaluated = values.map((value, index) => {
     const candidate = typeof value === 'string' ? { text: value } : (value ?? {});
     const text = normalizeText(candidate.text ?? candidate.innerText ?? '');
     const textPreview = text.replace(/\s+/gu, ' ').slice(0, 220);
     const labels = uniqueStrings([...(Array.isArray(candidate.imageLabels) ? candidate.imageLabels.flatMap((image) => [image?.alt, image?.title]) : []), candidate.alt, candidate.title].map((label) => normalizeText(label ?? '')).filter(Boolean));
-    const validity = nettoSearchResultValidity(text, referenceDate);
+    const validity = kaufdaSearchResultValidity(text, referenceDate);
     const combinedText = normalizeText([text, ...labels].join(' '));
     const onlineExclusive = /\b(?:online|exklusive\s+angebote)\b/iu.test(combinedText);
     const currentOffersLabel = labels.some((label) => /\baktuelle\s+angebote\b/iu.test(label));
@@ -428,6 +397,19 @@ function isKauflandMarket(market = {}) {
     || /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
 }
 
+function isAldiSuedMarket(market = {}) {
+  return market.key === 'Aldi-Sued-Zellingen'
+    && market.interpretationProfile === 'aldi-sued-v1';
+}
+
+function isEdekaMarket(market = {}) {
+  return market.key === 'Edeka-Zellingen';
+}
+
+function isProspectMarket(market = {}) {
+  return isKauflandMarket(market) || isAldiSuedMarket(market) || isEdekaMarket(market);
+}
+
 function chooseLidlCardPriceDetails(detailPrice, cardPriceText) {
   if (!cardPriceText || !Number.isFinite(detailPrice.currentPrice) || !Number.isFinite(detailPrice.previousPrice)
       || detailPrice.currentPrice <= detailPrice.previousPrice || !Number.isFinite(detailPrice.discountAmount)) return null;
@@ -447,6 +429,30 @@ function chooseLidlCardPriceLabel(priceBlocks, cardPriceDetails) {
     && /^(?:angebotspreis|aktionspreis)$/i.test(row.label)
     && row.amount === cardPriceDetails.currentPrice);
   return rows.length === 1 ? rows[0].label : null;
+}
+
+function readLidlPlusPriceBlocks(priceBlocks, cardPriceDetails, visibleText = '') {
+  if (!Array.isArray(priceBlocks) || !Number.isFinite(cardPriceDetails?.currentPrice)
+      || !Number.isFinite(cardPriceDetails?.previousPrice)) return null;
+  const rows = priceBlocks.map((block) => ({
+    ...block,
+    amount: parsePrice(block.amountText),
+    label: normalizeText(block.label ?? ''),
+    conditions: normalizeText(block.conditions ?? '')
+  })).filter((row) => Number.isFinite(row.amount));
+  if (!/\blidl\s*plus\b/i.test(`${visibleText} ${rows.map((row) => `${row.label} ${row.conditions}`).join(' ')}`)) return null;
+  const regularRows = rows.filter((row) => /^regulärer preis$/i.test(row.label)
+    && row.amount === cardPriceDetails.previousPrice);
+  if (regularRows.length !== 1 || cardPriceDetails.currentPrice >= cardPriceDetails.previousPrice) return null;
+  return {
+    currentPrice: regularRows[0].amount,
+    previousPrice: null,
+    discountAmount: cardPriceDetails.discountAmount,
+    type: 'offer-with-loyalty-price',
+    priceLabel: regularRows[0].label,
+    loyaltyPrice: cardPriceDetails.currentPrice,
+    loyaltyProgram: 'Lidl Plus'
+  };
 }
 
 function hasNamedAldiPriceVariants(raw, market) {
@@ -679,47 +685,6 @@ export function normalizeProspectProductName(linkLabel = '', imageMatch = {}) {
     return matchedText;
   }
   return visibleLabel || (imageMatch.status === 'verified' ? matchedText : null);
-}
-
-export function parseDate(value, referenceDate = new Date()) {
-  const match = normalizeText(value).match(DATE_RE);
-  if (!match) return null;
-  const [day, month, rawYear] = match[1].replace(/\.$/, '').split('.').map(Number);
-  const reference = new Date(referenceDate);
-  const year = rawYear == null ? reference.getUTCFullYear() : rawYear < 100 ? 2000 + rawYear : rawYear;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (Number.isNaN(date.getTime()) || date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
-  return date.toISOString().slice(0, 10);
-}
-
-export function parseValidity(value, referenceDate = new Date()) {
-  const text = normalizeText(value);
-  const range = text.match(RANGE_RE);
-  if (range) {
-    return {
-      validFrom: parseDate(`gültig bis ${range[1]}`, referenceDate),
-      validUntil: parseDate(`gültig bis ${range[2]}`, referenceDate),
-      status: 'complete',
-      text
-    };
-  }
-  const validUntil = parseDate(text, referenceDate);
-  if (validUntil) return { validFrom: null, validUntil, status: 'partial', text };
-  const relative = text.match(/(?:endet|noch)\s+(heute|morgen|in\s+(\d+)\s+tagen?)/i);
-  if (relative) {
-    const reference = new Date(referenceDate);
-    const word = relative[1].toLocaleLowerCase('de-DE');
-    const days = word === 'heute' ? 0 : word === 'morgen' ? 1 : Number(relative[2]);
-    if (Number.isFinite(reference.getTime()) && Number.isFinite(days)) {
-      const day = new Date(`${kaufdaCalendarDate.format(reference)}T00:00:00.000Z`);
-      day.setUTCDate(day.getUTCDate() + days);
-      return { validFrom: null, validUntil: day.toISOString().slice(0, 10), status: 'relative', text };
-    }
-  }
-  if (/(?:gültig|endet|noch\s+\d+\s+tage)/i.test(text)) {
-    return { validFrom: null, validUntil: null, status: 'partial', text };
-  }
-  return { validFrom: null, validUntil: null, status: 'unknown', text: text || null };
 }
 
 export function parsePackSize(value, { fallbackUnit = null } = {}) {
@@ -1130,10 +1095,13 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     };
   }
   const cardPrice = market.key === 'Lidl-Zellingen' ? chooseLidlCardPriceDetails(detailPrice, raw.cardPriceText) : null;
+  const lidlPlusPriceBlocks = market.key === 'Lidl-Zellingen'
+    ? readLidlPlusPriceBlocks(raw.priceBlocks, cardPrice, text)
+    : null;
   const lidlCardPriceLabel = market.key === 'Lidl-Zellingen'
     ? chooseLidlCardPriceLabel(raw.priceBlocks, cardPrice)
     : null;
-  const parsedPriceDetails = cardPrice ?? detailPrice;
+  const parsedPriceDetails = lidlPlusPriceBlocks ?? cardPrice ?? detailPrice;
   const { currentPrice, previousPrice, discountAmount } = parsedPriceDetails;
   const aldiVariantPriceConflict = hasNamedAldiPriceVariants(raw, market);
   const bareAldiUnitPrice = market.interpretationProfile === 'aldi-sued-v1'
@@ -1186,10 +1154,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       : explicitWeightBasis && unit.unit === '100 g'
         ? unit.amount
         : null;
-  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice ?? kauflandConditions.loyaltyPrice;
+  const reportedLoyaltyPrice = lidlPlusPriceBlocks?.loyaltyPrice ?? edekaPriceBlocks?.loyaltyPrice ?? kauflandConditions.loyaltyPrice ?? null;
   const loyaltyPriceConflict = hasConflictingAppPrice(price, reportedLoyaltyPrice, activationRequired);
   const loyaltyPrice = loyaltyPriceConflict ? null : reportedLoyaltyPrice;
-  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram;
+  const loyaltyProgram = lidlPlusPriceBlocks?.loyaltyProgram ?? edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram ?? null;
   const purchaseLimitText = edekaPriceBlocks?.purchaseLimitText ?? kauflandConditions.purchaseLimitText;
   const priceReviewReason = loyaltyPriceConflict
     ? 'Der zugeordnete App-Preis ist nicht niedriger als der Preis ohne App.'
@@ -1401,7 +1369,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     && classification.label !== 'nonfood'
     && (categoryScopeActive || (classification.label === 'food' && classification.confidence === 'high'))
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
-    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, kaufdaCalendarDate.format(new Date(fetchedAt)))
+    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, formatKaufdaDate(new Date(fetchedAt)))
   );
   const complete = planningReady;
   const offer = {
@@ -1412,7 +1380,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     product: name,
     productDescription,
     price,
-    priceLabel: edekaPriceBlocks?.priceLabel ?? appPriceBlocks?.standard.label ?? lidlCardPriceLabel ?? (raw.priceLabel || findPriceLabel(lines)),
+    priceLabel: edekaPriceBlocks?.priceLabel ?? appPriceBlocks?.standard.label ?? lidlPlusPriceBlocks?.priceLabel ?? lidlCardPriceLabel ?? (raw.priceLabel || findPriceLabel(lines)),
     basePrice,
     previousPrice: priceDetails.previousPrice,
     discountAmount: priceDetails.discountAmount,
@@ -2344,8 +2312,18 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
             selectedIndex = selection.index;
           } else {
             let selectedScore = Number.NEGATIVE_INFINITY;
+            const selectionDiagnostics = candidateTexts.map((candidate, index) => ({
+              index,
+              validity: kaufdaSearchResultValidity(candidate.text, new Date()),
+              textPreview: normalizeText(candidate.text).slice(0, 180)
+            }));
+            const eligibleIndices = selectionDiagnostics.filter((candidate) => candidate.validity !== 'expired' && candidate.validity !== 'upcoming');
+            if (!eligibleIndices.length) {
+              throw new Error(`Kein KaufDA-Treffer ist am nächsten Einkaufstag gültig oder zeitlich belegbar. Kandidaten: ${JSON.stringify(selectionDiagnostics)}`);
+            }
             for (let index = 0; index < candidateTexts.length; index += 1) {
-              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text);
+              if (selectionDiagnostics[index].validity === 'expired' || selectionDiagnostics[index].validity === 'upcoming') continue;
+              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text, { referenceDate: new Date() });
               if (candidateScore > selectedScore) { selectedIndex = index; selectedScore = candidateScore; }
             }
           }
@@ -2356,7 +2334,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         if (selectedPageFailure) throw new Error(selectedPageFailure);
         let scan;
         if (market.collectionMode === 'prospect') {
-          if (!await activateProspectTab()) throw new Error('Kaufland-Prospektansicht war im ausgewählten Markt nicht sichtbar.');
+          if (!await activateProspectTab()) throw new Error('Prospektansicht war im ausgewählten Markt nicht sichtbar.');
           const debugScreenshotPath = debugSpread == null
             ? null
             : path.resolve('generated', 'parts', 'debug', `${slug(market.key)}-spread-${debugSpread}-${debugSpread + 1}.png`);
@@ -2512,8 +2490,8 @@ export function validateConfig(configInput) {
     const collectionMode = market.collectionMode ?? 'tiles';
     if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
     const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
-    if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
+    if (collectionMode === 'prospect' && !isProspectMarket(market)) errors.push(`markets[${index}].collectionMode=prospect ist nur für Kaufland, ALDI SÜD Zellingen oder EDEKA Zellingen zulässig`);
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
     if (market.interpretationProfile && !profileAllowed) errors.push(`markets[${index}].interpretationProfile ist für diesen Markt nicht zulässig`);
@@ -2637,7 +2615,7 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
   for (const key of configuredMarkets.keys()) {
     if (!marketByKey.has(key)) errors.push(`Konfigurierter Markt fehlt im Gesamtfeed: ${key}.`);
   }
-  const date = kaufdaCalendarDate.format(referenceTime);
+  const date = formatKaufdaDate(referenceTime);
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   for (const [index, offer] of offers.entries()) {
     if (!offer) continue;
