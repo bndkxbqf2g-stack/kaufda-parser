@@ -29,7 +29,9 @@ import {
   parsePriceDetails,
   parseUnitPrice,
   parseValidity,
+  prospectSpreadStarts,
   scaleOcrLinesToViewport,
+  shouldCaptureProspectDebugPage,
   validateConfig,
   validateFullOutputDocument,
   validateOutputDocument
@@ -204,6 +206,20 @@ test('Prospekt-OCR verwirft räumlich mehrdeutige Zeilen statt Nachbarprodukte z
   assert.equal(assigned.find((region) => region.id === 'oliven').text, '0,99 €');
   assert.equal(assigned.find((region) => region.id === 'chicken').text, 'CHICKEN');
   assert.equal(assigned.flatMap((region) => region.ocrLines).some((line) => line.text === '2,99 €'), false);
+});
+
+test('gezielter Spread-Debug erfasst eine Seite auch ohne zugewiesene Preiszeilen', () => {
+  assert.equal(shouldCaptureProspectDebugPage({ debugProspect: true, pageNumber: 5, debugSpread: 5, assignedPriceLineCount: 0 }), true);
+  assert.equal(shouldCaptureProspectDebugPage({ debugProspect: true, pageNumber: 3, debugSpread: 5, assignedPriceLineCount: 0 }), false);
+  assert.equal(shouldCaptureProspectDebugPage({ debugProspect: true, pageNumber: 7, debugSpread: null, assignedPriceLineCount: 0 }), false);
+  assert.equal(shouldCaptureProspectDebugPage({ debugProspect: true, pageNumber: 7, debugSpread: null, assignedPriceLineCount: 1 }), true);
+});
+
+test('Debug-Spread besucht nur die angeforderte Doppelseite', () => {
+  assert.deepEqual(prospectSpreadStarts(42, 5), [5]);
+  assert.deepEqual(prospectSpreadStarts(42), Array.from({ length: 21 }, (_, index) => index * 2 + 1));
+  assert.deepEqual(prospectSpreadStarts(42, 42), []);
+  assert.deepEqual(prospectSpreadStarts(null), []);
 });
 
 test('Prospekt-OCR behält Zeilenkonfidenz und trennt Angebotsdaten vom Linklabel', () => {

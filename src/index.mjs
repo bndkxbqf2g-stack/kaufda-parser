@@ -677,6 +677,18 @@ export function assignOcrLinesToRegions(lines = [], regions = [], tolerance = 8)
   }));
 }
 
+export function shouldCaptureProspectDebugPage({ debugProspect = false, pageNumber, debugSpread = null, assignedPriceLineCount = 0 } = {}) {
+  if (!debugProspect) return false;
+  if (Number.isInteger(debugSpread)) return pageNumber === debugSpread;
+  return pageNumber === 3 || assignedPriceLineCount > 0;
+}
+
+export function prospectSpreadStarts(expectedPageCount, debugSpread = null) {
+  if (!Number.isInteger(expectedPageCount) || expectedPageCount < 1) return [];
+  if (debugSpread != null) return Number.isInteger(debugSpread) && debugSpread >= 1 && debugSpread <= expectedPageCount && debugSpread % 2 === 1 ? [debugSpread] : [];
+  return Array.from({ length: Math.ceil(expectedPageCount / 2) }, (_, index) => index * 2 + 1);
+}
+
 export function normalizeProspectProductName(linkLabel = '', imageMatch = {}) {
   const visibleLabel = normalizeText(linkLabel).replace(/\s*(?:[-–—:]\s*)?link\s*$/i, '').trim();
   const matchedText = normalizeText(imageMatch.matchedText ?? '');
@@ -1985,6 +1997,15 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
       completenessStatus: 'failed', warnings, errors: ['Prospekt-Seitenzahl ist im sichtbaren Viewer nicht erkennbar.']
     };
   }
+  if (debugSpread != null && !prospectSpreadStarts(expectedPageCount, debugSpread).length) {
+    errors.push(`Der angeforderte Debug-Spread ${debugSpread} liegt außerhalb des Prospekts mit ${expectedPageCount} Seiten.`);
+    return {
+      offers: [], reviewItems: [], expectedPageCount, expectedCountKind: 'prospect-pages',
+      loadedCardCount: 0, recognizedOfferCount: 0, unrecognizedCount: 0, pageTraversalStatus: 'failed',
+      visibleLocation, locationStatus, targetReached: false, scrollExhausted: false,
+      completenessStatus: 'failed', warnings, errors
+    };
+  }
   if (locationStatus === 'mismatch') errors.push('Der sichtbare KaufDA-Standort passt nicht zum konfigurierten Kaufland-Markt.');
   const { createImageTextReader, matchImageProductName } = await import('./image-ocr.mjs');
   const reader = await createImageTextReader({ language: config.imageOcr?.language ?? 'deu+eng' });
@@ -1994,7 +2015,8 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
   let pageWithNoProductLinks = 0;
   try {
     const firstUrl = new URL(page.url());
-    for (let pageNumber = 1; pageNumber <= expectedPageCount; pageNumber += 2) {
+    const spreadStarts = prospectSpreadStarts(expectedPageCount, debugSpread);
+    for (const pageNumber of spreadStarts) {
       const pageUrl = new URL(firstUrl);
       pageUrl.searchParams.set('page', String(pageNumber));
       try {
@@ -2054,7 +2076,7 @@ export async function collectProspectOffersFromPage(page, market, configInput = 
         ocrDiagnostics.assignedPriceLines += pageDetails.assignedPriceLineCount;
         ocrDiagnostics.packLines += pageDetails.packLineCount;
         ocrDiagnostics.assignedPackLines += pageDetails.assignedPackLineCount;
-        if (debugProspect && (pageNumber === 3 || pageDetails.assignedPriceLineCount > 0)) {
+        if (shouldCaptureProspectDebugPage({ debugProspect, pageNumber, debugSpread, assignedPriceLineCount: pageDetails.assignedPriceLineCount })) {
           const lineKey = (line) => `${line.text}|${line.box.x},${line.box.y},${line.box.width},${line.box.height}`;
           const assignedKeys = new Set(assignedLines.map(lineKey));
           ocrDiagnostics.debugPages.push({

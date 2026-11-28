@@ -16,6 +16,10 @@ on:
           - kaufland
         default: all-check
         required: true
+      debug_spread:
+        description: 'Optional: einen Prospekt-Spread im Einzelmarkt erfassen (ungerade Startseite, z. B. 3)'
+        type: string
+        required: false
   push:
     branches:
       - codex/parser-regression-cycle
@@ -47,7 +51,12 @@ jobs:
       - id: selection
         env:
           RUN_SCOPE: ${{ inputs.scope || 'all-check' }}
+          DEBUG_SPREAD: ${{ inputs.debug_spread || '' }}
         run: |
+          if [ -n "$DEBUG_SPREAD" ] && [[ ! "$RUN_SCOPE" =~ ^(lidl|aldi-sued|edeka|netto|kaufland)$ ]]; then
+            echo 'debug_spread ist nur zusammen mit genau einem Markt auswählbar.' >&2
+            exit 2
+          fi
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
             echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
             echo 'assemble_feed=true' >> "$GITHUB_OUTPUT"
@@ -99,10 +108,19 @@ jobs:
       - name: Markt erfassen
         env:
           MARKET_KEY: ${{ matrix.market }}
+          DEBUG_SPREAD: ${{ inputs.debug_spread || '' }}
         run: |
           mkdir -p generated/parts
+          debug_args=()
+          if [ -n "$DEBUG_SPREAD" ]; then
+            if ! [[ "$DEBUG_SPREAD" =~ ^[0-9]+$ ]] || [ "$DEBUG_SPREAD" -lt 1 ] || [ "$((DEBUG_SPREAD % 2))" -ne 1 ]; then
+              echo 'debug_spread muss eine ungerade Startseite sein, z. B. 3.' >&2
+              exit 2
+            fi
+            debug_args=(--debug-prospect --debug-spread "$DEBUG_SPREAD")
+          fi
           set +e
-          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" --output "generated/parts/$MARKET_KEY.json" 2>&1 | tee "generated/parts/$MARKET_KEY.log"
+          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" "${debug_args[@]}" --output "generated/parts/$MARKET_KEY.json" 2>&1 | tee "generated/parts/$MARKET_KEY.log"
           status=${PIPESTATUS[0]}
           exit "$status"
       - name: Marktergebnis prüfen
@@ -140,6 +158,7 @@ jobs:
           path: |
             generated/parts/${{ matrix.market }}.json
             generated/parts/${{ matrix.market }}.log
+            generated/parts/debug/**
           if-no-files-found: warn
           retention-days: 30
 
