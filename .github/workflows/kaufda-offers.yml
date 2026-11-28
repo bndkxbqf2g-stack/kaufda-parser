@@ -142,7 +142,7 @@ jobs:
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
             if grep -Eiq 'Kein KaufDA-Suchergebnis|Kein KaufDA-Treffer ist am nächsten Einkaufstag gültig oder zeitlich belegbar|Prospektansicht war im ausgewählten Markt nicht sichtbar' "generated/parts/$MARKET_KEY.log"; then
-              printf '%s\\n' "KaufDA zeigt derzeit für $MARKET_KEY keinen verfügbaren Prospekt; Gesamtfeed bleibt unveröffentlicht." > "generated/parts/$MARKET_KEY.unavailable"
+              printf '%s\n' "KaufDA zeigt derzeit für $MARKET_KEY keinen verfügbaren Prospekt; Gesamtfeed bleibt unveröffentlicht." > "generated/parts/$MARKET_KEY.unavailable"
               echo "Für $MARKET_KEY ist derzeit kein KaufDA-Prospekt verfügbar; der Workflow läuft ohne Feed-Veröffentlichung weiter."
               exit 0
             fi
