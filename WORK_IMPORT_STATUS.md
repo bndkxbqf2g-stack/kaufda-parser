@@ -1,6 +1,6 @@
 # Vorratskompass Angebotsfeed – Übergabe an Work
 
-Stand: 2026-11-29  
+Stand: 2026-11-28  
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)  
 Branch dieser Statusdatei: `codex/offer-feed-status` (vom aktuellen `main` abgezweigt)  
 Lokaler Integrationsarbeitsstand: `/workspace/kaufda-offer-evidence`, Branch `codex/offer-feed-integration`, HEAD `6d4671f1672b946b1f1f4f75d9c6dbb187464a79`.
@@ -20,18 +20,18 @@ Feed für eine ausgewählte Angebotswoche der fünf Filialen: ALDI SÜD Zellinge
 - CLI-Verify auf diesem Feed mit dem geänderten lokalen Validator schlägt fehl; die Freigabe `ready` verlangt jetzt `classification=food` und `confidence=high`. Der Feed ist zusätzlich zeitlich veraltet und kein aktueller Wochenfeed.
 - Im GitHub-Workflowlauf `46191466851` scheiterten Kaufland, ALDI und Netto: Kaufland wegen widersprüchlicher Ready-Evidenz; ALDI ohne KaufDA-Suchergebnis; Netto ohne passenden lokal gültigen und belegten Treffer. Lidl und EDEKA liefen durch. Das ist ein früherer Lauf und keine aktuelle Marktabnahme.
 
-## Lokal umgesetzte Änderungen (noch nicht nach GitHub übertragen)
+## Änderungen und PR-Status
 
-Im Arbeitsverzeichnis wurden diese Änderungen vorgenommen (alle liegen noch lokal, nicht im GitHub-Codebranch):
+Der Sicherheitsfix ist gegen den aktuellen GitHub-`main` in einem prüfbaren Draft-PR enthalten: [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12), Branch `codex/offer-feed-integration`, Head `5d26e8e1420562f81bfd440a6800e96602980d64`. Er ändert `src/index.mjs` und `tests/parser.test.mjs`: `ready` setzt nun überall `classification=food` und hohe Konfidenz voraus; Nonfood wird auch im Lebensmittel-Kategorieumfang abgewiesen; Tests decken Kategorieunsicherheit und Kaufland Verify ab. Der PR ist Draft, weil die vollständige Fünf-Markt-Abnahme noch aussteht.
+
+Weitere Arbeiten aus dem älteren lokalen Integrationsstand liegen weiterhin lokal und sind noch nicht in PR #12 enthalten:
 
 - `.github/workflows/kaufda-offers.yml`: manueller Standard `all-check`; Push-Prüfung auf dem Parserbranch; optionaler Spread-Debuglauf; Marktlogs, Review-Fälle und Debugbilder als länger verfügbare Artefakte.
 - `kaufda-parser.config.json`: alle fünf Märkte auf Prospekterfassung umgestellt; Kaufland ausdrücklich auf Würzburg-Lengfeld, Industriestraße 3–5, 97076 gesetzt; Nürnberger Straße ausgeschlossen.
-- `src/index.mjs`: deterministische Lebensmittel-Freigabe für Erzeugung und Verify vereinheitlicht (`food` + hohe Konfidenz); klares Nonfood auch bei Kategorieauswahl ausgeschlossen; zweifelhafte Klassifikation bleibt `needs-review`; Location Matching um Straße/Hausnummer erweitert; mehrdeutige OCR-Zeilen an Kartenkanten werden verworfen statt einer Nachbarkarte zugeordnet; OCR- und Prospekt-Debugauswahl erweitert; Netto-Kandidatenfehler geben begrenzte Text-/Gültigkeitsbelege aus; Netto-Gültigkeitsauswertung verwendet gemeinsames Modul; Lidl-Plus-Preisblöcke sowie erhebliche Packungs-/Grundpreiswidersprüche werden getrennt beziehungsweise zur Prüfung gehalten; doppelte identische Varianten in Packungsangaben werden entdoppelt; eigenständige Prospektpreiszeilen werden nur bei eindeutiger OCR-Zuordnung übernommen.
+- `src/index.mjs` (lokaler Zusatzstand): Location Matching um Straße/Hausnummer erweitert; mehrdeutige OCR-Zeilen an Kartenkanten werden verworfen; OCR-/Prospekt-Debugauswahl erweitert; Netto-Kandidatenfehler erhalten begrenzte Text-/Gültigkeitsbelege; Netto-Gültigkeitsauswertung zentralisiert; Lidl-Plus-Preisblöcke und starke Packungs-/Grundpreiswidersprüche werden zur Prüfung gehalten; doppelte identische Packungsvarianten werden entdoppelt; eigenständige Prospektpreise werden nur bei eindeutiger OCR-Zuordnung übernommen.
 - `src/market-selection.mjs`: Datums- und Gültigkeitsparsing in Europe/Berlin, nächste Einkaufsmöglichkeit am Wochenende, Auswahl und Scoring von KaufDA-Treffern zentralisiert.
 - `src/aldi-official.mjs`: sicherer ALDI-Hostfilter, Auswahl des sichtbaren Prospekts der nächsten Woche, Viewer-Metadaten, Produkt-Hotspots, Seitenrouten und aus dem DOM gelesene Popup-Preise; noch nicht in den CLI-Erfassungslauf integriert.
-- Tests: `tests/parser.test.mjs`, `tests/market-selection.test.mjs`, `tests/aldi-official.test.mjs` decken Lebensmittel-Freigabe/Verify, den Kaufland-Regressionsfall, Nachbarkarten-OCR, Datums-/Markttrefferauswahl, Preis-/Packungskonflikte und ALDI-Adapterfunktionen ab.
-
-Es gibt derzeit keinen Commit oder PR mit diesen Codeänderungen.
+- Lokale Tests: `tests/parser.test.mjs`, `tests/market-selection.test.mjs`, `tests/aldi-official.test.mjs` decken zusätzlich Nachbarkarten-OCR, Datums-/Markttrefferauswahl, Preis-/Packungskonflikte und ALDI-Adapterfunktionen ab. Die zusätzlichen Tests/Adapter liegen nicht im Draft-PR.
 ## Lokale Prüfungen
 
 - `npm test`: bestanden, 3 Testdateien, keine fehlgeschlagenen Tests.
@@ -47,7 +47,7 @@ Es gibt derzeit keinen Commit oder PR mit diesen Codeänderungen.
 3. Zielwoche/-datum in `Europe/Berlin` über CLI/Workflow zuverlässig auswählbar machen.
 4. CLI-/Workflowlauf für alle fünf Märkte als `all-check` ohne Veröffentlichung ausführen; bestehende geprüfte Ausgabe bei Quellenausfall behalten.
 5. Pro Markt Quelle, Filialtreffer, Laufzeit, Seitenabdeckung sowie erkannte/übersehene und prüfpflichtige Karten belegen. Keine Vollständigkeit ohne konkrete Seitennachweise behaupten.
-6. Fehler nach gemeinsamer Ursache beheben, Tests ergänzen und erst dann einen Code-PR gegen `main` erstellen.
+6. PR #12 prüfen und die vorhandenen lokalen Zusatzänderungen gezielt in einen aktuellen Integrationsbranch übernehmen; danach aktuelle-main-Tests und einen no-publish all-check ausführen.
 
 ## Import in Work
 
