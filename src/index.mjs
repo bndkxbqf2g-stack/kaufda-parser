@@ -39,11 +39,11 @@ export const DEFAULT_EXCLUDE_TERMS = [
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'spare ribs', 'rippchen',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'chicken', 'pute', 'spare ribs', 'rippchen',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
-  'kartoffel', 'tomate', 'gurke', 'paprika', 'möhre', 'karotte', 'brokkoli',
+  'kartoffel', 'tomate', 'gurke', 'paprika', 'möhre', 'karotte', 'brokkoli', 'oliven',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
   'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
@@ -650,8 +650,15 @@ export function assignOcrLinesToRegions(lines = [], regions = [], tolerance = 8)
       return { region, index, overlap, centerInside, lineFitsRegion, area: region.width * region.height };
     }).filter((candidate) => candidate.lineFitsRegion && (candidate.centerInside || candidate.overlap >= 0.2))
       .sort((left, right) => right.overlap - left.overlap || left.area - right.area || left.index - right.index);
+    // A line crossing two neighbouring product regions must not be assigned by
+    // DOM order. That deterministic tie-break was the source of spatially
+    // wrong product/price pairs in prospect spreads. Losing a line is safe
+    // (the card becomes reviewable); attaching it to the wrong card is not.
+    const best = candidates[0];
+    const runnerUp = candidates[1];
+    const ambiguous = best && runnerUp && best.overlap > 0 && runnerUp.overlap >= best.overlap * 0.8;
     const confidence = line.confidence == null || line.confidence === '' ? null : Number(line.confidence);
-    candidates[0]?.region.ocrLines.push({
+    if (!ambiguous) best?.region.ocrLines.push({
       text: line.text,
       confidence: Number.isFinite(confidence) ? confidence : null,
       box: { ...line.box }
@@ -755,10 +762,17 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   const explicitVariants = [...normalized.matchAll(/\b(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl)\s*[- ]*(?:pack(?:g|ung)?\.?)/gi)];
   if (explicitVariants.length > 1) {
     const units = uniqueStrings(explicitVariants.map((match) => match[2].toLocaleLowerCase('de-DE')));
-    const variants = explicitVariants.map((match) => parseGermanNumber(match[1]));
+    const uniqueVariants = explicitVariants.filter((match, index, matches) => {
+      const value = parseGermanNumber(match[1]);
+      const unit = match[2].toLocaleLowerCase('de-DE');
+      return matches.findIndex((candidate) =>
+        parseGermanNumber(candidate[1]) === value && candidate[2].toLocaleLowerCase('de-DE') === unit
+      ) === index;
+    });
+    const variants = uniqueVariants.map((match) => parseGermanNumber(match[1]));
     if (units.length === 1 && variants.every(Number.isFinite) && new Set(variants).size > 1) {
       return {
-        text: explicitVariants.map((match) => `${match[1]} ${units[0]}`).join(' / '),
+        text: uniqueVariants.map((match) => `${match[1]} ${units[0]}`).join(' / '),
         value: null,
         unit: units[0],
         count: null,
@@ -2492,8 +2506,8 @@ export function validateConfig(configInput) {
     if (market.key && seenKeys.has(market.key)) errors.push(`markets[${index}].key ist doppelt: ${market.key}`);
     if (market.key) seenKeys.add(market.key);
     const collectionMode = market.collectionMode ?? 'tiles';
-    const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
     if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
+    const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
     if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)

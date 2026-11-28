@@ -14,8 +14,17 @@ on:
           - edeka
           - netto
           - kaufland
-        default: kaufland
+        default: all-check
         required: true
+  push:
+    branches:
+      - codex/parser-regression-cycle
+    paths:
+      - '.github/workflows/kaufda-offers.yml'
+      - 'src/**'
+      - 'tests/**'
+      - 'kaufda-parser.config.json'
+      - 'package*.json'
   schedule:
     # Täglich 05:15 UTC.
     - cron: '15 5 * * *'
@@ -37,7 +46,7 @@ jobs:
     steps:
       - id: selection
         env:
-          RUN_SCOPE: ${{ inputs.scope || 'kaufland' }}
+          RUN_SCOPE: ${{ inputs.scope || 'all-check' }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
             echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
@@ -111,14 +120,22 @@ jobs:
             sourcePage: offer.sourcePage,
             planningStatus: offer.planningStatus
           }));
-          console.log(JSON.stringify({ summary: d.summary, market: d.markets[0], offers }, null, 2));
+          const reviewItems = (d.reviewItems ?? []).map((item) => ({
+            product: item.name,
+            price: item.price,
+            pack: item.packSize,
+            sourceUrl: item.sourceUrl,
+            state: item.state,
+            reasons: item.reasons
+          }));
+          console.log(JSON.stringify({ summary: d.summary, market: d.markets[0], offers, reviewItems }, null, 2));
           NODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: market-${{ matrix.market }}
           path: generated/parts/${{ matrix.market }}.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
 
   verify-feed:
     needs: [parse-market, select-markets]
@@ -147,7 +164,7 @@ jobs:
           name: verified-market-feed
           path: generated/offers.next.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 30
 
   publish:
     needs: [verify-feed, select-markets]

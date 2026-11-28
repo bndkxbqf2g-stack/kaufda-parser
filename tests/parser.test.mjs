@@ -181,6 +181,22 @@ test('Prospekt-OCR weist zusammengeführte zeilenbreite OCR-Boxen keiner Produkt
   assert.equal(region.text, '2,22 €');
 });
 
+test('Prospekt-OCR verwirft räumlich mehrdeutige Zeilen statt Nachbarprodukte zu vermischen', () => {
+  const assigned = assignOcrLinesToRegions([
+    { text: '0,99 €', confidence: 98, box: { x: 20, y: 40, width: 28, height: 12 } },
+    // Die Zeile liegt über der gemeinsamen Kante beider DOM-Regionen.
+    { text: '2,99 €', confidence: 98, box: { x: 86, y: 40, width: 28, height: 12 } },
+    { text: 'CHICKEN', confidence: 92, box: { x: 132, y: 20, width: 34, height: 12 } }
+  ], [
+    { id: 'oliven', name: 'Oliven', x: 0, y: 0, width: 100, height: 90 },
+    { id: 'chicken', name: 'Chicken Stripes', x: 100, y: 0, width: 100, height: 90 }
+  ]);
+
+  assert.equal(assigned.find((region) => region.id === 'oliven').text, '0,99 €');
+  assert.equal(assigned.find((region) => region.id === 'chicken').text, 'CHICKEN');
+  assert.equal(assigned.flatMap((region) => region.ocrLines).some((line) => line.text === '2,99 €'), false);
+});
+
 test('Prospekt-OCR behält Zeilenkonfidenz und trennt Angebotsdaten vom Linklabel', () => {
   const lines = [
     { text: 'KINDER RIEGEL', confidence: 72, box: { x: 20, y: 20, width: 55, height: 12 } },
@@ -432,6 +448,21 @@ test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsberei
   assert.equal(measuredPack.packSizeValue, 500);
   assert.equal(measuredPack.planningStatus, 'ready');
 
+  const repeatedVariantPack = assessOffer({
+    name: 'Flammkuchen',
+    productDescription: 'Versch. Sorten 300-g-Packung 320-g-Packung',
+    text: 'Flammkuchen\nVersch. Sorten 300-g-Packung 320-g-Packung\n1,79 €',
+    priceText: '1,79 €',
+    packSizeText: 'Versch. Sorten 300-g-Packung 320-g-Packung',
+    unitPriceText: '5.97/kg bzw. 5.59/kg',
+    sourceUrl: aldi.url
+  }, aldi, config, '2026-11-28T12:00:00Z').offer;
+  assert.equal(repeatedVariantPack.pack, '300 g / 320 g');
+  assert.equal(repeatedVariantPack.packSizeValue, null);
+  assert.equal(repeatedVariantPack.fieldStatus.packSize, 'ambiguous');
+  assert.equal(repeatedVariantPack.unitPrice, null);
+  assert.equal(repeatedVariantPack.fieldStatus.unitPrice, 'ambiguous');
+
   const packedCoffee = assessOffer({
     name: 'Crema',
     text: 'Crema 8 x 1-kg-Packung 17,98 € sparen! 53,94 € 71,92 € Preis pro Einheit: 6.74',
@@ -603,6 +634,9 @@ test('Packungsgröße, Grundpreis und Gültigkeit bleiben getrennt', () => {
   assert.deepEqual(parsePackSize('1-l-Packung\n12 Packungen für insgesamt 9,99 €'), { text: '12 × 1 l', value: 12, unit: 'l', count: 12, itemValue: 1, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('Wintertee; Versch. Sorten; je 40-, 45- bzw. 55-g-Packung 20 Beutel'), { text: '40-, 45- bzw. 55-g-Packung', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [40, 45, 55] });
   assert.deepEqual(parsePackSize('Versch. Sorten 300-g-Packung 320-g-Packung'), {
+    text: '300 g / 320 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [300, 320]
+  });
+  assert.deepEqual(parsePackSize('Versch. Sorten 300-g-Packung 320-g-Packung\n300-g-Packung 320-g-Packung'), {
     text: '300 g / 320 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [300, 320]
   });
   assert.deepEqual(parsePackSize('Vom Schwein; versch. Gewichte, z. B. 1000 g'), {
@@ -1005,6 +1039,14 @@ test('sichtbare Regelpreise und Packungsbeschreibung werden übernommen', () => 
   assert.equal(offer.offer.unitPrice, 1.78);
   assert.equal(offer.offer.validUntil, '2026-11-21');
   assert.equal(offer.offer.planningStatus, 'ready');
+});
+
+test('gemeinsame Lebensmittelklassifikation erkennt Oliven und englische Hähnchenbegriffe', () => {
+  for (const name of ['Olivenvariationen', 'Chicken Stripes']) {
+    const classification = classifyFood(name, '', mergeConfig());
+    assert.equal(classification.label, 'food', name);
+    assert.equal(classification.confidence, 'high', name);
+  }
 });
 
 test('Lidl ergänzt bekannte Lebensmittelbegriffe nur marktspezifisch', () => {
