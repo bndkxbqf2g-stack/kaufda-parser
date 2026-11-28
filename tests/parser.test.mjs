@@ -1112,6 +1112,8 @@ test('Lidl-Kategorieangebote ohne eindeutige Packung bleiben sichtbar, aber revi
   assert.equal(bareHirsch.offer.pack, null);
   assert.equal(bareHirsch.offer.planningStatus, 'needs-review');
   assert.equal(packedHirsch.offer.pack, '600 g');
+  assert.equal(packedHirsch.offer.classification.label, 'food');
+  assert.equal(packedHirsch.offer.classification.confidence, 'high');
   assert.equal(packedHirsch.offer.planningStatus, 'ready');
   assert.equal(cucumber.offer.pack, '1 Stück');
   assert.equal(cucumber.offer.fieldStatus.packSize, 'inferred');
@@ -1235,6 +1237,8 @@ test('Lidl übernimmt vertauschte Detailpreise nur bei eindeutig passendem Karte
   assert.equal(confirmed.priceLabel, 'Angebotspreis');
   assert.equal(confirmed.unitPrice, 9.16);
   assert.equal(confirmed.evidence.price.visibleText, raw.cardPriceText);
+  assert.equal(confirmed.classification.label, 'food');
+  assert.equal(confirmed.classification.confidence, 'high');
   assert.equal(confirmed.planningStatus, 'ready');
 
   const unconfirmed = assessOffer({ ...raw, cardPriceText: '0,60 € sparen! 2,29 € 3,89 €' }, market, config, capturedAt).offer;
