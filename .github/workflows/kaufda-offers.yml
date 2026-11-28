@@ -141,9 +141,9 @@ jobs:
           node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" "${debug_args[@]}" --output "generated/parts/$MARKET_KEY.json" 2>&1 | tee "generated/parts/$MARKET_KEY.log"
           status=${PIPESTATUS[0]}
           if [ "$status" -ne 0 ]; then
-            if [ "$MARKET_KEY" = "Aldi-Sued-Zellingen" ] && grep -Eiq 'Kein KaufDA-Suchergebnis|Kein KaufDA-Treffer ist am nächsten Einkaufstag gültig oder zeitlich belegbar|Prospektansicht war im ausgewählten Markt nicht sichtbar' "generated/parts/$MARKET_KEY.log"; then
-              printf '%s\n' 'KaufDA zeigt derzeit keinen ALDI-SÜD-Prospekt; Gesamtfeed bleibt unveröffentlicht.' > "generated/parts/$MARKET_KEY.unavailable"
-              echo 'ALDI SÜD ist auf KaufDA derzeit nicht sichtbar; andere Märkte laufen weiter.'
+            if grep -Eiq 'Kein KaufDA-Suchergebnis|Kein KaufDA-Treffer ist am nächsten Einkaufstag gültig oder zeitlich belegbar|Prospektansicht war im ausgewählten Markt nicht sichtbar' "generated/parts/$MARKET_KEY.log"; then
+              printf '%s\\n' "KaufDA zeigt derzeit für $MARKET_KEY keinen verfügbaren Prospekt; Gesamtfeed bleibt unveröffentlicht." > "generated/parts/$MARKET_KEY.unavailable"
+              echo "Für $MARKET_KEY ist derzeit kein KaufDA-Prospekt verfügbar; der Workflow läuft ohne Feed-Veröffentlichung weiter."
               exit 0
             fi
             exit "$status"
