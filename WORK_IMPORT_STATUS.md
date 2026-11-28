@@ -43,12 +43,12 @@ Weitere Arbeiten aus dem älteren lokalen Integrationsstand liegen weiterhin lok
 
 ## Offene Punkte und nächster Schritt
 
-1. Aktuellen GitHub-`main` und den Branch `codex/parser-regression-cycle` gezielt zusammenführen; Änderungen nicht blind über ältere Dateien kopieren.
-2. Lebensmittel-Freigabe einschließlich Kaufland-Regressionsfall in den zusammengeführten Stand übernehmen.
-3. Zielwoche/-datum in `Europe/Berlin` über CLI/Workflow zuverlässig auswählbar machen.
-4. CLI-/Workflowlauf für alle fünf Märkte als `all-check` ohne Veröffentlichung ausführen; bestehende geprüfte Ausgabe bei Quellenausfall behalten.
-5. Pro Markt Quelle, Filialtreffer, Laufzeit, Seitenabdeckung sowie erkannte/übersehene und prüfpflichtige Karten belegen. Keine Vollständigkeit ohne konkrete Seitennachweise behaupten.
-6. PR #12 prüfen und die vorhandenen lokalen Zusatzänderungen gezielt in einen aktuellen Integrationsbranch übernehmen; danach aktuelle-main-Tests und einen no-publish all-check ausführen.
+1. PR #12 ist ein Draft gegen den aktuellen `main` und enthält den Food-/Confidence-Guard samt Kaufland-Regression; er hat noch keine CI-Checks. Der Workflow auf `main` hat keinen Pull-Request-Trigger; aus dieser Runtime gibt es keinen Dispatch-Aufruf.
+2. Explizites `--date YYYY-MM-DD` für Parse, Merge und Verify plus Workflow-Eingabe ist im älteren lokalen Integrationsstand umgesetzt und lokal getestet, aber noch nicht in PR #12 übertragen.
+3. Die weiteren lokalen Prospect-, OCR-, Preis- und ALDI-Adapteränderungen stammen von einem älteren Feature-Stand. Sie müssen nach aktuellem Datei-/Commitvergleich gezielt auf einen aktuellen Integrationsbranch portiert werden; nicht blind die alten Voll-Dateien ersetzen.
+4. Danach einen manuellen GitHub-Workflowlauf `all-check` ohne Veröffentlichung ausführen. Bei Quellenausfall muss der letzte geprüfte Feed erhalten bleiben und sein Abrufdatum sichtbar bleiben.
+5. Für jeden Markt Quelle, Ziel-Filiale, Laufzeit, Seitenabdeckung, erkannte/übersehene Angebotskarten und prüfpflichtige Zuordnungen belegen. Bestehende manuelle Audits wiederverwenden; keine Vollständigkeit ohne konkrete Seitennachweise behaupten.
+6. Originale digitale Händlerprospekte, Schema-/Quellenvertrag und Kompatibilität der Feed-Leser fehlen noch als abgeschlossene Prüfung.
 
 ## Import in Work
 
