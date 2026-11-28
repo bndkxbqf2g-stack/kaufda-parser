@@ -86,17 +86,17 @@
     },
     {
       "key": "Kaufland-Wuerzburg",
-      "label": "Kaufland Würzburg",
+      "label": "Kaufland Würzburg-Lengfeld",
       "store": "Kaufland",
       "collectionMode": "prospect",
       "interpretationProfile": "kaufland-v1",
-      "location": { "city": "Würzburg" },
-      "url": "https://www.kaufda.de/search?query=Kaufland&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
+      "location": { "city": "Würzburg", "zip": "97076", "street": "Industriestraße", "streetNumber": "3-5", "lat": 49.81246, "lng": 9.9778 },
+      "url": "https://www.kaufda.de/search?query=Kaufland&lat=49.81246&lng=9.9778&city=W%C3%BCrzburg&zip=97076",
       "productGroups": ["food"],
       "requirePackForPlanning": true,
       "requireFoodConfidenceForPlanning": true,
       "nonFoodProductTerms": ["Kaffeebecher"],
-      "sourceNote": "Bezugsquelle für die sichtbare Kaufland-Filiale im Würzburger Raum; Distanz und Adresse bleiben Laufdaten."
+      "sourceNote": "Kaufland Würzburg-Lengfeld, Industriestraße 3-5; ein KaufDA-Treffer für einen anderen Würzburger Standort darf nicht übernommen werden."
     }
   ],
   "foodOnly": true,

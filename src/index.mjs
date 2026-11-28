@@ -319,9 +319,24 @@ export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
   const visible = normalizeLocationText(visibleLocation);
   const city = normalizeLocationText(expectedLocation.city);
   const zip = normalizeText(expectedLocation.zip);
+  const street = normalizeLocationText(expectedLocation.street);
+  const streetNumber = normalizeLocationText(expectedLocation.streetNumber).replace(/[–—]/g, '-');
+  if (!visible || (!city && !zip && !street && !streetNumber)) return 'unknown';
+  if ((city && !visible.includes(city)) || (zip && !visible.includes(zip))) return 'mismatch';
+  if (street && !visible.includes(street)) return 'mismatch';
+  if (streetNumber) {
+    const numbers = streetNumber.split('-').filter(Boolean).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
+  const visible = normalizeLocationText(visibleLocation);
+  const city = normalizeLocationText(expectedLocation.city);
+  const zip = normalizeText(expectedLocation.zip);
   if (!visible || (!city && !zip)) return 'unknown';
   if (city && zip) return visible.includes(city) && visible.includes(zip) ? 'matched' : 'mismatch';
   return (city && visible.includes(city)) || (zip && visible.includes(zip)) ? 'matched' : 'mismatch';
+}'));
+    const numberPattern = numbers.length > 1 ? `${numbers[0]}\\s*[-–—]\\s*${numbers[1]}` : numbers[0];
+    if (!new RegExp(`(?:^|\\s)${numberPattern}(?=\\s|,|$)`).test(visible)) return 'mismatch';
+  }
+  return 'matched';
 }
 
 export function slug(value = '') {

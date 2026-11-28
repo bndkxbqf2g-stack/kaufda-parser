@@ -2171,5 +2171,8 @@ test('Konfiguration wird verständlich validiert', () => {
 test('Sichtbarer Standort wird gegen den konfigurierten Markt geprüft', () => {
   assert.equal(matchVisibleLocation('0,94 km ● Am Güßgraben 2, 97225 Zellingen-Retzbach', { city: 'Zellingen', zip: '97225' }), 'matched');
   assert.equal(matchVisibleLocation('0,35 km ● Hailerer Straße 17, 63571 Gelnhausen', { city: 'Thüngersheim', zip: '97291' }), 'mismatch');
+  const lengfeld = { city: 'Würzburg', zip: '97076', street: 'Industriestraße', streetNumber: '3-5' };
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', lengfeld), 'matched');
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', lengfeld), 'mismatch');
   assert.equal(matchVisibleLocation(null, { city: 'Würzburg' }), 'unknown');
 });
