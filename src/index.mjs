@@ -487,6 +487,21 @@ function hasPackUnitDimensionConflict(packUnit, priceUnit) {
   return Boolean(packDimension && priceDimension && packDimension !== priceDimension);
 }
 
+function hasSeverePackUnitPriceMismatch(price, pack, unitPrice) {
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(pack?.value) || pack.value <= 0
+      || pack.count != null || !Number.isFinite(unitPrice?.amount) || unitPrice.amount <= 0) return false;
+  const units = { g: ['mass', 1], kg: ['mass', 1000], ml: ['volume', 1], cl: ['volume', 10], l: ['volume', 1000], liter: ['volume', 1000], '100 g': ['mass', 100] };
+  const packUnit = String(pack.unit ?? '').toLocaleLowerCase('de-DE');
+  const priceUnit = String(unitPrice.unit ?? '').toLocaleLowerCase('de-DE');
+  const packScale = units[packUnit];
+  const priceScale = units[priceUnit];
+  if (!packScale || !priceScale || packScale[0] !== priceScale[0]) return false;
+  const expectedPrice = unitPrice.amount * pack.value * packScale[1] / priceScale[1];
+  if (!Number.isFinite(expectedPrice) || expectedPrice <= 0) return false;
+  const ratio = price / expectedPrice;
+  return ratio >= 20 || ratio <= 1 / 20;
+}
+
 function parseKauflandConditions(value = '') {
   const text = normalizeText(value);
   const xtraPricePatterns = [
@@ -1141,6 +1156,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     && Number.isFinite(edekaPriceBlocks?.minimumPurchaseQuantity)
     && edekaPriceBlocks.minimumPurchaseQuantity > 1;
   const packUnitDimensionConflict = hasPackUnitDimensionConflict(pack.unit, unit.unit);
+  const packUnitPriceConflict = hasSeverePackUnitPriceMismatch(currentPrice, pack, unit);
   const checkDiscountReconciliation = ['Edeka-Zellingen', 'Lidl-Zellingen'].includes(market.key)
     || (kaufland && market.collectionMode === 'tiles');
   const priceArithmeticConflict = checkDiscountReconciliation
@@ -1152,8 +1168,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       ? { ...parsedPriceDetails, previousPrice: null, discountAmount: null, type: 'multi-variant-review' }
       : packUnitDimensionConflict
         ? { ...parsedPriceDetails, currentPrice: null, previousPrice: null, discountAmount: null, type: 'unit-pack-dimension-conflict' }
-      : parsedPriceDetails;
-  const basePrice = priceArithmeticConflict || aldiVariantPriceConflict || packUnitDimensionConflict
+        : packUnitPriceConflict
+          ? { ...parsedPriceDetails, currentPrice: null, previousPrice: null, discountAmount: null, type: 'unit-pack-price-conflict' }
+          : parsedPriceDetails;
+  const basePrice = priceArithmeticConflict || aldiVariantPriceConflict || packUnitDimensionConflict || packUnitPriceConflict
     ? null
     : raw.basePrice == null ? priceDetails.previousPrice : Number(raw.basePrice);
   const explicitActivation = raw.activationRequired ?? (/(?:gutschein|coupon|rabatt)/i.test(text) && /(?:aktivieren|aktivierung erforderlich)/i.test(text));
