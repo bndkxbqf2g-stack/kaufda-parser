@@ -163,6 +163,10 @@ Die Seite enthält sieben sichtbare Karten ausschließlich für Spielzeug und B�
 
 Die Seite enthält ausschließlich Spielzeug, Fanartikel und Elektronik (KPOP-Sammelfiguren, Pokémon-Plüsch, Schlüsselanhänger, Handwärmer, Spielbahn, Monopoly und Mini-Kamera). Es ist keine Lebensmittel- oder Getränkekarte vorhanden; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=12`.
 
+### ALDI SÜD – PDF-Seite 13 (Nichtlebensmittel-Abgrenzung)
+
+Die Seite enthält sieben sichtbare Bekleidungs- und Schuhkarten (Strickkleid, Rollkragen-/Stehkragenshirt, Lederhandschuhe, Strumpfhose/Leggings, Wollsocken, Lammfell-Pantoffeln und eine weitere Socken-/Accessoirekarte). Keine Lebensmittel- oder Getränkekarte; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=13`.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
