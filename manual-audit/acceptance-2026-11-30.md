@@ -524,3 +524,18 @@ Prospekt als nicht verfügbar, Kaufland war technisch erfolgreich, blieb aber
 fachlich unvollständig. `verify-feed` und `publish` wurden übersprungen. Der
 Lauf wird nicht als Montag-Abnahme gewertet. Ein korrigierter TinyFish-Dispatch
 hängt bei der Navigation und hat noch keine GitHub-Run-ID.
+
+
+## Quellenprüfung und unabhängige Soll-Listen – 2026-11-29
+
+Diese Prüfung verwendet ausschließlich öffentlich erreichbare Händlerquellen. Parserartefakte werden nicht als unabhängige Sollwerte verwendet.
+
+| Markt | Originalbeleg | Bestätigt | Vollständige Soll-Liste / Kartenabgleich |
+|---|---|---|---|
+| ALDI SÜD Zellingen | [offizielle Angebotsseite](https://www.aldi-sued.de/tools/features/angebote) und gesichertes [KW49-PDF](https://view.publitas.com/73714/3552532/pdfs/10a962c6-a18c-43f6-8b8f-cf65105aa923.pdf) | Offizielle Seite zeigt Angebote ab 30.11.2026; das gesicherte PDF umfasst 34 Seiten (Manifest-Hash unverändert). | Nicht vollständig belegbar: der PDF-Viewer liefert hier keine maschinenlesbare Kartenliste; unabhängige Detailabgleiche bleiben auf dokumentierte Stichprobenseiten begrenzt. |
+| Lidl Zellingen | [offizieller Prospektindex](https://www.lidl.de/c/online-prospekte/s10005610) und gesichertes [Aktions-PDF](https://assets.leaflets.schwarz/leaflets/pdfs/01a216f1-9cd1-7c44-8578-8c3f225ff220/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf) | Offizieller Prospekt 30.11.–05.12.2026 bestätigt; PDF umfasst 78 Seiten (Manifest-Hash unverändert). | Seite 19 und dokumentierte Stichproben sind unabhängig abgeglichen. 52 Layoutseiten sowie weitere Food-Seiten fehlen weiterhin in einer vollständigen Kartenliste; Status needs-review. |
+| EDEKA Trabold Zellingen | [offizielle Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/) | Marktadresse Würzburger Straße 100, 97225 Zellingen und Gültigkeit 30.11.–05.12.2026 sind sichtbar bestätigt. Die Seite liefert strukturierte Produkt-, Preis-, Packungs-, App- und PAYBACK-Felder. | Eine vollständige strukturierte Kartenliste ist grundsätzlich abrufbar, aber die Quelle liefert keinen Prospektseiten-/Kartendenominator. Deshalb ist kein seitenweiser Vollständigkeitsnachweis möglich; incomplete. |
+| Netto Thüngersheim | [offizielle Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371) | Adresse Am Straßacker 1, 97291 Thüngersheim und Prospektlink „ab Montag, 30.11.26“ sind sichtbar bestätigt. Der verlinkte Wochenprospekt meldet aktuell „Publikation ist offline“. | Keine unabhängige Soll-Liste möglich, solange der offizielle Viewer keinen Karteninhalt liefert; KaufDA bleibt ohne unabhängigen Denominator. Markt blocked/incomplete. |
+| Kaufland Grombühl | [offizielle Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [DE5103-Viewer](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103), [DE4873-Filiale](https://filiale.kaufland.de/service/filiale/wuerzburg-lengfeld-4873.html) | DE5103/Nürnberger Straße 12 ist bestätigt. DE4873 gehört zu Würzburg-Lengfeld, Rötelstraße 35, und ist damit eine andere Filiale. | Keine DE4873-Produktkarte wird der Ziel-Filiale zugeordnet. Der DE5103-Viewer ist in der Textprüfung nicht zugänglich; vollständiger Kartenabgleich bleibt offen. |
+
+**Abnahmestatus:** Die Quellen- und Standortnachweise sind teilweise bestätigt, aber keine der fünf Märkte besitzt damit bereits eine vollständig unabhängige Seiten-/Karten-Soll-Liste mit geklärten Parserdifferenzen. Keine Freigabe, kein Merge und keine Veröffentlichung.
