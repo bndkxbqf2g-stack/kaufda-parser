@@ -285,6 +285,15 @@ weitere Karten sind reine Deko-/Plüschartikel. Das aktuelle Lidl-Artefakt
 enthält für `sourcePageNumber=27` 0 Angebote; die zwei eindeutigen Food-Karten
 sind bestätigte Fehlkarten.
 
+Seite 28 enthält fünf sichtbare Deluxe-Karten: Salami Trio 120 g für 2,99 €,
+Gourmet-Salami 80 g für 1,99 €, Deluxe Salami 200 g für 3,49 €, Paleta Serrana
+Reserva 3,75 kg für 42,99 € mit Lidl Plus (regulär 47,99 €) und Ziegenfrischkäse
+150 g für 3,99 €. Das Artefakt enthält vier Einträge. Salami Trio und Deluxe
+Salami stimmen; der Gourmet-Salami-Preis 1,99 € ist fälschlich mit dem Produkt
+„Ab Mo. 30.11.“ beschriftet, der Ziegenfrischkäse ist mit 5,00 € statt 3,99 €
+belegt, und die Paleta-Serrana-Karte fehlt. Diese drei Abweichungen bleiben
+offen.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
