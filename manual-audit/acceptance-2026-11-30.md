@@ -758,3 +758,8 @@ Die Seite enthält ausschließlich alkoholische Getränke und einen alkoholhalti
 | 26/7 | Jules Mumm, versch. Sorten | 0,75 l | 3,99 € | erkannt, needs-review; Packung im Kachelbeleg leer |
 
 **Paketbefund:** Insgesamt 28 unabhängige Lebensmittel-/Getränkekarten auf Seiten 24–26, davon 7 historische Parserkarten vorhanden und 21 bestätigt fehlend. Die drei Seiten sind damit kein vollständiger Marktabschluss; Netto bleibt incomplete. Kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Aktuelle Kaufland-Auslegung nach Nutzerfreigabe
+
+Die Kartenextraktion behandelt DE4873-Detail-URLs und andere Produktlinks gleich, sofern sie aus dem validierten offiziellen DE5103-Prospekt stammen. DE4873 wird nicht als eigenständiger Standortbeleg interpretiert; der Zielstandort bleibt durch Viewer/Region DE5103 und die Filialseite Nürnberger Straße 12 belegt. Deshalb ist die frühere Formulierung „DE4873 gesperrt“ als Kartenfilter veraltet. Der Karten-/Preisabgleich bleibt fachlich offen, weil die unabhängige Seitenabnahme noch nicht abgeschlossen ist; daraus folgt keine automatische planningStatus=ready-Freigabe.
