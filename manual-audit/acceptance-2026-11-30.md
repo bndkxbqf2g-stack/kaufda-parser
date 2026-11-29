@@ -848,3 +848,51 @@ Die Original-PDF-Seiten 30–32 wurden gerendert und unabhängig aus dem Seitenl
 | 32/7 | Knorr Salat Krönung, versch. Sorten | 5 × 90 ml | 0,79 € | **fehlend** |
 
 **Paketbefund:** Insgesamt 16 unabhängige Karten, 1 historische Parserkarte und 15 bestätigt fehlend. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 33–35
+
+Die Originalseiten 33–35 wurden gerendert und anhand der Kartenbegrenzungen geprüft. Variantenpreise und App-Preise bleiben an ihrer jeweiligen Karte.
+
+**Seite 33 – 8 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 33/1 | Gefriergetrocknete Früchte, versch. Sorten | 70–150 g | 6,99 € | **fehlend** |
+| 33/2 | Italienische Teigwaren, Pasta Rey | 500 g | 0,79 € | erkannt, needs-review; Parsername „Spaghetti“ |
+| 33/3 | Kölln Haferflocken, versch. Sorten | 500 g | 0,79 € App / 0,99 € regulär | erkannt, ready; Bedingungen getrennt |
+| 33/4 | Maille Dijon-Senf | 200 ml | 1,99 € | **fehlend** |
+| 33/5 | Barilla Pesto und Pasta-sauce | 190–400 g | 1,49 € App / 1,79 € regulär | erkannt, needs-review; Variantenkarte |
+| 33/6 | Erasco Heiße Tasse Tomate | 4 × 150 ml | 1,11 € | **fehlend** |
+| 33/7 | Coppenrath & Wiese Weizenbrötchen XXL | 0,7–1 kg | 3,33 € | **fehlend** |
+| 33/8 | Costa Tintenfischringe oder Garnelenpfanne | 225–300 g | 4,99 € | erkannt, needs-review; Parsername „Tintenfischringe“ |
+
+**Seitenbefund:** 8 Karten, 4 plausible Parserzuordnungen, 4 fehlend.
+
+**Seite 34 – 8 Getränkekarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 34/1 | Arizona Fruchtsaftgetränk/Tea | 1,75 l | 1,49 € | **fehlend** |
+| 34/2 | Volvic Juicy | 1 l | 1,29 € | **fehlend** |
+| 34/3 | Black Cat Energy Drink | 0,25 l | 0,25 € | **fehlend** |
+| 34/4 | Beck’s Pils | 0,5 l | 0,79 € | **fehlend** |
+| 34/5 | Active O2 Erfrischungsgetränk | 0,75 l | 1,00 € | **fehlend** |
+| 34/6 | Multi Fruchtsaftgetränk | 1,5 l | 0,99 € | **fehlend** |
+| 34/7 | Coca-Cola oder Fanta | 6 × 0,33 l | 3,99 € | erkannt, ready |
+| 34/8 | Gerolsteiner Mineralwasser | 1,5 l | 0,89 € | **fehlend** |
+
+**Seitenbefund:** 8 Karten, 1 Parserzuordnung, 7 fehlend.
+
+**Seite 35 – 6 Getränkekarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 35/1 | Warsteiner Premium Pilsener oder alkoholfrei | 20 × 0,5 l | 9,99 € / App 9,99 € | erkannt, needs-review; Kachelname „Premium Pilsener“ |
+| 35/2 | StarDrink Apfelschorle | 1,5 l | 0,89 € | erkannt, needs-review |
+| 35/3 | Alb-Perle Mineralwasser | 12 × 1 l | 3,29 € | erkannt, ready |
+| 35/4 | Beck’s Pils | 6 × 0,33 l | 3,99 € | **fehlend** |
+| 35/5 | Bionade, versch. Sorten | 12 × 0,33 l | 8,49 € plus 30 Extra-Punkte | erkannt, needs-review; Payback-Bedingung separat |
+| 35/6 | Wasser mit Geschmack, versch. Sorten | 1,5 l | 0,49 € | **ambig**: Parserzeile „Apfel“ ohne Packungs-/Kartenbeleg |
+
+**Paketbefund:** Insgesamt 22 unabhängige Karten, 9 plausible Parserzuordnungen, 12 bestätigt fehlend und 1 ambig. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
