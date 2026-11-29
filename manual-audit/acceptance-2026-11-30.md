@@ -167,6 +167,10 @@ Die Seite enthält ausschließlich Spielzeug, Fanartikel und Elektronik (KPOP-Sa
 
 Die Seite enthält sieben sichtbare Bekleidungs- und Schuhkarten (Strickkleid, Rollkragen-/Stehkragenshirt, Lederhandschuhe, Strumpfhose/Leggings, Wollsocken, Lammfell-Pantoffeln und eine weitere Socken-/Accessoirekarte). Keine Lebensmittel- oder Getränkekarte; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=13`.
 
+### ALDI SÜD – PDF-Seiten 14–15 (Nichtlebensmittel-Abgrenzung)
+
+Seite 14 enthält fünf Karten für Schlafbekleidung, Thermosocken und Geschenkkarten; Seite 15 enthält sechs Karten für Arbeits-/Freizeitbekleidung, Socken und Pantoletten. Beide Seiten haben keine Lebensmittel- oder Getränkekarte; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=14` oder `15`.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
