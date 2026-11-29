@@ -13,7 +13,7 @@ Feed-Artefakt [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 | Markt | Artefakt | Aktueller Beleg | Sperre |
 |---|---|---|---|
 | ALDI SÜD Zellingen | [15327451964](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327451964) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Seiten visuell abgegrenzt; Detailbelege auf Seite 1 und 24 offen |
-| Lidl Zellingen | [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) | offizielles PDF, 78/78 Seiten | 52 unbekannte Layouts |
+| Lidl Zellingen | [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) | offizielles PDF, 78/78 Seiten, 108 Kartenfelder, 95 erkannt, 31 Food | 62 unbekannte Layouts, 300 ungeordnete Preisanker; Seite 28 fail-closed |
 | EDEKA Zellingen | [15327171725](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327171725) | offizielle Marktseite, 248 Karten | keine unabhängige Prospekt-Soll-Liste |
 | Netto Thüngersheim | [15327228001](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327228001) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
 | Kaufland Grombühl | [15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) | offizieller Viewer DE5103, 59 Seiten, Standort matched, 62 Food-Karten | jeder Kartenbeleg `detailLinkStore=DE4873` bei `targetStore=5103`; alle review-only |
@@ -54,7 +54,7 @@ ALDI-PDF-Seiten 30–34 wurden als Drogerie-/Service-/Telekommunikationsseiten a
 
 Der Lebensmittelblock 25–29 ist dokumentiert: Seite 25 enthält 7 Food-Karten, davon 4 erkannt; Seite 26 6/6; Seite 27 8/8; Seite 28 6/7 (Riesengarnelen fehlen); Seite 29 hat keine Food-Karte. Neue bestätigte Fehlkarten: drei auf Seite 25 und eine auf Seite 28.
 
-Lidl-Seite 20 wurde als zusätzliche Stichprobe abgeglichen: 8 Karten sichtbar, im verfügbaren Seitenartefakt nur Butaris erkannt. Milka, Tillman’s Toasty und Aoste fehlen; fünf Alkohol-/Weinkarten bleiben `needs-review`. Die 52 unbekannten Lidl-Layouts bleiben offen.
+Lidl-Seite 20 wurde als zusätzliche Stichprobe abgeglichen: 8 Karten sichtbar, im verfügbaren Seitenartefakt nur Butaris erkannt. Milka, Tillman’s Toasty und Aoste fehlen; fünf Alkohol-/Weinkarten bleiben `needs-review`. Die 62 unbekannten Lidl-Layouts und 300 ungeordneten Preisanker bleiben offen.
 
 Lidl-Seiten 21–22 sind zusätzlich abgegrenzt: Seite 21 enthält keine
 Lebensmittelkarte; Seite 22 enthält eine Fin-Carré-Karte (100 g, 0,65 € statt
@@ -83,9 +83,7 @@ Plüsch-/Textilartikeln. Das aktuelle Artefakt liefert 0 Angebote; nur die zwei
 eindeutigen Food-Karten werden als bestätigte Fehlkarten gezählt, die Mischkarten
 bleiben `needs-review`.
 
-Lidl-Seite 28 zeigt fünf Karten; das Artefakt enthält vier. Bestätigte Fehler:
-Gourmet-Salami 1,99 € ist mit „Ab Mo. 30.11.“ falsch benannt, Ziegenfrischkäse
-ist mit 5,00 € statt 3,99 € belegt, und Paleta Serrana 42,99 € Lidl Plus fehlt.
+Lidl-Seite 28 zeigt fünf Karten. Im korrigierten Lauf bleibt das unregelmäßige Raster fail-closed: 0 automatisch zugeordnete Karten und 5 ungeordnete Preisanker. Die frühere Fehlbenennung, falsche Ziegenfrischkäse-Zuordnung und fehlende Paleta-Karte werden nicht als verwertbare Karten ausgegeben.
 
 Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
