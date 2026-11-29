@@ -253,3 +253,7 @@ Auf dem Branch-Head `602dfa25fe67401a54dd64f677bac3508bf0b9c3` wurde der Check-R
 ## Netto-Abgleichspaket Seiten 12–14
 
 Die offiziellen PDF-Seiten 12–14 wurden unabhängig visuell geprüft. Seite 12 enthält 6 Food-Karten, Seite 13 enthält 6 Food-Karten; die große BioBio-10%-Fläche ist keine einzelne Produktkarte. Seite 14 enthält 7 Food-Karten. Zusammen sind 19 Karten belegt. Im historischen Parserartefakt erscheinen 4: Gnocchetti (12/5), Plätzchenteig (13/6), Hummer (14/1) und Mälzer & Fu Eis (14/4). Damit sind 15 Karten bestätigt fehlend. Die Detailtabelle mit Produkt, Packung, sichtbaren Normal-/Aktions-/App-Preisen und offenen McCain-Preisfeldern steht in [acceptance-2026-11-30.md](manual-audit/acceptance-2026-11-30.md). Netto bleibt `incomplete`; kein neuer All-check wurde gestartet.
+
+## Nachweis Netto-Paket 12–14
+
+Abnahmebeleg-Commit [5b6f9f5](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/5b6f9f5cc4e9ebff5bbd6e220a8257afc736f647) enthält die unabhängige Soll-/Differenzliste für Netto-PDF-Seiten 12–14. Der zugehörige Testlauf [#46322028352](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46322028352) war erfolgreich. Der aktuelle Status-Commit 250b34908b04ccc48a502060b46047cd052e8611 wurde in [#46322054701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46322054701) ebenfalls erfolgreich getestet. Das Paket belegt 19 unabhängige Food-Karten, 4 historische Parserkarten und 15 bestätigte Fehlkarten; Netto bleibt incomplete. Kein neuer All-check und keine Veröffentlichung.
