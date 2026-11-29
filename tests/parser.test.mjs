@@ -1508,6 +1508,20 @@ test('Prospektkarten verwerfen Grundpreiszeilen als Produktnamen', () => {
   assert.notEqual(result.offer.product, '1 kg = 13.22/9.92');
 });
 
+test('Lidl rekonstruiert hyphenierte Produktnamen trotz eingeschobener Werbemarker', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
+  const result = assessOffer({
+    text: 'FUNNY- UVP FRISCH -40% 1.99 Spezialitäten Versch. Sorten. Je 90/120 g 1 kg = 13.22/9.92 1.19* Im Aufsteller',
+    price: 1.19,
+    priceText: '1.19*',
+    sourceUrl: 'https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ#page=75',
+    validityText: '30.11.2026 bis 05.12.2026'
+  }, lidl, mergeConfig({ ...config, categoryScopeActive: true, offerCategoryMode: 'include-all' }), '2026-11-29T20:00:00Z');
+  assert.equal(result.offer.product, 'FUNNY-FRISCH');
+  assert.notEqual(result.offer.product, 'Je 90/120 g');
+});
+
 test('Beispielgewicht wird nicht als feste Packung oder sicherer Stückpreis ausgegeben', () => {
   const result = assessOffer({
     name: 'BBQ Spare Ribs',

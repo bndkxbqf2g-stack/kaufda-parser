@@ -1110,14 +1110,15 @@ export function isLikelyFood(name, options = {}, context = '') {
 }
 
 function chooseName(lines, explicitName = '') {
-  const ignored = /€|kg-preis|l-preis|uvp|gültig|angebot|produktbeschreibung|preisdetails|preis\s+pro\s+einheit|kaufda|mehr zu den|sortieren|^\d+(?:[,.]\d+)?\s*(?:kg|g|l|ml)\s*=|^(verschiedene sorten|versch\.\s+sorten\.?|spezialitäten|im aufsteller)$|^(aldi|edeka|lidl|penny|netto|kaufland|marktkauf)\b|^(aktuelle angebote|gutes für alle|wir lieben lebensmittel|lidl lohnt sich)$/i;
+  const ignored = /€|kg-preis|l-preis|uvp|gültig|angebot|produktbeschreibung|preisdetails|preis\s+pro\s+einheit|kaufda|mehr zu den|sortieren|^\d+(?:[,.]\d+)?\s*(?:kg|g|l|ml)\s*=|^je\s+\d+(?:[,.\/]\d+)?(?:\s*x)?\s*(?:kg|g|l|ml)\b|^(verschiedene sorten|versch\.\s+sorten\.?|spezialitäten|im aufsteller)$|^(aldi|edeka|lidl|penny|netto|kaufland|marktkauf)\b|^(aktuelle angebote|gutes für alle|wir lieben lebensmittel|lidl lohnt sich)$/i;
   if (explicitName && explicitName.length >= 2 && !ignored.test(explicitName)) return normalizeText(explicitName);
   const normalizedLines = lines.map(normalizeText);
   const joinedLines = normalizedLines.flatMap((line, index) => {
     const next = normalizedLines[index + 1] ?? '';
     return /[-–—]$/.test(line) && next ? [`${line}${next}`] : [line];
   });
-  const candidates = joinedLines
+  const hyphenatedCandidates = normalizedLines.flatMap((line) => [...line.matchAll(/\b([A-ZÄÖÜ][A-ZÄÖÜ0-9]+-)\s+(?:(?:UVP|AKTION|ANGEBOT)\s+|-\s*\d+\s*%\s+|\d+(?:[,.]\d+)?\s+)*([A-ZÄÖÜ][A-ZÄÖÜ0-9]+)\b/g)].map((match) => `${match[1]}${match[2]}`));
+  const candidates = [...joinedLines, ...hyphenatedCandidates]
     .filter((line) => line.length >= 2 && line.length <= 120 && !ignored.test(line));
   return candidates.sort((a, b) => b.length - a.length)[0] ?? null;
 }
