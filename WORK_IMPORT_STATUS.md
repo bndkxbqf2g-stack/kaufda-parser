@@ -313,3 +313,8 @@ Die unabhängige PDF-Prüfung erfasst 6 Food-Karten: Seite 39 fünf (1 Parser, 4
 ## Netto-Abgleichspaket Seiten 42–44 (2026-11-29)
 
 Die drei Originalseiten wurden als reine Nichtlebensmittel-/Serviceflächen bestätigt: Geschenkkarten/Prepaid, Holiday-on-Ice-Veranstaltung und Hygieneprodukte. Keine Food-Karten, keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
+
+
+## Netto-Abgleichspaket Seiten 45–47 (2026-11-29)
+
+Die drei Originalseiten sind reine Nonfood-Seiten (Hygiene, Haushalt/Reinigung, Technik/Wellness). Keine Food-Karten und keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
