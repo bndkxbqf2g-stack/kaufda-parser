@@ -93,6 +93,10 @@
       "key": "Edeka-Zellingen",
       "label": "EDEKA Zellingen",
       "store": "EDEKA",
+      "sourceMode": "edeka-official-offers",
+      "officialMarketUrl": "https://www.edeka.de/maerkte/023738/",
+      "officialStoreId": "023738",
+      "officialAddress": "EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen",
       "location": {
         "city": "Zellingen",
         "zip": "97225",
@@ -147,7 +151,10 @@
         "Whiskey",
         "Vodka",
         "Wodka",
-        "Gin"
+        "Gin",
+        "Nordmanntanne",
+        "Weihnachtsbaum",
+        "Weihnachtsstern"
       ],
       "nonFoodDescriptionTerms": [
         "Rotwein",
