@@ -24,6 +24,8 @@ Feed-Artefakt [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 
 Die Roh-ZIPs des [Gesamtfeeds 15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319564621) und des [ALDI-Laufs 15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) wurden extrahiert und direkt geprüft. Das bestätigt die Feedmetriken sowie die zwei fehlenden Food-Karten.
 
+Die anschließende Stichprobe der offiziellen ALDI-PDF-Seite 6 ist in der Abnahmedatei dokumentiert: 8 sichtbare Karten, 6 im Artefakt, Trolli Fruchtgummi und Biscotto Spritzgebäck fehlen; Riesen/Werther’s bleibt wegen Variantenpackung `needs-review`. Die übrigen 27 ALDI-Seiten sind ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
