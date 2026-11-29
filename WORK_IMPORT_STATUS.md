@@ -337,3 +337,8 @@ Die unabhängige PDF-Prüfung bestätigt Seiten 54–55 als reine Nonfood-/Dekor
 ## Kaufland-Entscheidung
 
 Die Nutzerfreigabe hebt die pauschale DE4873-Kartensperre auf: DE4873-Detail-URLs werden innerhalb des validierten offiziellen DE5103-Prospekts extraktionsseitig wie andere Karten behandelt. DE4873 ist weiterhin kein eigenständiger Filialbeleg; Viewer/Region 5103 und die bestätigte Nürnberger Straße 12 bleiben erforderlich. Die fachliche Karten-/Preisabnahme ist offen, daher erfolgt keine automatische `ready`-Freigabe und keine Veröffentlichung.
+
+
+## Netto-Abgleichspaket Seiten 57–59
+
+Die unabhängige PDF-Prüfung erfasst 18 sichtbare Karten: Seite 57 fünf Food-/Getränkekarten plus einen Weichspüler-Nachbarn, Seite 58 sechs Foodkarten plus Rosen, Seite 59 sieben Foodkarten. Historisch vorhanden sind auf Seite 57 Mineralwasser, Heidelbeeren und Fruchtgummi; auf Seite 58 Möhren, Birnen, Kartoffeln und Zwiebeln; auf Seite 59 Wachteln, Schweine-Schinkenbraten und Steinbutt. Bestätigt fehlend: Tafelspitz, Weihnachts-Süßwarengruppe, Zitronen, Rosenkohl, Mini Wiener, Edelsalami, Pfälzer Leberwurst und Spanferkel-Rollbraten. Die Wachtelzeile trägt im Parser die falsche Packungsangabe „21g“ und bleibt `needs-review`. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
