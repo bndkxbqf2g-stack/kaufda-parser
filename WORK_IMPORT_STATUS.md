@@ -303,3 +303,8 @@ Die unabhängige PDF-Prüfung erfasst 22 sichtbare Karten: Seite 33 acht (4 plau
 ## Netto-Abgleichspaket Seiten 36–38 (2026-11-29)
 
 Die unabhängige PDF-Prüfung erfasst 16 Karten: Seite 36 vier (2 Parser, 2 fehlend; beide Parser-Rumzeilen ohne Packung), Seite 37 sechs (2 Parser, 4 fehlend), Seite 38 sechs (1 Parser, 5 fehlend). Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 39–41 (2026-11-29)
+
+Die unabhängige PDF-Prüfung erfasst 6 Food-Karten: Seite 39 fünf (1 Parser, 4 fehlend), Seite 40 eine (ambige Parserzeile ohne sichere Coffee-Balls-Zuordnung), Seite 41 keine Food-Karte. Geschenk-/Serviceflächen und die Kaffeemaschine wurden ausgeschlossen. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
