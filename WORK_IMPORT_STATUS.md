@@ -1,12 +1,22 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29, nach all-check #46255980186**
+GitHub-Prüfstand: **2026-11-29, nach all-check #46256776374 für 2026-11-30**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
 Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` ist **veraltet** und darf nicht mehr als aktueller Arbeitsstand importiert werden.
 
-## Aktueller Prüfstand: Run #46255980186
+## Neuester Prüfstand: Run #46256776374
+
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft** auf [`99ecf508f2438ea2bb544c9325a47b2328909c24`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/99ecf508f2438ea2bb544c9325a47b2328909c24). Der nicht veröffentlichende `all-check` [#46256776374](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374) lief mit `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, alle Einzelmarkt-Verify-Schritte und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Es wurde kein Feed veröffentlicht.
+
+Die zusammengeführte Ausgabe meldete `marketCount=5`, `recognizedOfferCount=698`, `foodOfferCount=459`, `uncertainCount=507`, `rejectedCount=106`, `loadedCardCount=1069`, `targetPageCount=161`, `planningReadyOfferCount=141` und `planningReviewOfferCount=318`. Der technische Verify ist erfolgreich, aber `completenessStatus=incomplete` und `incompleteMarketCount=5`; deshalb ist dies kein Nachweis einer vollständigen Fünf-Markt-Abnahme.
+
+Marktmetriken aus dem Lauf: Lidl `139/172` erkannte Angebote/Karten, ALDI `104/133`, EDEKA `165/198`, Netto `106/119`, Kaufland `184/447`. ALDI führte OCR für `133` Karten aus und bestätigte `35`, EDEKA `198/166`, Netto `119/10`; Lidl und Kaufland nutzten in diesem Lauf keine Bild-OCR. Die fünf Marktartefakte sind ALDI [15308054692](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308054692), Lidl [15308243166](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308243166), EDEKA [15308422116](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308422116), Netto [15308550878](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308550878) und Kaufland [15307999660](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15307999660).
+
+Der frühere Lauf [#46255980186](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46255980186) ist damit **historisch**: Er lief ohne wirksamen Montagstermin und scheiterte am Netto-Treffer. Die ältere Importkopie auf `codex/offer-feed-status` bleibt veraltet.
+
+## Vorheriger Prüfstand: Run #46255980186
 
 PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft**. Der Branch steht auf [`6979886eab8485984da62f27ae606dbf04ecb596`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6979886eab8485984da62f27ae606dbf04ecb596). Der nicht veröffentlichende `all-check` [#46255980186](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46255980186) wurde erfolgreich gestartet; die Workflow-Definition akzeptiert derzeit nur `scope`, nicht `target_date`. Deshalb lief dieser Run nach dem protokollierten Workflowwert `TARGET_DATE=2026-11-29`, nicht nach dem angeforderten 30.11.-Datum. Es wurde nichts gemergt oder veröffentlicht.
 
