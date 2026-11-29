@@ -16,7 +16,7 @@ Feed-Artefakt [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 | Lidl Zellingen | [15320241083](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320241083) | offizielles PDF, 78/78 Seiten | 52 unbekannte Layouts |
 | EDEKA Zellingen | [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715) | offizielle Marktseite, 248 Karten | keine unabhängige Prospekt-Soll-Liste |
 | Netto Thüngersheim | [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
-| Kaufland Grombühl | [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345) | offizieller Viewer DE5103, Standort matched | DE4873-Produktlinks review-only |
+| Kaufland Grombühl | [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345) | offizieller Viewer DE5103, 59 Seiten, Standort matched, 62 Food-Karten | jeder Kartenbeleg `detailLinkStore=DE4873` bei `targetStore=5103`; alle review-only |
 
 ## Abgeschlossener begrenzter Abgleich: ALDI PDF-Seite 5
 
