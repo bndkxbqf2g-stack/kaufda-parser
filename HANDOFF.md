@@ -87,6 +87,12 @@ Ein Live-CLI-Einzelmarktlauf für den 30.11.2026 las 78/78 PDF-Seiten, segmentie
 
 Auf Code-Commit `3e73290ab9431d230e31ba84aaeaa54d8ba19386` bestanden 105 Tests, die Konfigurationsvalidierung und CI-Lauf #46236943303. Dieser Pilot ist keine vollständige Lidl- oder Fünf-Markt-Abnahme. Die 209 Einträge aus `flyer.products` sind Online-Shop-Katalogprodukte ohne belastbare Zuordnung zu sichtbaren Prospektkarten und werden dafür nicht verwendet.
 
+## Integrationsstand PR #23 (29.11.2026)
+
+Der gemeinsame Branch `codex/offer-feed-unified` steht auf Commit `e35ac39197e1c2e7fb0a309695c5c766822ad1d7` (PR #23 bleibt Draft). Workflow #46241912100 wurde anhand aller fünf Marktartefakte geprüft. ALDI und EDEKA nutzten den gekennzeichneten KaufDA-Fallback nach HTTP 403 der offiziellen Quelle; Kaufland nutzte den offiziellen Viewerindex 5103; Netto war `incomplete`; Lidl brach bei `offers[29]` an einer widersprüchlichen Lidl-Plus-Preisrelation ab. Die ursprünglichen Verify-Fehler für ALDI/EDEKA/Kaufland waren Schemaabweichungen der neuen Quellwerte.
+
+Im Commit `e35ac39` sind die Quellwerte und Kaufland-Hosts im Schema freigegeben, Fallback-/Primärquelle in `sourceProvenance` vereinheitlicht, ALDI/EDEKA ohne Kartenabdeckung gegen `complete` gesperrt, der Lidl-Plus-Fall als `needs-review` abgesichert und die Marktartefakte für den Merge unter `generated/parts`/`generated/diagnostics` korrekt strukturiert. `npm test`, Konfigurationsvalidierung und `git diff --check` waren lokal erfolgreich. Ein neuer CI-Lauf und ein vollständiger `all-check` für `2026-11-30` sind noch nicht verifiziert; kein Feed wurde veröffentlicht.
+
 ## Lokale Prüfkommandos
 
 ```sh

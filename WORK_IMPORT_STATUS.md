@@ -1,6 +1,6 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29 08:10 UTC**
+GitHub-Prüfstand: **2026-11-29, nach Lauf #46241912100**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
@@ -12,7 +12,13 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 ### Aktueller Integrationslauf
 
-PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Code-Head ist [`29345ff19b188a8d3358df045c3824f4e56a6159`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/29345ff19b188a8d3358df045c3824f4e56a6159). Der zugehörige erfolgreiche PR-Testlauf ist [#46241585248](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46241585248) (`npm test`). Die Statusaktualisierung selbst enthält keine Parseränderung. Ein vollständiger `all-check` für den 30.11.2026 ist nicht belegt; über den verfügbaren GitHub-Connector war kein Workflow-Dispatch möglich.
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Integrations-Head ist [`e35ac39197e1c2e7fb0a309695c5c766822ad1d7`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e35ac39197e1c2e7fb0a309695c5c766822ad1d7). Für diesen Head ist zum Prüfzeitpunkt noch kein neuer CI-Lauf verifiziert; der vorherige erfolgreiche PR-Testlauf war [#46241585248](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46241585248). Ein vollständiger `all-check` für den 30.11.2026 ist nach der Änderung noch offen.
+
+### Auswertung Workflow #46241912100
+
+Die fünf Marktartefakte wurden gesichert: ALDI `15301794016`, EDEKA `15302651127`, Lidl `15301319557`, Netto `15301294946`, Kaufland `15301209919`. ALDI/EDEKA/Kaufland scheiterten in `verify` ausschließlich an den damals nicht freigegebenen Schemawerten (`kaufda-fallback`, `fallback`, `kaufland-official-index`); Netto war als Marktdatei prüfbar und `incomplete`; Lidl brach bei `offers[29]` wegen eines nicht niedrigeren Lidl-Plus-Preises ab. Die Artefakte lagen unter `parts/` und `diagnostics/`, wurden aber in den Mergepfad `generated/parts` entpackt.
+
+Commit `e35ac39` korrigiert diese Befunde: Das Schema erlaubt die belegten Fallback-/Kaufland-Quellen und Kaufland-Quellhosts; unzulässige Lidl-Plus-Zuordnungen werden verworfen und als `needs-review` belassen; ALDI/EDEKA dürfen ohne `sourceCoverageStatus=cards-verified` nicht `complete` melden; `sourceProvenance` wird für alle Marktresultate normalisiert; Artefakte werden mit getrennten `parts/`-/`diagnostics/`-Pfaden unter `generated` entpackt. Historischer Feed und kein veröffentlichter Feed bleiben unverändert.
 
 Der geprüfte Ausgangslauf [#46239936377](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46239936377) hatte folgende belegte Ursachen: ALDI HTTP 403 am offiziellen Prospektindex, EDEKA HTTP 403 an der offiziellen Angebotsseite, Lidl `offers[29]` mit ungültiger App-Preisrelation, Kaufland KaufDA-Standortabweichung (nicht Nürnberger Straße 12) und Netto mit `complete` trotz fehlender Prospektseitenabdeckung. Die Lauf-Logs enthielten für die fehlgeschlagenen Märkte vor der Korrektur keine separaten Marktartefakte.
 
