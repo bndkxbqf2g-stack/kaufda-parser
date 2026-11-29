@@ -4,6 +4,8 @@ Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://gith
 
 Fachlicher Remote-Code-Head: [`c6c919aebba2a9b64cde02a76dd8d1cb82f2c314`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c6c919aebba2a9b64cde02a76dd8d1cb82f2c314). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
 
+Der letzte all-check [#46309809367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309809367) lief auf Remote-Head `be02e841d95f9e12c3d70bcee0cbe3c99cbc0755`, endete mit `failure` und ist **kein** Montag-Abnahmelauf: Obwohl TinyFish `target_date=2026-11-30` beabsichtigte, zeigt der `select-markets`-Log `TARGET_DATE:` leer; der Workflow setzte deshalb `planning_date=2026-11-29`. Netto brach ohne gültigen Treffer ab; `verify-feed` und `publish` wurden übersprungen. Ein korrigierter TinyFish-Versuch hängt bei der Navigation und hat noch keine Run-ID; kein dritter Versuch.
+
 ## Letzter technischer Prüfstand
 
 [all-check #46308126759](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46308126759) · `scope=all-check` · `target_date=2026-11-30` · Code-Head `d0e479340fe48d4a87be74ebf86a2f25bfb473f7`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig. Der anschließende Lidl-Namensfix ist jetzt in `c6c919aebba2a9b64cde02a76dd8d1cb82f2c314` enthalten, aber noch nicht durch einen all-check geprüft.

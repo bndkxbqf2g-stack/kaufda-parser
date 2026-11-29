@@ -481,3 +481,15 @@ nicht vor. Der manuelle Lauf
 [#46308812826](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46308812826)
 lief auf `main` statt auf PR #23 und scheiterte bei Netto und Kaufland; er ist
 kein fachlicher Prüfstand für den Integrationsbranch.
+
+### All-check #123 – Datumsübergabe fehlerhaft
+
+Der all-check [#46309809367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309809367)
+lief auf `be02e841d95f9e12c3d70bcee0cbe3c99cbc0755`. Der `select-markets`-Job
+belegt `TARGET_DATE` leer und setzte deshalb `planning_date=2026-11-29`, obwohl
+der gewünschte Abgleichstag 2026-11-30 war. Netto scheiterte ohne gültigen
+Treffer; ALDI und EDEKA nutzten KaufDA-Fallback, Lidl meldete den offiziellen
+Prospekt als nicht verfügbar, Kaufland war technisch erfolgreich, blieb aber
+fachlich unvollständig. `verify-feed` und `publish` wurden übersprungen. Der
+Lauf wird nicht als Montag-Abnahme gewertet. Ein korrigierter TinyFish-Dispatch
+hängt bei der Navigation und hat noch keine GitHub-Run-ID.
