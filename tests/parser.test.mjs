@@ -111,6 +111,23 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   assert.equal(invalidNettoProfile.valid, false);
   const invalidAldiProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, interpretationProfile: 'aldi-sued-v1' } : candidate) });
   assert.equal(invalidAldiProfile.valid, false);
+  const kauflandIndexConfig = {
+    ...config,
+    markets: config.markets.map((candidate) => candidate.key === kaufland.key ? {
+      ...candidate,
+      sourceMode: 'kaufland-official-index',
+      officialViewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103',
+      officialFlyerIdentifier: 'DE_de_KDZ1_5103_D49'
+    } : candidate)
+  };
+  assert.equal(validateConfig(kauflandIndexConfig).valid, true);
+  const wrongKauflandViewer = validateConfig({
+    ...kauflandIndexConfig,
+    markets: kauflandIndexConfig.markets.map((candidate) => candidate.key === kaufland.key
+      ? { ...candidate, officialViewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4873_D49/ar/4873' }
+      : candidate)
+  });
+  assert.equal(wrongKauflandViewer.valid, false);
 
   const assigned = assignOcrLinesToRegions([
     { text: 'MELITTA', box: { x: 20, y: 20, width: 30, height: 10 } },

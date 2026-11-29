@@ -12,6 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
+import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl } from './kaufland-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2566,6 +2567,66 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
+async function scanKauflandOfficialIndex(market, config, planningDate) {
+  const collected = await collectKauflandOfficialProspect({
+    viewerUrl: market.officialViewerUrl,
+    flyerIdentifier: market.officialFlyerIdentifier,
+    targetDate: planningDate
+  });
+  const fetchedAt = new Date().toISOString();
+  const assessments = collected.cards.map((card) => assessOffer({
+    cardId: card.cardId,
+    name: card.name,
+    text: card.name,
+    priceText: '',
+    source: 'kaufland-official-prospect-index',
+    sourceUrl: card.sourceUrl,
+    sourcePage: card.pageTitle || `Seite ${card.sourcePageNumber}`,
+    sourcePageNumber: card.sourcePageNumber,
+    imageProductStatus: 'not-required'
+  }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, fetchedAt));
+  const reviewItems = assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood');
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const base = {
+    sourceMode: 'kaufland-official-index',
+    sourceUrl: market.officialViewerUrl,
+    officialIssueUrl: collected.flyer?.viewerUrl ?? null,
+    sourceStatus: collected.status,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    locationStatus: collected.locationStatus,
+    visibleLocation: null,
+    expectedLocation: market.officialAddress ?? market.location ?? config.location,
+    expectedPageCount: null,
+    loadedPageCount: collected.pages?.length ?? 0,
+    expectedCountKind: 'official-viewer-page-index',
+    expectedCount: null,
+    loadedCardCount: collected.cards?.length ?? 0,
+    targetReached: false,
+    completenessStatus: collected.status === 'failed' ? 'failed' : 'incomplete',
+    recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: 0,
+    uncertainCount: assessments.filter((item) => item.classification?.label === 'uncertain').length,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount: assessments.filter((item) => item.state === 'unrecognized').length,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offers: [],
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, ocrMs: 0 },
+    warnings: collected.status === 'not-available' ? [`Kein offizieller Kaufland-Prospekt für ${planningDate} verfügbar.`] : [
+      'Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; alle Karten bleiben review-only.',
+      'Die Viewer-Region bestätigt die Nürnberger Straße 12 nicht als sichtbare Filialadresse; Standortstatus bleibt unknown.',
+      ...(collected.promotionPageCount ? [`${collected.promotionPageCount} Promotionsseiten haben keinen strukturierten Produktkartenindex.`] : [])
+    ],
+    errors: []
+  };
+  if (collected.status === 'failed') base.errors = collected.errors ?? ['Kaufland-Viewerindex konnte nicht gelesen werden.'];
+  return base;
+}
+
 export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
@@ -2576,7 +2637,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   }
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
-  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers'].includes(market.sourceMode));
+  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index'].includes(market.sourceMode));
   const browser = needsBrowser ? await chromium.launch({
     headless: !headed,
     ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
@@ -2607,6 +2668,20 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           Object.assign(result, scan);
         } catch (error) {
           result.sourceMode = market.sourceMode;
+          result.sourceStatus = 'failed';
+          result.completenessStatus = 'failed';
+          result.errors.push(error instanceof Error ? error.message : String(error));
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(result);
+        continue;
+      }
+      if (market.sourceMode === 'kaufland-official-index') {
+        try {
+          Object.assign(result, await scanKauflandOfficialIndex(market, config, planningDate));
+        } catch (error) {
+          result.sourceMode = market.sourceMode;
+          result.sourceUrl = market.officialViewerUrl ?? null;
           result.sourceStatus = 'failed';
           result.completenessStatus = 'failed';
           result.errors.push(error instanceof Error ? error.message : String(error));
@@ -2882,11 +2957,18 @@ export function validateConfig(configInput) {
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
     const isEdeka = market.key === 'Edeka-Zellingen';
     if (market.sourceMode && !((market.sourceMode === 'aldi-official-prospect' && isAldiSued)
-        || (market.sourceMode === 'edeka-official-offers' && isEdeka))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+        || (market.sourceMode === 'edeka-official-offers' && isEdeka)
+        || (market.sourceMode === 'kaufland-official-index' && isKaufland))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
     if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
     if (market.sourceMode === 'edeka-official-offers' && (!isEdekaOfficialUrl(market.officialMarketUrl)
         || !/^\d{6,8}$/.test(String(market.officialStoreId ?? '')) || !market.officialAddress)) {
       errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
+    }
+    if (market.sourceMode === 'kaufland-official-index'
+        && (!isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier)
+          || market.officialFlyerIdentifier !== 'DE_de_KDZ1_5103_D49'
+          || !/Nürnberger Straße 12/i.test(String(market.officialAddress ?? market.location?.address ?? '')))) {
+      errors.push(`markets[${index}] benötigt für kaufland-official-index den verifizierten Prospektviewer 5103 und die Zieladresse Nürnberger Straße 12`);
     }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
