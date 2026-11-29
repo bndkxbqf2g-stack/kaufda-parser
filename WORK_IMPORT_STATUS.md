@@ -1,6 +1,6 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29 04:20 UTC**
+GitHub-Prüfstand: **2026-11-29 04:41 UTC**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
@@ -16,7 +16,7 @@ Die folgenden PRs sind offen und **Draft**. Ihre genannten Tests-Läufe waren er
 |---|---|---|
 | [#12 Food-Sicherheitsfix](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12) | [`fa01e6aab1f9bbc26a523760fdede0603a3afe54`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/fa01e6aab1f9bbc26a523760fdede0603a3afe54) | [#46217811367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46217811367) |
 | [#13 Kaufland-Zieladresse](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13) | [`59aed24541f82511c7c8904d30cebb2a64f40bf6`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6) | [#46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) |
-| [#14 Planungstag](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/14) | [`8ee8fbcf63631016c220df37c43cc377a696729e`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/8ee8fbcf63631016c220df37c43cc377a696729e) | [#46210716501](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46210716501) |
+| [#14 Planungstag](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/14) | [`5213b542d2e12fb842f95257f4c13a52e6befda4`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/5213b542d2e12fb842f95257f4c13a52e6befda4) | [#46225885620](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46225885620) |
 | [#15 ALDI-Prospektwahl](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/15) | [`4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f) | [#46212014801](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46212014801) |
 | [#16 ALDI-Prospektpilot](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/16) | [`89e6a26cc5b249fb1e8cd8029d1e07cf11293d15`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/89e6a26cc5b249fb1e8cd8029d1e07cf11293d15) | [#46215899063](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46215899063) |
 | [#17 EDEKA-Angebotsquelle](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/17) | [`d845133b422db677e9e3deac85674993971f0d0e`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/d845133b422db677e9e3deac85674993971f0d0e) | [#46217732006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46217732006) |
@@ -25,7 +25,7 @@ Die folgenden PRs sind offen und **Draft**. Ihre genannten Tests-Läufe waren er
 | [#20 Teilfeed-Sperre](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/20) | [`8a1ffe0c7ad939996709ddfd448d22bc9baea91b`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/8a1ffe0c7ad939996709ddfd448d22bc9baea91b) | [#46222634535](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46222634535) |
 | [#21 Lebensmittel-Pluralformen](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/21) | [`4f54c141b8c0e2da06d03c1a00a7303f746ceacd`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4f54c141b8c0e2da06d03c1a00a7303f746ceacd) | [#46223916444](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46223916444) |
 
-PR #12 enthält den Food-Sicherheitsfix, ist nicht in `main` und bleibt bis zur Fünf-Markt-Abnahme Draft. PR #14 wird von GitHub derzeit als nicht mergebar markiert; die konkreten Konfliktdateien sind nicht bestätigt.
+PR #12 enthält den Food-Sicherheitsfix, ist nicht in `main` und bleibt bis zur Fünf-Markt-Abnahme Draft. PR #14 bleibt Draft, baut auf `codex/offer-feed-integration` (PR #12) auf und ist nach Aktualisierung auf dessen aktuellen Head `fa01e6a…` laut GitHub mergebar. Der Mergekonflikt betraf nur die Statusdatei und wurde zugunsten der Basisversion aufgelöst; CI-Lauf #46225885620 ist erfolgreich.
 
 ## Festgelegte Regeln
 
