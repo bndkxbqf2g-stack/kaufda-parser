@@ -2453,6 +2453,33 @@ async function tryKaufdaFallback(browser, market, config, planningDate) {
   }
 }
 
+async function fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl }) {
+  if (!['failed', 'not-available'].includes(scan.sourceStatus) || market.fallbackSource !== 'kaufda') return scan;
+  const primaryError = scan.errors?.join('; ') || `Offizielle Quelle meldet ${scan.sourceStatus}.`;
+  try {
+    const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+    if (!fallback) throw new Error('Kein KaufDA-Fallback verfügbar.');
+    return {
+      ...fallback,
+      sourceProvenance: {
+        primary: { sourceMode: market.sourceMode, sourceUrl: primaryUrl, status: scan.sourceStatus, error: primaryError },
+        fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+      },
+      warnings: [`Offizielle Quelle meldet ${scan.sourceStatus}; KaufDA wurde als gekennzeichneter Fallback verwendet.`, ...(fallback.warnings ?? [])],
+      errors: fallback.errors ?? []
+    };
+  } catch (fallbackError) {
+    return {
+      ...scan,
+      sourceProvenance: {
+        primary: { sourceMode: market.sourceMode, sourceUrl: primaryUrl, status: scan.sourceStatus, error: primaryError },
+        fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) }
+      },
+      errors: [...(scan.errors ?? []), `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`]
+    };
+  }
+}
+
 export function assertSafeOutputTarget(configInput, outputPath, marketKey = null) {
   if (!marketKey || !outputPath) return;
   const config = mergeConfig(configInput);
@@ -2916,7 +2943,9 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'aldi-official-prospect') {
         try {
           const scan = await scanAldiOfficialProspect(market, config, planningDate);
-          Object.assign(result, scan);
+          Object.assign(result, await fallbackUnavailableOfficialScan({
+            browser, market, config, planningDate, scan, primaryUrl: market.officialProspectUrl
+          }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
@@ -2945,7 +2974,9 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'edeka-official-offers') {
         try {
           const scan = await scanEdekaOfficialOffers(market, config, planningDate);
-          Object.assign(result, scan);
+          Object.assign(result, await fallbackUnavailableOfficialScan({
+            browser, market, config, planningDate, scan, primaryUrl: market.officialMarketUrl
+          }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
