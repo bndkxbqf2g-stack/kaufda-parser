@@ -12,7 +12,7 @@ Feed-Artefakt [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 
 | Markt | Artefakt | Aktueller Beleg | Sperre |
 |---|---|---|---|
-| ALDI SÜD Zellingen | [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | vollständiger Seiten-/Kartenabgleich fehlt |
+| ALDI SÜD Zellingen | [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Seiten visuell abgegrenzt; Detailbelege auf Seite 1 und 24 offen |
 | Lidl Zellingen | [15320241083](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320241083) | offizielles PDF, 78/78 Seiten | 52 unbekannte Layouts |
 | EDEKA Zellingen | [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715) | offizielle Marktseite, 248 Karten | keine unabhängige Prospekt-Soll-Liste |
 | Netto Thüngersheim | [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
