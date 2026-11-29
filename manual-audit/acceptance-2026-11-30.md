@@ -6,7 +6,15 @@ privaten Dateien. Eine Sollzeile gilt nur als unabhängig belegt, wenn sie aus
 der verlinkten Originalseite/-PDF abgelesen wurde; Parserwerte werden nicht als
 Sollwerte verwendet.
 
-## Quellen und Marktstatus
+## Aktueller Prüfstand
+
+- PR-Head/Dokumentations-Head: `0d5cfdee07d490dfe8a9aa6def63129e174363f5`.
+- Fachlicher Code-Head: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
+- All-check [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616) auf `2026-11-30`: fünf Marktjobs und Verify erfolgreich, Publish übersprungen.
+- Ergebnis: `819` erkannte Angebote, `403` Food, `194` ready, `targetCardCount=0`, `targetPageCount=195`, `incompleteMarketCount=5`, `completenessStatus=incomplete`, `reviewItemsTruncated=true`.
+- Diese Werte sind der aktuelle technische Prüfstand; die unabhängigen Soll-Listen und der vollständige Kartenabgleich bleiben offen.
+
+## Quellen und historische Marktstände
 
 | Markt | Originalquelle / Filiale | Quelle erreichbar | unabhängige Soll-Liste | Parser-/Abnahmestatus |
 |---|---|---|---|---|
@@ -16,7 +24,7 @@ Sollwerte verwendet.
 | Netto Marken-Discount Thüngersheim | [Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), Filiale 4371 | Filialseite HTTP 200, leerer Angebotsbody; KaufDA-Kartenabruf liefert nur Teilabdeckung | nicht erstellt; keine belastbare Kartensollzahl | all-check #46285594863: 117 Karten geladen, 106 erkannt, 105 food, `incomplete` |
 | Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | all-check #46285594863: 447 Kartenfelder, 184 erkannt, 165 food, `incomplete`; DE4873 bleibt gesperrt |
 
-## Unabhängige Vollständigkeitsmatrix
+## Historische Vollständigkeitsmatrix
 
 Die Originale und ihre Hashes stehen in [`original-source-manifest-2026-11-30.json`](./original-source-manifest-2026-11-30.json). Eine vollständige Soll-Liste darf nur dort als abgeschlossen gelten, wo jede Angebotskarte mit Produkt, Packung, Preis und Belegseite unabhängig abgegrenzt ist. Die folgenden Zahlen sind deshalb ausdrücklich ein Abnahmeprotokoll und kein Ersatz für fehlende Belege.
 
@@ -25,7 +33,7 @@ Die Originale und ihre Hashes stehen in [`original-source-manifest-2026-11-30.js
 | ALDI SÜD | 34/34 visuell abgegrenzt | Detailabgleich vollständig für Seiten 2–3, 4–10, 11–23, 25–29 und 30–34; Seite 1/24 mit offenen Kartenbelegen | 198 Felder, 195 erkannt | Bestätigte Fehlkarten auf Seiten 5–7, 9–10, 25 und 28; Seite 1 und 24 bleiben wegen ineinander gesetzter bzw. mehrdeutiger Karten offen. | offen |
 | Lidl | 1 Referenzseite (Seite 19) plus bekannte Referenzseiten | 8/8 Lebensmittelkarten auf Seite 19, 3 Nachbarn ausgeschlossen | 108 Felder, 95 erkannt; 62 Layoutseiten unbekannt, 300 Preisanker ungeordnet | Seite 19: keine fehlende Lebensmittelkarte; Bacardi als Alkohol nicht `ready`. Die übrigen Layoutseiten bleiben ungeklärt. | offen |
 | EDEKA | keine Prospektseiten verfügbar | 4 direkte Kartenanker, 244 weitere Karten ohne unabhängige Seitenliste | 248 erkannt | Keine belastbare fehlende/zusätzliche Karte bestimmbar, weil die Quelle keinen Seiten-/Kartenominator liefert. | blockiert/unvollständig |
-| Netto | 0 | 0 unabhängige Originalkarten | 116 Felder, 105 erkannt | Keine Karte darf als bestätigt gelten; offizielle Angebotsseite liefert aktuell keinen nutzbaren Angebotsbody. | blockiert/unvollständig |
+| Netto | 0 | 0 unabhängige Originalkarten | historisch: 117 Felder, 106 erkannt (ältere Notiz 116/105; nicht als aktueller Stand verwenden) | Keine Karte darf als bestätigt gelten; offizielle Angebotsseite liefert aktuell keinen nutzbaren Angebotsbody. | blockiert/unvollständig |
 | Kaufland DE5103 | 1/57 (Seite 1) | 7 Lebensmittelkarten plus 1 Nonfood-Nachbar | 447 Felder, 184 erkannt | Seite 1: Produkt-/Preisfelder sind sichtbar, aber Detail-Links nennen DE4873; keine Karte darf deshalb `ready` werden. Übrige Seiten nicht unabhängig abgeglichen. | offen |
 
 **Fehlende, zusätzliche und falsch zugeordnete Karten:** Für ALDI und Lidl sind auf den unabhängig geprüften Referenzseiten keine bestätigten Fehlkarten dokumentiert. Für EDEKA und Netto fehlt wegen der Quellenstruktur beziehungsweise des Abrufblockers ein unabhängiger Soll-Denom­inator; jede angebliche Differenz wäre geraten. Für Kaufland bleibt die Filialzuordnung der DE4873-Produktlinks die bestätigte Fehl-/Zuordnungsunsicherheit. Diese offenen Fälle werden nicht automatisch heraufgestuft.
@@ -515,7 +523,3 @@ Prospekt als nicht verfügbar, Kaufland war technisch erfolgreich, blieb aber
 fachlich unvollständig. `verify-feed` und `publish` wurden übersprungen. Der
 Lauf wird nicht als Montag-Abnahme gewertet. Ein korrigierter TinyFish-Dispatch
 hängt bei der Navigation und hat noch keine GitHub-Run-ID.
-
-## Technischer Lauf #46314838616
-
-Der Dispatcher startete den Lauf über die GitHub-App erfolgreich. Alle Marktjobs und `verify-feed` bestanden, `publish` blieb übersprungen. Die Ausgabe bleibt wegen fünf unvollständiger Märkte, `targetCardCount=0` und gekürzter Reviewliste fachlich gesperrt. Die unabhängigen Soll-Listen und der vollständige Kartenabgleich sind weiterhin offen; dieser Lauf ist kein Nachweis vollständiger Abnahme.
