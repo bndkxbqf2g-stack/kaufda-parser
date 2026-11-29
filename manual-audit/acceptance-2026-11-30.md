@@ -185,6 +185,10 @@ Die sechs Seiten enthalten ausschließlich Haushaltswaren, Küchenzubehör, Werk
 
 Die Seiten 22–23 sind vollständig als Kartenmenge abgeglichen; Seite 24 bleibt wegen sechs fehlender/mehrdeutiger Karten offen.
 
+### ALDI SÜD – PDF-Seiten 30–34 (Nichtlebensmittel-/Service-Abgrenzung)
+
+Die Schlussseiten 30–34 enthalten Drogerie-/Gesundheitsartikel, Telekommunikation, Reisen und App-/Servicewerbung. Sie zeigen keine Lebensmittel- oder Getränkekarten; die einzige sichtbare Produktkarte (Meerwasser-Nasenspray auf Seite 31) ist Drogerie und kein Food. Das Artefakt enthält dort folgerichtig keine Food-Angebote. Die gemischten Lebensmittel-/Getränkeseiten 25–29 benötigen noch einen getrennten Kartenabgleich.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
