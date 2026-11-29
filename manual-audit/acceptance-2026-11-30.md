@@ -1097,3 +1097,14 @@ Die Originalseiten 60–62 wurden aus dem offiziellen Netto-PDF gerendert und un
 **Seite 62:** 4 Feuerwerkskarten, keine Foodkarte; der historische Parser liefert 0 Angebote.
 
 **Paketbefund:** 15 sichtbare Karten, davon 11 Food-/Getränkekarten und 4 Nonfood-Karten. Historischer Parser: 2 Foodzeilen (Milch und Lava Cake), 9 bestätigte Food-Fehlkarten, keine zusätzliche Food-Fehlklassifikation. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 63–65 (2026-11-29)
+
+Die Originalseiten 63–65 wurden aus dem offiziellen Netto-PDF gerendert und unabhängig anhand der sichtbaren Kartenflächen geprüft.
+
+- **Seite 63:** 8 Feuerwerkskarten, keine Lebensmittelkarte. Der historische Parser liefert 0 Angebote; Nonfood korrekt ausgeschlossen.
+- **Seite 64:** 6 Lebensmittel-/Getränkekarten: Senseo Kaffee Pads 333 g/6,79 €, Lavazza Crema e gusto 250 g/4,49 €, Meßmer Wintertee 43–50 g/1,49 € (App 1,29 €), Lavazza Qualita Rossa Maxipack 171 g/7,99 €, Jacobs Weihnachtskaffee 200–225 g/4,99 € und Jacobs Espresso Konzentrat 485 ml/4,99 € (App 4,49 €). Historisch erkannt: Kaffee Pads, Weihnachtskaffee und Crema e gusto. Drei Karten fehlen (Meßmer, Lavazza Rossa, Jacobs Espresso).
+- **Seite 65:** 9 Lebensmittelkarten: Manner Schnitten 300–440 g/2,79 € (App), Griesson Kekszeit 397 g/4,79 €, Ekos Kuchenmix 820 g/7,99 €, Leibniz Choco Kekse 125 g/1,99 € (App 1,49 €), Wasa Wholegrain Biscuits 230–250 g/1,99 €, Bahlsen Comtess Kuchen 350 g/1,79 €, Mulino Bianco Baiocchi 240–260 g/2,49 €, Dr. Oetker Backmischung 380–462 g/2,49 € und St. Michel Madeleines 175 g/1,49 €. Historisch erkannt: Kuchenmix, Comtess Kuchen, Wholegrain Biscuits und Madeleines. Fünf Karten fehlen (Manner, Griesson, Leibniz, Mulino Bianco, Dr. Oetker).
+
+**Paketbefund:** 23 sichtbare Karten, davon 15 Food-/Getränkekarten und 8 Nonfood-Karten. Historisch vorhanden 7 Foodzeilen; 8 Foodkarten fehlen. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
