@@ -261,3 +261,7 @@ Abnahmebeleg-Commit [5b6f9f5](https://github.com/bndkxbqf2g-stack/kaufda-parser/
 ## Netto-Abgleichspaket Seiten 15–17
 
 Die offiziellen PDF-Seiten 15–17 wurden unabhängig visuell geprüft: 18 Food-Karten insgesamt, 4 im historischen Parserartefakt und 14 bestätigt fehlend. Erkannte Karten sind Schoko-Winterkissen und Buttercroissant (Seite 15), Laugenstange mit Käse (Seite 16) sowie Finntoastbrötchen Roggen (Seite 17). Die kleine Referenz-/Mehrfachpreiszeile der Kaiser-/Mohn-/Sesambrötchen bleibt ungeklärt. Die vollständige Tabelle steht in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
+
+## Netto-Abgleichspaket Seiten 18–20
+
+Die offiziellen PDF-Seiten 18 und 20 wurden als reine Nonfood-/Service-/Gewinnspielseiten abgegrenzt. Seite 19 enthält 7 unabhängige Food-Karten; 2 sind im historischen Parserartefakt vorhanden (Lieblings-Clementinen und Orangen), 5 fehlen (Walnüsse, Maronen, Erdnüsse, Nikolaus-Apfel, Clementinen-Jutesack). Netto bleibt incomplete; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
