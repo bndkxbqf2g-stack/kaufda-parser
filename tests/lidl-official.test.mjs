@@ -1,0 +1,296 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {
+  collectLidlOfficialProspect,
+  extractLidlPage17Cards,
+  extractLidlPage18Cards,
+  extractLidlPage19Cards,
+  extractLidlPage20Cards,
+  extractLidlPage22Cards,
+  extractLidlProspectLinks,
+  readLidlStoreAddress,
+  selectLidlOverviewProspect,
+  selectLidlProspectForDate
+} from '../src/lidl-official.mjs';
+import { assessOffer, loadConfig, validateConfig } from '../src/index.mjs';
+
+const storeUrl = 'https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/';
+const indexUrl = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';
+const prospectUrl = 'https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&amp;lf=HHZ';
+const flyerId = '01a216f1-9cd1-7c44-8578-8c3f225ff220';
+const pdfUrl = `https://assets.leaflets.schwarz/leaflets/pdfs/${flyerId}/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf`;
+const storeHtml = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'GroceryStore', name: 'Lidl - Zellingen',
+  address: { '@type': 'PostalAddress', streetAddress: 'Am Güßgraben 2', postalCode: '97225', addressLocality: 'Zellingen' }
+})}</script>`;
+const indexHtml = `<a id="flyer-${flyerId}" data-track-id="${flyerId}" href="${prospectUrl}">Aktionsprospekt 30.11.2026 – 05.12.2026</a>`;
+const flyer = {
+  id: flyerId, title: '30.11.2026 – 05.12.2026', locale: 'de-DE', clientLocale: 'lidl/de-DE',
+  countryCode: 'DE', offerStartDate: '2026-11-30', offerEndDate: '2026-12-05',
+  regions: [{ code: '0' }], hiResPdfUrl: pdfUrl, pages: [{ number: 1 }, { number: 2 }]
+};
+const overviewFlyer = {
+  id: flyerId, name: 'Aktionsprospekt', title: flyer.title, offerStartDate: flyer.offerStartDate,
+  offerEndDate: flyer.offerEndDate, regions: [{ type: 'national', code: '0' }],
+  flyerJson: 'https://endpoints.leaflets.schwarz/v4/flyer?version=4&flyer_identifier=aktionsprospekt-30-11-2026-05-12-2026-3bde78&client=lidl',
+  flyerUrlAbsolute: prospectUrl.replaceAll('&amp;', '&'), pdfUrl, hiResPdfUrl: pdfUrl
+};
+const overview = { success: true, categories: [{ name: 'Filial-Angebote', subcategories: [{ name: 'Unsere Aktionsprospekte', flyers: [overviewFlyer] }] }] };
+const page19Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page19-golden.json', import.meta.url), 'utf8'));
+const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-golden.json', import.meta.url), 'utf8'));
+const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
+const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
+const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
+
+function response(url, body, contentType = 'text/plain') {
+  const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
+  return { ok: true, status: 200, url, headers: { get: () => contentType }, arrayBuffer: async () => bytes.slice().buffer };
+}
+
+function fetchSequence({ index = overview, api = { success: true, flyer }, pdf = new Uint8Array([1, 2, 3]) } = {}) {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    if (url === indexUrl) return response(url, JSON.stringify(index), 'application/json');
+    if (url.startsWith('https://endpoints.leaflets.schwarz/v4/flyer?')) return response(url, JSON.stringify(api), 'application/json');
+    if (url === pdfUrl) return response(url, pdf, 'application/pdf');
+    throw new Error(`Unexpected URL ${url}`);
+  };
+  return { fetchImpl, calls };
+}
+
+test('selects the official Lidl weekly prospect using its displayed offer dates', () => {
+  const lidlIndexUrl = 'https://www.lidl.de/c/online-prospekte/s10005610';
+  assert.equal(extractLidlProspectLinks(indexHtml, lidlIndexUrl)[0].identifier, 'aktionsprospekt-30-11-2026-05-12-2026-3bde78');
+  assert.equal(selectLidlProspectForDate(indexHtml, '2026-11-30', lidlIndexUrl).flyerId, flyerId);
+  assert.equal(selectLidlProspectForDate(indexHtml, '2026-12-05', lidlIndexUrl).validUntil, '2026-12-05');
+  assert.equal(selectLidlProspectForDate(indexHtml, '2026-12-06', lidlIndexUrl), null);
+  assert.throws(() => selectLidlProspectForDate(indexHtml, '2026-02-30', lidlIndexUrl), /ungültig/);
+  assert.deepEqual(extractLidlProspectLinks(indexHtml, 'https://example.com/'), []);
+});
+
+test('confirms the configured Lidl branch only from its official JSON-LD address', () => {
+  assert.equal(readLidlStoreAddress(storeHtml, 'Am Güßgraben 2, 97225 Zellingen'), 'Am Güßgraben 2, 97225 Zellingen');
+  assert.equal(readLidlStoreAddress(storeHtml, 'Am Güßgraben 3, 97225 Zellingen'), null);
+});
+
+test('selects only the national official flyer and does not infer a store assignment', () => {
+  assert.equal(selectLidlOverviewProspect(overview, '2026-11-30').flyerId, flyerId);
+  const regionalOnly = structuredClone(overview);
+  regionalOnly.categories[0].subcategories[0].flyers[0].regions = [{ type: 'offer_region', code: '19' }];
+  assert.equal(selectLidlOverviewProspect(regionalOnly, '2026-11-30'), null);
+  const ambiguous = structuredClone(overview);
+  ambiguous.categories[0].subcategories[0].flyers.push({ ...overviewFlyer, id: 'another-id' });
+  assert.equal(selectLidlOverviewProspect(ambiguous, '2026-11-30'), null);
+});
+
+test('reads the complete official PDF text layer and keeps offer coverage open', async () => {
+  const { fetchImpl, calls } = fetchSequence();
+  const result = await collectLidlOfficialProspect({
+    indexUrl, storeUrl, expectedAddress: 'Am Güßgraben 2, 97225 Zellingen', targetDate: '2026-11-30', fetchImpl,
+    pdfReader: async (bytes) => {
+      assert.deepEqual([...bytes], [1, 2, 3]);
+      return [{ pageNumber: 1, items: [{ text: 'Käse', x: 20, y: 50 }] }, { pageNumber: 2, items: [{ text: '2,99 €', x: 300, y: 80 }] }];
+    }
+  });
+  assert.equal(result.status, 'available');
+  assert.equal(result.visibleAddress, null);
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.metadata.flyerId, flyerId);
+  assert.equal(result.metadata.issueUrl, prospectUrl.replaceAll('&amp;', '&'));
+  assert.equal(result.metadata.validFrom, '2026-11-30');
+  assert.equal(result.pagesExpected, 2);
+  assert.equal(result.pagesRead, 2);
+  assert.equal(result.textPageCount, 2);
+  assert.equal(result.textItemCount, 2);
+  assert.equal(typeof result.pdfDownloadMs, 'number');
+  assert.equal(typeof result.sourceMetadataMs, 'number');
+  assert.equal(typeof result.pdfExtractionMs, 'number');
+  assert.equal(result.retrievalMs, result.sourceMetadataMs + result.pdfDownloadMs);
+  assert.equal(calls.length, 3);
+});
+
+test('segments Lidl page 19 cards inside printed cells and preserves the eight manual food matches', () => {
+  const result = extractLidlPage19Cards(page19Golden.page, page19Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(result.cards.length, 11, 'the page contains eight human food/drink cards and three neighboring nonfood/petfood cards');
+  assert.deepEqual(result.unmatchedPrices, []);
+
+  for (const expected of page19Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    if (expected.unitPriceText) assert.equal(card.unitPriceText, expected.unitPriceText, expected.cardId);
+    if (expected.loyaltyUnitPriceText) assert.equal(card.loyaltyUnitPriceText, expected.loyaltyUnitPriceText, expected.cardId);
+    if (expected.referencePrice != null) assert.equal(card.referencePrice?.value, expected.referencePrice, expected.cardId);
+    if (expected.discountText) assert.ok(card.discountTexts.includes(expected.discountText), expected.cardId);
+    if (expected.loyaltyDiscountText) assert.ok(card.discountTexts.includes(expected.loyaltyDiscountText), expected.cardId);
+    if (expected.promotionText) assert.equal(card.promotionText, expected.promotionText, expected.cardId);
+    if (expected.depositText) assert.equal(card.depositText, expected.depositText, expected.cardId);
+    if (expected.loyaltyPrice != null) assert.equal(card.loyaltyPrice, expected.loyaltyPrice, expected.cardId);
+    assert.equal(card.validFrom, page19Golden.expectedValidity.validFrom, expected.cardId);
+    assert.equal(card.validUntil, page19Golden.expectedValidity.validUntil, expected.cardId);
+    for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `${expected.cardId} missing visible evidence: ${evidence}`);
+    assert.equal(card.state, expected.needsReview ? 'needs-review' : 'candidate', expected.cardId);
+    if (expected.visualNote) assert.ok(card.reasons.some((reason) => /OCR|Textlayer/i.test(reason)), expected.cardId);
+  }
+
+  const paulaner = cards.get('p19-row-3-c1');
+  assert.equal(paulaner.price, 7.99);
+  assert.equal(paulaner.loyaltyPrice, 7.49);
+  assert.equal(paulaner.loyaltyProgram, 'Lidl Plus');
+  assert.ok(paulaner.text.includes('Mit Lidl Plus'));
+
+  for (const neighbor of page19Golden.excludedNeighborCards) {
+    const card = cards.get(neighbor.cardId);
+    assert.ok(card, `neighbor card ${neighbor.cardId} should stay in its own cell`);
+    assert.equal(card.product, neighbor.product);
+    assert.equal(card.price, neighbor.price);
+  }
+  assert.ok(!cards.get('p19-row-1-c2').text.includes('BABYBEL'));
+  assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
+});
+
+test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {
+  const result = extractLidlPage17Cards(page17Golden.page, page17Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(result.cards.length, page17Golden.expectedFoodCards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+  for (const expected of page17Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `${expected.cardId} missing visible evidence: ${evidence}`);
+  }
+  assert.equal(cards.get('p17-row-1-c3').loyaltyPrice, 2.99);
+  assert.equal(cards.get('p17-row-2-c3').loyaltyPrice, 1.19);
+  assert.deepEqual(cards.get('p17-row-3-c3').referencePrice, { label: 'Normalpreis', value: 2.19 });
+  assert.equal(cards.get('p17-row-3-c3').loyaltyPrice, 1.19);
+  assert.deepEqual(cards.get('p17-row-4-c3').referencePrice, { label: 'Normalpreis', value: 7.99 });
+  assert.equal(cards.get('p17-row-4-c3').loyaltyPrice, 5.99);
+});
+
+test('segments Lidl page 18 food cards without inventing the empty neighbor cell', async () => {
+  const result = extractLidlPage18Cards(page18Golden.page, page18Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(result.cards.length, page18Golden.expectedFoodCards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+  assert.equal(cards.has('p18-row-3-c3'), false);
+  for (const expected of page18Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `${expected.cardId} missing visible evidence: ${evidence}`);
+  }
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const mulledWine = cards.get('p18-row-4-c3');
+  const assessment = assessOffer({
+    ...mulledWine,
+    name: mulledWine.product,
+    text: mulledWine.text,
+    price: mulledWine.price,
+    priceText: mulledWine.priceText,
+    packSizeText: mulledWine.packSizeText,
+    sourceUrl: prospectUrl.replaceAll('&amp;', '&'),
+    source: 'lidl-official-prospect',
+    cardId: mulledWine.cardId
+  }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z');
+  assert.equal(assessment.classification.label, 'uncertain');
+  assert.equal(assessment.recognized, true);
+});
+
+test('segments all eight Lidl page 20 offers without crossing its irregular card boundaries', () => {
+  const result = extractLidlPage20Cards(page20Golden.page, page20Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(cards.size, 8, 'page 20 visibly contains eight separate food/beverage offer cards');
+  assert.deepEqual(result.unmatchedPrices, []);
+  for (const expected of page20Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    assert.equal(card.validFrom, page20Golden.expectedValidity.validFrom, expected.cardId);
+    assert.equal(card.validUntil, page20Golden.expectedValidity.validUntil, expected.cardId);
+    assert.equal(card.state, expected.needsReview ? 'needs-review' : 'candidate', expected.cardId);
+  }
+  assert.equal(cards.get('p20-bottom-c1').price, 3.39, 'the adjacent small 3.99 reference price is not the offer price');
+  assert.equal(cards.get('p20-bottom-c2').price, 13.99, 'the adjacent 17.99 reference price belongs to this bottle only');
+  assert.equal(cards.get('p20-top-milka').unitPriceText, null, 'two visible pack/unit variants are not collapsed to one unit price');
+  assert.equal(cards.get('p20-row-2-c2').unitPriceText, null, 'four visible pack/unit variants remain unresolved');
+});
+
+test('segments the single Lidl page 22 chocolate card and leaves headline/reference prices out of its price field', () => {
+  const result = extractLidlPage22Cards(page22Golden.page, page22Golden.expectedValidity);
+  assert.equal(result.cards.length, 1);
+  assert.deepEqual(result.unmatchedPrices, []);
+  const [card] = result.cards;
+  const [expected] = page22Golden.expectedFoodCards;
+  assert.equal(card.cardId, expected.cardId);
+  assert.equal(card.product, expected.product);
+  assert.equal(card.price, expected.price);
+  assert.equal(card.packSizeText, expected.packSizeText);
+  assert.ok(card.discountTexts.includes(expected.discountText));
+  for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `missing card evidence: ${evidence}`);
+  assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
+});
+
+test('leaves a price outside any printed offer cell unassigned', () => {
+  const page = structuredClone(page19Golden.page);
+  page.items.push({ text: '9.99*', x: 10, y: 600, width: 45, height: 40 });
+  const result = extractLidlPage19Cards(page, page19Golden.expectedValidity);
+  assert.equal(result.unmatchedPrices.length, 1);
+  assert.equal(result.unmatchedPrices[0].text, '9.99*');
+  assert.ok(result.cards.every((card) => card.price !== 9.99 && card.loyaltyPrice !== 9.99));
+});
+
+test('classifies the eight page-19 food/drink cards separately from neighboring nonfood and pet food', async () => {
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const { cards } = extractLidlPage19Cards(page19Golden.page, page19Golden.expectedValidity);
+  const assessments = cards.map((card) => assessOffer({
+    ...card,
+    name: card.product,
+    price: card.price,
+    priceText: card.priceText,
+    packSizeText: card.packSizeText,
+    text: card.text,
+    validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil },
+    sourceUrl: prospectUrl.replaceAll('&amp;', '&'),
+    source: 'lidl-official-prospect',
+    cardId: card.cardId,
+    ...(card.state === 'needs-review' ? { priceReviewReason: card.reasons.join(' ') } : {})
+  }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z'));
+  assert.equal(assessments.filter((item) => item.recognized && item.classification.label !== 'nonfood').length, 8);
+  assert.equal(assessments.filter((item) => item.classification.label === 'nonfood').length, 3);
+  assert.equal(assessments.find((item) => item.name === 'FLORALYS Küchentücher').classification.label, 'nonfood');
+  assert.ok(assessments.find((item) => item.name === 'PAULANER Spezi').recognized);
+});
+
+test('reports an absent target-week prospect without confusing it with a location match', async () => {
+  const absentOverview = structuredClone(overview);
+  absentOverview.categories[0].subcategories[0].flyers[0].offerStartDate = '2026-11-23';
+  absentOverview.categories[0].subcategories[0].flyers[0].offerEndDate = '2026-11-28';
+  const absent = fetchSequence({ index: absentOverview });
+  const result = await collectLidlOfficialProspect({ indexUrl, storeUrl, expectedAddress: 'Am Güßgraben 2, 97225 Zellingen', targetDate: '2026-11-30', fetchImpl: absent.fetchImpl });
+  assert.equal(result.status, 'not-available');
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(absent.calls.length, 1);
+});
+
+test('enables the official Lidl source only for the configured Zellingen branch', async () => {
+  const config = await loadConfig('kaufda-parser.config.json');
+  const validation = validateConfig(config);
+  assert.equal(validation.valid, true, validation.errors.join('\n'));
+  const market = validation.config.markets.find((item) => item.key === 'Lidl-Zellingen');
+  assert.equal(market.sourceMode, 'lidl-official-prospect');
+  assert.equal(market.officialAddress, 'Am Güßgraben 2, 97225 Zellingen');
+});

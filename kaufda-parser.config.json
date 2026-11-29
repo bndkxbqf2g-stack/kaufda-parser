@@ -31,6 +31,10 @@
       "key": "Lidl-Zellingen",
       "label": "Lidl Zellingen",
       "store": "Lidl",
+      "sourceMode": "lidl-official-prospect",
+      "officialProspectUrl": "https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE",
+      "officialStoreUrl": "https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/",
+      "officialAddress": "Am Güßgraben 2, 97225 Zellingen",
       "inferPackUnitFromUnitPrice": true,
       "inferPackFromJeStueck": true,
       "requirePackForPlanning": true,
@@ -52,6 +56,8 @@
         "tiramisu",
         "zucchini"
       ],
+      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel"],
+      "excludeTermsToIgnore": ["wein", "sekt", "bier", "spirituose"],
       "location": {
         "city": "Zellingen",
         "zip": "97225",
@@ -252,7 +258,7 @@
     ]
   },
   "maxPrice": null,
-  "maxReviewItems": 30,
+  "maxReviewItems": 50,
   "scroll": {
     "delayMs": 850,
     "stepPx": 640,

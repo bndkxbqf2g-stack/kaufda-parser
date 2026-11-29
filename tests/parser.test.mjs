@@ -590,7 +590,7 @@ test('offizielle ALDI-Produktquelle ist nur für ALDI zulässig und vollständig
   });
   assert.equal(validateOutputDocument(document).valid, true);
   document.offers[0].marketKey = 'Edeka-Zellingen';
-  assert.match(validateOutputDocument(document).errors.join(' '), /keine für diesen Markt freigegebene Quelle/);
+  assert.match(validateOutputDocument(document).errors.join(' '), /nicht freigegeben/);
 });
 
 test('ALDI SÜD blockiert belegte Wein- und Spirituosenangebote lokal', () => {
@@ -1443,6 +1443,12 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   }
   assert.equal(classifyFood('Kohle').label, 'uncertain');
   assert.equal(classifyFood('Fairtrade Rosen', '20er Bund').label, 'uncertain');
+  const paperTowelsConfig = mergeConfig({
+    classification: { nonFoodTerms: ['Küchentücher'] }
+  });
+  const paperTowels = classifyFood('FLORALYS Küchentücher', 'Normalpreis: 4.99', paperTowelsConfig);
+  assert.equal(paperTowels.label, 'nonfood');
+  assert.equal(paperTowels.matches.includes('reis'), false);
   assert.equal(classifyFood('Duftkerze Scandinavian Forest').label, 'nonfood');
   assert.equal(classifyFood('Herzerwärmer').label, 'uncertain');
   assert.equal(isLikelyFood('Salami', mergeConfig()), true);
