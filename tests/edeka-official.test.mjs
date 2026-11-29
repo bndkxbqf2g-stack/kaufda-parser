@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseEdekaOfficialOfferPage } from '../src/edeka-official.mjs';
+import { collectEdekaOfficialOffers, parseEdekaOfficialOfferPage } from '../src/edeka-official.mjs';
 import { assessOffer, buildOffersDocument, mergeConfig, validateOutputDocument } from '../src/index.mjs';
 
 const marketUrl = 'https://www.edeka.de/maerkte/023738/';
@@ -71,6 +71,34 @@ test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume
   });
   assert.equal(unavailable.status, 'not-available');
   assert.equal(unavailable.cards.length, 0);
+});
+
+test('sendet beim offiziellen EDEKA-Abruf einen browserähnlichen User-Agent', async () => {
+  const originalFetch = globalThis.fetch;
+  let request;
+  globalThis.fetch = async (url, options) => {
+    request = { url, options };
+    const body = page();
+    return {
+      ok: true,
+      status: 200,
+      url: offersUrl,
+      headers: new Headers({ 'content-type': 'text/html; charset=utf-8' }),
+      text: async () => body
+    };
+  };
+  try {
+    const result = await collectEdekaOfficialOffers({
+      marketUrl, storeId: '023738', expectedAddress: address, targetDate: '2026-11-30'
+    });
+    assert.equal(result.status, 'incomplete');
+    assert.equal(result.loadedCardCount, 1);
+    assert.equal(request.url, offersUrl);
+    assert.match(request.options.headers['user-agent'], /Vorratskompass-Angebotsfeed/);
+    assert.equal(request.options.headers.accept, 'text/html');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('lehnt EDEKA-Seiten mit fremder Markt-ID oder fehlender Gültigkeit ab', () => {

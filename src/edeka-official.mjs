@@ -1,5 +1,10 @@
 const EDEKA_HOSTS = new Set(['edeka.de', 'www.edeka.de']);
 const MAX_HTML_BYTES = 8 * 1024 * 1024;
+const EDEKA_FETCH_HEADERS = {
+  accept: 'text/html',
+  'accept-language': 'de-DE,de;q=0.9,en;q=0.7',
+  'user-agent': 'Mozilla/5.0 (compatible; Vorratskompass-Angebotsfeed/1.0; +https://github.com/bndkxbqf2g-stack/kaufda-parser)'
+};
 
 export function isEdekaOfficialUrl(value) {
   try {
@@ -191,7 +196,7 @@ export async function collectEdekaOfficialOffers({ marketUrl, targetDate, storeI
   base.search = '';
   base.hash = '';
   const offersUrl = base.href;
-  const response = await fetch(offersUrl, { signal: AbortSignal.timeout(30000), headers: { accept: 'text/html' } });
+  const response = await fetch(offersUrl, { signal: AbortSignal.timeout(30000), headers: EDEKA_FETCH_HEADERS });
   if (!response.ok || !isEdekaOfficialUrl(response.url)) throw new Error(`EDEKA-Angebotsseite nicht erreichbar (${response.status}).`);
   const declaredLength = Number(response.headers.get('content-length'));
   if (Number.isFinite(declaredLength) && declaredLength > MAX_HTML_BYTES) throw new Error('EDEKA-Antwort überschreitet die erlaubte Größe.');
