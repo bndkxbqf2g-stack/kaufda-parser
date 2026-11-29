@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { createOrUpdateCheckRun } from './github-check-reporter.mjs';
 
 export const DISPATCH_REPOSITORY = 'bndkxbqf2g-stack/kaufda-parser';
 export const DISPATCH_WORKFLOW = '.github/workflows/kaufda-offers.yml';
@@ -104,6 +105,7 @@ export async function dispatchWorkflow({
   ref,
   scope = 'all-check',
   targetDate = '',
+  checkName = '',
   repository = DISPATCH_REPOSITORY,
   fetchImpl = globalThis.fetch,
   apiBase = GITHUB_API,
@@ -134,7 +136,28 @@ export async function dispatchWorkflow({
     );
     const runs = await readJson(runsResponse, 'Run-Ermittlung');
     const run = runs?.workflow_runs?.find(item => item.head_branch === ref && Date.parse(item.created_at || '') >= startedAt - 5000);
-    if (run) return { workflowId: workflow.id, runId: run.id, runUrl: run.html_url };
+    if (run) {
+      const result = { workflowId: workflow.id, runId: run.id, runUrl: run.html_url };
+      if (checkName) {
+        const check = await createOrUpdateCheckRun({
+          token,
+          repository,
+          headSha: requireValue(run.head_sha, 'Run-Commit'),
+          name: checkName,
+          externalId: String(run.id),
+          status: 'in_progress',
+          detailsUrl: run.html_url,
+          output: {
+            title: 'All-check gestartet',
+            summary: 'Workflow-Run #' + run.id + ' wurde über die GitHub-App gestartet.',
+          },
+          fetchImpl,
+          apiBase,
+        });
+        result.checkRunId = check.id;
+      }
+      return result;
+    }
     await sleep(pollIntervalMs);
   }
   throw new Error('Workflow wurde akzeptiert, aber innerhalb des Zeitlimits keine Run-ID gefunden.');
@@ -144,6 +167,5 @@ export async function dispatchWithApp({ appId, installationId, privateKey, ref, 
   const jwt = createAppJwt({ appId, privateKey });
   const token = await requestInstallationToken({ jwt, installationId, fetchImpl, apiBase: options.apiBase });
   const workflow = await findDispatchWorkflow({ token, fetchImpl, apiBase: options.apiBase });
-  return dispatchWorkflow({ token, workflow, ref, scope, targetDate, fetchImpl, ...options });
+  return dispatchWorkflow({ token, workflow, ref, scope, targetDate, checkName, fetchImpl, ...options });
 }
-
