@@ -2867,7 +2867,9 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil, text: `Prospektseite ${card.sourcePageNumber}: ${card.validFrom} bis ${card.validUntil}` },
     sourceUrl: `${collected.metadata.issueUrl}#page=${card.sourcePageNumber}`,
     source: 'lidl-official-prospect',
-    sourcePage: `Lidl-Aktionsprospekt Seite ${card.sourcePageNumber}, Karte ${card.cardId}`,
+    // Keep the page/card provenance split: sourcePage is a navigable page URL;
+    // the printed page and card identity remain in sourcePageNumber/sourceId.
+    sourcePage: `${collected.metadata.issueUrl}#page=${card.sourcePageNumber}`,
     cardId: card.cardId
   }, market, { ...config, targetDate: planningDate, categoryScopeActive: false }, fetchedAt));
   const foodAssessments = cardAssessments.filter((item) => item.classification?.label !== 'nonfood');

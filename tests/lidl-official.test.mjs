@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import {
   collectLidlOfficialProspect,
   extractLidlPageCards,
@@ -14,7 +16,7 @@ import {
   selectLidlOverviewProspect,
   selectLidlProspectForDate
 } from '../src/lidl-official.mjs';
-import { assessOffer, loadConfig, validateConfig } from '../src/index.mjs';
+import { assessOffer, buildOffersDocument, loadConfig, mergeConfig, validateConfig, validateOutputDocument } from '../src/index.mjs';
 
 const storeUrl = 'https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/';
 const indexUrl = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';
@@ -153,6 +155,45 @@ test('segments Lidl page 19 cards inside printed cells and preserves the eight m
   }
   assert.ok(!cards.get('p19-row-1-c2').text.includes('BABYBEL'));
   assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
+});
+
+test('parse → Einzelmarkt-Verify behält konkrete Lidl-Seiten-URL und getrennte Kartenbelege', async () => {
+  const sourceConfig = await loadConfig('kaufda-parser.config.json');
+  const market = sourceConfig.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: false });
+  const card = extractLidlPage19Cards(page19Golden.page, page19Golden.expectedValidity).cards
+    .find((candidate) => candidate.cardId === 'p19-row-2-c3');
+  const pageUrl = `${prospectUrl.replaceAll('&amp;', '&')}#page=${card.sourcePageNumber}`;
+  const offer = assessOffer({
+    ...card,
+    name: card.product,
+    text: card.text,
+    price: card.price,
+    priceText: card.priceText,
+    packSizeText: card.packSizeText,
+    sourceUrl: pageUrl,
+    sourcePage: pageUrl,
+    source: 'lidl-official-prospect',
+    cardId: card.cardId,
+    imageProductStatus: 'not-required',
+    validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil }
+  }, market, config, '2026-11-29T12:00:00.000Z').offer;
+  const document = buildOffersDocument({
+    config,
+    results: [{ marketKey: market.key, market: market.label, store: market.store, locationStatus: 'matched', completenessStatus: 'incomplete', errors: [] }],
+    offers: [{ ...offer, marketLocationStatus: 'matched' }],
+    fetchedAt: '2026-11-29T12:00:00.000Z'
+  });
+  assert.equal(document.offers[0].sourcePage, pageUrl);
+  assert.equal(document.offers[0].sourcePageNumber, 19);
+  assert.equal(document.offers[0].sourceId, card.cardId);
+  assert.equal(document.offers[0].evidence.sourcePage, pageUrl);
+  assert.equal(validateOutputDocument(document, { targetDate: '2026-11-30' }).valid, true);
+  const schema = JSON.parse(fs.readFileSync(new URL('../schemas/vorratskompass-offers-v1.schema.json', import.meta.url), 'utf8'));
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajv);
+  const validateSchema = ajv.compile(schema);
+  assert.equal(validateSchema(document), true, (validateSchema.errors ?? []).map((error) => `${error.instancePath} ${error.message}`).join('; '));
 });
 
 test('ordnet einen vertikal nahen Lidl-Plus-Preis aus einem anderen Preisblock nicht zu', () => {
