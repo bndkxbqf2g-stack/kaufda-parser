@@ -10,9 +10,23 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft**. Der technische Code-Head des dokumentierten Laufs ist [`99ecf508f2438ea2bb544c9325a47b2328909c24`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/99ecf508f2438ea2bb544c9325a47b2328909c24); danach wurden ausschließlich Statusdokumente ergänzt. Der nicht veröffentlichende `all-check` [#46256776374](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374) lief mit `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, alle Einzelmarkt-Verify-Schritte und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Der zugehörige PR-Testlauf [#46257224110](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46257224110) war erfolgreich. Es wurde kein Feed veröffentlicht.
 
+Aktueller GitHub-Stand: PR #23 zeigt auf [`aba0f63aceb1fd7e5653d9665f6d5f9130603563`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/aba0f63aceb1fd7e5653d9665f6d5f9130603563), bleibt Draft und ist mergebar; der jüngste PR-Testlauf [#46257628067](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46257628067) war erfolgreich. `main` steht auf [`e1640209d68023debd37823e1564784b2b641b62`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). Für `aba0f63` ist kein neuer `all-check` belegt; der fachliche Prüfstand bleibt daher Run #46256776374.
+
 Die zusammengeführte Ausgabe meldete `marketCount=5`, `recognizedOfferCount=698`, `foodOfferCount=459`, `uncertainCount=507`, `rejectedCount=106`, `loadedCardCount=1069`, `targetPageCount=161`, `planningReadyOfferCount=141` und `planningReviewOfferCount=318`. Der technische Verify ist erfolgreich, aber `completenessStatus=incomplete` und `incompleteMarketCount=5`; deshalb ist dies kein Nachweis einer vollständigen Fünf-Markt-Abnahme.
 
 Marktmetriken aus dem Lauf: Lidl `139/172` erkannte Angebote/Karten, ALDI `104/133`, EDEKA `165/198`, Netto `106/119`, Kaufland `184/447`. ALDI führte OCR für `133` Karten aus und bestätigte `35`, EDEKA `198/166`, Netto `119/10`; Lidl und Kaufland nutzten in diesem Lauf keine Bild-OCR. Die fünf Marktartefakte sind ALDI [15308054692](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308054692), Lidl [15308243166](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308243166), EDEKA [15308422116](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308422116), Netto [15308550878](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15308550878) und Kaufland [15307999660](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374/artifacts/15307999660).
+
+### Marktweise Abdeckungsprüfung
+
+| Markt | Belegter Stand | Offene Lücke | Abnahme |
+|---|---|---|---|
+| ALDI SÜD Zellingen | 133 Karten geladen, 35 per OCR bestätigt; Seite 4 manuell 8/8 erkannt | kein vollständiger Seiten-/Kartenabgleich der Ausgabe | **offen** |
+| Lidl Zellingen | offizielle Ausgabe 78/78 Seiten gelesen; 139 von 172 Karten erkannt | Referenzseite 19: 8 Lebensmittelkarten erwartet, Pilot 0 erkannt; unbekannte Layouts bleiben offen | **offen** |
+| EDEKA Zellingen | 198 Karten geladen, 165 Angebote erkannt; offizielle strukturierte Quelle | keine unabhängige seitenweise Karteninventur | **offen** |
+| Netto Marken-Discount Thüngersheim | 119 Karten geladen, 106 Angebote erkannt, 10 OCR-bestätigt; Montagstermin funktioniert | vollständige Prospektseiten- und Kartenabdeckung nicht belegt | **offen** |
+| Kaufland Grombühl | Filiale `DE5103`/Nürnberger Straße 12 bestätigt; 57/57 PDF-Textseiten, 62 räumlich belegte Karten | Produktlinks verweisen auf `DE4873`; keine belastbare Ziel-Filialzuordnung, daher alle Karten `needs-review` | **offen** |
+
+Diese Matrix belegt technische Verarbeitung und einzelne Referenzproben, aber **keine vollständige Angebotskartenabdeckung** für einen der fünf Märkte. `planningStatus=ready` bleibt an die Food-Sicherheitsregel gebunden; uneindeutige oder unvollständige Märkte bleiben vom Merge und von der Veröffentlichung ausgeschlossen.
 
 Der frühere Lauf [#46255980186](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46255980186) ist damit **historisch**: Er lief ohne wirksamen Montagstermin und scheiterte am Netto-Treffer. Die ältere Importkopie auf `codex/offer-feed-status` bleibt veraltet.
 
