@@ -100,3 +100,42 @@ test('dispatchWorkflow meldet einen fehlgeschlagenen Dispatch ohne Geheimnisse',
 
 assert.equal(DISPATCH_REPOSITORY, 'bndkxbqf2g-stack/kaufda-parser');
 
+
+test('dispatchWorkflow legt bei aktiviertem Reporter einen Check-Run an', async () => {
+  let clock = 1_700_000_000_000;
+  const result = await dispatchWorkflow({
+    token: 'token',
+    workflow: { id: 42, path: DISPATCH_WORKFLOW },
+    ref: 'codex/offer-feed-unified',
+    scope: 'all-check',
+    targetDate: '2026-11-30',
+    checkName: 'KaufDA all-check',
+    apiBase: 'https://api.test',
+    pollIntervalMs: 0,
+    now: () => clock,
+    sleep: async () => { clock += 1; },
+    fetchImpl: async (url, init) => {
+      if (url.endsWith('/dispatches')) return response(null, 204);
+      if (url.includes('/runs?')) {
+        return response({
+          workflow_runs: [{
+            id: 123,
+            head_branch: 'codex/offer-feed-unified',
+            head_sha: 'abc123',
+            created_at: new Date(clock).toISOString(),
+            html_url: 'https://github.com/run/123',
+          }],
+        });
+      }
+      if (url.includes('/check-runs?')) return response({ check_runs: [] });
+      if (url.endsWith('/check-runs')) return response({ id: 77, status: 'in_progress' });
+      throw new Error('unerwarteter Testaufruf: ' + url);
+    },
+  });
+  assert.deepEqual(result, {
+    workflowId: 42,
+    runId: 123,
+    runUrl: 'https://github.com/run/123',
+    checkRunId: 77,
+  });
+});
