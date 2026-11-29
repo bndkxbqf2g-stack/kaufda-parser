@@ -65,6 +65,10 @@ Lidl-Seite 23 ist unabhängig als fünf Schokoladenkarten abgegrenzt (0,75–1,6
 eine Karte mit Lidl Plus). Ein aktuelles Marktartefakt für `sourcePageNumber=23`
 lag dabei nicht vor; der Parservergleich bleibt ungeprüft.
 
+Lidl-Seite 24 enthält neun Käsekarten; im vorhandenen Seitenartefakt sind nur
+drei vertreten (Schmelzkäse, Bioland Käse, Weißkäse). Sechs Karten, darunter
+mehrere Lidl-Plus-Preise, bleiben offen.
+
 Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
 ## Regeln und Freigabesperren
