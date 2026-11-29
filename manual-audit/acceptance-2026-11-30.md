@@ -269,6 +269,14 @@ aktuellen Lidl-Artefakt ist für `sourcePageNumber=25` keine Karte vorhanden
 (0/7). Die sieben Food-Karten sind daher bestätigte Fehlkarten; eine
 Vollabnahme bleibt gesperrt.
 
+Seite 26 enthält acht sichtbare Lebensmittelkarten: Favorina gefüllte Kugeln
+1 kg für 6,99 €, Schoko-Geld 1,99 €, Weihnachtsfiguren 9 Stück für 1,99 €,
+Weihnachtsfiguren 100 g für 1,69 €, Weihnachtsfiguren 59,5/62,5 g für 1,49 €,
+Lübecker Edelmarzipan 100 g für 1,99 €, Mini-Lebkuchen-Männchen 200 g für
+1,99 € und Zuckerstangen 14 g für 0,99 €. Das aktuelle Lidl-Artefakt liefert
+für `sourcePageNumber=26` 0 Angebote (0/8); alle acht Karten bleiben als
+bestätigte Fehlkarten offen.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
