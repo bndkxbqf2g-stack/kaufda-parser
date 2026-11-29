@@ -44,6 +44,7 @@
         "räucherlachs", "romatomaten", "spitzkohl", "tiramisu", "zucchini"
       ],
       "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel"],
+      "excludeTermsToIgnore": ["wein", "sekt", "bier", "spirituose"],
       "location": { "city": "Zellingen", "zip": "97225", "lat": 49.9016992, "lng": 9.812895 },
       "url": "https://www.kaufda.de/search?query=Lidl&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
       "productGroups": ["food"]
@@ -118,7 +119,7 @@
     "uncertainTerms": ["Herzerwärmer", "Geschenkset"]
   },
   "maxPrice": null,
-  "maxReviewItems": 30,
+  "maxReviewItems": 50,
   "scroll": {
     "delayMs": 850,
     "stepPx": 640,

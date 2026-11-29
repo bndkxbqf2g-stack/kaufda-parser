@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {
   collectLidlOfficialProspect,
   extractLidlPage17Cards,
+  extractLidlPage18Cards,
   extractLidlPage19Cards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
@@ -36,6 +37,7 @@ const overviewFlyer = {
 const overview = { success: true, categories: [{ name: 'Filial-Angebote', subcategories: [{ name: 'Unsere Aktionsprospekte', flyers: [overviewFlyer] }] }] };
 const page19Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page19-golden.json', import.meta.url), 'utf8'));
 const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-golden.json', import.meta.url), 'utf8'));
+const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -167,6 +169,38 @@ test('segments Lidl page 17 cards and keeps app prices, normal prices, and varia
   assert.equal(cards.get('p17-row-3-c3').loyaltyPrice, 1.19);
   assert.deepEqual(cards.get('p17-row-4-c3').referencePrice, { label: 'Normalpreis', value: 7.99 });
   assert.equal(cards.get('p17-row-4-c3').loyaltyPrice, 5.99);
+});
+
+test('segments Lidl page 18 food cards without inventing the empty neighbor cell', async () => {
+  const result = extractLidlPage18Cards(page18Golden.page, page18Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(result.cards.length, page18Golden.expectedFoodCards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+  assert.equal(cards.has('p18-row-3-c3'), false);
+  for (const expected of page18Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `${expected.cardId} missing visible evidence: ${evidence}`);
+  }
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const mulledWine = cards.get('p18-row-4-c3');
+  const assessment = assessOffer({
+    ...mulledWine,
+    name: mulledWine.product,
+    text: mulledWine.text,
+    price: mulledWine.price,
+    priceText: mulledWine.priceText,
+    packSizeText: mulledWine.packSizeText,
+    sourceUrl: prospectUrl.replaceAll('&amp;', '&'),
+    source: 'lidl-official-prospect',
+    cardId: mulledWine.cardId
+  }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z');
+  assert.equal(assessment.classification.label, 'uncertain');
+  assert.equal(assessment.recognized, true);
 });
 
 test('leaves a price outside any printed offer cell unassigned', () => {

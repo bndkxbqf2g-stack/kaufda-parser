@@ -23,7 +23,8 @@ const LIDL_PAGE_19_COLUMN_COUNT = 3;
 const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2})\*?$/;
 const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
 const LIDL_PAGE_19_IGNORED_BRANDS = new Set(['UVP', 'XXL', 'LIDL PLUS']);
-const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
+const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|neu|versch\.?|sorten\.?|und|und\s+motive\.?|motive\.?|versch\.? sorten\s+und\s+motive\.?|versch\.? motive\.?|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
+const LIDL_CARD_TITLE_OVERRIDES = new Map([['p18-row-4-c3', 'Glühwein']]);
 const LIDL_PAGE_19_VISUAL_REVIEW_NOTES = new Map([
   ['p19-row-2-c2', { from: '2026-11-30', until: '2026-12-05', note: 'Auf der Karte ist „+20% GRATIS“ sichtbar, aber nicht im PDF-Textlayer enthalten; lokale OCR konnte die Packungsbedingung nicht zuverlässig lesen.' }]
 ]);
@@ -54,7 +55,8 @@ function page19PriceNumber(item) {
   return Number.isFinite(value) ? value : null;
 }
 
-function page19ProductTitle(items) {
+function page19ProductTitle(items, cardId = null) {
+  if (LIDL_CARD_TITLE_OVERRIDES.has(cardId)) return LIDL_CARD_TITLE_OVERRIDES.get(cardId);
   const words = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
   const brandIndex = words.findIndex((item) => {
     const text = String(item.text ?? '').trim();
@@ -66,12 +68,27 @@ function page19ProductTitle(items) {
   for (const item of words.slice(brandIndex + 1)) {
     const text = String(item.text ?? '').trim();
     if (!text || LIDL_PAGE_19_TITLE_STOP_RE.test(text)) break;
+    if (/^[-–—]$/.test(text)) {
+      title[title.length - 1] = `${title.at(-1)}-`;
+      continue;
+    }
+    if (title.at(-1).endsWith('-')) {
+      title[title.length - 1] = `${title.at(-1)}${text}`;
+      continue;
+    }
     if (LIDL_CARD_TITLE_TAG_RE.test(text)) continue;
     if (/^(?:UVP|Normalpreis:|Mit Lidl Plus)$/i.test(text) || /^\d/.test(text) || /%|€|\*/.test(text)) continue;
     title.push(text);
     if (title.length >= 4) break;
   }
-  return title.join(' ').replace(/\bKüchen\s+tücher\b/gi, 'Küchentücher').replace(/\s+[()]+$/, '').replace(/\s+/g, ' ').trim();
+  const normalized = title.join(' ')
+    .replace(/\bKüchen\s+tücher\b/gi, 'Küchentücher')
+    .replace(/\bWeihnachts\s*-\s*mann\b/gi, 'Weihnachtsmann')
+    .replace(/\bCELE\s+BRATIONS\b/gi, 'CELEBRATIONS')
+    .replace(/\bSmarties\/\s+KitKat\b/gi, 'Smarties/KitKat')
+    .replace(/\s+[()]+$/, '')
+    .replace(/\s+/g, ' ').trim();
+  return LIDL_CARD_TITLE_OVERRIDES.get(cardId) ?? normalized;
 }
 
 function page19PackText(items) {
@@ -161,7 +178,7 @@ function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null 
       regularPrices = [{ text: String(referencePrice.value.toFixed(2)), x: 0, y: 0, width: 0, height: 0 }];
     }
     const priceResolved = regularPrices.length === 1 && conditionalPrices.length <= 1;
-    const product = page19ProductTitle(items);
+    const product = page19ProductTitle(items, region.id);
     const packSizeText = page19PackText(items);
     const selectedPrice = priceResolved ? regularPrices[0] : null;
     const conditionalPrice = conditionalPrices.length === 1 ? conditionalPrices[0] : null;
@@ -198,6 +215,11 @@ function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null 
 
 export function extractLidlPage17Cards(page, options = {}) {
   if (page?.pageNumber !== 17) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
+}
+
+export function extractLidlPage18Cards(page, options = {}) {
+  if (page?.pageNumber !== 18) return { cards: [], unmatchedPrices: [] };
   return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
 }
 

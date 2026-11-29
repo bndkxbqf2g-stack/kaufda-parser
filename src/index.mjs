@@ -12,7 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
-import { collectLidlOfficialProspect, extractLidlPage17Cards, extractLidlPage19Cards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
+import { collectLidlOfficialProspect, extractLidlPage17Cards, extractLidlPage18Cards, extractLidlPage19Cards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2614,6 +2614,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   const available = collected.status === 'available';
   const segmentedPages = available ? [
     { pageNumber: 17, expectedFoodCount: 12, extract: extractLidlPage17Cards },
+    { pageNumber: 18, expectedFoodCount: 11, extract: extractLidlPage18Cards },
     { pageNumber: 19, expectedFoodCount: 8, extract: extractLidlPage19Cards }
   ].map(({ pageNumber, expectedFoodCount, extract }) => {
     const page = collected.pages.find((candidate) => candidate.pageNumber === pageNumber);
@@ -2678,6 +2679,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   const nonfoodCount = cardAssessments.filter((item) => item.classification?.label === 'nonfood' || item.state === 'rejected').length;
   const uncertainCount = foodAssessments.filter((item) => item.classification?.label === 'uncertain').length;
   const unrecognizedCount = foodAssessments.filter((item) => item.state === 'unrecognized').length;
+  const reviewLimit = Math.max(config.maxReviewItems, segmentedCards.length + unmatchedPrices.length);
   return {
     ...base,
     completenessStatus: 'incomplete',
@@ -2688,12 +2690,12 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     rejectedCount: nonfoodCount,
     unrecognizedCount,
     reviewItemCount: reviewItems.length,
-    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    reviewItemsTruncated: reviewItems.length > reviewLimit,
     offers,
-    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    reviewItems: reviewItems.slice(0, reviewLimit),
     warnings: [
       ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
-      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); auf den Seiten 17 und 19 wurden ${segmentedCards.length} räumliche Kartenfelder segmentiert. Die übrigen 76 Prospektseiten sind noch nicht auf Angebotskarten geprüft; die Gesamtabdeckung bleibt offen.`] : []),
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); auf den Seiten 17, 18 und 19 wurden ${segmentedCards.length} räumliche Kartenfelder segmentiert. Die übrigen 75 Prospektseiten sind noch nicht auf Angebotskarten geprüft; die Gesamtabdeckung bleibt offen.`] : []),
       ...segmentedPages.filter((page) => page.cards.length).map((page) => {
         const pageAssessments = cardAssessments.filter((assessment) => assessment.offer?.sourcePageNumber === page.pageNumber
           || assessment.reviewItem?.sourcePageNumber === page.pageNumber);
