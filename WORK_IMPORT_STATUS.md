@@ -6,7 +6,7 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 ## Aktueller GitHub-Stand
 
 - main: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62), bestätigt als jüngster main-Commit. Der kombinierte Statuscheck lieferte keine Einzelchecks.
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head zum Prüfzeitpunkt [76e1bcb3388d34cdab9bafef112538cfdb467b02](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/76e1bcb3388d34cdab9bafef112538cfdb467b02). CI-Lauf [46207785062](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46207785062) erfolgreich (npm ci, npm test). PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head zum Prüfzeitpunkt [8c33e04b94b8acbeb26ba52e5232d3ee169ffec0](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/8c33e04b94b8acbeb26ba52e5232d3ee169ffec0). CI-Lauf [46208237981](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46208237981) erfolgreich (npm ci, npm test). PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
 - [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13): offen, **Draft**, Head [59aed24541f82511c7c8904d30cebb2a64f40bf6](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) erfolgreich.
 
 ## Festgelegte Regeln
@@ -37,4 +37,4 @@ Auf dem dirty Checkout /workspace/kaufda-offer-evidence, Basiscommit 6d4671f…,
 
 ## Abnahme
 
-Offen sind vollständige Referenzprüfung aller fünf Märkte, Live-Filialbelege, Seiten- und Kartenabdeckung, Prüfung übersehener Angebote sowie npm test, Konfigurationsprüfung, Feed-Verify und all-check ohne Veröffentlichung. PR #12 bleibt Draft bis zum Beleg der Fünf-Markt-Abnahme. Payback-Ausbau bleibt außerhalb dieser Grundabnahme.
+Offen sind vollständige Referenzprüfung aller fünf Märkte, der Kaufland-Live-Abgleich, Live-Filialbelege, Seiten- und Kartenabdeckung, Prüfung übersehener Angebote sowie npm test, Konfigurationsprüfung und Feed-Verify. Ein vollständiger all-check ist nicht belegt. PR #12 und PR #13 bleiben Draft bis zu den jeweiligen Abnahmen. Payback-Ausbau bleibt außerhalb dieser Grundabnahme.
