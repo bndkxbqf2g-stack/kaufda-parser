@@ -1,6 +1,6 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29 04:41 UTC**
+GitHub-Prüfstand: **2026-11-29 04:55 UTC**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
@@ -19,7 +19,7 @@ Die folgenden PRs sind offen und **Draft**. Ihre genannten Tests-Läufe waren er
 | [#14 Planungstag](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/14) | [`5213b542d2e12fb842f95257f4c13a52e6befda4`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/5213b542d2e12fb842f95257f4c13a52e6befda4) | [#46225885620](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46225885620) |
 | [#15 ALDI-Prospektwahl](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/15) | [`4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f) | [#46212014801](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46212014801) |
 | [#16 ALDI-Prospektpilot](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/16) | [`89e6a26cc5b249fb1e8cd8029d1e07cf11293d15`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/89e6a26cc5b249fb1e8cd8029d1e07cf11293d15) | [#46215899063](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46215899063) |
-| [#17 EDEKA-Angebotsquelle](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/17) | [`d845133b422db677e9e3deac85674993971f0d0e`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/d845133b422db677e9e3deac85674993971f0d0e) | [#46217732006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46217732006) |
+| [#17 EDEKA-Angebotsquelle](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/17) | [`611f0253d2c519db4227ae2f7925fcddca836794`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/611f0253d2c519db4227ae2f7925fcddca836794) | [#46226707959](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46226707959) |
 | [#18 Kaufland-Standortguard](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/18) | [`2f6afb8322cba99d959f757cd8deb7ba47efb5e9`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/2f6afb8322cba99d959f757cd8deb7ba47efb5e9) | [#46219401022](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46219401022) |
 | [#19 Kaufland-Metadatenindex](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/19) | [`6b0e030efa8f476689da6406f9ad3b57a8eeb226`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6b0e030efa8f476689da6406f9ad3b57a8eeb226) | [#46222241985](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46222241985) |
 | [#20 Teilfeed-Sperre](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/20) | [`8a1ffe0c7ad939996709ddfd448d22bc9baea91b`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/8a1ffe0c7ad939996709ddfd448d22bc9baea91b) | [#46222634535](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46222634535) |
