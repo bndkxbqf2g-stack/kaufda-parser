@@ -1,52 +1,49 @@
 # Work-Import-Status
 
-Stand: 2026-11-29  
-Repository: `bndkxbqf2g-stack/kaufda-parser`  
-Pull Request: #12 (Draft)  
-Branch: `codex/offer-feed-integration`  
-PR-Code zuletzt geprüft in Commit `eec3e4c48585b953783d6aa897919dab954f0287`; nachfolgender Commit `98479d5ae59f13af40c2a5ce0b30a675e6e87643` enthält nur dieses Protokoll.
+Stand: 2026-11-29 (UTC)  
+Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
-## Erledigt
+## Aktueller GitHub-Stand
 
-- Die Freigabegrenze bleibt streng: `planningStatus=ready` verlangt `classification=food` und `confidence=high`; `nonfood` wird aus dem Lebensmittelfeed abgewiesen.
-- Die Testfälle belegen nun explizit die Klassifikation für Hirschbraten, Smoothie und Bio-Gurken. Die sichtbaren Lebensmittelbezeichnungen werden durch die gemeinsamen Food-Terme erkannt.
-- PR-CI-Läufe [46203688560](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46203688560) und [46203822173](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46203822173) sind erfolgreich; `npm test` bestanden (72 Tests).
-- PR #12 blieb Draft; die vollständige Fünf-Markt-Abnahme ist weiterhin separat erforderlich.
-
-## Prüfstand und offene Punkte
-
-- Der lokale Arbeitsordner `/workspace/kaufda-offer-evidence` ist ein abweichender, nicht sauberer Checkout (HEAD `6d4671f1672b946b1f1f4f75d9c6dbb187464a79`) mit zusätzlichen lokalen Änderungen. Sein Testlauf ist daher kein PR-Test: 78 bestanden, 2 fehlgeschlagen (Lidl-Alternativgrößen und Gesamtprüfung). Nicht in PR #12 übernommen.
-- Die PR-Branch-Konfiguration wurde mit dem verfügbaren Projekt-CLI validiert: gültig, 5 Märkte. Das CLI stammt aus dem abweichenden lokalen Checkout; PR #12 ändert keine CLI- oder Konfigurationsdateien.
-- Der vorhandene historische Feed `generated/offers.json` scheitert bei `verify`: 271 `ready`-Klassifikationsverstöße (darunter 18 Nonfood-Karten) sowie 448 abgelaufene Angebote. Das ist der erwartete alte Feedzustand; es wurde kein Ersatzfeed erzeugt oder veröffentlicht.
-- Es gibt in dieser eng begrenzten PR-Aufgabe keine offene fachliche Entscheidung, die Nutzerintervention erfordert. Offene Abnahme: vollständiger Fünf-Markt-Vergleich.
+- `main`: Commit [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). Derselbe SHA ist die Basis von PR #12.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt; Branch `codex/offer-feed-integration`, aktueller Head [4e4cc70b7a3037cbee13358f1fdef158665c573d](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4e4cc70b7a3037cbee13358f1fdef158665c573d). Der PR umfasst 9 Commits und 3 Dateien: `src/index.mjs`, `tests/parser.test.mjs`, diese Statusdatei.
+- Neuester auf dem PR-Head gefundener CI-Lauf: [#46204397500](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46204397500), Workflow „Tests“, Run 152, abgeschlossen mit Erfolg. Job `test`: `npm ci --no-audit --no-fund` erfolgreich; `npm test` erfolgreich, 72 Tests bestanden, 0 fehlgeschlagen.
+- Der Lauf #46204397500 enthält **keine** Schritte für Konfigurationsvalidierung, Feed-Verify oder einen Fünf-Markt-Lauf. Diese Prüfungen sind durch diesen CI-Lauf nicht belegt.
+- PR-Beschreibung bestätigt: Die vollständige manuelle Fünf-Markt-Abnahme ist noch offen. PR #12 bleibt bis dahin Draft.
 
 ## Änderungen in PR #12
 
-- `src/index.mjs`: Food-Klassifikation ergänzt um sichtbare Produktbegriffe `hirschbraten`, `smoothie` und `gurken`.
-- `tests/parser.test.mjs`: ready-Fälle prüfen jetzt ausdrücklich `food/high`; CI bestätigt Erzeugungs- und Verify-Sicherheitsregression.
+Der PR verlangt für `planningStatus=ready` eine Klassifikation `food` mit hoher Konfidenz und weist `nonfood` aus dem Lebensmittelfeed zurück. Die Tests prüfen unter anderem die Lidl-Karten Hirschbraten, Smoothie und Bio-Gurken sowie die gemeinsame Freigabe durch Erzeugung und Verify.
 
+Belege: [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12), [Quellcode auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/index.mjs), [Tests auf PR-Head](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/4e4cc70b7a3037cbee13358f1fdef158665c573d/tests/parser.test.mjs).
 
-## Konfliktregister: erster 10er-Bündelstand
+## Offene Punkte
 
-Stand der Prüfung: main `e1640209d68023debd37823e1564784b2b641b62`; Draft-PR #12 `f39fda3a21c9e988a6d1b45adf66ded6a55710cc`. Die Punkte sind Abweichungen zwischen festgelegtem Ziel und aktuellem Repo- oder Feedstand; sie sind keine zehn offenen Produktentscheidungen. Bereits erteilte Vorgaben werden als solche übernommen. Private Chat- oder Sitzungsinhalte sind hier nicht abgelegt.
+1. **Fünf-Markt-Abnahme fehlt.** PR #12 nennt sie ausdrücklich als ausstehend. Benötigt werden vollständige, belegte Referenzvergleiche je Markt, bevor der Draft abgeschlossen wird. [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12)
 
-1. **Food-Sicherheitsgrenze noch nicht in main** — main enthält die PR-Änderung nicht, PR #12 bleibt Draft bis zur separaten Fünf-Markt-Abnahme. **Nächster Schritt:** Sicherheitsfix nach dieser Abnahme integrieren; bis dahin main nicht als sicherheitsgeprüft ausgeben. Beleg: [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12), [Freigabelogik](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/index.mjs).
+2. **Konfigurationsvalidierung fehlt im jüngsten PR-CI-Lauf.** Lauf #46204397500 enthält laut Job-Schritten nur Installation und `npm test`; ein `validate`-Schritt ist nicht enthalten. Ein aktueller, auf GitHub belegter separater Validierungslauf wurde in diesem Prüfschritt nicht gefunden. [Run #46204397500](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46204397500)
 
-2. **Lokaler Checkout weicht vom GitHub-PR ab** — `/workspace/kaufda-offer-evidence` steht auf einem anderen Commit mit nicht eingecheckten Dateien; dortige Tests hatten zwei zusätzliche Fehlschläge, während PR-CI erfolgreich ist. **Nächster Schritt:** Änderungen einzeln inventarisieren und nur ausdrücklich passende Commits übernehmen. **Klärungsbedarf:** falls die lokale Kopie erhalten oder verworfen werden soll, vor einer Zusammenführung entscheiden. Beleg: oben protokollierter lokaler HEAD und PR-CI.
+3. **Feed-Verify fehlt im jüngsten PR-CI-Lauf.** Ein Verify-Erfolg für den aktuellen PR-Head ist nicht belegt. Das auf main veröffentlichte HANDOFF dokumentiert als älteren Stand einen fehlgeschlagenen Verify wegen des ausgefallenen Marktes Kaufland und den abgebrochenen Workflow [#45525048828](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/45525048828); es belegt keinen aktuellen Feedzustand. [HANDOFF.md auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/HANDOFF.md)
 
-3. **Gespeicherter Feed ist nicht mehr verifizierbar** — der historische `generated/offers.json` enthält 271 ready-Klassifikationsverstöße, darunter 18 Nonfood-Angebote, und 448 abgelaufene Angebote. **Nächster Schritt:** nächsten regulären, validierten Lauf abwarten; keine Datei als aktuell bewerben, bevor verify erfolgreich ist. Beleg: Verify-Prüfung dieses Arbeitsstands und [HANDOFF.md](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/HANDOFF.md).
+4. **Food-Sicherheitsfix ist noch nicht auf main.** PR #12 ist offen und Draft; main steht weiterhin auf Basis-SHA `e164020…`. Bis Integration und Abnahme ist die neue Freigabe nicht als main-Stand verfügbar. [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12)
 
-4. **Offizielle Prospektquellen fehlen im Hauptpfad** — main verwendet in der Konfiguration KaufDA-Such-URLs; der Kollektor fällt standardmäßig auf `tiles` zurück. Die gewünschte offizielle Händlerquelle mit KaufDA als markiertem Ersatz ist damit noch nicht umgesetzt. **Nächster Schritt:** ALDI als erste offizielle Quelle integrieren und belegen, danach marktweise fortsetzen. Beleg: [Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/kaufda-parser.config.json), [Kollektor](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/index.mjs).
+5. **Offizielle Händlerquellen sind im Hauptpfad nicht belegt.** Die main-Konfiguration enthält KaufDA-Such-URLs; der Kollektor verwendet standardmäßig `tiles`. Ein erfolgreicher offizieller Händlerquellenlauf ist in den hier geprüften GitHub-Belegen nicht enthalten. [Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/kaufda-parser.config.json), [Kollektor](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/index.mjs)
 
-5. **Fünf-Markt-Vollständigkeit bleibt unbelegt** — PR-CI prüft Parserregressionen, nicht die vollständige Referenzabdeckung aller fünf Prospekte. Es fehlen marktweise gezählte, von Hand geprüfte Seiten mit erkannten und übersehenen Angebotskarten. **Nächster Schritt:** die separate Abnahme je Markt mit mindestens einer vollständigen Referenzseite und gezielten App-/Mehrpreisfällen dokumentieren. Beleg: Draft-Abnahmegrenze in [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12).
+6. **Fehlendes Prospekt wird als Fehler ausgelöst.** Der main-Code wirft bei fehlendem Suchergebnis oder unsichtbarem Prospekt-Tab einen Fehler. Ein eigener erfolgreicher Status „nicht verfügbar“ ist in diesem Codepfad nicht belegt. [src/index.mjs auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/index.mjs)
 
-6. **Nicht verfügbares Prospekt wird als Marktfehler behandelt** — fehlendes Suchergebnis oder Prospekt-Tab wirft derzeit einen Fehler; das kann den Gesamtjob rot machen, obwohl kein Prospekt veröffentlicht wurde. Ziel ist ein sichtbarer Status „nicht verfügbar“, ohne den Workflow technisch scheitern zu lassen oder einen unvollständigen Feed zu veröffentlichen. **Nächster Schritt:** den fachlichen Verfügbarkeitsstatus getrennt von Netzwerk-/Navigationsfehlern abbilden und die Veröffentlichungsbedingung weiter an Vollständigkeit binden. Beleg: `runParser()` in [src/index.mjs](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/index.mjs).
+7. **Explizites Zieldatum im CLI ist nicht belegt.** Die auf main liegende CLI liest keine dokumentierte `--date`-Option aus; eine Auswahl der Angebotswoche für ein konkretes Europe/Berlin-Zieldatum ist daher im aktuellen CLI-Stand offen. [src/cli.mjs](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/cli.mjs), [src/cli-args.mjs](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/cli-args.mjs)
 
-7. **Zieldatum für nächste Einkaufswoche fehlt im main-CLI** — Gültigkeit wird relativ zum Laufzeitpunkt ausgewertet; ein expliziter Wochenstichtag in Europe/Berlin ist im Haupt-CLI nicht verfügbar. Das passt nicht zur Vorgabe, am Wochenende bereits ab Montag gültige lokale Prospekte zu wählen. **Nächster Schritt:** `--date` durch Auswahl, Extraktion und Verify durchreichen und Wochenend-/Zeitzonenregressionen ergänzen. Beleg: [CLI](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/cli.mjs), Datumsbehandlung in [src/index.mjs](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/index.mjs).
+8. **Kaufland-Filialbindung ist nicht exakt.** Die main-Konfiguration führt nur die Stadt Würzburg als Filialort und verwendet eine KaufDA-Suche mit Zellingen als Zentrum. Die Branchhistorie dokumentiert Lengfeld, Industriestraße 3–5, als Ziel; eine verifizierte Abgrenzung zur Nürnberger Straße ist hier nicht belegt. [Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/kaufda-parser.config.json), [PR #6](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/6)
 
-8. **Kaufland-Filiale ist nicht exakt abgesichert** — Konfiguration und Such-URL sind auf Zellingen zentriert; die erwartete Filiale Langfeld ist nur als Würzburg eingetragen. Eine andere Würzburger Filiale kann daher die reine Ortsprüfung passieren. Zieladresse ist Industriestraße 3–5; Nürnberger Straße ist eine andere Filiale. **Nächster Schritt:** Adresse/Filialkennung sichtbar prüfen und Fehlzuordnung als mismatch behandeln. Beleg: [Kaufland-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/kaufda-parser.config.json), [Standortprüfung](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/src/index.mjs).
+9. **Punktewert je Produkt ist im Schema nicht abgebildet.** Das Schema enthält Programm- und Aktivierungsfelder, aber keine Felder für erhaltene Payback-Punkte oder ihren berechneten Euro-Wert. [Schema](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/schemas/vorratskompass-offers-v1.schema.json)
 
-9. **Payback-Punkte je Produkt haben keinen Geldwert im Feed** — Schema und Ausgabe enthalten Programm-/Aktivierungsfelder, aber keine eindeutig berechneten erhaltenen Punkte oder deren Euro-Gegenwert. Die gewünschte Kaufentscheidung nach geldwertem Vorteil ist so nicht nachvollziehbar. **Nächster Schritt:** Punktebasis, Multiplikator und Umrechnung transparent modellieren; Aktivierungs- und Einkaufsbedingungen am selben Angebot halten. Beleg: [Feed-Schema](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/schemas/vorratskompass-offers-v1.schema.json).
+10. **Einkaufsweite Punkteaktionen sind im Schema nicht abgebildet.** Im aktuellen Angebotsvertrag ist kein Feld für Warenkorb-Aktionen oder deren Multiplikator enthalten. Eine solche Berechnung ist durch den Feed-Vertrag nicht belegt. [Schema](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/schemas/vorratskompass-offers-v1.schema.json)
 
-10. **Einkaufsweite Punkteaktionen fehlen als Planungswert** — der Vertrag bildet einzelne Angebote ab und enthält keine Warenkorb-Aktion wie 5x/10x Punkte auf den ganzen Einkauf. Deshalb kann ein Prozent-/Punktebonus für einen geplanten Gesamtbetrag nicht mitgerechnet werden. **Nächster Schritt:** als separate, bedingte Korbaktion modellieren und erst nach Eingabe von Warenkorbwert und Teilnahmebedingungen bewerten. Beleg: [Feed-Schema](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/main/schemas/vorratskompass-offers-v1.schema.json).
+## Nicht durch den aktuellen GitHub-Stand bestätigt
 
+- Frühere lokale Verify-Zahlen wie 271 Klassifikationsverstöße, 18 Nonfood-Karten und 448 abgelaufene Angebote sind nicht im jüngsten PR-CI-Lauf oder einem hier geprüften GitHub-Artefakt enthalten. Sie bleiben **unverifiziert** und dürfen nicht als aktueller Feedbefund gelten.
+- Frühere Aussagen zum lokalen Checkout und dessen Testresultaten sind durch GitHub nicht verifizierbar. Sie bleiben **offen** und werden nicht als aktueller Repository- oder CI-Status übernommen.
+
+## Verifizierungsgrenze
+
+Der jüngste erfolgreiche CI-Lauf belegt nur `npm test` am PR-Head. Er belegt weder Feed-Verify noch aktuelle Angebotsdaten oder die vollständige Fünf-Markt-Abnahme. Es wurde in dieser Statusaktualisierung kein Angebotsfeed erzeugt oder veröffentlicht.
