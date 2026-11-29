@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 40796)
-Total output lines: 3091
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -1237,7 +1234,837 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   }
   const edekaMinimumPurchaseBlocksPlanning = market.key === 'Edeka-Zellingen'
     && Number.isFinite(edekaPriceBlocks?.minimumPurchaseQuantity)
-    && edekaPriceBlocks.minimu…10796 tokens truncated…      ? ['Keine sichtbaren Angebotskarten erkannt; KaufDA-Struktur oder Einstiegsseite möglicherweise geändert.', ...errors]
+    && edekaPriceBlocks.minimumPurchaseQuantity > 1;
+  const packUnitDimensionConflict = hasPackUnitDimensionConflict(pack.unit, unit.unit);
+  const checkDiscountReconciliation = ['Edeka-Zellingen', 'Lidl-Zellingen'].includes(market.key)
+    || (kaufland && market.collectionMode === 'tiles');
+  const priceArithmeticConflict = checkDiscountReconciliation
+    && [currentPrice, previousPrice, discountAmount].every(Number.isFinite)
+    && Math.round(previousPrice * 100) - Math.round(currentPrice * 100) !== Math.round(discountAmount * 100);
+  const priceDetails = priceArithmeticConflict
+    ? { ...parsedPriceDetails, previousPrice: null, type: 'discount-with-current' }
+    : aldiVariantPriceConflict
+      ? { ...parsedPriceDetails, previousPrice: null, discountAmount: null, type: 'multi-variant-review' }
+      : packUnitDimensionConflict
+        ? { ...parsedPriceDetails, currentPrice: null, previousPrice: null, discountAmount: null, type: 'unit-pack-dimension-conflict' }
+      : parsedPriceDetails;
+  const basePrice = priceArithmeticConflict || aldiVariantPriceConflict || packUnitDimensionConflict
+    ? null
+    : raw.basePrice == null ? priceDetails.previousPrice : Number(raw.basePrice);
+  const explicitActivation = raw.activationRequired ?? (/(?:gutschein|coupon|rabatt)/i.test(text) && /(?:aktivieren|aktivierung erforderlich)/i.test(text));
+  // Ein sichtbarer Standardpreis bleibt verwendbar, wenn nur der zusätzliche
+  // XTRA-Preis erst nach Coupon-/Punkteeinlösung gilt.
+  const activationRequired = Boolean(explicitActivation && !(kauflandConditions.loyaltyPrice != null && Number.isFinite(priceDetails.currentPrice)));
+  const counterPrice = /(?:bedienungs[- ]?theke|frischetheke|an der theke|thekenware)/i.test(text);
+  const aldiLooseUnitPrice = market.interpretationProfile === 'aldi-sued-v1'
+    && !pack.text
+    && /(?:kg|l)\s*[- ]?preis\b/i.test(text);
+  const explicitWeightBasis = /(?:je|pro|\/|€\s*\/\s*)\s*100\s*g\b/i.test(`${text} ${unit.text ?? ''}`)
+    || unit.unit === '100 g';
+  const variableWeightCard = /\b(?:versch\.?\s+gewichte|verschiedene\s+gewichte|variabel\s+gewichtet)\b/i.test(text);
+  const weightUnitUnknown = (counterPrice || aldiLooseUnitPrice || variableWeightCard) && !explicitWeightBasis && !Number.isFinite(unit.amount);
+  const price = packUnitDimensionConflict ? null : Number.isFinite(priceDetails.currentPrice)
+    ? priceDetails.currentPrice
+    : Number.isFinite(reportedPrice)
+      ? reportedPrice
+      : explicitWeightBasis && unit.unit === '100 g'
+        ? unit.amount
+        : null;
+  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice ?? kauflandConditions.loyaltyPrice;
+  const loyaltyPriceConflict = hasConflictingAppPrice(price, reportedLoyaltyPrice, activationRequired);
+  const loyaltyPrice = loyaltyPriceConflict ? null : reportedLoyaltyPrice;
+  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram;
+  const purchaseLimitText = edekaPriceBlocks?.purchaseLimitText ?? kauflandConditions.purchaseLimitText;
+  const priceReviewReason = loyaltyPriceConflict
+    ? 'Der zugeordnete App-Preis ist nicht niedriger als der Preis ohne App.'
+    : priceArithmeticConflict ? 'Der sichtbare Sparbetrag passt nicht zum zugeordneten Vorpreis.'
+      : aldiVariantPriceConflict ? 'Die Karte enthält mehrere benannte Varianten mit unterschiedlichen Preisen; die Preise werden nicht als Angebot/Vorpreis gepaart.'
+        : packUnitDimensionConflict ? 'Grundpreiseinheit und Packungseinheit widersprechen sich; der Preis wird nicht dieser Produktkarte zugeordnet.'
+          : null;
+  const priceBasis = activationRequired
+    ? 'conditional-coupon'
+    : pack.count > 1
+      ? 'multipack-total'
+      : explicitWeightBasis
+        ? 'price-per-100g'
+        : weightUnitUnknown
+          ? 'weight-based-unit-unknown'
+          : 'offer-pack';
+  const validity = raw.validity ?? parseValidity(raw.validityText || text, fetchedAt);
+  const validFrom = raw.validFrom ?? validity.validFrom ?? null;
+  const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
+  const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validity.status !== 'complete';
+  const sourceUrl = raw.sourceUrl ?? market.url ?? null;
+  const productNonFoodMatches = uniqueStrings([
+    ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
+    ...exactTermsFound(productDescription, market.nonFoodDescriptionTerms ?? [])
+  ]);
+  const alcoholStrengthEvidence = market.rejectExplicitAlcoholEvidence === true
+    && /\b\d{1,2}(?:[,.]\d)?\s*%\s*vol\b\.?/i.test(text)
+    && /\b\d+(?:[,.]\d+)?\s*(?:liter|l)\s*(?:flasche|dose|kasten)\b/i.test(text);
+  const marketNonFoodOverrideMatches = [
+    ...productNonFoodMatches,
+    ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
+  ];
+  const classification = marketNonFoodOverrideMatches.length
+    ? {
+      label: 'nonfood',
+      confidence: 'high',
+      reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
+      matches: marketNonFoodOverrideMatches
+    }
+    : classifyFood(name ?? '', text, {
+    ...config,
+    excludeTerms: uniqueStrings([
+      ...(config.excludeTerms ?? []).filter((term) => !(market.excludeTermsToIgnore ?? [])
+        .some((ignored) => String(ignored).toLocaleLowerCase('de-DE') === String(term).toLocaleLowerCase('de-DE'))),
+      ...(Array.isArray(market.excludeTerms) ? market.excludeTerms : [])
+    ]),
+    includeTerms: market.includeTerms ?? config.includeTerms ?? [],
+    classification: {
+      ...config.classification,
+      foodTerms: uniqueStrings([
+        ...(Array.isArray(config.classification?.foodTerms) ? config.classification.foodTerms : []),
+        ...(Array.isArray(market.foodTerms) ? market.foodTerms : [])
+      ]),
+      nonFoodTerms: [
+        ...(Array.isArray(config.classification?.nonFoodTerms) ? config.classification.nonFoodTerms : []),
+        ...(Array.isArray(market.nonFoodTerms) ? market.nonFoodTerms : [])
+      ]
+    }
+  });
+  const recognized = Boolean(name && Number.isFinite(price));
+  const fieldStatus = {
+    product: name ? (imageOcrRequired && imageProductStatus !== 'verified' ? 'image-unverified' : 'visible') : 'missing',
+    imageProduct: imageProductStatus,
+    productDescription: productDescription ? 'visible' : 'missing',
+    price: priceReviewReason || activationRequired || weightUnitUnknown ? 'needs-review' : Number.isFinite(price) ? 'visible' : 'missing',
+    packSize: canInferPackUnit || canInferSinglePiece || canInferBarePiece ? 'inferred' : pack.ambiguous ? 'ambiguous' : pack.text && pack.value != null ? 'visible' : 'missing',
+    unitPrice: unit.ambiguous ? 'ambiguous' : unit.inferred ? 'inferred' : Number.isFinite(unit.amount) ? 'visible' : 'missing',
+    validity: validity.status,
+    source: validUrl(sourceUrl) ? 'visible' : 'missing'
+  };
+  const evidence = {
+    visibleText: normalizeText(raw.text ?? text).slice(0, 1200) || null,
+    price: {
+      visibleText: normalizeText((cardPrice ? raw.cardPriceText : raw.priceText) ?? '').slice(0, 400) || null,
+      currentPrice: Number.isFinite(price) ? price : null,
+      previousPrice: priceDetails.previousPrice,
+      ...(priceReviewReason ? {
+        reconciliationStatus: 'needs-review',
+        reviewReason: priceReviewReason
+      } : {}),
+      discountPercent: kauflandConditions.discountPercent,
+      loyaltyPrice,
+      loyaltyProgram,
+      loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
+      loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
+      minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
+      minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
+      minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
+      minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
+      purchaseLimitText,
+      unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
+      unitPriceUnit: unit.unit ?? null,
+      ...(unit.inferred ? { inferenceSource: 'visible-offer-price-divided-by-visible-pack-size' } : {}),
+      basis: priceBasis,
+      activationRequired: Boolean(activationRequired),
+      weightUnitUnknown
+    },
+    packaging: {
+      visibleText: normalizeText([raw.packSizeText, productDescription].filter(Boolean).join(' ')).slice(0, 400) || null,
+      pack: pack.text,
+      count: pack.count,
+      itemValue: pack.itemValue,
+      itemUnit: pack.itemUnit,
+      inferenceSource: canInferPackUnit ? {
+        type: 'unit-price',
+        visibleText: unit.text,
+        unit: unit.unit
+      } : canInferSinglePiece ? {
+        type: 'visible-unit',
+        visibleText: packEvidenceText.match(/\bje\s+stück\b/i)?.[0] ?? null,
+        unit: 'stück'
+      } : canInferBarePiece ? {
+        type: 'visible-unit',
+        visibleText: packEvidenceText.match(/\bstück\b/i)?.[0] ?? null,
+        unit: 'stück'
+      } : null,
+      status: fieldStatus.packSize
+    },
+    imageProduct: {
+      status: imageProductStatus,
+      recognizedName: imageProductStatus === 'verified' ? raw.imageProductName ?? name : null,
+      confidence: Number.isFinite(Number(raw.imageOcrConfidence)) ? Number(raw.imageOcrConfidence) : null
+    },
+    market: {
+      key: market.key ?? null,
+      label: marketLabel(market),
+      visibleLocation: raw.visibleLocation ?? null,
+      locationStatus: raw.locationStatus ?? 'unknown'
+    },
+    validity: {
+      visibleText: normalizeText(raw.validityText ?? validity.text ?? '').slice(0, 300) || null,
+      status: validity.status,
+      validFrom,
+      validUntil
+    },
+    sourcePage: raw.sourcePage ?? null
+  };
+  const reasons = [];
+  let state = 'unrecognized';
+  if (!name) reasons.push('Produktname fehlt.');
+  if (!Number.isFinite(price)) reasons.push('Angebotspreis fehlt oder ist ungültig.');
+  if (pack.ambiguous) reasons.push('Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.');
+  if (priceReviewReason) reasons.push(priceReviewReason);
+  if (validityBlocksPlanning) reasons.push('Gültigkeit ist für den Planungspreis nicht vollständig belegt.');
+  if (activationRequired) reasons.push('Rabatt erfordert eine Aktivierung; der Preis ist nicht ohne Weiteres verfügbar.');
+  if (weightUnitUnknown) reasons.push('Gewichtsabhängiger Thekenpreis ohne erkennbare Bezugsmenge.');
+  if (recognized && classification.label === 'nonfood') {
+    state = 'rejected';
+    reasons.push(...classification.reasons);
+  } else if (recognized && !categoryScopeActive && classification.label === 'uncertain') {
+    state = 'uncertain';
+    reasons.push(...classification.reasons);
+  } else if (recognized && !categoryScopeActive && Number.isFinite(config.maxPrice) && price > config.maxPrice) {
+    state = 'rejected';
+    reasons.push(`Preis über konfiguriertem Maximum (${config.maxPrice}).`);
+  } else if (recognized) {
+    state = 'accepted';
+  }
+
+  if (state !== 'accepted') {
+    return {
+      state,
+      recognized,
+      name,
+      price: Number.isFinite(price) ? price : null,
+      basePrice,
+      previousPrice: priceDetails.previousPrice,
+      discountAmount: priceDetails.discountAmount,
+      discountPercent: kauflandConditions.discountPercent,
+      priceType: priceDetails.type,
+      priceEvidence: priceDetails,
+      packSize: pack.text,
+      unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
+      validUntil,
+      classification,
+      fieldStatus,
+      reasons,
+      reviewItem: {
+        id: assessmentId(raw, market, name ?? 'unbekannt', Number.isFinite(price) ? price : 'none', pack.text, validUntil),
+        market: marketLabel(market),
+        store: market.store ?? marketLabel(market),
+        name,
+        productDescription,
+        price: Number.isFinite(price) ? price : null,
+        packSize: pack.text,
+        unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
+        validUntil,
+        sourceUrl,
+        sourcePage: raw.sourcePage ?? null,
+        sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+        source: raw.source ?? 'kaufda-visible-public-page',
+        sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
+        classification,
+        fieldStatus,
+        evidence,
+        state,
+        reasons,
+      }
+    };
+  }
+
+  // Für die Rezept- und Einkaufsplanung sind Produkt, aktueller Angebotspreis
+  // und Packungs-/Mengenangabe die Pflichtangaben. Eine bekannte Gültigkeit
+  // begrenzt den Zeitraum für die Planung; ein fehlendes Datum bleibt offen.
+  // Die Aldi-Kategorie enthält auch lose Ware und variable Gewichte. Ohne
+  // eindeutig messbare Packungsgröße ist der Preis nicht planungsbereit.
+  const requiresExactPackForPlanning = !categoryScopeActive
+    || market.interpretationProfile === 'aldi-sued-v1'
+    || market.requirePackForPlanning === true;
+  const packBlocksPlanning = requiresExactPackForPlanning && (!pack.text || pack.value == null || pack.ambiguous);
+  const foodConfidenceBlocksPlanning = market.requireFoodConfidenceForPlanning === true
+    && (classification.label !== 'food' || classification.confidence !== 'high');
+  const planningReady = Boolean(
+    name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
+    && isPlanningReadyClassification(classification) && !validityBlocksPlanning
+    && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
+    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
+  );
+  const complete = planningReady;
+  const offer = {
+    id: assessmentId(raw, market, name, price, pack.text, validUntil),
+    market: marketLabel(market),
+    marketKey: market.key ?? null,
+    store: market.store ?? marketLabel(market),
+    product: name,
+    productDescription,
+    price,
+    priceLabel: edekaPriceBlocks?.priceLabel ?? appPriceBlocks?.standard.label ?? lidlCardPriceLabel ?? (raw.priceLabel || findPriceLabel(lines)),
+    basePrice,
+    previousPrice: priceDetails.previousPrice,
+    discountAmount: priceDetails.discountAmount,
+    discountPercent: kauflandConditions.discountPercent,
+    priceType: priceDetails.type,
+    priceBasis,
+    activationRequired: Boolean(activationRequired),
+    loyaltyPrice,
+    loyaltyProgram,
+    loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
+    loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
+    minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
+    minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
+    minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
+    minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
+    purchaseLimitText,
+    planningStatus: planningReady ? 'ready' : 'needs-review',
+    currency: raw.currency ?? 'EUR',
+    packSize: pack.text,
+    pack: pack.text,
+    packSizeValue: pack.value,
+    packSizeUnit: pack.unit,
+    packCount: pack.count,
+    unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
+    unitPriceUnit: unit.unit,
+    unitPriceText: unit.text,
+    sourceUrl,
+    sourcePage: raw.sourcePage ?? null,
+    sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+    source: raw.source ?? 'kaufda-visible-public-page',
+    sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
+    capturedAt: fetchedAt,
+    fetchedAt,
+    validFrom,
+    validUntil,
+    validTo: validUntil,
+    classification,
+    fieldStatus,
+    evidence,
+    reviewStatus: complete ? 'ready' : 'needs-review',
+    status: complete ? 'verified' : 'needs-review',
+  };
+  return { state, recognized, offer, classification, fieldStatus, reasons, reviewItem: null };
+}
+
+export function selectPublishedOffer(offer = {}) {
+  return Object.fromEntries(PUBLISHED_OFFER_FIELDS.map((field) => [field, offer[field] ?? null]));
+}
+
+export function normalizeOffer(raw, market, config = {}) {
+  return assessOffer(raw, market, config).offer ?? null;
+}
+
+export function dedupeOffers(offers = []) {
+  const seen = new Set();
+  return offers.filter((offer) => {
+    const key = [
+      offer.marketKey ?? offer.market,
+      offer.sourceId ?? offer.sourceUrl ?? '',
+      slug(offer.product ?? offer.name),
+      offer.price ?? '',
+      offer.pack ?? offer.packSize ?? '',
+      offer.validUntil ?? offer.validTo ?? ''
+    ].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+async function readKaufdaSnapshot(page, market = {}) {
+  const isKaufland = isKauflandMarket(market);
+  const snapshot = await page.evaluate((kaufland) => {
+    const bodyText = document.body?.innerText ?? '';
+    const bodyLines = bodyText.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+    const locationText = bodyLines.find((line) => /\bkm\b/i.test(line) && /,/.test(line)) || null;
+    const visiblePackRe = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
+    const visibleUnitPriceLineRe = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|€\s*\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|je\s+(?:100\s*(?:g|ml)|kg|g|l|ml|cl|liter|stück))/i;
+    const findProductDescription = (lines) => {
+      const start = lines.findIndex((line) => visiblePackRe.test(line) && !visibleUnitPriceLineRe.test(line));
+      if (start < 0) return '';
+      const description = [lines[start]];
+      for (const line of lines.slice(start + 1)) {
+        if (/€/.test(line) || visibleUnitPriceLineRe.test(line) || /(?:gültig|endet|noch\s+\d+\s+tage)/i.test(line)) break;
+        if (/^(?:produktbeschreibung|preisdetails|angebotspreis|preis\s+pro\s+einheit)$/i.test(line)) break;
+        description.push(line);
+      }
+      return description.join(' ').replace(/\s+/g, ' ').trim();
+    };
+    const findPriceLabel = (lines) => lines.find((line) => /^(?:angebotspreis|aktionspreis|sonderpreis|ab\s+\d)/i.test(line.trim())) || null;
+
+    if (kaufland) {
+      // KaufDA renders Kaufland offers as productId anchors directly inside the offers CSS grid.
+      // Keep each anchor's own text; ancestors include prices and names from neighboring cards.
+      const grids = [...document.querySelectorAll('div.grid')];
+      const gridIndexes = new Map(grids.map((grid, index) => [grid, index]));
+      const gridRecords = [...document.querySelectorAll('a[href*="productId"]')].map((anchor) => {
+        const parent = anchor.parentElement;
+        const parentGridId = parent && gridIndexes.has(parent) && getComputedStyle(parent).display === 'grid'
+          ? gridIndexes.get(parent)
+          : null;
+        const rect = anchor.getBoundingClientRect();
+        const image = anchor.querySelector('img');
+        const imageSource = image?.currentSrc || image?.src || '';
+        const imageUrl = imageSource && /^https?:\/\//i.test(imageSource)
+          && !/(logo|einkaufsliste|hinzufügen|placeholder|fallback)/i.test(`${image?.alt || ''} ${image?.title || ''} ${imageSource}`)
+          ? imageSource
+          : null;
+        let productId = null;
+        try { productId = new URL(anchor.href).searchParams.get('productId'); } catch (_) { /* malformed link target */ }
+        return {
+          gridId: parentGridId,
+          isDirectGridChild: parentGridId != null,
+          isRendered: rect.width > 0 && rect.height > 0,
+          anchorClass: String(anchor.className ?? ''),
+          productId,
+          sourceUrl: anchor.href,
+          text: (anchor.innerText ?? '').trim(),
+          name: anchor.querySelector('[data-testid*="name"], [data-testid*="title"], [class*="offer-name"], [class*="product-name"], h2, h3, h4')?.textContent?.trim()
+            || image?.alt?.trim()
+            || image?.title?.trim()
+            || null,
+          imageUrl
+        };
+      });
+      return { bodyText, pageUrl: location.href, locationText, kauflandGridRecords: gridRecords };
+    }
+
+    const selectors = [
+      '[data-testid*="offer"]', '[data-testid*="Offer"]',
+      '[data-testid*="product"]', '[data-testid*="Product"]',
+      '[class*="offer-card"]', '[class*="OfferCard"]',
+      '[class*="product-card"]', '[class*="ProductCard"]',
+      'a[href*="productId"]',
+      'article', 'li'
+    ];
+    const candidates = [];
+    const seenElements = new Set();
+    const add = (element) => {
+      if (seenElements.has(element)) return;
+      seenElements.add(element);
+      const text = (element.innerText ?? '').trim();
+      const productImages = [...element.querySelectorAll('img')].filter((item) => {
+        const alt = (item.alt || item.title || '').trim();
+        const source = item.currentSrc || item.src || '';
+        return Boolean(source) && !/(logo|einkaufsliste|hinzufügen|placeholder|fallback)/i.test(`${alt} ${source}`);
+      });
+      const image = productImages[0];
+      if (!image || !/€/.test(text) || text.length < 8 || text.length > 1600) return;
+      if (productImages.length > 3 || (text.match(/€/g) ?? []).length > 6 || text.length > 700) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      candidates.push({ element, text, image });
+    };
+    for (const selector of selectors) for (const element of document.querySelectorAll(selector)) add(element);
+    // Kaufland/KaufDA können innerhalb eines gemischten Rasters sowohl
+    // semantische Karten als auch generische div-Karten ausliefern. Ein
+    // erfolgreicher Treffer mit nur wenigen Kacheln darf den Fallback nicht
+    // für alle übrigen div-Karten abschalten.
+    for (const element of document.querySelectorAll('div')) add(element);
+
+    const cards = [];
+    const seen = new Set();
+    for (const item of candidates) {
+      const lines = item.text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+      const explicitName = item.element.querySelector(
+        '[data-testid*="name"], [data-testid*="title"], [class*="offer-name"], [class*="product-name"], h2, h3, h4'
+      )?.textContent?.trim() || item.image.alt?.trim() || item.image.title?.trim() || null;
+      const sourceId = item.element.getAttribute('data-offer-id')
+        || item.element.getAttribute('data-product-id')
+        || item.element.getAttribute('data-id')
+        || null;
+      const sourceUrl = item.element.querySelector('a[href]')?.href || (item.element.matches('a[href]') ? item.element.href : location.href);
+      let productId = null;
+      try { productId = new URL(sourceUrl).searchParams.get('productId'); } catch (_) { /* visible URL may be relative */ }
+      const priceText = lines
+        .filter((line) => /€/.test(line) && !visibleUnitPriceLineRe.test(line))
+        .join(' ');
+      const productDescriptionText = findProductDescription(lines);
+      const priceLabel = findPriceLabel(lines);
+      const unitPriceText = lines.find((line) => /pro Einheit|kg\s*=|l\s*=|kg[- ]?Preis|l[- ]?Preis|\/kg|\/l/i.test(line)) || '';
+      const validityText = lines.find((line) => /gültig|endet|noch\s+\d+\s+tage/i.test(line)) || '';
+      const packSizeText = productDescriptionText || lines.find((line) => visiblePackRe.test(line) && !visibleUnitPriceLineRe.test(line)) || '';
+      const key = `${sourceId ?? ''}|${item.text}|${sourceUrl}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      cards.push({
+        cardId: sourceId || productId,
+        sourceUrl,
+        imageUrl: item.image.currentSrc || item.image.src || null,
+        text: item.text,
+        name: explicitName,
+        productDescription: productDescriptionText,
+        priceText,
+        priceLabel,
+        packSizeText,
+        unitPriceText,
+        validityText,
+        cardKey: key
+      });
+    }
+    return { bodyText, pageUrl: location.href, locationText, cards };
+  }, isKaufland);
+  if (!isKaufland) return snapshot;
+  return { ...snapshot, cards: extractKauflandGridCards(snapshot.kauflandGridRecords) };
+}
+
+export function extractKauflandGridCards(records = []) {
+  const isOfferCardClass = (value) => {
+    const classes = new Set(String(value ?? '').split(/\s+/).filter(Boolean));
+    return classes.has('rounded-lg') && classes.has('border') && classes.has('cursor-pointer') && classes.has('flex');
+  };
+  const validRecords = records.filter((record) => record
+    && Number.isInteger(record.gridId)
+    && record.isDirectGridChild === true
+    && record.isRendered === true
+    && isOfferCardClass(record.anchorClass)
+    && typeof record.productId === 'string'
+    && record.productId.trim() !== ''
+    && record.productId !== 'notProvided');
+  const uniqueIdsByGrid = new Map();
+  for (const record of validRecords) {
+    const ids = uniqueIdsByGrid.get(record.gridId) ?? new Set();
+    ids.add(record.productId);
+    uniqueIdsByGrid.set(record.gridId, ids);
+  }
+  // Detail panels and related-offer widgets can contain their own links; the offers grid is the largest productId grid.
+  const selectedGridId = [...uniqueIdsByGrid.entries()]
+    .sort((left, right) => right[1].size - left[1].size)[0]?.[0];
+  if (selectedGridId == null) return [];
+
+  const packLineRe = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
+  const unitLineRe = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|€\s*\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|je\s+(?:100\s*(?:g|ml)|kg|g|l|ml|cl|liter|stück))/i;
+  const seenProductIds = new Set();
+  const cards = [];
+  for (const record of validRecords) {
+    if (record.gridId !== selectedGridId || seenProductIds.has(record.productId)) continue;
+    seenProductIds.add(record.productId);
+    const text = String(record.text ?? '').trim();
+    const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+    const findDescription = () => {
+      const start = lines.findIndex((line) => packLineRe.test(line) && !unitLineRe.test(line));
+      if (start < 0) return '';
+      const description = [lines[start]];
+      for (const line of lines.slice(start + 1)) {
+        if (/€/.test(line) || unitLineRe.test(line) || /(?:gültig|endet|noch\s+\d+\s+tage)/i.test(line)) break;
+        if (/^(?:produktbeschreibung|preisdetails|angebotspreis|preis\s+pro\s+einheit)$/i.test(line)) break;
+        description.push(line);
+      }
+      return description.join(' ').replace(/\s+/g, ' ').trim();
+    };
+    const productDescription = findDescription();
+    const priceText = lines.filter((line) => /€/.test(line) && !unitLineRe.test(line)).join(' ');
+    const packSizeText = productDescription || lines.find((line) => packLineRe.test(line) && !unitLineRe.test(line)) || '';
+    cards.push({
+      cardId: record.productId,
+      cardKey: record.productId,
+      sourceUrl: record.sourceUrl,
+      imageUrl: record.imageUrl || null,
+      text,
+      name: record.name || null,
+      productDescription,
+      priceText,
+      priceLabel: lines.find((line) => /^(?:angebotspreis|aktionspreis|sonderpreis|ab\s+\d)/i.test(line)) || null,
+      packSizeText,
+      unitPriceText: lines.find((line) => /pro Einheit|kg\s*=|l\s*=|kg[- ]?Preis|l[- ]?Preis|\/kg|\/l/i.test(line)) || '',
+      validityText: lines.find((line) => /gültig|endet|noch\s+\d+\s+tage/i.test(line)) || ''
+    });
+  }
+  return cards;
+}
+
+function productIdFromUrl(value) {
+  try {
+    return new URL(value).searchParams.get('productId');
+  } catch (_) {
+    return null;
+  }
+}
+
+async function activateOfferCategory(page, market, config) {
+  const label = market.offerCategory ?? config.offerCategory ?? null;
+  if (!label) return { label: null, status: 'not-configured' };
+
+  const category = page.getByText(label, { exact: true }).first();
+  if (!await category.count()) return { label, status: 'unavailable' };
+  try {
+    await category.scrollIntoViewIfNeeded().catch(() => {});
+    await category.click({ timeout: market.offerCategoryTimeoutMs ?? 10000 });
+    await page.waitForTimeout(market.afterOfferCategoryWaitMs ?? 1200);
+    return { label, status: 'selected' };
+  } catch (error) {
+    return {
+      label,
+      status: 'failed',
+      error: error instanceof Error ? error.message : String(error)
+    };
+  }
+}
+
+async function readKaufdaDetailSnapshot(page, sourceUrl, detailConfig) {
+  if (!isKaufdaSourceUrl(sourceUrl) || !productIdFromUrl(sourceUrl)) return { skipped: true };
+  try {
+    await page.goto(sourceUrl, { waitUntil: 'domcontentloaded', timeout: detailConfig.navigationTimeoutMs });
+    await page.waitForTimeout(detailConfig.waitMs);
+    const detailReady = await page.waitForFunction(
+      () => /Produktbeschreibung|Preisdetails/i.test(document.body?.innerText ?? ''),
+      null,
+      { timeout: detailConfig.fieldTimeoutMs ?? detailConfig.navigationTimeoutMs }
+    ).then(() => true).catch(() => false);
+    if (!detailReady) return { skipped: false, error: 'KaufDA-Detailfelder wurden nicht sichtbar.' };
+    const fields = await page.evaluate(() => {
+      const lines = (document.body?.innerText ?? '').split(/\n+/).map((line) => line.trim()).filter(Boolean);
+      const productStart = lines.findIndex((line) => /^produktbeschreibung$/i.test(line));
+      const priceStart = lines.findIndex((line) => /^preisdetails$/i.test(line));
+      const noteStart = lines.findIndex((line) => /^irrtümer und änderungen vorbehalten/i.test(line));
+      const productEnd = productStart >= 0 ? (priceStart > productStart ? priceStart : lines.length) : -1;
+      const priceEnd = priceStart >= 0 ? (noteStart > priceStart ? noteStart : lines.length) : lines.length;
+      const productDescription = productStart >= 0
+        ? lines.slice(productStart + 1, productEnd).join(' ').replace(/\s+/g, ' ').trim()
+        : '';
+      const priceSection = lines.slice(priceStart >= 0 ? priceStart + 1 : 0, priceEnd);
+      const unitPriceLine = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:kg|g|l|ml|cl|stück|stk\.?))/i;
+      const priceHeading = [...document.querySelectorAll('div.text-lg.font-bold')]
+        .find((element) => /^preisdetails$/i.test(element.innerText.trim()));
+      // The title sits inside the accordion header; the price rows are in the
+      // sibling of that header, not in a sibling of the title itself.
+      const priceAccordion = priceHeading?.parentElement?.nextElementSibling;
+      const priceBlocks = [...(priceAccordion?.children ?? [])]
+        .filter((block) => block.getBoundingClientRect().height > 0)
+        .map((block) => {
+          const [row, ...context] = [...block.children];
+          const [amount, label] = [...(row?.children ?? [])];
+          const terms = context.map((element) => element.innerText.trim());
+          return {
+            amountText: amount?.innerText.trim() ?? '',
+            label: label?.innerText.trim() ?? '',
+            conditions: terms.join(' '),
+            unitPriceText: terms.find((term) => unitPriceLine.test(term)) ?? ''
+          };
+        });
+      const priceLines = priceSection.filter((line) => /€/.test(line) && !unitPriceLine.test(line));
+      const discountLines = lines.filter((line) => /€/.test(line) && /sparen/i.test(line));
+      const priceText = [...new Set([...discountLines, ...priceLines])].join(' ');
+      const unitPriceText = priceSection.find((line) => unitPriceLine.test(line)) || '';
+      const priceLabel = priceSection.find((line) => /^(?:angebotspreis|aktionspreis|sonderpreis)$/i.test(line)) || null;
+      const validityText = lines.find((line) => /(?:gültig|endet|noch\s+\d+\s+tage)/i.test(line)) || '';
+      return { productDescription, priceText, priceLabel, priceBlocks, unitPriceText, validityText };
+    });
+    return { skipped: false, ...fields };
+  } catch (error) {
+    return { skipped: false, error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
+async function enrichCardsFromImages(cards, config) {
+  const imageOcr = config.imageOcr ?? DEFAULT_CONFIG.imageOcr;
+  if (imageOcr.enabled !== true) {
+    return {
+      cards,
+      attempted: 0,
+      failed: 0,
+      verified: 0
+    };
+  }
+  try {
+    const { enrichCardsWithImageOcr } = await import('./image-ocr.mjs');
+    return await enrichCardsWithImageOcr(cards, imageOcr);
+  } catch (error) {
+    return {
+      cards: cards.map((card) => ({
+        ...card,
+        imageProductStatus: 'failed',
+        imageOcrError: error instanceof Error ? error.message : String(error)
+      })),
+      attempted: cards.length,
+      failed: cards.length,
+      verified: 0,
+      error: error instanceof Error ? error.message : String(error)
+    };
+  }
+}
+
+async function enrichCardsFromDetails(page, cards, market, config, fetchedAt) {
+  const detailConfig = config.detail ?? DEFAULT_CONFIG.detail;
+  if (detailConfig.enabled === false) return { cards, attempted: 0, failed: 0 };
+  const candidates = cards
+    .map((raw) => ({ raw, initial: assessOffer(raw, market, config, fetchedAt) }))
+    .filter(({ raw, initial }) => {
+      const knownUncertainFoodName = initial.state === 'uncertain'
+        && termsFound(raw.name ?? '', config.classification.uncertainTerms).length > 0;
+      return initial.recognized && (initial.state === 'accepted' || knownUncertainFoodName) && productIdFromUrl(raw.sourceUrl);
+    });
+  if (!candidates.length) return { cards, attempted: 0, failed: 0 };
+
+  let cursor = 0;
+  let failed = 0;
+  const enriched = new Map();
+  const worker = async () => {
+    const detailPage = await page.context().newPage();
+    try {
+      while (true) {
+        const index = cursor++;
+        if (index >= candidates.length) break;
+        const { raw } = candidates[index];
+        const detail = await readKaufdaDetailSnapshot(detailPage, raw.sourceUrl, detailConfig);
+        if (detail.error) {
+          failed += 1;
+          continue;
+        }
+        const detailText = [detail.productDescription, detail.priceText, detail.unitPriceText, detail.validityText].filter(Boolean).join('\n');
+        enriched.set(rawCardKey(raw), {
+          ...raw,
+          productDescription: detail.productDescription || raw.productDescription || '',
+          priceText: detail.priceText || raw.priceText || '',
+          cardPriceText: raw.priceText,
+          priceBlocks: detail.priceBlocks,
+          priceLabel: detail.priceLabel ?? raw.priceLabel ?? null,
+          unitPriceText: detail.unitPriceText || raw.unitPriceText || '',
+          validityText: detail.validityText || raw.validityText || '',
+          text: [raw.text, detailText].filter(Boolean).join('\n')
+        });
+      }
+    } finally {
+      await detailPage.close();
+    }
+  };
+  const workerCount = Math.min(Math.max(1, Number(detailConfig.concurrency) || 1), candidates.length);
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
+  return {
+    cards: cards.map((raw) => enriched.get(rawCardKey(raw)) ?? raw),
+    attempted: candidates.length,
+    failed
+  };
+}
+
+function rawCardKey(raw) {
+  return raw.cardKey ?? `${raw.cardId ?? ''}|${raw.sourceUrl ?? ''}|${raw.name ?? ''}|${raw.priceText ?? ''}|${raw.packSizeText ?? ''}`;
+}
+
+export async function collectOffersFromPage(page, market, configInput = {}, expectedCountHint = null, expectedCountKindHint = null) {
+  const config = mergeConfig(configInput);
+  const scroll = { ...DEFAULT_CONFIG.scroll, ...(config.scroll ?? {}) };
+  let expectedCount = expectedCountHint;
+  let expectedCountKind = expectedCountKindHint;
+  let pass = 0;
+  let stableAtEnd = 0;
+  let scrollExhausted = false;
+  let previousCardCount = -1;
+  const rawCards = new Map();
+  let lastSnapshot = { bodyText: '', cards: [] };
+
+  const addSnapshot = (snapshot) => {
+    lastSnapshot = snapshot;
+    const measurement = parseOfferCountDetails(snapshot.bodyText);
+    if (measurement.kind === 'prospect-pages') {
+      expectedCount = measurement.count;
+      expectedCountKind = measurement.kind;
+    } else {
+      if (expectedCount == null && measurement.count != null) expectedCount = measurement.count;
+      if (!expectedCountKind && measurement.kind) expectedCountKind = measurement.kind;
+    }
+    for (const card of snapshot.cards) {
+      rawCards.set(rawCardKey(card), {
+        ...card,
+        sourcePage: card.sourcePage ?? snapshot.pageUrl ?? null,
+        visibleLocation: card.visibleLocation ?? snapshot.locationText ?? null,
+        locationStatus: card.locationStatus ?? matchVisibleLocation(snapshot.locationText, market.location ?? config.location)
+      });
+    }
+  };
+
+  while (pass < scroll.maxPasses) {
+    addSnapshot(await readKaufdaSnapshot(page, market));
+    const loadedCardCount = rawCards.size;
+    if (expectedCountKind === 'cards' && expectedCount > 0 && loadedCardCount >= expectedCount) break;
+    const progress = await page.evaluate(({ stepPx }) => {
+      const scroller = document.scrollingElement || document.documentElement;
+      const before = scroller.scrollTop;
+      const max = Math.max(0, scroller.scrollHeight - window.innerHeight);
+      scroller.scrollBy(0, stepPx);
+      return { before, after: scroller.scrollTop, max };
+    }, { stepPx: scroll.stepPx });
+    await page.waitForTimeout(scroll.delayMs);
+    if (loadedCardCount <= previousCardCount && progress.after >= progress.max - 4) stableAtEnd += 1;
+    else stableAtEnd = 0;
+    previousCardCount = loadedCardCount;
+    if (stableAtEnd >= scroll.stablePassesAtEnd) {
+      scrollExhausted = true;
+      break;
+    }
+    pass += 1;
+  }
+
+  addSnapshot(await readKaufdaSnapshot(page, market));
+  const fetchedAt = new Date().toISOString();
+  const visibleLocation = lastSnapshot.locationText ?? null;
+  const expectedLocation = market.location ?? config.location;
+  const locationStatus = matchVisibleLocation(visibleLocation, expectedLocation);
+  const imageScan = locationStatus === 'mismatch'
+    ? { cards: [...rawCards.values()], attempted: 0, failed: 0, verified: 0 }
+    : await enrichCardsFromImages([...rawCards.values()], config);
+  const detailScan = locationStatus === 'mismatch'
+    ? { cards: imageScan.cards, attempted: 0, failed: 0 }
+    : await enrichCardsFromDetails(page, imageScan.cards, market, config, fetchedAt);
+  const assessments = detailScan.cards.map((raw) => assessOffer(raw, market, config, fetchedAt));
+  const scannedOffers = dedupeOffers(assessments.map((item) => item.offer).filter(Boolean));
+  const offers = locationStatus === 'mismatch' ? [] : scannedOffers.map((offer) => locationStatus === 'matched'
+    ? { ...offer, marketLocationStatus: 'matched' }
+    : { ...offer, marketLocationStatus: 'unknown', planningStatus: 'needs-review', status: 'needs-review', reviewStatus: 'needs-review' });
+  const reviewItems = assessments.map((item) => item.reviewItem).filter(Boolean).slice(0, config.maxReviewItems);
+  const recognizedOfferCount = assessments.filter((item) => item.recognized).length;
+  const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const rejectedCount = assessments.filter((item) => item.classification?.label === 'nonfood' || item.state === 'rejected').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
+  const loadedCardCount = rawCards.size;
+  const targetReached = Boolean(expectedCountKind === 'cards' && expectedCount > 0 && loadedCardCount >= expectedCount && lastSnapshot.cards.length > 0);
+  const warnings = [];
+  const errors = [];
+  if (!lastSnapshot.cards.length) warnings.push('Keine sichtbaren Angebotskarten erkannt; KaufDA-Struktur möglicherweise geändert.');
+  if (config.imageOcr?.enabled === true && imageScan.failed) warnings.push(`${imageScan.failed} Angebotsbilder konnten nicht per OCR gelesen werden; betroffene Produktnamen bleiben prüfpflichtig.`);
+  if (config.imageOcr?.enabled === true && imageScan.attempted && imageScan.verified < imageScan.attempted) warnings.push(`${imageScan.attempted - imageScan.verified} Angebotsbilder konnten den Produktnamen nicht sicher bestätigen.`);
+  if (detailScan.failed) warnings.push(`${detailScan.failed} Detailansichten konnten nicht gelesen werden; betroffene Felder bleiben prüfpflichtig.`);
+  if (expectedCount == null) warnings.push('KaufDA-Zielzahl der Angebote war nicht sichtbar; Vollständigkeit ist nicht messbar.');
+  if (expectedCountKind === 'prospect-pages') warnings.push(`KaufDA zeigt ${expectedCount} Prospektseiten. Diese Zahl ist keine Sollzahl für Angebotskacheln. ${scrollExhausted ? 'Die Kachelliste wurde bis zum stabilen Scroll-Ende erfasst.' : 'Die Kachelliste wurde nicht nachweislich bis zum Ende erfasst.'} Fehlende Produkte sind kein negatives Angebotsergebnis.`);
+  else if (expectedCount != null && !targetReached) warnings.push(`Zielzahl nicht erreicht: ${loadedCardCount}/${expectedCount} Karten.`);
+  if (!targetReached && !scrollExhausted) warnings.push('Die Kachelliste erreichte kein stabiles Scroll-Ende; die Erfassung ist unvollständig.');
+  if (uncertainCount && categoryScopeActive) warnings.push(`${uncertainCount} Karten haben eine unsichere Wortlistenklassifikation; die ausgewählte KaufDA-Kategorie bleibt für den Angebotsumfang maßgeblich.`);
+  else if (uncertainCount) warnings.push(`${uncertainCount} erkannte Karten bleiben wegen unsicherer Lebensmittelklassifikation in der Prüfung.`);
+  if (locationStatus === 'unknown') warnings.push('Sichtbarer Marktstandort fehlt oder konnte nicht sicher gelesen werden; Angebote bleiben prüfpflichtig.');
+  if (locationStatus === 'mismatch') {
+    const expectedLabel = [expectedLocation.city, expectedLocation.zip].filter(Boolean).join(' ');
+    errors.push(`Sichtbarer KaufDA-Standort passt nicht zur Zielregion ${expectedLabel || '(unbekannt)'}; Angebote dieses Marktes werden nicht veröffentlicht.`);
+  }
+  return {
+    offers,
+    reviewItems,
+    expectedCardCount: expectedCountKind === 'cards' ? expectedCount : null,
+    expectedPageCount: expectedCountKind === 'prospect-pages' ? expectedCount : null,
+    expectedCountKind,
+    expectedCount,
+    pageUrl: lastSnapshot.pageUrl ?? null,
+    visibleLocation,
+    expectedLocation,
+    locationStatus,
+    categoryScoped: categoryScopeActive,
+    categoryOfferCount: offers.length,
+    loadedCardCount,
+    imageOcrAttempted: imageScan.attempted,
+    imageOcrVerified: imageScan.verified,
+    imageOcrFailed: imageScan.failed,
+    recognizedOfferCount,
+    foodOfferCount: offers.length,
+    uncertainCount,
+    rejectedCount,
+    unrecognizedCount,
+    passes: pass + 1,
+    targetReached,
+    scrollExhausted,
+    completenessStatus: marketCollectionStatus({ loadedCardCount, locationStatus, targetReached, scrollExhausted, expectedCountKind }),
+    errors: !lastSnapshot.cards.length
+      ? ['Keine sichtbaren Angebotskarten erkannt; KaufDA-Struktur oder Einstiegsseite möglicherweise geändert.', ...errors]
       : errors,
     warnings
   };
