@@ -763,3 +763,46 @@ Die Seite enthält ausschließlich alkoholische Getränke und einen alkoholhalti
 ### Aktuelle Kaufland-Auslegung nach Nutzerfreigabe
 
 Die Kartenextraktion behandelt DE4873-Detail-URLs und andere Produktlinks gleich, sofern sie aus dem validierten offiziellen DE5103-Prospekt stammen. DE4873 wird nicht als eigenständiger Standortbeleg interpretiert; der Zielstandort bleibt durch Viewer/Region DE5103 und die Filialseite Nürnberger Straße 12 belegt. Deshalb ist die frühere Formulierung „DE4873 gesperrt“ als Kartenfilter veraltet. Der Karten-/Preisabgleich bleibt fachlich offen, weil die unabhängige Seitenabnahme noch nicht abgeschlossen ist; daraus folgt keine automatische planningStatus=ready-Freigabe.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 27–29
+
+Die Original-PDF-Seiten 27–29 wurden unabhängig gerendert und visuell abgeglichen. Alle Preis-, Mengen- und Mehrfachkaufbedingungen stammen aus derselben sichtbaren Karte.
+
+**Seite 27 – 3 Getränkekarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 27/1 | Finca Galana Aljibes Monastrell IGP | 0,75 l | 4,99 € | **fehlend** |
+| 27/2 | Piccini Barrelaia Toscana IGT | 0,75 l | 4,99 € | erkannt, needs-review; Kachelname „Barrelaia Toscana“, Packung fehlt |
+| 27/3 | Torre Santa Weine, versch. Sorten | 6 × 0,75 l | 22,99 € bei 6 Flaschen | **fehlend**, Mehrfachkaufbedingung |
+
+**Seitenbefund:** 3 sichtbare Getränkekarten, 1 historische Parserkarte, 2 fehlend.
+
+**Seite 28 – 6 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 28/1 | Knusprige Ente, tiefgekühlt | 320 g | 4,99 € | erkannt, needs-review; Kachelbeleg ohne PDF-Kartengrenze |
+| 28/2 | Serrano Schinken | 100 g | 1,69 € | **fehlend** |
+| 28/3 | Neuseeländische Lammlachse | ca. 200 g / Preis je 100 g | 3,29 € je 100 g | erkannt, needs-review; Mengenangabe im Parser 200 g |
+| 28/4 | Granatapfelkerne, tiefgekühlt | 300 g | 1,79 € | **Fehlzuordnung**: Parsername „Obst“ ist nicht eindeutig genug |
+| 28/5 | Lachsrückenfilet | 125 g | 3,99 € | **fehlend** |
+| 28/6 | Carpaccio di Bresaola | 75 g | 3,79 € | **fehlend** |
+
+**Seitenbefund:** 6 sichtbare Food-Karten, 3 historische Parserzeilen, 2 bestätigt fehlend und 1 nicht eindeutig zugeordnete Karte. Die Produkt-/Preisbeziehung der „Obst“-Zeile wird nicht als Übereinstimmung gezählt.
+
+**Seite 29 – 8 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 29/1 | Premium Olivenöl Extra Virgin | 500 ml | 6,99 € | erkannt, needs-review; Kachelbeleg ohne PDF-Kartengrenze |
+| 29/2 | Crème Brûlée | 2 × 100 g | 1,69 € | **fehlend** |
+| 29/3 | Aceto Balsamico di Modena Invecchiato | 250 ml | 2,99 € | **fehlend** |
+| 29/4 | Karamell Keks Creme, Creamy oder Crunchy | 400 g | 2,49 € | **fehlend** |
+| 29/5 | Manuka Honig MGO 400+ | 250 g | 16,99 € | erkannt, ready im historischen Kachelfeed; unabhängiger PDF-Kartenbeleg ist neu, aber die Kachelquelle bleibt nicht seitengebunden |
+| 29/6 | Lieblings Steinofen-Baguette | 250 g | 0,99 € | **fehlend** |
+| 29/7 | Tête de Moine Rosetten | 100 g | 3,99 € | **fehlend** |
+| 29/8 | Burrata di bufala | 100 g | 1,69 € | **fehlend** |
+
+**Paketbefund:** Insgesamt 17 unabhängige Karten, 6 historische Parserkarten, 11 fehlend und 1 zusätzliche Fehlzuordnung innerhalb der vorhandenen Treffer. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
