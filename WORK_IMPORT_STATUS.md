@@ -52,7 +52,7 @@ Der Lebensmittelblock 25–29 ist dokumentiert: Seite 25 enthält 7 Food-Karten,
 
 Lidl-Seite 20 wurde als zusätzliche Stichprobe abgeglichen: 8 Karten sichtbar, im verfügbaren Seitenartefakt nur Butaris erkannt. Milka, Tillman’s Toasty und Aoste fehlen; fünf Alkohol-/Weinkarten bleiben `needs-review`. Die 52 unbekannten Lidl-Layouts bleiben offen.
 
-Die Seiten 2–3 sind abgegrenzt: Seite 2 reine Werbung ohne Karten, Seite 3 7/7 Obst-/Gemüsekarten im Artefakt. Seite 1 bleibt wegen ineinander gesetzter Titel-/Highlightkarten und unsicherer Preiszuordnung offen.
+Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
 ## Regeln und Freigabesperren
 
