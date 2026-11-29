@@ -236,7 +236,22 @@ Zuordnung zu prüfen. Die generischen unbekannten Layouts (52 Seiten) bleiben
 
 ### Lidl – PDF-Seite 20 (unabhängige Stichprobe)
 
+### Lidl – PDF-Seite 31 (gezielte Layoutstichprobe)
+
+Die Original-PDF-Seite enthält ausschließlich Wein-/Portweinangebote (darunter
+Chianti, Bordeaux, Dornfelder und eine Weinkiste); eine Lebensmittelkarte ist
+nicht belegt. Das Layout bleibt für den Parser `unknown-layout`, wird aber nicht
+als bestätigte Food-Fehlkarte gezählt.
+
 Die Seite enthält acht sichtbare Karten: Milka MMMax 1,99 €, Tillman’s Toasty 2,79 €, Aoste Stickado/Longhetti 1,79 €, Butaris 2,99 €, Jameson 14,99 €, Chivas Regal 19,99 €, Cimarosa 3,39 € und Ben Bracken 13,99 €. Der Parserabgleich aus dem verfügbaren Seitenartefakt enthält nur Butaris. Drei Lebensmittelkarten (Milka, Toasty, Aoste) fehlen; die fünf Spirituosen-/Weinkarten bleiben wegen Alkohol als eigenständige `needs-review`-Fälle offen.
+
+### Lidl – PDF-Seite 33 (gezielte Layoutstichprobe)
+
+Die Original-PDF-Seite enthält acht Lebensmittelkarten (Milbona-Desserts,
+Schokoladenküchlein, Torrone, Krokant, gefriergetrocknete Früchte, schokolierte
+Früchte und Mini-Sahnedessert) sowie eine separate Likörkarte. Das aktuelle
+Artefakt liefert für diese unbekannte Seite keine Karten. Die acht Food-Karten
+sind bestätigte Fehlkarten; die Likörkarte bleibt Alkohol-Review.
 
 ### Lidl – PDF-Seiten 21–22 (Layoutstichprobe)
 
@@ -288,11 +303,51 @@ sind bestätigte Fehlkarten.
 Seite 28 enthält fünf sichtbare Deluxe-Karten: Salami Trio 120 g für 2,99 €,
 Gourmet-Salami 80 g für 1,99 €, Deluxe Salami 200 g für 3,49 €, Paleta Serrana
 Reserva 3,75 kg für 42,99 € mit Lidl Plus (regulär 47,99 €) und Ziegenfrischkäse
-150 g für 3,99 €. Das Artefakt enthält vier Einträge. Salami Trio und Deluxe
-Salami stimmen; der Gourmet-Salami-Preis 1,99 € ist fälschlich mit dem Produkt
-„Ab Mo. 30.11.“ beschriftet, der Ziegenfrischkäse ist mit 5,00 € statt 3,99 €
-belegt, und die Paleta-Serrana-Karte fehlt. Diese drei Abweichungen bleiben
-offen.
+150 g für 3,99 €. Im lokalen Code-Stand nach Commit `a0ad719` wird das
+unregelmäßige Zwei-zu-Drei-Preisraster als `unknown-layout` behandelt: 0
+automatisch zugeordnete Karten und 5 nicht zugeordnete Preisanker. Der frühere
+Actions-Lauf `#46285594863` lag vor diesem Fix; im korrigierten Lauf
+`#46304199701` blieb die Seite ebenfalls ohne automatische Karten-Zuordnung.
+Die frühere Fehlbenennung des
+Gourmet-Salami-Preises, die falsche Ziegenfrischkäse-Zuordnung und die fehlende
+Paleta-Karte werden dadurch nicht mehr als verwertbare Parserkarten ausgegeben;
+alle fünf Karten bleiben bis zur unabhängigen Segmentierung `needs-review`.
+
+### Lidl – Seitenpaket 39–71 (Nonfood-Abgrenzung)
+
+Die offizielle Lidl-PDF aus dem Quellenmanifest wurde für die Seiten 39–71
+unabhängig seitenweise gelesen. Der Bereich ist eindeutig Nonfood/Service:
+
+| Seiten | sichtbarer Bereich | Food-Karten-Soll |
+|---|---|---:|
+| 39 | Arbeiten bei Lidl | 0 |
+| 40–41 | Blumen und Pflanzen | 0 |
+| 42 | Lidl-Fotos/Service | 0 |
+| 43 | Bekleidung | 0 |
+| 44–51 | Küche und Haushalt | 0 |
+| 52–53 | Wohnen und Einrichtung | 0 |
+| 54–61 | Mode und Accessoires | 0 |
+| 62–64 | Sport und Gesundheit | 0 |
+| 65 | Apple-Geschenkkarten/Cashback | 0 |
+| 66–67 | Wohnen/Online-Textilien | 0 |
+| 68–69 | Baumarkt und Garten | 0 |
+| 70–71 | Reisen | 0 |
+
+Damit sind für dieses Paket keine Lebensmittelkarten zu erwarten; fehlende
+Parserkarten sind hier keine Food-Abweichung. Seite 72 startet wieder mit
+Obst/Gemüse und wird separat abgeglichen. Seite 77 ist eine Spenden-/Service-
+seite ohne Food-Karte, Seite 78 wieder ein Food-Angebotspaket. Die Abgrenzung
+belegt keine vollständige Lidl-Abnahme: Seiten 72–76 und 78 sowie die übrigen
+unbekannten Layouts bleiben offen.
+
+### Actions-Nachweis nach Lidl-Layoutfix
+
+[all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701)
+lief auf Code-Head `722bdad66faca52fc9b66585757ffb41444f9696`; alle fünf Marktjobs
+und `verify-feed` waren erfolgreich. Das Artefakt meldet weiterhin
+`completenessStatus=incomplete` und `incompleteMarketCount=5`. Der neue Detektor
+vermeidet die falschen Seite-28-Zuordnungen, ersetzt aber nicht den unabhängigen
+Seiten-/Kartenabgleich.
 
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
@@ -365,7 +420,7 @@ aber die Filialbindung der einzelnen Produktbelege nicht eindeutig. Keine der
   Workflow lief über KaufDA-Fallback (HTTP 403 der offiziellen Indexquelle), 33 Seiten
   und ihre Karten sind noch nicht unabhängig inventarisiert.
 - Lidl Seite 19: 7 food-Angebote normalisiert, eine Alkoholkarte bleibt offen;
-  52 unbekannte Layoutseiten und die branchenspezifische Zuordnung der
+  62 unbekannte Layoutseiten und die branchenspezifische Zuordnung der
   nationalen Region 0 verhindern Vollständigkeit.
 - EDEKA: 4 Quellenanker belegt, 244 Karten ungeprüft; keine Seitenabdeckung.
 - Netto: 115 KaufDA-Karten geladen, aber keine unabhängige Kartensollzahl und keine
@@ -376,13 +431,3 @@ aber die Filialbindung der einzelnen Produktbelege nicht eindeutig. Keine der
 
 Keiner der fünf Märkte ist vollständig abgenommen. Kein neuer Feed wurde
 geschrieben oder veröffentlicht; historische Feeds bleiben unverändert.
-
-
-### Actions-Nachweis nach Lidl-Layoutfix
-
-[all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) lief auf Code-Head `722bdad66faca52fc9b66585757ffb41444f9696`; alle fünf Marktjobs und `verify-feed` waren erfolgreich. Das Feed-Artefakt [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327472105) meldet weiterhin `completenessStatus=incomplete` und `incompleteMarketCount=5`. Lidl las 78/78 Seiten; der neue Sicherheitsdetektor lässt das unregelmäßige Seite-28-Raster ohne automatische Karten-Zuordnung. Dies bestätigt die Vermeidung falscher Zuordnungen, ersetzt aber nicht den unabhängigen Seiten-/Kartenabgleich.
-
-
-### Lidl – PDF-Seite 31 (gezielte Layoutstichprobe)
-
-Die Original-PDF-Seite enthält ausschließlich Wein-/Portweinangebote; eine Lebensmittelkarte ist nicht belegt. Das Layout bleibt für den Parser `unknown-layout`, wird aber nicht als bestätigte Food-Fehlkarte gezählt.
