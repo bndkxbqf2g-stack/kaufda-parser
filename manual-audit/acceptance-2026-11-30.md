@@ -278,6 +278,19 @@ Ein Karten-/Produktbeleg mit `DE4873` darf nicht auf `DE5103` übertragen
 werden. Bis eine konsistente Ziel-Filialkennung an Produkt, Karte und Preis
 vorliegt, bleiben auch sichtbare DE5103-Seitenkarten `needs-review`.
 
+### Kaufland – aktuelles Artefakt des all-check #46285594863
+
+Der Markt-Teil des Artefakts bestätigt die offizielle Quelle
+`.../DE_de_KDZ1_5103_D49/ar/5103`, die sichtbare Zieladresse
+„Nürnberger Straße 12, 97076 Würzburg“ und `locationStatus=matched` auf
+Marktebene. Die 62 extrahierten Food-Karten verweisen jeweils auf konkrete
+`sourcePage`-URLs mit Seitenzahl; Bild-OCR war nicht erforderlich. Im selben
+Kartenbeleg steht jedoch `detailLinkStore=DE4873` bei `targetStore=5103`,
+Status `needs-review`. Damit ist die Karten-/Preisquelle technisch auffindbar,
+aber die Filialbindung der einzelnen Produktbelege nicht eindeutig. Keine der
+62 Karten wird deshalb als `ready` freigegeben. Die Vollständigkeit bleibt
+`incomplete` (59 geladene Seiten, keine belastbare Soll-Kartenzahl).
+
 ## Zusammenfassung der Differenzen
 
 - ALDI Seite 4: 8/8 Sollkarten erkannt, keine bestätigte Abweichung; der aktuelle
