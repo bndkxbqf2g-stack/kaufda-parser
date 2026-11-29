@@ -2736,6 +2736,8 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
   const collected = await collectKauflandOfficialProspect({
     viewerUrl: market.officialViewerUrl,
     flyerIdentifier: market.officialFlyerIdentifier,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
     targetDate: planningDate
   });
   const fetchedAt = new Date().toISOString();
@@ -2762,7 +2764,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     offerCategoryStatus: 'not-attempted',
     categoryScoped: false,
     locationStatus: collected.locationStatus,
-    visibleLocation: null,
+    visibleLocation: collected.visibleAddress ?? null,
     expectedLocation: market.officialAddress ?? market.location ?? config.location,
     expectedPageCount: null,
     loadedPageCount: collected.pages?.length ?? 0,
@@ -2783,7 +2785,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, ocrMs: 0 },
     warnings: collected.status === 'not-available' ? [`Kein offizieller Kaufland-Prospekt für ${planningDate} verfügbar.`] : [
       'Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; alle Karten bleiben review-only.',
-      'Die Viewer-Region bestätigt die Nürnberger Straße 12 nicht als sichtbare Filialadresse; Standortstatus bleibt unknown.',
+      ...(collected.locationStatus === 'matched' ? [] : ['Die offizielle Filialseite konnte die Nürnberger Straße 12 nicht sichtbar bestätigen; Standortstatus bleibt unknown.']),
       ...(collected.promotionPageCount ? [`${collected.promotionPageCount} Promotionsseiten haben keinen strukturierten Produktkartenindex.`] : [])
     ],
     errors: []
@@ -3344,6 +3346,8 @@ export function validateConfig(configInput) {
     if (market.sourceMode === 'kaufland-official-index'
         && (!isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier)
           || market.officialFlyerIdentifier !== 'DE_de_KDZ1_5103_D49'
+          || market.officialStoreId !== '5103'
+          || !/^https:\/\/filiale\.kaufland\.de\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(String(market.officialStoreUrl ?? ''))
           || !/Nürnberger Straße 12/i.test(String(market.officialAddress
             ?? market.location?.address
             ?? `${market.location?.street ?? ''} ${market.location?.streetNumber ?? ''}`)))) {

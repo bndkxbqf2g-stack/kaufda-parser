@@ -216,6 +216,8 @@
       "url": "https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076",
     "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
     "officialFlyerIdentifier": "DE_de_KDZ1_5103_D49",
+    "officialStoreUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+    "officialStoreId": "5103",
     "officialAddress": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
       "productGroups": [
         "food"

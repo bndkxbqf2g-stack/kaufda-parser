@@ -5,6 +5,7 @@ const PDF_HOST = 'assets.leaflets.schwarz';
 const API_PATH = '/v4/flyer';
 const MAX_RESPONSE_BYTES = 16 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 30_000;
+const MAX_STORE_BYTES = 4 * 1024 * 1024;
 
 function safeHttpsUrl(value, host) {
   try {
@@ -164,6 +165,8 @@ export async function collectKauflandOfficialProspect({
   viewerUrl,
   targetDate,
   flyerIdentifier = 'DE_de_KDZ1_5103_D49',
+  storeUrl = null,
+  expectedAddress = null,
   fetchImpl = globalThis.fetch
 } = {}) {
   const startedAt = Date.now();
@@ -188,10 +191,54 @@ export async function collectKauflandOfficialProspect({
   if (Number.isFinite(length) && length > MAX_RESPONSE_BYTES) throw new Error('Kaufland-Viewer-Metadaten überschreiten die erlaubte Größe.');
   const payload = await response.json();
   const collected = parseKauflandFlyerPayload(payload, { viewerUrl: viewer.href, targetDate, flyerIdentifier });
-  return { ...collected, apiUrl: apiUrl.href, retrievalMs: Date.now() - startedAt };
+  let visibleAddress = null;
+  let locationStatus = 'unknown';
+  if (storeUrl && expectedAddress) {
+    const store = safeHttpsUrl(storeUrl, CARD_HOST);
+    if (store && /\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(store.pathname)) {
+      try {
+        const storeResponse = await fetchImpl(store.href, {
+          redirect: 'error',
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          headers: { accept: 'text/html' }
+        });
+        if (storeResponse.ok && storeResponse.headers.get('content-type')?.toLowerCase().includes('text/html')) {
+          const length = Number(storeResponse.headers.get('content-length'));
+          if (!Number.isFinite(length) || length <= MAX_STORE_BYTES) {
+            const html = await storeResponse.text();
+            if (Buffer.byteLength(html, 'utf8') <= MAX_STORE_BYTES) {
+              const street = html.match(/itemprop=["']streetAddress["'][^>]*content=["']([^"']+)["']/i)?.[1]?.trim() ?? '';
+              const city = html.match(/class=["'][^"']*m-store-info__city[^"']*["'][^>]*>([^<]+)</i)?.[1]?.trim() ?? '';
+              const visible = `${street}, ${city}`.replace(/^,\s*|,\s*$/g, '').trim();
+              const expected = String(expectedAddress).toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              const normalizedVisible = visible.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+              const expectedStreet = expected.match(/^[^,]+/)?.[0]?.trim() ?? '';
+              const expectedZip = expected.match(/\b\d{5}\b/)?.[0] ?? '';
+              const expectedCity = expected.match(/\b\d{5}\s+([^,]+)/)?.[1]?.trim().split(/[-–—]/)[0]?.trim() ?? '';
+              if (street && city && expectedStreet && expectedZip && expectedCity
+                && normalizedVisible.includes(expectedStreet)
+                && normalizedVisible.includes(expectedZip)
+                && normalizedVisible.includes(expectedCity)) {
+                visibleAddress = visible;
+                locationStatus = 'matched';
+              }
+            }
+          }
+        }
+      } catch {
+        // A blocked/unreadable store page must remain unknown, never guessed.
+      }
+    }
+  }
+  return { ...collected, visibleAddress, locationStatus, apiUrl: apiUrl.href, retrievalMs: Date.now() - startedAt };
 }
 
 export function isKauflandOfficialViewerUrl(value, flyerIdentifier = 'DE_de_KDZ1_5103_D49') {
   const url = safeHttpsUrl(value, VIEWER_HOST);
   return Boolean(url && hasExpectedViewerPath(url, flyerIdentifier));
+}
+
+export function isKauflandOfficialStoreUrl(value) {
+  const url = safeHttpsUrl(value, CARD_HOST);
+  return Boolean(url && /\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(url.pathname));
 }

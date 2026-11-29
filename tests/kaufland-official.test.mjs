@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   collectKauflandOfficialProspect,
   isKauflandOfficialViewerUrl,
+  isKauflandOfficialStoreUrl,
   parseKauflandFlyerPayload
 } from '../src/kaufland-official.mjs';
 import { runParser } from '../src/index.mjs';
@@ -91,6 +92,24 @@ test('Kaufland reports an unavailable issue separately from a technical fetch er
     targetDate: '2026-11-30',
     fetchImpl: async () => new Response('blocked', { status: 403 })
   }), /HTTP 403/);
+});
+
+test('Kaufland accepts only the exact official Grombühl store address as a location proof', async () => {
+  const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
+  assert.equal(isKauflandOfficialStoreUrl(storeUrl), true);
+  assert.equal(isKauflandOfficialStoreUrl('https://filiale.kaufland.de/service/filiale/wuerzburg-lengfeld-4873.html'), false);
+  const html = '<div itemprop="streetAddress" content="Nürnberger Straße 12">Nürnberger Straße 12</div><div class="m-store-info__city">97076 Würzburg</div>';
+  const result = await collectKauflandOfficialProspect({
+    viewerUrl,
+    targetDate: '2026-11-30',
+    storeUrl,
+    expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+    fetchImpl: async (url) => String(url).includes('/service/filiale/')
+      ? new Response(html, { status: 200, headers: { 'content-type': 'text/html' } })
+      : new Response(JSON.stringify(payload()), { status: 200, headers: { 'content-type': 'application/json' } })
+  });
+  assert.equal(result.locationStatus, 'matched');
+  assert.equal(result.visibleAddress, 'Nürnberger Straße 12, 97076 Würzburg');
 });
 
 test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg review-only', async () => {
