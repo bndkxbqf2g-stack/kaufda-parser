@@ -434,6 +434,29 @@ visuelle Bestätigung der Kandidatenkarten auf den Food- und Mischseiten und
 anschließend ein separater Seiten-/Kartenvergleich gegen einen neuen Netto-Lauf;
 bis dahin bleibt der Markt `incomplete`, nicht `unavailable`.
 
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 4–5
+
+Die beiden Originalseiten wurden visuell aus dem gesicherten PDF geprüft. Beide Seiten enthalten jeweils sieben klar getrennte Lebensmittelkarten; Produkt, Packung und Aktionspreis sind innerhalb der Karten sichtbar. Die Parserausgabe des lokal erhaltenen historischen Netto-Artefakts wurde nur über den dortigen sourceUrl&page=-Wert verglichen; sie ist keine neue Workflow-Ausgabe.
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 4/1 | Chiquita Passionsfrüchte | 3 Stück Schale | nicht sichtbar | 1,99 € | erkannt, needs-review |
+| 4/2 | Ananas | 1 kg | 1,69 € | 1,49 € | **fehlend** |
+| 4/3 | Mango | Stück | 1,59 € | 1,11 € | **fehlend** |
+| 4/4 | Chiquita Bananen | 1 kg | 2,49 € | 1,99 € | **fehlend** |
+| 4/5 | Erdbeeren | 250 g Schale | 3,79 € | 2,99 € | erkannt, needs-review |
+| 4/6 | Avocado | Stück | 2,29 € | 1,99 € | **fehlend** |
+| 4/7 | Himbeeren | 125 g Schale | nicht sichtbar | 1,99 € | **fehlend** |
+| 5/1 | Gurken | Stück | 0,89 € | 0,69 € | erkannt, ready |
+| 5/2 | Snackradieschen | 200 g Beutel | 0,79 € | 0,66 € | erkannt, ready |
+| 5/3 | Eisbergsalat | Stück | 1,29 € | 0,99 € | **fehlend** |
+| 5/4 | Champignons weiß | 400 g Schale | 1,99 € | 1,69 € | **fehlend** |
+| 5/5 | Tomaten | 500 g Schale | 1,69 € | 1,39 € | erkannt, ready |
+| 5/6 | Chinakohl | 1 kg | 1,29 € | 0,99 € | **fehlend** |
+| 5/7 | Speisekürbis Hokkaido | 1 kg | 1,19 € | 0,99 € | **fehlend** |
+
+**Paketbefund:** 14 unabhängige Food-Karten, 5 Parserkarten vorhanden und 9 bestätigt fehlend. Die drei ready-Karten auf Seite 5 stimmen bei Produkt, Packung und Preis überein; die beiden Seite-4-Treffer bleiben wegen historischer Kachelquelle/fehlender vollständiger Vergleichsbelege needs-review. Kein Wert wurde aus benachbarten Karten übernommen. Die PDF-Seiten 4–5 sind damit abgelegt; die übrigen Netto-Food-Seiten und Mischseiten benötigen weitere begrenzte Pakete.
+
 ### Kaufland – PDF-Seite 1, Ziel DE5103
 
 Die Fußzeile der Originalseite nennt ausdrücklich Nürnberger Straße 12,
