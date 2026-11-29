@@ -34,6 +34,8 @@ Die Stichprobe der offiziellen ALDI-PDF-Seite 9 ist dokumentiert: 7 Kartenfelder
 
 Die Stichprobe der offiziellen ALDI-PDF-Seite 10 ist dokumentiert: 9 Karten, 5 erkannt; H-Milch bleibt wegen mehrerer Preisanker ungeklärt, Jaffa Cake, alkoholfreier Winterpunsch und Glühwein fehlen. 23 ALDI-Seiten sind ungeprüft.
 
+ALDI-PDF-Seite 11 wurde als Nichtlebensmittelseite abgegrenzt: 7 Spielzeug-/Buchkarten, keine Food-/Getränkekarte und folgerichtig keine Food-Angebote im Artefakt. 22 ALDI-Seiten bleiben ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
