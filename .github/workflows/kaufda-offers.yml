@@ -109,12 +109,19 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/prospect-pdf-cache
+          key: prospect-pdf-v1-${{ runner.os }}-${{ matrix.market }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            prospect-pdf-v1-${{ runner.os }}-${{ matrix.market }}-
       - run: npm ci --no-audit --no-fund
       - run: npx --no-install playwright install chromium
       - name: Markt erfassen
         env:
           MARKET_KEY: ${{ matrix.market }}
           TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+          PROSPECT_PDF_CACHE_DIR: ${{ runner.temp }}/prospect-pdf-cache
         run: |
           mkdir -p generated/parts
           date_args=()
@@ -128,6 +135,21 @@ jobs:
           date_args=()
           if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
           node src/cli.mjs verify --config kaufda-parser.config.json "${date_args[@]}" --allow-empty --input "generated/parts/$MARKET_KEY.json"
+      - name: Marktmetriken zusammenfassen
+        env:
+          MARKET_KEY: ${{ matrix.market }}
+        run: |
+          node --input-type=module - <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          import { readFileSync } from 'node:fs';
+          const result = JSON.parse(readFileSync(`generated/parts/${process.env.MARKET_KEY}.json`, 'utf8'));
+          const market = result.markets?.[0] ?? result;
+          const timings = market.timings ?? {};
+          console.log(`## ${process.env.MARKET_KEY}`);
+          console.log(`- Quelle: ${market.sourceMode ?? 'unbekannt'}; Quelle-Status: ${market.sourceStatus ?? 'unbekannt'}`);
+          console.log(`- Seiten: ${market.loadedPageCount ?? 0}/${market.expectedPageCount ?? 'unbekannt'}; Layoutseiten: ${market.layoutDetectedPageCount ?? 'n/a'}; unbekannte Layouts: ${market.unknownLayoutPageCount ?? 'n/a'}`);
+          console.log(`- Karten: ${market.loadedCardCount ?? 0}; Lebensmittel: ${market.foodOfferCount ?? 0}; Review: ${market.reviewItemCount ?? 0}; unvollständig: ${market.completenessStatus ?? 'unbekannt'}`);
+          console.log(`- Zeit ms: Metadaten ${timings.sourceMetadataMs ?? 'n/a'}, PDF-Download ${timings.pdfDownloadMs ?? 'n/a'}, PDF-Text ${timings.pdfExtractionMs ?? 'n/a'}, OCR ${timings.ocrMs ?? 'n/a'}, Quelle gesamt ${timings.totalSourceMs ?? 'n/a'}; PDF-Cache ${timings.pdfCacheHit == null ? 'n/a' : timings.pdfCacheHit ? 'Treffer' : 'Fehltreffer'}`);
+          NODE
       - name: Marktstatus ausgeben
         env:
           MARKET_KEY: ${{ matrix.market }}

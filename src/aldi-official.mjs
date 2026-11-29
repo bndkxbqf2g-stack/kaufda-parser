@@ -1,3 +1,5 @@
+import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
+
 const ALDI_HOSTS = new Set(['aldi-sued.de', 'www.aldi-sued.de', 'prospekt.aldi-sued.de']);
 
 export function isAldiOfficialUrl(value) {
@@ -95,17 +97,13 @@ export function readAldiHotspotsPayload(payload) {
 
 /** Read visible PDF text with page coordinates and retain only printed page-header validity. */
 export async function readAldiPdfPageValidity(pdfBytes, targetDate) {
-  if (!(pdfBytes instanceof Uint8Array) || !pdfBytes.length) throw new Error('ALDI-PDF ist leer oder ungültig.');
-  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const document = await getDocument({ data: pdfBytes, verbosity: 0 }).promise;
+  const pdfPages = await readProspectPdfTextPages(pdfBytes);
   const pages = [];
-  for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
-    const page = await document.getPage(pageNumber);
-    const height = page.getViewport({ scale: 1 }).height;
-    const content = await page.getTextContent();
-    const items = content.items.filter((item) => typeof item.str === 'string' && item.str.trim())
-      .map((item) => ({ text: item.str.trim().replace(/\s+/g, ' '), x: item.transform?.[4] ?? 0, y: item.transform?.[5] ?? 0 }))
-      .filter((item) => item.y >= height - 65)
+  for (const pdfPage of pdfPages) {
+    const pageNumber = pdfPage.pageNumber;
+    const items = pdfPage.items
+      .filter((item) => item.y >= pdfPage.height - 65)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y }))
       .sort((a, b) => b.y - a.y || a.x - b.x);
     const grouped = [];
     for (const item of items) {
@@ -117,9 +115,7 @@ export async function readAldiPdfPageValidity(pdfBytes, targetDate) {
       .map((line) => line.items.sort((a, b) => a.x - b.x).map((item) => item.text).join(' '));
     const validityLines = headerLines.filter((line) => /\b(?:gültig|ab)\b|\d{1,2}\.\d{1,2}.*(?:-|–|bis).*\d{1,2}\.\d{1,2}/i.test(line));
     pages.push({ pageNumber, headerLines: validityLines, validity: parseAldiPageValidity(validityLines, targetDate) });
-    page.cleanup();
   }
-  await document.destroy();
   return { pageCount: pages.length, pages };
 }
 
@@ -328,11 +324,15 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
   const metadata = readAldiViewerMetadata(viewerHtml, selection.candidate.url, targetDate);
   if (metadata.status !== 'available') throw new Error(`ALDI-Viewer-Metadaten unvollständig oder Ausgabe nicht gültig (${metadata.status}).`);
   if (!metadata.cacheToken) throw new Error('ALDI-Viewer liefert keinen öffentlichen Cache-Token für die Kartenansicht.');
-  const pdfResponse = await fetchImpl(metadata.pdfUrl, { signal: AbortSignal.timeout(90000) });
-  const pdfHost = (() => { try { return new URL(pdfResponse.url || metadata.pdfUrl).hostname; } catch { return ''; } })();
-  if (!pdfResponse.ok || !['view.publitas.com', 'publitas.com'].includes(pdfHost)) throw new Error(`ALDI-Original-PDF antwortete mit HTTP ${pdfResponse.status}.`);
-  const pdfBuffer = new Uint8Array(await pdfResponse.arrayBuffer());
-  if (pdfBuffer.length < 10000 || new TextDecoder().decode(pdfBuffer.subarray(0, 5)) !== '%PDF-') throw new Error('ALDI-Original-PDF fehlt oder ist kein gültiges PDF.');
+  const pdfDownload = await fetchProspectPdf(metadata.pdfUrl, {
+    fetchImpl,
+    maxBytes: 120 * 1024 * 1024,
+    allowUrl: (value) => {
+      try { return ['view.publitas.com', 'publitas.com'].includes(new URL(value).hostname.toLowerCase()); }
+      catch { return false; }
+    }
+  });
+  const pdfBuffer = pdfDownload.bytes;
   const retrievalMs = Date.now() - startedAt;
   const pdfExtractionStartedAt = Date.now();
   const pdfValidity = await readAldiPdfPageValidity(pdfBuffer, targetDate);
@@ -393,6 +393,8 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
     spreadErrors,
     retrievalMs,
     pdfExtractionMs,
+    pdfCacheHit: pdfDownload.cacheHit,
+    pdfSha256: pdfDownload.sha256,
     hotspotFetchMs: Date.now() - hotspotFetchStartedAt,
     totalMs: Date.now() - startedAt
   };

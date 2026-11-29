@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   collectLidlOfficialProspect,
+  extractLidlPageCards,
   extractLidlPage17Cards,
   extractLidlPage18Cards,
   extractLidlPage19Cards,
@@ -48,7 +49,7 @@ function response(url, body, contentType = 'text/plain') {
   return { ok: true, status: 200, url, headers: { get: () => contentType }, arrayBuffer: async () => bytes.slice().buffer };
 }
 
-function fetchSequence({ index = overview, api = { success: true, flyer }, pdf = new Uint8Array([1, 2, 3]) } = {}) {
+function fetchSequence({ index = overview, api = { success: true, flyer }, pdf = new TextEncoder().encode('%PDF-1.7\nfixture') } = {}) {
   const calls = [];
   const fetchImpl = async (url) => {
     calls.push(url);
@@ -90,7 +91,7 @@ test('reads the complete official PDF text layer and keeps offer coverage open',
   const result = await collectLidlOfficialProspect({
     indexUrl, storeUrl, expectedAddress: 'Am Güßgraben 2, 97225 Zellingen', targetDate: '2026-11-30', fetchImpl,
     pdfReader: async (bytes) => {
-      assert.deepEqual([...bytes], [1, 2, 3]);
+      assert.equal(new TextDecoder().decode(bytes.subarray(0, 5)), '%PDF-');
       return [{ pageNumber: 1, items: [{ text: 'Käse', x: 20, y: 50 }] }, { pageNumber: 2, items: [{ text: '2,99 €', x: 300, y: 80 }] }];
     }
   });
@@ -152,6 +153,46 @@ test('segments Lidl page 19 cards inside printed cells and preserves the eight m
   }
   assert.ok(!cards.get('p19-row-1-c2').text.includes('BABYBEL'));
   assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
+});
+
+test('detects a prospect card grid from price geometry without page-specific coordinates', () => {
+  const independentGrid = {
+    pageNumber: 41,
+    width: 600,
+    height: 800,
+    items: [
+      { text: 'MÜSLI', x: 55, y: 690, width: 100, height: 16 },
+      { text: '500 g', x: 55, y: 660, width: 65, height: 14 },
+      { text: '2.49*', x: 72, y: 620, width: 55, height: 32 },
+      { text: 'KÄSE', x: 355, y: 690, width: 90, height: 16 },
+      { text: '250 g', x: 355, y: 660, width: 65, height: 14 },
+      { text: '1.99*', x: 372, y: 620, width: 55, height: 32 },
+      { text: 'SAFT', x: 55, y: 330, width: 80, height: 16 },
+      { text: '1 l', x: 55, y: 300, width: 40, height: 14 },
+      { text: '1.29*', x: 72, y: 260, width: 55, height: 32 },
+      { text: 'TEE', x: 355, y: 330, width: 60, height: 16 },
+      { text: '20 Beutel', x: 355, y: 300, width: 70, height: 14 },
+      { text: '1.49*', x: 372, y: 260, width: 55, height: 32 }
+    ]
+  };
+  const result = extractLidlPageCards(independentGrid, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.rowCount, 2);
+  assert.equal(result.columnCount, 2);
+  assert.equal(result.cards.length, 4);
+  assert.equal(result.unmatchedPrices.length, 0);
+
+  const unknown = extractLidlPageCards({ ...independentGrid, items: independentGrid.items.slice(0, 3) });
+  assert.equal(unknown.status, 'unknown-layout');
+  assert.equal(unknown.cards.length, 0);
+  assert.equal(unknown.unmatchedPrices.length, 1);
+});
+
+test('automatische Erkennung meldet bekannte unregelmäßige Layouts nicht als vollständige Angebotskarten', () => {
+  const unknown = extractLidlPageCards(page20Golden.page, page20Golden.expectedValidity);
+  assert.equal(unknown.status, 'unknown-layout');
+  assert.equal(unknown.cards.length, 0);
+  assert.equal(unknown.unmatchedPrices.length, 8);
 });
 
 test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {

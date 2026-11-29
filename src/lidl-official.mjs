@@ -1,3 +1,5 @@
+import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
+
 const LIDL_HOSTS = new Set(['lidl.de', 'www.lidl.de']);
 const LEAFLET_HOSTS = new Set(['endpoints.leaflets.schwarz', 'assets.leaflets.schwarz']);
 const MAX_OVERVIEW_BYTES = 8 * 1024 * 1024;
@@ -244,6 +246,96 @@ function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null,
   return { cards, unmatchedPrices };
 }
 
+function clusterValues(values, tolerance) {
+  const clusters = [];
+  for (const value of [...values].sort((a, b) => a - b)) {
+    const current = clusters.at(-1);
+    if (!current || value - current.at(-1) > tolerance) clusters.push([value]);
+    else current.push(value);
+  }
+  return clusters.map((items) => items.reduce((sum, value) => sum + value, 0) / items.length);
+}
+
+/** Infer a regular card grid from large price anchors, independent of page number. */
+export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {}) {
+  if (!page || !Array.isArray(page.items) || !Number.isFinite(page.width) || !Number.isFinite(page.height)) {
+    return { status: 'unknown-layout', reason: 'missing-page-geometry', regions: [], confidence: 0 };
+  }
+  const anchors = page.items.filter((item) => page19PriceNumber(item, minimumPriceTextHeight) != null)
+    .map((item) => ({ item, center: itemCenter(item) }));
+  if (anchors.length < 4) return { status: 'unknown-layout', reason: 'too-few-price-anchors', regions: [], confidence: 0 };
+  const rowTolerance = page.height * 0.105;
+  const rowGroups = [];
+  for (const anchor of [...anchors].sort((a, b) => a.center.y - b.center.y)) {
+    let row = rowGroups.findLast((candidate) => Math.abs(candidate.center - anchor.center.y) <= rowTolerance);
+    if (!row) rowGroups.push(row = { center: anchor.center.y, anchors: [] });
+    row.anchors.push(anchor);
+    row.center = row.anchors.reduce((sum, value) => sum + value.center.y, 0) / row.anchors.length;
+  }
+  if (rowGroups.length < 2 || rowGroups.some((row) => row.anchors.length < 2)) {
+    return { status: 'unknown-layout', reason: 'sparse-or-single-row-prices', regions: [], confidence: 0 };
+  }
+  for (const row of rowGroups) {
+    row.xClusters = clusterValues(row.anchors.map((anchor) => anchor.center.x), page.width * 0.10);
+  }
+  const columnCount = Math.max(...rowGroups.map((row) => row.xClusters.length));
+  if (columnCount < 2 || columnCount > 4 || rowGroups.some((row) => row.xClusters.length < Math.max(2, columnCount - 1))) {
+    return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };
+  }
+  const denseRows = rowGroups.filter((row) => row.xClusters.length === columnCount);
+  const columnCenters = Array.from({ length: columnCount }, (_unused, index) => {
+    const values = denseRows.map((row) => row.xClusters[index]);
+    return values.reduce((sum, value) => sum + value, 0) / values.length;
+  });
+  const xGaps = columnCenters.slice(1).map((center, index) => center - columnCenters[index]);
+  if (xGaps.some((gap) => gap < page.width * 0.16)
+      || (xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.75)) {
+    return { status: 'unknown-layout', reason: 'irregular-column-spacing', regions: [], confidence: 0 };
+  }
+  rowGroups.sort((a, b) => a.center - b.center);
+  const yGaps = rowGroups.slice(1).map((row, index) => row.center - rowGroups[index].center);
+  if (yGaps.some((gap) => gap < page.height * 0.105)) {
+    return { status: 'unknown-layout', reason: 'overlapping-row-bands', regions: [], confidence: 0 };
+  }
+  const regions = [];
+  for (let rowIndex = 0; rowIndex < rowGroups.length; rowIndex += 1) {
+    const row = rowGroups[rowIndex];
+    const y0 = rowIndex === 0 ? 0 : (rowGroups[rowIndex - 1].center + row.center) / 2;
+    const y1 = rowIndex === rowGroups.length - 1 ? page.height : (row.center + rowGroups[rowIndex + 1].center) / 2;
+    const presentColumns = row.xClusters.map((center) => columnCenters
+      .map((known, index) => ({ index, distance: Math.abs(center - known) }))
+      .sort((a, b) => a.distance - b.distance)[0])
+      .filter((match) => match.distance <= page.width * 0.20)
+      .map((match) => match.index);
+    if (new Set(presentColumns).size !== row.xClusters.length) {
+      return { status: 'unknown-layout', reason: 'ambiguous-column-alignment', regions: [], confidence: 0 };
+    }
+    for (const columnIndex of presentColumns) {
+      const x0 = columnIndex === 0 ? 0 : (columnCenters[columnIndex - 1] + columnCenters[columnIndex]) / 2;
+      const x1 = columnIndex === columnCount - 1 ? page.width : (columnCenters[columnIndex] + columnCenters[columnIndex + 1]) / 2;
+      regions.push({
+        id: `p${page.pageNumber}-row-${rowGroups.length - rowIndex}-c${columnIndex + 1}`,
+        x0: x0 / page.width, x1: x1 / page.width,
+        y0: y0 / page.height, y1: y1 / page.height
+      });
+    }
+  }
+  const populatedRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
+  const confidence = Math.min(0.99, 0.72 + 0.06 * populatedRows + 0.03 * columnCount);
+  return { status: 'grid-detected', reason: null, regions, confidence, rowCount: rowGroups.length, columnCount };
+}
+
+/** Extract cards only when price-anchor geometry supports a regular grid; unknown pages stay review-only. */
+export function extractLidlPageCards(page, options = {}) {
+  const layout = inferLidlLayoutRegions(page, options);
+  if (layout.status !== 'grid-detected') {
+    const unmatchedPrices = (page?.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: layout.reason }));
+    return { ...layout, cards: [], unmatchedPrices };
+  }
+  return { ...layout, ...extractLidlGridCards(page, [], { ...options, customRegions: layout.regions }) };
+}
+
 export function extractLidlPage17Cards(page, options = {}) {
   if (page?.pageNumber !== 17) return { cards: [], unmatchedPrices: [] };
   return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
@@ -445,30 +537,7 @@ function verifyFlyer(flyer, candidate, targetDate) {
 }
 
 export async function readLidlPdfPages(pdfBytes) {
-  if (!(pdfBytes instanceof Uint8Array) || pdfBytes.length === 0 || pdfBytes.length > MAX_PDF_BYTES) {
-    throw new Error('Lidl-PDF ist leer oder überschreitet die erlaubte Größe.');
-  }
-  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
-  const document = await getDocument({ data: pdfBytes, verbosity: 0 }).promise;
-  const pages = [];
-  try {
-    for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
-      const page = await document.getPage(pageNumber);
-      const content = await page.getTextContent();
-      const items = content.items.filter((item) => typeof item.str === 'string' && item.str.trim()).map((item) => ({
-        text: item.str.trim().replace(/\s+/g, ' '),
-        x: Number(item.transform?.[4] ?? 0),
-        y: Number(item.transform?.[5] ?? 0),
-        width: Number(item.width ?? 0),
-        height: Number(item.height ?? 0)
-      }));
-      pages.push({ pageNumber, width: page.getViewport({ scale: 1 }).width, height: page.getViewport({ scale: 1 }).height, items });
-      page.cleanup();
-    }
-    return pages;
-  } finally {
-    await document.destroy();
-  }
+  return readProspectPdfTextPages(pdfBytes, { maxBytes: MAX_PDF_BYTES });
 }
 
 async function fetchLimited(fetchImpl, url, limit, as = 'text') {
@@ -509,9 +578,13 @@ export async function collectLidlOfficialProspect({
   const metadata = verifyFlyer(payload.flyer, candidate, target);
   if (!metadata) throw new Error('Lidl-Prospektdaten stimmen nicht mit Ausgabe, Markt oder Planungstag überein.');
   const sourceAndMetadataMs = Date.now() - startedAt;
-  const pdfDownloadStartedAt = Date.now();
-  const pdfBytes = await fetchLimited(fetchImpl, metadata.pdfUrl, MAX_PDF_BYTES, 'bytes');
-  const pdfDownloadMs = Date.now() - pdfDownloadStartedAt;
+  const pdfDownload = await fetchProspectPdf(metadata.pdfUrl, {
+    fetchImpl,
+    maxBytes: MAX_PDF_BYTES,
+    allowUrl: isLeafletApiUrl
+  });
+  const pdfBytes = pdfDownload.bytes;
+  const pdfDownloadMs = pdfDownload.elapsedMs;
   const pdfExtractionStartedAt = Date.now();
   const pages = await pdfReader(pdfBytes);
   const pdfExtractionMs = Date.now() - pdfExtractionStartedAt;
@@ -529,6 +602,8 @@ export async function collectLidlOfficialProspect({
     retrievalMs: sourceAndMetadataMs + pdfDownloadMs,
     sourceMetadataMs: sourceAndMetadataMs,
     pdfDownloadMs,
+    pdfCacheHit: pdfDownload.cacheHit,
+    pdfSha256: pdfDownload.sha256,
     pdfExtractionMs,
     totalMs: Date.now() - startedAt,
     apiMs: apiStartedAt - startedAt

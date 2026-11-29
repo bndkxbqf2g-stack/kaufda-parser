@@ -13,7 +13,7 @@ import {
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
 import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl } from './kaufland-official.mjs';
-import { collectLidlOfficialProspect, extractLidlPage17Cards, extractLidlPage18Cards, extractLidlPage19Cards, extractLidlPage20Cards, extractLidlPage22Cards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
+import { collectLidlOfficialProspect, extractLidlPageCards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2426,6 +2426,8 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     timings: {
       locationCheckMs,
       sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfCacheHit: collected.pdfCacheHit ?? null,
+      pdfSha256: collected.pdfSha256 ?? null,
       pdfExtractionMs: collected.pdfExtractionMs ?? null,
       hotspotFetchMs: collected.hotspotFetchMs ?? null,
       totalSourceMs: collected.totalMs ?? null,
@@ -2675,6 +2677,8 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     categoryScoped: false,
     timings: {
       sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfCacheHit: collected.pdfCacheHit ?? null,
+      pdfSha256: collected.pdfSha256 ?? null,
       pdfDownloadMs: collected.pdfDownloadMs ?? null,
       sourceMetadataMs: collected.sourceMetadataMs ?? null,
       pdfExtractionMs: collected.pdfExtractionMs ?? null,
@@ -2700,20 +2704,12 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     };
   }
   const available = collected.status === 'available';
-  const segmentedPages = available ? [
-    { pageNumber: 17, expectedFoodCount: 12, extract: extractLidlPage17Cards },
-    { pageNumber: 18, expectedFoodCount: 11, extract: extractLidlPage18Cards },
-    { pageNumber: 19, expectedFoodCount: 8, extract: extractLidlPage19Cards },
-    { pageNumber: 20, expectedFoodCount: 8, extract: extractLidlPage20Cards },
-    { pageNumber: 22, expectedFoodCount: 1, extract: extractLidlPage22Cards }
-  ].map(({ pageNumber, expectedFoodCount, extract }) => {
-    const page = collected.pages.find((candidate) => candidate.pageNumber === pageNumber);
-    return {
-      pageNumber,
-      expectedFoodCount,
-      ...(page ? extract(page, { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil }) : { cards: [], unmatchedPrices: [] })
-    };
-  }) : [];
+  const referenceCounts = new Map([[17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
+  const segmentedPages = available ? collected.pages.map((page) => ({
+    pageNumber: page.pageNumber,
+    expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,
+    ...extractLidlPageCards(page, { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil })
+  })) : [];
   const segmentedCards = segmentedPages.flatMap((page) => page.cards);
   const unmatchedPrices = segmentedPages.flatMap((page) => page.unmatchedPrices.map((item) => ({ ...item, pageNumber: page.pageNumber })));
   const fetchedAt = new Date().toISOString();
@@ -2770,10 +2766,19 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   const uncertainCount = foodAssessments.filter((item) => item.classification?.label === 'uncertain').length;
   const unrecognizedCount = foodAssessments.filter((item) => item.state === 'unrecognized').length;
   const reviewLimit = Math.max(config.maxReviewItems, segmentedCards.length + unmatchedPrices.length);
+  const referencePages = segmentedPages.filter((page) => page.expectedFoodCount != null);
+  const referenceRecognized = referencePages.reduce((sum, page) => sum + cardAssessments.filter((assessment) =>
+    assessment.offer?.sourcePageNumber === page.pageNumber && assessment.classification?.label === 'food' && assessment.recognized).length, 0);
   return {
     ...base,
     completenessStatus: 'incomplete',
     loadedCardCount: segmentedCards.length,
+    expectedOfferCardCount: null,
+    layoutDetectedPageCount: segmentedPages.filter((page) => page.status === 'grid-detected').length,
+    unknownLayoutPageCount: segmentedPages.filter((page) => page.status !== 'grid-detected').length,
+    manualReferencePageCount: referencePages.length,
+    manualReferenceExpectedFoodCardCount: referencePages.reduce((sum, page) => sum + page.expectedFoodCount, 0),
+    manualReferenceRecognizedFoodCardCount: referenceRecognized,
     recognizedOfferCount: foodAssessments.filter((item) => item.recognized).length,
     foodOfferCount: foodAssessments.filter((item) => item.classification?.label === 'food').length,
     uncertainCount,
@@ -2785,14 +2790,17 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     reviewItems: reviewItems.slice(0, reviewLimit),
     warnings: [
       ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
-      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); auf den Seiten 17–20 und 22 wurden ${segmentedCards.length} räumliche Kartenfelder segmentiert, Seite 21 wurde visuell als Nicht-Lebensmittelvorteilsseite geprüft. Die übrigen ${Math.max(0, collected.pagesExpected - 6)} Seiten sind noch nicht auf Angebotskarten geprüft; die Gesamtabdeckung bleibt offen.`] : []),
-      ...segmentedPages.filter((page) => page.cards.length).map((page) => {
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); eine seitenzahlunabhängige Layoutsuche fand auf ${segmentedPages.filter((page) => page.status === 'grid-detected').length} Seiten regelmäßige Preis-/Kartengitter mit ${segmentedCards.length} Kartenfeldern. ${segmentedPages.filter((page) => page.status !== 'grid-detected').length} Seiten haben ein unbekanntes oder unregelmäßiges Layout und bleiben prüfpflichtig; Seitenabdeckung ist kein Nachweis vollständiger Angebotsabdeckung.`] : []),
+      ...segmentedPages.filter((page) => page.cards.length && page.expectedFoodCount != null).map((page) => {
         const pageAssessments = cardAssessments.filter((assessment) => assessment.offer?.sourcePageNumber === page.pageNumber
           || assessment.reviewItem?.sourcePageNumber === page.pageNumber);
         const foodCandidates = pageAssessments.filter((item) => item.classification?.label !== 'nonfood');
         const excludedCount = pageAssessments.length - foodCandidates.length;
         return `Seite ${page.pageNumber}: ${foodCandidates.filter((item) => item.recognized).length}/${page.expectedFoodCount} manuell erwartete Lebensmittel-/Getränkekarten erkannt; ${excludedCount} Nonfood-/Tierfutter-Nachbarkarten ausgeschlossen.`;
       }),
+      ...(available && segmentedPages.some((page) => page.status !== 'grid-detected') ? [
+        `Unbekannte Lidl-Layouts: ${segmentedPages.filter((page) => page.status !== 'grid-detected').map((page) => `S. ${page.pageNumber} (${page.reason})`).join(', ')}.`
+      ] : []),
       ...(unmatchedPrices.length ? [`Die segmentierten Prospektseiten enthalten ${unmatchedPrices.length} Preisanker außerhalb der bekannten Kartenfelder; diese bleiben ungeordnet.`] : []),
       ...(available && collected.textPageCount !== collected.pagesExpected ? [`PDF-Text ist nur auf ${collected.textPageCount}/${collected.pagesExpected} Seiten verfügbar; lokale OCR-/Layoutprüfung erforderlich.`] : []),
       ...(available && collected.metadata?.regions?.some((region) => region.code === '0') ? ['Die Prospektmetadaten nennen Regioncode 0; eine gesonderte Zuordnung dieser Ausgabe zur Ziel-Filiale ist nicht belegt.'] : [])
@@ -3138,7 +3146,9 @@ export function validateConfig(configInput) {
     if (market.sourceMode === 'kaufland-official-index'
         && (!isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier)
           || market.officialFlyerIdentifier !== 'DE_de_KDZ1_5103_D49'
-          || !/Nürnberger Straße 12/i.test(String(market.officialAddress ?? market.location?.address ?? '')))) {
+          || !/Nürnberger Straße 12/i.test(String(market.officialAddress
+            ?? market.location?.address
+            ?? `${market.location?.street ?? ''} ${market.location?.streetNumber ?? ''}`)))) {
       errors.push(`markets[${index}] benötigt für kaufland-official-index den verifizierten Prospektviewer 5103 und die Zieladresse Nürnberger Straße 12`);
     }
     if (market.sourceMode === 'lidl-official-prospect' && (!isLidlProspectIndexUrl(market.officialProspectUrl)
