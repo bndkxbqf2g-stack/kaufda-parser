@@ -340,13 +340,25 @@ function normalizeLocationText(value = '') {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function normalizeStreetMatch(value = '') {
+  return normalizeLocationText(value)
+    .replace(/\b(?:strasse|straße|str\.)(?=\s|$)/gu, 'str')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
 export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
   const visible = normalizeLocationText(visibleLocation);
   const city = normalizeLocationText(expectedLocation.city);
   const zip = normalizeText(expectedLocation.zip);
-  if (!visible || (!city && !zip)) return 'unknown';
-  if (city && zip) return visible.includes(city) && visible.includes(zip) ? 'matched' : 'mismatch';
-  return (city && visible.includes(city)) || (zip && visible.includes(zip)) ? 'matched' : 'mismatch';
+  const street = normalizeStreetMatch(expectedLocation.street);
+  const streetNumber = normalizeText(expectedLocation.streetNumber);
+  if (!visible || (!city && !zip && !street && !streetNumber)) return 'unknown';
+  if (city && !visible.includes(city)) return 'mismatch';
+  if (zip && !visible.includes(zip)) return 'mismatch';
+  if (street && !normalizeStreetMatch(visible).includes(street)) return 'mismatch';
+  if (streetNumber && !new RegExp('(^|\\s)' + streetNumber + '(?=$|[\\s,;])', 'u').test(visible)) return 'mismatch';
+  return 'matched';
 }
 
 export function slug(value = '') {
