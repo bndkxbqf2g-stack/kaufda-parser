@@ -6,6 +6,26 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` ist **veraltet** und darf nicht mehr als aktueller Arbeitsstand importiert werden.
 
+## Neuester Prüfstand: all-check #46280203700
+
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft** und steht auf Code-Head [`a7b422b2fb4c8ecd4a3dba765310544f3c9e5193`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/a7b422b2fb4c8ecd4a3dba765310544f3c9e5193). Der Commit ergänzt browserähnliche Request-Header für den offiziellen EDEKA-Angebotsabruf und einen Regressionstest. Lokale Prüfungen (`npm test`, Konfigurationsvalidierung, `git diff --check`) waren erfolgreich.
+
+Der über TinyFish gestartete, nicht veröffentlichende [all-check #46280203700](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700) lief auf `codex/offer-feed-unified` mit `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, Merge und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Es wurde nichts gemergt und kein Feed veröffentlicht.
+
+| Markt | Artefakt | Quelle/Status | Karten / erkannte Angebote / Food | Fachlicher Status |
+|---|---:|---|---:|---|
+| ALDI SÜD Zellingen | [15317603168](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15317603168) | KaufDA-Fallback; offizieller Index HTTP 403 | 132 / 103 / 101 | `incomplete`, Kartenabdeckung nicht verifiziert |
+| Lidl Zellingen | [15317692452](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15317692452) | offizielles PDF, 78/78 Seiten | 181 / 148 / 55 | `incomplete`, 52 unbekannte Layoutseiten |
+| EDEKA Zellingen | [15317214508](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15317214508) | offizielle Marktseite, Standort matched | 248 / 248 / 123 | `incomplete`, Seiten-/Kartenabgleich offen |
+| Netto Thüngersheim | [15318155729](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15318155729) | KaufDA, 83 Seiten sichtbar | 115 / 104 / 103 | `incomplete`, keine Kartensollzahl |
+| Kaufland Grombühl | [15317742470](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15317742470) | offizieller Viewer DE5103, Standort matched | 447 / 184 / 165 | `incomplete`, DE4873-Detaillinks review-only |
+
+Der verifizierte Gesamtfeed liegt als [Artefakt 15317364085](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700/artifacts/15317364085) vor. Belegte Kennzahlen: `marketCount=5`, `recognizedOfferCount=787`, `foodOfferCount=441`, `loadedCardCount=1123`, `planningReadyOfferCount=160`, `planningReviewOfferCount=281`, `incompleteMarketCount=5`, `completenessStatus=incomplete`. Technischer Verify-Erfolg ist kein Nachweis vollständiger Angebotskartenabdeckung; die Veröffentlichungssperre bleibt wirksam.
+
+### EDEKA-Fehler des vorherigen Laufs
+
+Im vorherigen Lauf [#46279129597](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46279129597) scheiterte nur der EDEKA-Marktjob: Die offizielle Antwort enthielt im Runnerlauf keine erkennbaren Karten, der KaufDA-Fallback ebenfalls keinen verwertbaren Treffer. Dadurch war `parse-market` insgesamt fehlgeschlagen und `verify-feed` wurde wegen der Job-Abhängigkeit übersprungen. Der Header-Fix in `a7b422b` beseitigte diesen Abruffehler; im neuen Lauf wurden 248 offizielle EDEKA-Karten verarbeitet. Die fachliche EDEKA-Vollständigkeit bleibt trotzdem offen.
+
 ## Aktiver Abnahmezyklus (lokaler Prüfstand 2026-11-29)
 
 Die kompakte Soll-/Differenzliste steht in [`manual-audit/acceptance-2026-11-30.md`](manual-audit/acceptance-2026-11-30.md). Sie trennt unabhängig aus Originalquellen abgelesene Karten von Parserwerten und markiert nicht belegte Felder ausdrücklich als offen.
