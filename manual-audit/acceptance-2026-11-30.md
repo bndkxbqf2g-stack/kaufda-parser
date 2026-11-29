@@ -896,3 +896,45 @@ Die Originalseiten 33–35 wurden gerendert und anhand der Kartenbegrenzungen ge
 | 35/6 | Wasser mit Geschmack, versch. Sorten | 1,5 l | 0,49 € | **ambig**: Parserzeile „Apfel“ ohne Packungs-/Kartenbeleg |
 
 **Paketbefund:** Insgesamt 22 unabhängige Karten, 9 plausible Parserzuordnungen, 12 bestätigt fehlend und 1 ambig. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 36–38
+
+Die Originalseiten 36–38 wurden gerendert und visuell abgegrenzt. Alkoholische Getränke werden im vereinbarten Lebensmittel-/Getränkeumfang erfasst; Packungs- und Preisbedingungen bleiben kartenbezogen.
+
+**Seite 36 – 4 Getränkekarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 36/1 | Sheffer Fort Straight Bourbon Whiskey | 0,7 l | 8,99 € | **fehlend** |
+| 36/2 | Old House No 1 Blended Scotch Whisky | 0,7 l | 8,29 € | **fehlend** |
+| 36/3 | Capt’n Jack Echter Übersee-Rum 40 | 0,7 l | 6,99 € | erkannt, needs-review; Parsername generisch, Packung fehlt |
+| 36/4 | Capt’n Jack Echter Übersee-Rum 54 | 0,7 l | 8,49 € | erkannt, needs-review; Parsername generisch, Packung fehlt |
+
+**Seitenbefund:** 4 sichtbare Getränkekarten, 2 historische Parserzeilen, 2 fehlend.
+
+**Seite 37 – 6 Getränkekarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 37/1 | Barentino Bianco Aperitif | 0,75 l | 2,99 € | **fehlend** |
+| 37/2 | Arktis Premium Vodka | 0,5 l | 6,49 € | **fehlend** |
+| 37/3 | Itarol Aperitivo | 0,7 l | 4,49 € | **fehlend** |
+| 37/4 | Henley London Dry Gin | 0,7 l | 6,49 € | **fehlend** |
+| 37/5 | Cantork Original Cream Liqueur | 0,7 l | 5,49 € | erkannt, ready im historischen Kachelfeed |
+| 37/6 | Gutshaus Advocaat Eierlikör | 0,7 l | 5,79 € | erkannt, ready im historischen Kachelfeed |
+
+**Seitenbefund:** 6 sichtbare Getränkekarten, 2 Parserzuordnungen, 4 fehlend.
+
+**Seite 38 – 6 Süßwarenkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 38/1 | Weinbrandbohnen | 200 g | 2,29 € | **fehlend** |
+| 38/2 | Cherry Kiss | 165 g | 2,19 € | **fehlend** |
+| 38/3 | Pfefferminzblätter | 300 g | 2,99 € | **fehlend** |
+| 38/4 | Belgische Meeresfrüchte | 250 g | 2,99 € | **fehlend** |
+| 38/5 | Rafiore | 150 g | 1,99 € | **fehlend** |
+| 38/6 | Crunchy Flakes, versch. Sorten | 250 g | 2,29 € | erkannt, needs-review |
+
+**Paketbefund:** Insgesamt 16 unabhängige Karten, 5 historische Parserkarten und 11 bestätigt fehlend. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
