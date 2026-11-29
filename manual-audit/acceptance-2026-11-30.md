@@ -1024,3 +1024,45 @@ Die offiziellen PDF-Seiten 54–56 wurden aus dem gesicherten Netto-PDF gerender
 - **Seite 56:** 3 Lebensmittel-/Getränkekarten (Zott Sahnejoghurt 140 g, 0,39 €; Lorenz Crunchips/NicNac’s 110–150 g, 1,00 €; Rispentomaten 1 kg, 1,99 €) sowie eine Mehrfachkauf-Alkoholkartenfläche (Three Sixty/Vodka/Havana/Jägermeister, ab 2 bzw. 3 Flaschen 10,99 € bzw. 9,99 €). Der historische Parser liefert nur die generische Zeile „Kräuterlikör oder Winteredition“ zu 9,99 €; Produkt-, Packungs- und Mehrfachpreis-Zuordnung ist deshalb `needs-review`. Die drei übrigen Karten fehlen im historischen Parserabgleich.
 
 **Paketbefund:** 11 sichtbare Karten insgesamt, davon 3 Food/Getränke auf Seite 56. Parser: 1 ambige Karte, 3 bestätigte Food-/Getränke-Fehlkarten, 8 korrekte Nonfood-Abgrenzungen ohne Food-Fehlkarten. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 57–59 (2026-11-29)
+
+Die Originalseiten 57–59 wurden aus dem offiziellen Netto-PDF gerendert und unabhängig anhand der sichtbaren Kartenflächen abgegrenzt.
+
+**Seite 57 – 5 Lebensmittelkarten, 1 Nonfood-Nachbar**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 57/1 | Tafelspitz vom Jungbullen | ca. 1,2 kg / Preis je 100 g | 1,29 € je 100 g | **fehlend** |
+| 57/2 | Haribo Fruchtgummi | 160–175 g | 0,69 € | erkannt, needs-review; Kachelbeleg ohne PDF-Kartengrenze |
+| 57/3 | Weihnachts-Süßwaren, 20%-Aktion | mehrere sichtbare Artikel | 20 % Rabatt | **fehlend**, Gruppenbedingung ohne Einzelpreis |
+| 57/4 | Heidelbeeren | 300 g | 3,99 € | erkannt, needs-review |
+| 57/5 | Frankenbrunnen Mineralwasser | 12 × 0,75 l, zzgl. Pfand | 4,99 € | erkannt, ready im historischen Kachelfeed; PDF-Kartenbeleg nun sichtbar |
+| 57/6 | Kuschelweich Weichspüler | 5 × 1 l, App-Bedingung | 6,99 € bei 5 + 1 € App-Rabatt | nonfood, korrekt nicht im Food-Soll |
+
+**Seite 58 – 6 Lebensmittelkarten, 1 Nonfood-Nachbar**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 58/1 | Möhren | 2 kg | 1,29 € | erkannt, needs-review |
+| 58/2 | Zitronen | 1 kg Netz | 2,22 € | **fehlend** |
+| 58/3 | Birnen | 1,5 kg | 2,22 € | erkannt, needs-review |
+| 58/4 | Rosenkohl | 1 kg Netz | 1,49 € | **fehlend** |
+| 58/5 | Speisekartoffeln | 7,5 kg Sack | 4,99 € | erkannt, ready im historischen Kachelfeed |
+| 58/6 | Zwiebeln | 3 kg Sack | 2,69 € | erkannt, needs-review |
+| 58/7 | Edle Rosen XXL | ca. 45 cm, 20 Stiele | 5,55 € | nonfood, korrekt nicht im Food-Soll |
+
+**Seite 59 – 7 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 59/1 | Mini Wiener | 2 × 160 g | 1,99 € | **fehlend** |
+| 59/2 | Edelsalami, geräuchert | 650 g | 4,99 € | **fehlend** |
+| 59/3 | Pfälzer Leberwurst | 200 g | 1,49 € | **fehlend** |
+| 59/4 | Spanferkel-Rollbraten | ca. 1 kg | 8,99 € | **fehlend** |
+| 59/5 | Schweine-Schinkenbraten aus der Nuss | ca. 1,2 kg | 5,99 € | erkannt, ready im historischen Kachelfeed |
+| 59/6 | Wachteln | 4 Stück, ca. 600 g | 9,90 € | erkannt, needs-review; Parserpackung „21g“ ist offensichtlich nicht der Kartenbeleg |
+| 59/7 | Ganzer Steinbutt | ca. 1,5 kg, Preis je 100 g | 2,79 € je 100 g | erkannt, ready im historischen Kachelfeed |
+
+**Paketbefund:** 18 sichtbare Karten insgesamt, 16 Food-/Getränkekarten und 2 Nonfood-Karten. Historischer Parser: 10 Foodzeilen, davon 1 mit falscher Packungszuordnung (Wachteln), 6 bestätigte Food-Fehlkarten und 3 plausible Treffer. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
