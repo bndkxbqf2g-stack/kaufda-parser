@@ -1002,3 +1002,14 @@ Die Originalseiten 48–50 wurden visuell geprüft und enthalten ausschließlich
 - Seite 50: Tablets, Smartphones, Fernseher, Spielwaren und Wearables.
 
 Keine Seite enthält eine Lebensmittel- oder Getränkekarte. Der historische Parser liefert für keine Seite ein Angebot. Es werden keine Food-Fehlkarten gezählt; Netto bleibt wegen anderer offener Food-Seiten incomplete.
+
+
+### Netto – unabhängige Seitenabgrenzung 51–53
+
+Die Originalseiten 51–53 wurden visuell geprüft und enthalten ausschließlich Nonfood:
+
+- Seite 51: Sauna, Solaranlage, Whirlpool, E-Bike, Räucherofen und Klettergerüst.
+- Seite 52: Bettwäsche und Heimtextilien.
+- Seite 53: Dekoration, Hausschuhe, Kleidung, Teppiche und Heizkissen.
+
+Keine Seite enthält eine Lebensmittel- oder Getränkekarte. Der historische Parser liefert für alle drei Seiten keine Angebote. Es werden keine Food-Fehlkarten gezählt; Netto bleibt wegen anderer offener Food-Seiten incomplete.
