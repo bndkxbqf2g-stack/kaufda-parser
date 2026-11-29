@@ -253,6 +253,14 @@ mit Lidl Plus sowie ein Tafelschokoladen-Sortiment 100 g für 0,75 €. Ein
 aktuelles Marktartefakt mit `sourcePageNumber=23` lag für diesen Schritt nicht
 vor; der Parservergleich bleibt deshalb ungeprüft und die Seite `needs-review`.
 
+Seite 24 enthält neun klar abgegrenzte Milbona-/Bioland-Käsekarten: Schmelz-
+käse 1,49 €, Frischkäse 1,39 € mit Lidl Plus, Käse-Snack 1,99 € mit Lidl
+Plus, Gouda Holland 2,79 €, Gouda jung 600 g 2,89 €, Butterkäse 0,89 €,
+Bioland Käse 3,09 €, Bioland Bergkäse 1,89 € mit Lidl Plus und Weißkäse in
+Salzlake 5,99 €. Im vorhandenen Seitenartefakt sind nur Schmelzkäse, Bioland
+Käse und Weißkäse vertreten; sechs Karten bleiben offen. Dieser Abgleich ist
+eine Layoutstichprobe, keine vollständige Lidl-Abnahme.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
