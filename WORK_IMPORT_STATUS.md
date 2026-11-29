@@ -74,6 +74,10 @@ Lidl-Seite 25 ist im aktuellen Artefakt vollständig leer (`sourcePageNumber=25`
 musikalische Plüschfigur ist Nonfood; die sieben Food-Karten sind bestätigte
 Fehlkarten.
 
+Lidl-Seite 26 ist ebenfalls vollständig leer (`sourcePageNumber=26`: 0
+Angebote) bei acht sichtbaren Lebensmittelkarten; alle acht sind bestätigte
+Fehlkarten.
+
 Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
 ## Regeln und Freigabesperren
