@@ -2098,8 +2098,23 @@ test('Konfiguration wird verständlich validiert', () => {
   assert.equal(valid.valid, true);
 });
 
-test('Sichtbarer Standort wird gegen den konfigurierten Markt geprüft', () => {
+test('Sichtbarer Standort wird gegen Ort, PLZ und bei Bedarf die genaue Filialadresse geprüft', () => {
   assert.equal(matchVisibleLocation('0,94 km ● Am Güßgraben 2, 97225 Zellingen-Retzbach', { city: 'Zellingen', zip: '97225' }), 'matched');
   assert.equal(matchVisibleLocation('0,35 km ● Hailerer Straße 17, 63571 Gelnhausen', { city: 'Thüngersheim', zip: '97291' }), 'mismatch');
+  const kaufland = { city: 'Würzburg', zip: '97076', street: 'Nürnberger Straße', streetNumber: '12' };
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', kaufland), 'matched');
+  assert.equal(matchVisibleLocation('Nürnberger Str. 12, 97076 Würzburg', kaufland), 'matched');
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland), 'mismatch');
+  assert.equal(matchVisibleLocation('Nürnberger Straße 10, 97076 Würzburg', kaufland), 'mismatch');
+  assert.equal(matchVisibleLocation('Nürnberger Straße, 97076 Würzburg', kaufland), 'mismatch');
   assert.equal(matchVisibleLocation(null, { city: 'Würzburg' }), 'unknown');
+});
+
+test('Konfiguration bindet Kaufland ausschließlich an Nürnberger Straße 12', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const kaufland = config.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
+  assert.equal(kaufland.location.street, 'Nürnberger Straße');
+  assert.equal(kaufland.location.streetNumber, '12');
+  assert.equal(kaufland.location.zip, '97076');
+  assert.match(kaufland.label, /Grombühl/);
 });
