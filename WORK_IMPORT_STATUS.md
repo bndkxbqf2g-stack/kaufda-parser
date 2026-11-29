@@ -50,6 +50,8 @@ ALDI-PDF-Seiten 30–34 wurden als Drogerie-/Service-/Telekommunikationsseiten a
 
 Der Lebensmittelblock 25–29 ist dokumentiert: Seite 25 enthält 7 Food-Karten, davon 4 erkannt; Seite 26 6/6; Seite 27 8/8; Seite 28 6/7 (Riesengarnelen fehlen); Seite 29 hat keine Food-Karte. Neue bestätigte Fehlkarten: drei auf Seite 25 und eine auf Seite 28.
 
+Lidl-Seite 20 wurde als zusätzliche Stichprobe abgeglichen: 8 Karten sichtbar, im verfügbaren Seitenartefakt nur Butaris erkannt. Milka, Tillman’s Toasty und Aoste fehlen; fünf Alkohol-/Weinkarten bleiben `needs-review`. Die 52 unbekannten Lidl-Layouts bleiben offen.
+
 Die Seiten 2–3 sind abgegrenzt: Seite 2 reine Werbung ohne Karten, Seite 3 7/7 Obst-/Gemüsekarten im Artefakt. Seite 1 bleibt wegen ineinander gesetzter Titel-/Highlightkarten und unsicherer Preiszuordnung offen.
 
 ## Regeln und Freigabesperren
