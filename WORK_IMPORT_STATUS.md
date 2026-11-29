@@ -36,6 +36,8 @@ Die Stichprobe der offiziellen ALDI-PDF-Seite 10 ist dokumentiert: 9 Karten, 5 e
 
 ALDI-PDF-Seite 11 wurde als Nichtlebensmittelseite abgegrenzt: 7 Spielzeug-/Buchkarten, keine Food-/Getränkekarte und folgerichtig keine Food-Angebote im Artefakt. 22 ALDI-Seiten bleiben ungeprüft.
 
+ALDI-PDF-Seite 12 wurde ebenfalls als reine Nichtlebensmittelseite abgegrenzt (Spielzeug, Fanartikel, Elektronik); keine Food-/Getränkekarte und keine Food-Angebote im Artefakt. 21 ALDI-Seiten bleiben ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
