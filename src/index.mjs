@@ -2963,6 +2963,9 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
 export function validateFullOutputDocument(document, configInput, referenceTime = new Date()) {
   const date = resolvePlanningDate(referenceTime);
   const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date });
+  if (document?.summary?.completenessStatus !== 'complete') {
+    errors.push('Gesamtfeed ist nicht vollständig; der letzte geprüfte Feed muss beibehalten werden.');
+  }
   const config = mergeConfig(configInput);
   const configuredMarkets = new Map(config.markets.map((market) => [market.key, market]));
   const marketByKey = new Map();
@@ -2975,6 +2978,9 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
     }
     if (marketByKey.has(key)) errors.push(`Doppelter Markt im Gesamtfeed: ${key}.`);
     marketByKey.set(key, market);
+    if (market.completenessStatus !== 'complete') {
+      errors.push(`${key}: Markt ist nicht vollständig abgedeckt; ein Teilfeed darf nicht veröffentlicht werden.`);
+    }
     if (market.market !== marketLabel(expected) || market.store !== (expected.store ?? marketLabel(expected))) {
       errors.push(`${key}: Händler bzw. Marktname weicht von der Konfiguration ab.`);
     }
