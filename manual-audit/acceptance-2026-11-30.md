@@ -185,6 +185,22 @@ Die sechs Seiten enthalten ausschließlich Haushaltswaren, Küchenzubehör, Werk
 
 Die Seiten 22–23 sind vollständig als Kartenmenge abgeglichen; Seite 24 bleibt wegen sechs fehlender/mehrdeutiger Karten offen.
 
+### ALDI SÜD – PDF-Seiten 1–3
+
+Seite 2 ist reine Preis-/Imagewerbung ohne Angebotskarten. Seite 3 enthält sieben Obst-/Gemüsekarten (Äpfel, Clementinen, Granatapfel, Spitzpaprika, Salatherzen, Bio-Karotten und Kiwi); alle sieben sind im Artefakt vorhanden, wobei lose Ware ohne Packung `needs-review` bleibt. Seite 1 ist eine gemischte Titel-/Highlightseite mit mehreren ineinander gesetzten Food- und Nonfoodmotiven; ihre Kartenbegrenzung und Preiszuordnung ist noch nicht sicher genug für eine vollständige Soll-Liste. Der Parser hat dort keine Food-Karte ausgegeben.
+
+### ALDI SÜD – PDF-Seiten 25–29 (Lebensmittelblock und Abgrenzung)
+
+| Seite | Unabhängig sichtbare Lebensmittelkarten | Im Artefakt | Differenz |
+|---:|---:|---:|---|
+| 25 | 7 (Raclette, Pralinen, Ofenkäse, Almondy-Torte, Bruschette, Manner Winterglück, Ben & Jerry’s) | 4 | Pralinen, Bruschette und Manner Winterglück fehlen; Haushalts-/Waschmittelkarten sind korrekt ausgeschlossen |
+| 26 | 6 (Bacon, Fol Epi, Ristorante Pizza, Coca-Cola, Hähnchen-Minutenschnitzel, Sahne-Heringsfilets) | 6 | keine fehlende Lebensmittelkarte; Nichtfood-Karten korrekt ausgeschlossen |
+| 27 | 8 (Mais, Ananas, Champignons, Oliven, Spargel und drei Raclettekäse) | 8 | keine fehlende Karte |
+| 28 | 7 (Mozzarella Minis, Bio-Reibekäse, Kochschinken, Gewürzbutter-Baguette, Riesengarnelen, Reibekäse, Pizzateig) | 6 | Riesengarnelen-Schwänze fehlen |
+| 29 | 0 Lebensmittelkarten; ausschließlich Geschirr/Gläser und Vorschauwerbung | 0 | fachlich korrekt abgegrenzt |
+
+Die Food-Karten auf Seiten 26–27 sind vollständig im Artefakt, bleiben wegen fehlender Vergleichspreise `needs-review`. Neue bestätigte Fehlkarten sind drei auf Seite 25 und eine auf Seite 28.
+
 ### ALDI SÜD – PDF-Seiten 30–34 (Nichtlebensmittel-/Service-Abgrenzung)
 
 Die Schlussseiten 30–34 enthalten Drogerie-/Gesundheitsartikel, Telekommunikation, Reisen und App-/Servicewerbung. Sie zeigen keine Lebensmittel- oder Getränkekarten; die einzige sichtbare Produktkarte (Meerwasser-Nasenspray auf Seite 31) ist Drogerie und kein Food. Das Artefakt enthält dort folgerichtig keine Food-Angebote. Die gemischten Lebensmittel-/Getränkeseiten 25–29 benötigen noch einen getrennten Kartenabgleich.
