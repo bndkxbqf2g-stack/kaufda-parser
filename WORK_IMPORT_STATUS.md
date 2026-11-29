@@ -2,21 +2,21 @@
 
 Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt Draft.
 
-Fachlicher Code-Head: [`212ef7b125ec6ab55198a81f167366505dfa5547`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/212ef7b125ec6ab55198a81f167366505dfa5547). Spätere Commits ändern nur Dokumentation.
+Fachlicher Remote-Code-Head: [`722bdad66faca52fc9b66585757ffb41444f9696`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/722bdad66faca52fc9b665857ffb41444f9696).
 
 ## Letzter technischer Prüfstand
 
-[all-check #46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863) · `scope=all-check` · `target_date=2026-11-30`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen.
+[all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) · `scope=all-check` · `target_date=2026-11-30`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig.
 
-Feed-Artefakt [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319564621): `marketCount=5`, `loadedCardCount=1191`, `recognizedOfferCount=881`, `foodOfferCount=434`, `uncertainCount=523`, `rejectedCount=165`, `unrecognizedCount=286`, `targetCardCount=0`, `planningReadyOfferCount=199`, `planningReviewOfferCount=235`, `reviewItemsTruncated=true`, `incompleteMarketCount=5`, `completenessStatus=incomplete`.
+Feed-Artefakt [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327472105): `marketCount=5`, `loadedCardCount=1114`, `recognizedOfferCount=824`, `foodOfferCount=409`, `uncertainCount=486`, `rejectedCount=151`, `unrecognizedCount=280`, `targetCardCount=0`, `planningReadyOfferCount=194`, `planningReviewOfferCount=215`, `reviewItemsTruncated=true`, `incompleteMarketCount=5`, `completenessStatus=incomplete`.
 
 | Markt | Artefakt | Aktueller Beleg | Sperre |
 |---|---|---|---|
-| ALDI SÜD Zellingen | [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Seiten visuell abgegrenzt; Detailbelege auf Seite 1 und 24 offen |
-| Lidl Zellingen | [15320241083](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320241083) | offizielles PDF, 78/78 Seiten | 52 unbekannte Layouts |
-| EDEKA Zellingen | [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715) | offizielle Marktseite, 248 Karten | keine unabhängige Prospekt-Soll-Liste |
-| Netto Thüngersheim | [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
-| Kaufland Grombühl | [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345) | offizieller Viewer DE5103, 59 Seiten, Standort matched, 62 Food-Karten | jeder Kartenbeleg `detailLinkStore=DE4873` bei `targetStore=5103`; alle review-only |
+| ALDI SÜD Zellingen | [15327451964](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327451964) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Seiten visuell abgegrenzt; Detailbelege auf Seite 1 und 24 offen |
+| Lidl Zellingen | [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) | offizielles PDF, 78/78 Seiten | 52 unbekannte Layouts |
+| EDEKA Zellingen | [15327171725](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327171725) | offizielle Marktseite, 248 Karten | keine unabhängige Prospekt-Soll-Liste |
+| Netto Thüngersheim | [15327228001](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327228001) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
+| Kaufland Grombühl | [15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) | offizieller Viewer DE5103, 59 Seiten, Standort matched, 62 Food-Karten | jeder Kartenbeleg `detailLinkStore=DE4873` bei `targetStore=5103`; alle review-only |
 
 EDEKA-Zusatzbeleg: Clementinen, 2,3-kg-Kiste, 3,49 € regulär bzw. 2,99 €
 EDEKA-App, maximal drei Kisten; Gültigkeit 29.11.–05.12. Die 113 übrigen
