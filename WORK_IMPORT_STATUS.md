@@ -68,9 +68,9 @@ Der neue [parserunabhängige Evidenzbestand](manual-audit/netto-2026-11-30-indep
 
 Die Original-PDF-Seiten 4 und 5 wurden visuell abgeglichen: 14 getrennte Food-Karten, davon 5 im historischen Parserartefakt vorhanden und 9 bestätigt fehlend. Seite 4: Passionsfrüchte und Erdbeeren erkannt; Ananas, Mango, Bananen, Avocado und Himbeeren fehlen. Seite 5: Gurken, Snackradieschen und Tomaten stimmen bei Produkt, Packung und Preis; Eisbergsalat, Champignons, Chinakohl und Hokkaido fehlen. Die beiden Seite-4-Treffer bleiben needs-review, weil der historische Lauf nur KaufDA-Kacheln ohne PDF-Kartenbeleg enthielt. Details stehen in der Abnahmedatei. Netto bleibt incomplete; kein All-check wurde gestartet.
 
-## Kaufland-Konflikt: gleiche Angebote vs. Filialbeleg
+## Kaufland-Klarstellung: gleiche Angebotslogik, getrennte Herkunft
 
-Es wurde angemerkt, dass DE4873 und DE5103 dieselben Angebote zeigen. Das ist als Produkt-/Preisgleichheit plausibel, belegt aber noch nicht, dass ein DE4873-Produktlink für die Ziel-Filiale Nürnberger Straße 12 gilt. Der offizielle Beleg muss entweder DE5103 direkt an Karte und Preis ausweisen oder DE4873 als kampagnenweit für DE5103 gültig dokumentieren. Bis dahin bleibt DE4873 review-only; die Sicherheitsregel und der Feed-Schutz wurden nicht gelockert.
+Die bestätigte Gleichheit der sichtbaren Angebote ändert nichts an der technischen Extraktion: Karten mit einem HTTPS-Link von `filiale.kaufland.de` werden im validierten offiziellen DE5103-Prospekt gemeinsam verarbeitet; ein eingebetteter Detail-Link mit `DE4873` wird dabei nicht als Karte verworfen. Die Herkunft bleibt jedoch getrennt dokumentiert. `parseKauflandFlyerPayload` akzeptiert weiterhin nur die offizielle Viewer-/Regionsbindung `DE_de_KDZ1_5103_D49`/`5103`; ein DE4873-Link allein wird nicht als Standortbeleg für Nürnberger Straße 12 gewertet. Damit werden beide Märkte in der Angebotslogik gleich behandelt, ohne eine nicht belegte Filialzuordnung zu behaupten. Eine eigenständige DE4873-Ausgabe bleibt für den Zielmarkt unmaßgeblich.
 
 ## Netto-Abgleichspaket Seiten 8–9
 
