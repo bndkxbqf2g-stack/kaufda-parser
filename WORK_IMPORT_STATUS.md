@@ -6,7 +6,7 @@ Statusbranch: `codex/offer-feed-status`
 
 ## GitHub-Stand
 
-`main` steht auf [`e1640209d68023debd37823e1564784b2b641b62`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). Die PRs #12–#22 sind offen, Draft und ihr zuletzt abgefragter PR-CI-Lauf ist erfolgreich.
+`main` steht auf [`e1640209d68023debd37823e1564784b2b641b62`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). Die PRs #12–#23 sind offen und Draft; die zuletzt abgefragten PR-CI-Läufe sind erfolgreich.
 
 | PR | Head-SHA | erfolgreicher PR-Lauf |
 |---|---|---|
@@ -21,10 +21,11 @@ Statusbranch: `codex/offer-feed-status`
 | [#20 Teilfeed-Sperre](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/20) | `8a1ffe0c7ad939996709ddfd448d22bc9baea91b` | [46222634535](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46222634535) |
 | [#21 Lebensmittel-Pluralformen](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/21) | `4f54c141b8c0e2da06d03c1a00a7303f746ceacd` | [46223916444](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46223916444) |
 | [#22 Lidl-Prospektpilot](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/22) | `19493e3d96e406a51eee38758020343d3dd8d6a1` | [46237059922](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46237059922) |
+| [#23 gemeinsame Integration](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) | `d1d1d7c2fbc37e2a67106a92a8dcfc25933feff1` | [46239404766](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46239404766) |
 
 ## Integrationsstand und Änderungen
 
-Ein isolierter Branch `codex/offer-feed-unified` wurde aus `main` aufgebaut. Er enthält die Änderungen aus PR #12–#22 in Abhängigkeitsreihenfolge, mit gezielter Zusammenführung überlappender Kaufland-Konfigurationen und ohne doppelte Übernahme. Lokaler Head: [`d1d1d7c`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/d1d1d7c) (noch nicht auf GitHub veröffentlicht). Die älteren Arbeitsstände in `/workspace/kaufda-parser` und `/workspace/kaufda-lidl-official-prospect` wurden nicht überschrieben; deren lokale Änderungen sind noch nicht in diesen Integrationsbranch übernommen.
+Ein isolierter Branch `codex/offer-feed-unified` wurde aus `main` aufgebaut. Er enthält die Änderungen aus PR #12–#22 in Abhängigkeitsreihenfolge, mit gezielter Zusammenführung überlappender Kaufland-Konfigurationen und ohne doppelte Übernahme. Der Integrationsbranch ist auf GitHub veröffentlicht und steht als [Draft-PR #23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) auf Head [`d1d1d7c2fbc37e2a67106a92a8dcfc25933feff1`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/d1d1d7c2fbc37e2a67106a92a8dcfc25933feff1); PR-CI-Lauf [46239404766](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46239404766) ist erfolgreich. GitHub meldet den PR als mergebar, aber die fachliche Abnahme fehlt. Die älteren Arbeitsstände in `/workspace/kaufda-parser` und `/workspace/kaufda-lidl-official-prospect` wurden nicht überschrieben; deren lokale Änderungen sind noch nicht in diesen Integrationsbranch übernommen.
 
 - `src/prospect-pdf.mjs` vereinheitlicht PDF-Textextraktion samt Seitenmaßen und Textkoordinaten; ALDI und Lidl nutzen sie.
 - Unveränderte offizielle ALDI-/Lidl-PDFs können per SHA-256 verifiziertem URL-Cache wiederverwendet werden. Der Workflow cached pro Markt; Cachetreffer, PDF-Hash und Abruf-/Extraktionszeiten werden ausgegeben. Eine Live-Zeitersparnis wurde noch nicht gemessen.
@@ -53,6 +54,6 @@ Ein isolierter Branch `codex/offer-feed-unified` wurde aus `main` aufgebaut. Er 
 - Netto: die konkrete Zielausgabe für Thüngersheim und ihre Gültigkeit sind noch nicht belegt.
 - Kaufland: die offizielle Ausgabe 5103 passt zum Zielstandort; PDF-Seiten-/Kartenabgleich und widersprüchliche Produktlinks bleiben offen.
 - Kein unabhängiger zweiter ALDI- oder Lidl-Prospekt wurde für Regressionen ausgewertet. Die fünf vollständigen Marktvergleiche, Feed-Verifikation und Live-Standortbelege fehlen. Kein vollständiger `all-check` ist nachgewiesen.
-- PRs #12–#22 bleiben Draft. Kein Angebotsfeed wurde veröffentlicht.
+- PRs #12–#23 bleiben Draft. Kein Angebotsfeed wurde veröffentlicht.
 
 Work kann diese Datei über GitHub importieren: [WORK_IMPORT_STATUS.md](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/codex/offer-feed-status/WORK_IMPORT_STATUS.md).
