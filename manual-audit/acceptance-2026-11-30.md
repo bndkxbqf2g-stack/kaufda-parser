@@ -49,6 +49,23 @@ Beleg: offizielles PDF, gedruckte Seite 2 (PDF-Seite 4), Textpositionen und
 Aktions-/Normalpreise im Original. Diese Stichprobe hat 8/8 Karten ohne
 Fehltreffer; sie ersetzt keine Prüfung der übrigen 33 Seiten.
 
+### ALDI SÜD – PDF-Seite 5 (unabhängige Einzelprüfung)
+
+Quelle: gesichertes offizielles KW49-PDF, Seitenbeleg [`page/5`](https://prospekt.aldi-sued.de/kw49-26-op-mp/page/5). Die visuelle Prüfung des Originals ergab acht getrennte Karten:
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | erwarteter Status | Abgleich mit Artefakt 15320097065 |
+|---:|---|---|---:|---:|---|---|
+| 1 | Dr. Oetker Backmischung, versch. Sorten | 380–430 g | 3,79 € | 2,00 € | food | **fehlend**; kein passendes Angebot auf Seite 5 |
+| 2 | Iglo Schlemmerfilet, versch. Sorten | 380 g | 4,89 € | 2,49 € | food | erkannt, Preis/Packung gleich, `ready` |
+| 3 | Iglo Rahm-Spinat | 750 g | 3,49 € | 1,79 € | food | erkannt, Preis/Packung gleich, `ready` |
+| 4 | Fuze Tea Eistee, versch. Sorten | 1,25 l, zzgl. 0,25 € Pfand | 1,69 € | 0,99 € | food | erkannt, Bedingung/Preis gleich, `ready` |
+| 5 | Heinz Tomato Ketchup | 400 ml | 2,79 € | 1,49 € | food | **fehlend**; kein passendes Angebot auf Seite 5 |
+| 6 | Perwoll Flüssigwaschmittel | 27 Waschgänge | 5,95 € | 4,99 € | nonfood | nicht als Food-Angebot ausgegeben; korrekt ausgeschlossen |
+| 7 | Melitta Filterkaffee | 500 g | 8,49 € | 4,99 € | food | erkannt, Preis/Packung gleich, `ready` |
+| 8 | Purina One Bifensis Adult | 750 g | 3,69 € | 2,59 € | Tierbedarf/nonfood | nicht als Food-Angebot ausgegeben; korrekt ausgeschlossen |
+
+**Abgeschlossener Einzelschritt:** 6 von 8 sichtbaren Karten sind im erwarteten Status behandelt; 2 Food-Karten (Dr. Oetker Backmischung, Heinz Ketchup) fehlen im ALDI-Artefakt. Die beiden Nonfood-/Tierbedarfskarten wurden nicht fälschlich als Lebensmittel veröffentlicht. Dieses Ergebnis ist unabhängig aus der PDF-Seite abgelesen und keine zweite Auswertung der Parserdaten. Die übrigen 32 ALDI-Seiten bleiben ungeprüft.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
