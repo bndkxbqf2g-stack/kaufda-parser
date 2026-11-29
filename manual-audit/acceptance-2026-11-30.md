@@ -159,6 +159,10 @@ Die visuelle Prüfung ergab neun Angebotskarten. Fünf sind im Artefakt vorhande
 
 Die Seite enthält sieben sichtbare Karten ausschließlich für Spielzeug und Bücher (Magnetbausteine, Sensorik-Farbmatten, drei Bücher, Little Live Pets und Taschenlampen-Buch). Es ist keine Lebensmittel- oder Getränkekarte vorhanden; das ALDI-Artefakt enthält folgerichtig keine Angebote für `sourcePageNumber=11`. Diese Seite ist fachlich abgegrenzt, aber kein Food-Abnahmetest.
 
+### ALDI SÜD – PDF-Seite 12 (Nichtlebensmittel-Abgrenzung)
+
+Die Seite enthält ausschließlich Spielzeug, Fanartikel und Elektronik (KPOP-Sammelfiguren, Pokémon-Plüsch, Schlüsselanhänger, Handwärmer, Spielbahn, Monopoly und Mini-Kamera). Es ist keine Lebensmittel- oder Getränkekarte vorhanden; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=12`.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
