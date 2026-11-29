@@ -1494,6 +1494,20 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.notEqual(classifyFood('Kaffeevollautomat').label, 'food');
 });
 
+test('Prospektkarten verwerfen Grundpreiszeilen als Produktnamen', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
+  const result = assessOffer({
+    text: 'FUNNY-FRISCH Spezialitäten\nVersch. Sorten.\nJe 90/120 g\n1 kg = 13.22/9.92\n-40% UVP 1.99\n1.19*',
+    price: 1.19,
+    priceText: '1.19*',
+    sourceUrl: 'https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ#page=75',
+    validityText: '30.11.2026 bis 05.12.2026'
+  }, lidl, mergeConfig({ ...config, categoryScopeActive: true, offerCategoryMode: 'include-all' }), '2026-11-29T20:00:00Z');
+  assert.equal(result.offer.product, 'FUNNY-FRISCH Spezialitäten');
+  assert.notEqual(result.offer.product, '1 kg = 13.22/9.92');
+});
+
 test('Beispielgewicht wird nicht als feste Packung oder sicherer Stückpreis ausgegeben', () => {
   const result = assessOffer({
     name: 'BBQ Spare Ribs',
