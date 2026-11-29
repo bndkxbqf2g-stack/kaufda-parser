@@ -8,7 +8,7 @@ Sollwerte verwendet.
 
 ## Aktueller Prüfstand
 
-- PR-Head/Dokumentations-Head: `0d5cfdee07d490dfe8a9aa6def63129e174363f5`.
+- PR-Head/Dokumentations-Head: `7ef746077b3056566592920e9a8fc36a26610ed0`.
 - Fachlicher Code-Head: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
 - All-check [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616) auf `2026-11-30`: fünf Marktjobs und Verify erfolgreich, Publish übersprungen.
 - Ergebnis: `819` erkannte Angebote, `403` Food, `194` ready, `targetCardCount=0`, `targetPageCount=195`, `incompleteMarketCount=5`, `completenessStatus=incomplete`, `reviewItemsTruncated=true`.
