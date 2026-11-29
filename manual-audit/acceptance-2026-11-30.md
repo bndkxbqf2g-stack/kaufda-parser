@@ -340,6 +340,24 @@ seite ohne Food-Karte, Seite 78 wieder ein Food-Angebotspaket. Die Abgrenzung
 belegt keine vollständige Lidl-Abnahme: Seiten 72–76 und 78 sowie die übrigen
 unbekannten Layouts bleiben offen.
 
+### Lidl – Seiten 72–78 (Food-Block nach dem Nonfood-Bereich)
+
+| Seite | unabhängig sichtbare Food-Karten | Parser-Lauf 119 | bestätigte Abweichung |
+|---:|---:|---:|---|
+| 72 | 4 (Mandarinen/Clementinen, Kartoffeln, Cherrystrauchtomaten, Himbeeren) | 0 | 4 fehlend |
+| 73 | 7 (Hähnchen-Hackfleisch, MSC-Thunfisch, T-Bone-Steak, Cevapcici, Cordon-Bleu-Schnitte, Schweinegeschnetzeltes, Hähnchen-Oberkeulen-Minutensteaks) | 0 | 7 fehlend |
+| 74 | 1 (FROSTA Fertiggericht XXL) | 0 Food; 2 falsche Food-Klassifikationen | VARTA-Batterien und JAWHARA-Eau-de-Parfum sind Nonfood; beide wurden fälschlich als `food` ausgegeben |
+| 75 | 8 (Häagen-Dazs, Actimel, Mr. Tom, Funny-Frisch, Jacobs Tassimo, Maille, Rauch Happy Day, Coca-Cola/Fanta/Sprite/Mezzo Mix) | 3 | 5 fehlend; Funny-Frisch-Produktname ist nur ein Grundpreisfragment; Three-Sixty-Wodka bleibt Alkohol-Review |
+| 76 | 8 (Iglo Filegro, Patros, Bresso, Wiesbauer, Kinder Schoko-Bons, Kinder Riegel, Mövenpick, Gerolsteiner) | 0 | 8 fehlend; Toppits und Fairy sind Nonfood |
+| 77 | 0 | 0 | Spenden-/Service-Seite, fachlich korrekt ohne Food-Soll |
+| 78 | 3 (Fol Epi, 3 Glocken, Tuc) | 0 | 3 fehlend; W5 Bad-Reiniger ist Nonfood |
+
+In Summe sind 31 Food-Karten unabhängig belegt; im Lauf-119-Artefakt sind
+28 davon nicht vorhanden und zwei Nonfood-Karten auf Seite 74 falsch als Food
+klassifiziert. Die neue Klassifikations-Regression deckt die eindeutigen
+Begriffe `batterien`, `parfum`, `eau de parfum`, `eau de toilette` und
+`wc frisch` ab. Ein neuer Actions-Lauf ist für die Wirksamkeit noch nötig.
+
 ### Actions-Nachweis nach Lidl-Layoutfix
 
 [all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701)
