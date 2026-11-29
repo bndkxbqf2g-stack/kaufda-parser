@@ -250,9 +250,12 @@ belegte Sollanker gelten daher nur die direkt sichtbaren Kartenfelder:
 | `ef88611e-5881-4c83-86a5-8088d1efb912` | Müllermilch | 400 ml | 0,69 € | 0,59 € EDEKA-App | food |
 | `26465ba3-af03-4224-9ba6-b1aebe9b7690` | Storck Toffifee | 125 g | 0,99 € | 0,99 € | food |
 | `e21688eb-39b4-467f-9244-66191eb228c8` | Mövenpick Caffè Crema | 1 kg | 13,99 € | 12,99 € EDEKA-App | food |
+| `4f32d1e8-ec59-41f4-8cc4-c7cf9c5e3c9c` | Clementinen | 2,3 kg Kiste | 3,49 € | 2,99 € EDEKA-App, max. 3 Kisten | food |
 
-Diese vier Karten sind Quellenanker, keine vollständige Soll-Liste. Die
-restlichen 244 Karten und ihre Feldzuordnung bleiben offen; daher kein
+Diese fünf Karten sind Quellenanker, keine vollständige Soll-Liste. Die
+restlichen Karten und ihre Feldzuordnung bleiben offen; der zusätzliche
+Clementinen-Beleg bestätigt App-Preis, Packung, Gültigkeit und Mengenlimit,
+aber keine vollständige Soll-Liste. Daher kein
 Vollständigkeitsurteil.
 
 ### Netto – Quelle blockiert
