@@ -969,3 +969,14 @@ Die Coffee-B-Kaffeemaschine ist Nonfood; der Netto-App-Gutschein ist eine Beding
 Die Seite enthält Geschenk-/Gutscheinkarten, Telekom-/Prepaid-Werbung und eine allgemeine Fitnessproduktfläche ohne einzeln zuordenbare Lebensmittelkarte. Sie erzeugt keine Food-Fehlkarten.
 
 **Paketbefund:** Insgesamt 6 unabhängige Food-Karten, 1 bestätigte Parserzuordnung, 4 bestätigt fehlend und 1 ambig. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängige Seitenabgrenzung 42–44
+
+Die Originalseiten 42–44 wurden gerendert und als Nichtlebensmittel-/Serviceflächen abgegrenzt:
+
+- Seite 42: Geschenkkarten und Prepaid-/Telekommunikationskarten, keine Food-Karte.
+- Seite 43: Veranstaltungs-/Reiseangebot „Holiday on Ice“, keine Food-Karte.
+- Seite 44: Hygiene-Einlagen und Hygiene-Pants, Nonfood, keine Food-Karte.
+
+Der historische Parser liefert für keine dieser Seiten ein Angebot. Es werden daher keine Food-Fehlkarten gezählt. Netto bleibt wegen der offenen Karten anderer Seiten incomplete.
