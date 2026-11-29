@@ -649,3 +649,31 @@ Die Original-PDF-Seiten 12–14 wurden einzeln gerendert und visuell gelesen. Di
 | 14/7 | Lotus Biscoff Eis | 270–320 ml | UVP 3,99 € | 2,99 € | **fehlend** |
 
 **Paketbefund:** 19 unabhängige Food-Karten, 4 Parserkarten vorhanden und 15 bestätigt fehlend. Die vorhandenen Karten sind Gnocchetti, Plätzchenteig, Hummer und Mälzer & Fu Eis; die ersten drei bleiben wegen der historischen Kachelquelle bzw. fehlender vollständiger PDF-Kartenbindung prüfpflichtig. Die McCain-Karte wird wegen der widersprüchlich sichtbaren roten/App-Preisfelder nicht normalisiert. Netto bleibt `incomplete`; dieses Paket ist ein unabhängiger Soll-/Differenzbeleg und kein neuer Parserlauf.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 15–17
+
+Die Originalseiten 15–17 wurden einzeln gerendert und visuell gelesen. Allgemeine Werbeflächen ohne eigenen Preis wurden nicht als Angebotskarten gezählt. Die Preisangabe der Brötchen-/Mehrfachkarte auf Seite 15 bleibt wegen der kleinen Darstellung als offen markiert.
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis/Referenz | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 15/1 | Pizza Margherita | Stück | UVP 0,89 € | 0,79 € | **fehlend** |
+| 15/2 | Laugenstange | Stück | UVP 0,39 € | 0,33 € | **fehlend** |
+| 15/3 | Weizenmischbrot | 1.000 g | 1,85 € | 1,49 € | **fehlend** |
+| 15/4 | Schoko-Winterkissen | Stück | nicht sichtbar | 0,89 € | erkannt, needs-review |
+| 15/5 | Buttercroissant | 3 Stück | 1,47 € | 1,00 € | erkannt, ready |
+| 15/6 | Kaiser-, Mohn- oder Sesambrötchen | 7 Stück | kleine Referenzzeile, nicht sicher lesbar | offen | **fehlend**, needs-review |
+| 16/1 | Vollkorn-Schnittbrötchen | Stück | 0,29 € | 0,19 € | **fehlend** |
+| 16/2 | Laugenstange mit Käse | Stück | UVP 0,59 € | 0,39 € | erkannt, ready |
+| 16/3 | Weizenbrötchen | Stück | 0,49 € | 0,39 € | **fehlend** |
+| 16/4 | Peperoni Baguette | 310 g | UVP 1,39 € | 1,19 € | **fehlend** |
+| 16/5 | Bio-Vitalbrot | 500 g | 1,99 € | 1,79 € | **fehlend** |
+| 16/6 | Ciabatta | 300 g | UVP 0,79 € | 0,69 € | **fehlend** |
+| 17/1 | Bio Linsenwaffeln High Protein | 90 g | 1,69 € | 1,49 € | **fehlend** |
+| 17/2 | Bio Roggenvollkorn-Knäckebrot | 250 g | 1,29 € | 1,11 € | **fehlend** |
+| 17/3 | Mehrkornbrot | 500 g | 1,19 € | 0,99 € | **fehlend** |
+| 17/4 | Roggenvollkornbrot | 500 g | nicht sichtbar | 1,11 € | **fehlend** |
+| 17/5 | Finntoastbrötchen Roggen | 260 g | 1,29 € | 1,11 € | erkannt, ready |
+| 17/6 | Dinkelbrot | 500 g | 1,99 € | 1,79 € | **fehlend** |
+
+**Paketbefund:** 18 unabhängige Food-Karten, 4 historische Parserkarten vorhanden und 14 bestätigt fehlend. Vorhanden sind Schoko-Winterkissen, Buttercroissant, Laugenstange mit Käse und Finntoastbrötchen Roggen. Die erste Karte bleibt needs-review, weil die historische Kachelquelle keinen PDF-Kartenbeleg liefert; die drei übrigen stimmen bei sichtbarem Produkt, Packung und Preis überein. Netto bleibt `incomplete`; kein neuer Parserlauf oder All-check wurde gestartet.
