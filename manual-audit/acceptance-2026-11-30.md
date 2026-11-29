@@ -991,3 +991,14 @@ Die Originalseiten 45–47 wurden visuell geprüft und enthalten ausschließlich
 - Seite 47: Heizgerät, Wellnessgeräte, Technik und Pflege-/Maniküre-Sets.
 
 Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar. Der historische Parser liefert für alle drei Seiten keine Angebote. Es werden daher keine Food-Fehlkarten gezählt; Netto bleibt wegen der offenen Food-Karten anderer Seiten incomplete.
+
+
+### Netto – unabhängige Seitenabgrenzung 48–50
+
+Die Originalseiten 48–50 wurden visuell geprüft und enthalten ausschließlich Nonfood:
+
+- Seite 48: Camp-David-Bekleidung.
+- Seite 49: Bekleidung, Lederwaren und Accessoires.
+- Seite 50: Tablets, Smartphones, Fernseher, Spielwaren und Wearables.
+
+Keine Seite enthält eine Lebensmittel- oder Getränkekarte. Der historische Parser liefert für keine Seite ein Angebot. Es werden keine Food-Fehlkarten gezählt; Netto bleibt wegen anderer offener Food-Seiten incomplete.
