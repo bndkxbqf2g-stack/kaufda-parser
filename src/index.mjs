@@ -11,6 +11,7 @@ import {
   readAldiViewerMetadata,
   selectAldiProspectForDate
 } from './aldi-official.mjs';
+import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -55,6 +56,7 @@ export const DEFAULT_FOOD_TERMS = [
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
   'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
+  'sonnenblumenöl', 'rapsöl', 'olivenöl', 'speiseöl', 'pflanzenöl',
   'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
   'limonade', 'cola', 'energy', 'smoothie', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
@@ -167,6 +169,7 @@ function isKaufdaSourceUrl(value) {
 
 function isAllowedPublishedSourceUrl(value, marketKey) {
   if (isKaufdaSourceUrl(value)) return true;
+  if (marketKey === 'Edeka-Zellingen') return isEdekaOfficialUrl(value);
   if (marketKey !== 'Aldi-Sued-Zellingen') return false;
   try {
     const url = new URL(value);
@@ -219,9 +222,13 @@ function termsFound(text, terms = []) {
   return uniqueStrings(terms).filter((term) => {
     const candidate = term.toLocaleLowerCase('de-DE');
     if (candidate.includes(' ') || candidate.includes('-')) return lowered.includes(candidate);
-    return tokens.some((token) => token === candidate
-      || ((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3
-        && (token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein')))));
+    return tokens.some((token) => {
+      if (token === candidate) return true;
+      if (!((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3)) return false;
+      // Preislabels such as "Festpreis" must not classify an offer as rice.
+      if (candidate === 'reis' && /(?:fest|grund|angebots?|aktions?|basis)preis$/u.test(token)) return false;
+      return token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein'));
+    });
   });
 }
 
@@ -590,7 +597,7 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   if (!Array.isArray(blocks) || blocks.length < 2) return null;
   const rows = blocks.map((block) => ({
     ...block,
-    amount: parsePrice(block.amountText),
+    amount: parseGermanNumber(String(block.amountText ?? '').replace(/[^\d.,-]/g, '')),
     normalizedLabel: normalizeText(block.label).toLocaleLowerCase('de-DE'),
     conditions: normalizeText(block.conditions ?? '')
   }));
@@ -600,7 +607,10 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   const cardPrice = parsePriceDetails(priceText);
   if (!Number.isFinite(cardPrice.currentPrice)) return null;
   const appRows = offerRows.filter((row) => /\bapp(?:-preis)?\b/i.test(`${row.normalizedLabel} ${row.conditions}`));
-  const standardRows = offerRows.filter((row) => !appRows.includes(row));
+  const standardRows = offerRows.filter((row) => !appRows.includes(row))
+    .filter((row, index, rows) => rows.findIndex((candidate) => candidate.amount === row.amount
+      && candidate.conditions === row.conditions
+      && candidate.unitPriceText === row.unitPriceText) === index);
   if (appRows.length === 1 && standardRows.length === 1
       && cardPrice.currentPrice === appRows[0].amount
       && (regularRows.length <= 1)) {
@@ -1088,6 +1098,18 @@ function isPlanningReadyClassification(classification) {
   return classification?.label === 'food' && classification?.confidence === 'high';
 }
 
+function hasPlanningPackEvidence(offer) {
+  if (offer.fieldStatus?.packSize === 'visible') return true;
+  const packaging = offer.evidence?.packaging;
+  const inference = packaging?.inferenceSource;
+  return offer.fieldStatus?.packSize === 'inferred'
+    && inference?.type === 'visible-unit'
+    && inference.unit === 'stück'
+    && /\bstück\b/i.test(inference.visibleText ?? '')
+    && Number(offer.packSizeValue) === 1
+    && String(offer.packSizeUnit ?? '').toLocaleLowerCase('de-DE') === 'stück';
+}
+
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
@@ -1102,7 +1124,11 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const edekaPriceBlocks = market.key === 'Edeka-Zellingen'
     ? readEdekaLabeledPriceBlocks(raw.priceBlocks, raw.cardPriceText || raw.priceText || '')
     : null;
-  const visibleName = chooseName(lines, raw.name);
+  // The official EDEKA promotion event carries a structured product name.
+  // Keep it even when the retailer brand is a prefix (for example "EDEKA Bio").
+  const visibleName = raw.source === 'edeka-official-weekly-offers' && normalizeText(raw.name ?? '').length >= 2
+    ? normalizeText(raw.name)
+    : chooseName(lines, raw.name);
   const name = visibleName ?? (raw.imageProductStatus === 'verified' ? chooseName([], raw.imageProductName ?? '') : null);
   const reportedPrice = raw.price == null ? null : Number(raw.price);
   const productDescription = normalizeText(raw.productDescription || findProductDescriptionText(raw.text ?? text)) || null;
@@ -2443,6 +2469,91 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
   };
 }
 
+async function scanEdekaOfficialOffers(market, config, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectEdekaOfficialOffers({
+    marketUrl: market.officialMarketUrl,
+    storeId: market.officialStoreId,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate
+  });
+  const elapsedMs = Date.now() - startedAt;
+  const base = {
+    sourceMode: 'edeka-official-offers',
+    sourceUrl: collected.issueUrl ?? null,
+    officialIssueUrl: collected.issueUrl ?? null,
+    sourceStatus: collected.status,
+    expectedPageCount: null,
+    loadedPageCount: 0,
+    expectedCountKind: 'offers',
+    expectedCount: null,
+    loadedCardCount: collected.loadedCardCount ?? 0,
+    targetReached: false,
+    collectionMode: 'official-offers',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    locationStatus: collected.status === 'mismatch' ? 'mismatch' : 'matched',
+    visibleLocation: collected.visibleAddress ?? null,
+    expectedLocation: market.officialAddress,
+    sourceCoverageStatus: collected.status === 'incomplete' ? 'offers-read-not-verified' : collected.status,
+    timings: { sourceAndPdfMs: elapsedMs, pdfExtractionMs: 0, hotspotFetchMs: 0, totalSourceMs: elapsedMs, ocrMs: 0 }
+  };
+  if (collected.status === 'not-available') {
+    return {
+      ...base,
+      completenessStatus: 'incomplete',
+      offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [`Kein offizieller EDEKA-Prospekt für ${planningDate} verfügbar.`], errors: []
+    };
+  }
+  if (collected.status === 'mismatch') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: [`Die offizielle EDEKA-Angebotsseite bestätigt nicht ${market.officialAddress}.`]
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: ['Die offizielle EDEKA-Angebotsseite lieferte keine verwertbaren Angebotskarten.']
+    };
+  }
+  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, {
+    ...config, categoryScopeActive: false, targetDate: planningDate
+  }, new Date().toISOString()));
+  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({ ...offer, marketLocationStatus: 'matched' }));
+  const reviewItems = assessments.flatMap((item) => [
+    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
+    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  ]);
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length + (collected.invalidCardCount ?? 0);
+  return {
+    ...base,
+    completenessStatus: 'incomplete',
+    recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: offers.length,
+    uncertainCount,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    warnings: [
+      collected.completenessNote,
+      ...(collected.invalidCardCount ? [`${collected.invalidCardCount} EDEKA-Karten hatten keinen eindeutigen Produkt- oder Preisdatensatz.`] : []),
+      ...(reviewItems.length || unrecognizedCount ? [`${reviewItems.length + unrecognizedCount} EDEKA-Angebote bleiben prüfpflichtig.`] : [])
+    ],
+    errors: []
+  };
+}
+
 export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
@@ -2453,7 +2564,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   }
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
-  const needsBrowser = selectedMarkets.some((market) => market.sourceMode !== 'aldi-official-prospect');
+  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers'].includes(market.sourceMode));
   const browser = needsBrowser ? await chromium.launch({
     headless: !headed,
     ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
@@ -2467,6 +2578,20 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'aldi-official-prospect') {
         try {
           const scan = await scanAldiOfficialProspect(market, config, planningDate);
+          Object.assign(result, scan);
+        } catch (error) {
+          result.sourceMode = market.sourceMode;
+          result.sourceStatus = 'failed';
+          result.completenessStatus = 'failed';
+          result.errors.push(error instanceof Error ? error.message : String(error));
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(result);
+        continue;
+      }
+      if (market.sourceMode === 'edeka-official-offers') {
+        try {
+          const scan = await scanEdekaOfficialOffers(market, config, planningDate);
           Object.assign(result, scan);
         } catch (error) {
           result.sourceMode = market.sourceMode;
@@ -2740,11 +2865,17 @@ export function validateConfig(configInput) {
     if (market.key) seenKeys.add(market.key);
     const collectionMode = market.collectionMode ?? 'tiles';
     const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
-    if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
+    if (!['tiles', 'prospect', 'official-prospect', 'official-offers'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode ist nicht zulässig`);
     if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
-    if (market.sourceMode && !(market.sourceMode === 'aldi-official-prospect' && isAldiSued)) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+    const isEdeka = market.key === 'Edeka-Zellingen';
+    if (market.sourceMode && !((market.sourceMode === 'aldi-official-prospect' && isAldiSued)
+        || (market.sourceMode === 'edeka-official-offers' && isEdeka))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
     if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
+    if (market.sourceMode === 'edeka-official-offers' && (!isEdekaOfficialUrl(market.officialMarketUrl)
+        || !/^\d{6,8}$/.test(String(market.officialStoreId ?? '')) || !market.officialAddress)) {
+      errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
+    }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
     if (market.interpretationProfile && !profileAllowed) errors.push(`markets[${index}].interpretationProfile ist für diesen Markt nicht zulässig`);
@@ -2817,7 +2948,7 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
     if (!isValidDateOnly(offer.validFrom) || !isValidDateOnly(offer.validUntil)) errors.push(`${prefix} enthält ein ungültiges Gültigkeitsdatum.`);
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
     if (unexpectedFields.length) errors.push(`${prefix} enthält nicht veröffentlichbare Felder: ${unexpectedFields.join(', ')}.`);
-    if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || offer.fieldStatus?.packSize !== 'visible' || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
+    if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || !hasPlanningPackEvidence(offer) || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
       errors.push(`${prefix} darf nur mit gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs sind Packung und Bildbestätigung zusätzlich Pflicht.`);
     }
     if (offer.planningStatus !== 'ready' && offer.status === 'verified') errors.push(`${prefix} darf mit planningStatus=needs-review nicht verified sein.`);
