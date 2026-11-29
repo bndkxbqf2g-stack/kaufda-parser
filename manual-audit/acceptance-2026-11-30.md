@@ -225,6 +225,10 @@ Warnung meldet 8/8 Kartenfelder, der normalisierte Feed enthält jedoch nur
 Zuordnung zu prüfen. Die generischen unbekannten Layouts (52 Seiten) bleiben
 `needs-review`.
 
+### Lidl – PDF-Seite 20 (unabhängige Stichprobe)
+
+Die Seite enthält acht sichtbare Karten: Milka MMMax 1,99 €, Tillman’s Toasty 2,79 €, Aoste Stickado/Longhetti 1,79 €, Butaris 2,99 €, Jameson 14,99 €, Chivas Regal 19,99 €, Cimarosa 3,39 € und Ben Bracken 13,99 €. Der Parserabgleich aus dem verfügbaren Seitenartefakt enthält nur Butaris. Drei Lebensmittelkarten (Milka, Toasty, Aoste) fehlen; die fünf Spirituosen-/Weinkarten bleiben wegen Alkohol als eigenständige `needs-review`-Fälle offen.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
