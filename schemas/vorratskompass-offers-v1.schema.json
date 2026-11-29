@@ -58,7 +58,7 @@
         "properties": {
           "marketKey": { "type": ["string", "null"] },
           "collectionMode": { "enum": ["tiles", "prospect", "official-prospect", "official-offers"] },
-          "sourceMode": { "enum": ["kaufda", "aldi-official-prospect", "edeka-official-offers"] },
+          "sourceMode": { "enum": ["kaufda", "aldi-official-prospect", "edeka-official-offers", "lidl-official-prospect"] },
           "sourceStatus": { "enum": ["not-attempted", "available", "not-available", "incomplete", "failed"] },
           "expectedPageCount": { "type": ["integer", "null"], "minimum": 1 },
           "loadedPageCount": { "type": "integer", "minimum": 0 },
@@ -127,7 +127,7 @@
           "unitPrice": { "type": ["number", "null"], "minimum": 0 },
           "unitPriceUnit": { "type": ["string", "null"] },
           "unitPriceText": { "type": ["string", "null"] },
-          "sourceUrl": { "type": "string", "pattern": "^https://(?:(?:www\\.)?kaufda\\.de|(?:www\\.)?aldi-sued\\.de|prospekt\\.aldi-sued\\.de|(?:www\\.)?edeka\\.de)/" },
+          "sourceUrl": { "type": "string", "pattern": "^https://(?:(?:www\\.)?kaufda\\.de|(?:www\\.)?aldi-sued\\.de|prospekt\\.aldi-sued\\.de|(?:www\\.)?edeka\\.de|(?:www\\.)?lidl\\.de)/" },
           "sourcePage": { "type": ["string", "null"], "format": "uri" },
           "sourcePageNumber": { "type": ["integer", "null"], "minimum": 1 },
           "source": { "type": ["string", "null"] },

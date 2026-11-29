@@ -1,0 +1,536 @@
+const LIDL_HOSTS = new Set(['lidl.de', 'www.lidl.de']);
+const LEAFLET_HOSTS = new Set(['endpoints.leaflets.schwarz', 'assets.leaflets.schwarz']);
+const MAX_OVERVIEW_BYTES = 8 * 1024 * 1024;
+const MAX_JSON_BYTES = 32 * 1024 * 1024;
+const MAX_PDF_BYTES = 120 * 1024 * 1024;
+
+// Page 19 in the 30.11.2026 Lidl leaflet has a visible 3-column card grid.
+// These rectangles follow the printed cell boundaries (coordinates are ratios
+// of the PDF page size), not nearest-text distance across the whole page.
+const LIDL_PAGE_17_ROWS = [
+  { id: 'row-1', minY: 0.71, maxY: 0.95, columns: [0, 1, 2] },
+  { id: 'row-2', minY: 0.49, maxY: 0.71, columns: [0, 1, 2] },
+  { id: 'row-3', minY: 0.27, maxY: 0.49, columns: [0, 1, 2] },
+  { id: 'row-4', minY: 0.025, maxY: 0.27, columns: [0, 1, 2] }
+];
+const LIDL_PAGE_19_ROWS = [
+  { id: 'row-1', minY: 0.711, maxY: 0.945, columns: [1, 2] },
+  { id: 'row-2', minY: 0.486, maxY: 0.711, columns: [0, 1, 2] },
+  { id: 'row-3', minY: 0.193, maxY: 0.486, columns: [0, 1, 2] },
+  { id: 'row-4', minY: 0.025, maxY: 0.193, columns: [0, 1, 2] }
+];
+// Page 20 has an irregular structure: a wide top card, three middle cards,
+// two spirits cards and two separately priced bottles in the bottom banner.
+// Coordinates are normalized PDF page coordinates and follow visible card
+// borders/offer blocks, not nearest-text heuristics.
+const LIDL_PAGE_20_REGIONS = [
+  { id: 'p20-top-milka', x0: 0.32, x1: 1, y0: 0.67, y1: 0.94 },
+  { id: 'p20-row-2-c1', x0: 0, x1: 1 / 3, y0: 0.49, y1: 0.63 },
+  { id: 'p20-row-2-c2', x0: 1 / 3, x1: 2 / 3, y0: 0.49, y1: 0.63 },
+  { id: 'p20-row-2-c3', x0: 2 / 3, x1: 1, y0: 0.49, y1: 0.63 },
+  { id: 'p20-row-3-c1', x0: 0, x1: 0.55, y0: 0.27, y1: 0.48 },
+  { id: 'p20-row-3-c2', x0: 0.55, x1: 1, y0: 0.27, y1: 0.48 },
+  { id: 'p20-bottom-c1', x0: 0.62, x1: 1, y0: 0.17, y1: 0.29 },
+  { id: 'p20-bottom-c2', x0: 0.62, x1: 1, y0: 0.04, y1: 0.17 }
+];
+const LIDL_PAGE_22_REGIONS = [
+  { id: 'p22-single-chocolate', x0: 0.42, x1: 0.99, y0: 0.04, y1: 0.25 }
+];
+const LIDL_PAGE_19_COLUMN_COUNT = 3;
+const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2})\*?$/;
+const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
+const LIDL_PAGE_19_IGNORED_BRANDS = new Set(['UVP', 'XXL', 'LIDL PLUS']);
+const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|neu|versch\.?|sorten\.?|und|und\s+motive\.?|motive\.?|versch\.? sorten\s+und\s+motive\.?|versch\.? motive\.?|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
+const LIDL_CARD_TITLE_OVERRIDES = new Map([
+  ['p18-row-4-c3', 'Glühwein'],
+  ['p20-bottom-c1', 'CIMAROSA Sauvignon Blanc, Weißwein, trocken'],
+  ['p20-bottom-c2', 'BEN BRACKEN Speyside Single Malt Scotch Whisky']
+]);
+const LIDL_PAGE_19_VISUAL_REVIEW_NOTES = new Map([
+  ['p19-row-2-c2', { from: '2026-11-30', until: '2026-12-05', note: 'Auf der Karte ist „+20% GRATIS“ sichtbar, aber nicht im PDF-Textlayer enthalten; lokale OCR konnte die Packungsbedingung nicht zuverlässig lesen.' }]
+]);
+
+function pageGridRegion(page, pageNumber, row, column) {
+  return {
+    id: `p${pageNumber}-${row.id}-c${column + 1}`,
+    x0: page.width * column / LIDL_PAGE_19_COLUMN_COUNT,
+    x1: page.width * (column + 1) / LIDL_PAGE_19_COLUMN_COUNT,
+    y0: page.height * row.minY,
+    y1: page.height * row.maxY
+  };
+}
+
+function itemCenter(item) {
+  return { x: item.x + Math.max(0, item.width ?? 0) / 2, y: item.y + Math.max(0, item.height ?? 0) / 2 };
+}
+
+function itemInRegion(item, region) {
+  const center = itemCenter(item);
+  return center.x >= region.x0 && center.x < region.x1 && center.y >= region.y0 && center.y < region.y1;
+}
+
+function page19PriceNumber(item, minimumHeight = 15) {
+  const text = String(item.text ?? '').trim();
+  if (!LIDL_PAGE_19_PRICE_RE.test(text) || Number(item.height ?? 0) < minimumHeight) return null;
+  const value = Number(text.replace('*', '').replace(',', '.'));
+  return Number.isFinite(value) ? value : null;
+}
+
+function page19ProductTitle(items, cardId = null) {
+  if (LIDL_CARD_TITLE_OVERRIDES.has(cardId)) return LIDL_CARD_TITLE_OVERRIDES.get(cardId);
+  const words = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+  const brandIndex = words.findIndex((item) => {
+    const text = String(item.text ?? '').trim();
+    const letters = text.replace(/[^\p{L}]/gu, '');
+    return letters.length >= 3 && text === text.toLocaleUpperCase('de-DE') && !LIDL_PAGE_19_IGNORED_BRANDS.has(text);
+  });
+  if (brandIndex < 0) return null;
+  const title = [String(words[brandIndex].text).trim()];
+  for (const item of words.slice(brandIndex + 1)) {
+    const text = String(item.text ?? '').trim();
+    if (!text || LIDL_PAGE_19_TITLE_STOP_RE.test(text)) break;
+    if (/^[-–—]$/.test(text)) {
+      title[title.length - 1] = `${title.at(-1)}-`;
+      continue;
+    }
+    if (title.at(-1).endsWith('-')) {
+      title[title.length - 1] = `${title.at(-1)}${text}`;
+      continue;
+    }
+    if (LIDL_CARD_TITLE_TAG_RE.test(text)) continue;
+    if (/^(?:UVP|Normalpreis:|Mit Lidl Plus)$/i.test(text) || /^\d/.test(text) || /%|€|\*/.test(text)) continue;
+    title.push(text);
+    if (title.length >= 4) break;
+  }
+  const normalized = title.join(' ')
+    .replace(/\bKüchen\s+tücher\b/gi, 'Küchentücher')
+    .replace(/\bWeihnachts\s*-\s*mann\b/gi, 'Weihnachtsmann')
+    .replace(/\bCELE\s+BRATIONS\b/gi, 'CELEBRATIONS')
+    .replace(/\bSmarties\/\s+KitKat\b/gi, 'Smarties/KitKat')
+    .replace(/\s+[()]+$/, '')
+    .replace(/\s+/g, ' ').trim();
+  return LIDL_CARD_TITLE_OVERRIDES.get(cardId) ?? normalized;
+}
+
+function page19PackText(items) {
+  return [...items].sort((a, b) => b.y - a.y || a.x - b.x)
+    .map((item) => String(item.text ?? '').trim())
+    .map((text) => text.match(/\bje\s+\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
+    .find(Boolean) ?? null;
+}
+
+function page19UnitPriceText(items, relatedPriceItem = null) {
+  const priceCenter = relatedPriceItem ? itemCenter(relatedPriceItem) : null;
+  const candidates = items.map((item) => ({
+    item,
+    text: String(item.text ?? '').match(/(?:\b1\s*)?(?:kg|l)\s*=\s*\d+(?:[,.]\d{1,2})(?:\s*\/\s*\d+(?:[,.]\d{1,2}))*/i)?.[0]?.replace(/\s+/g, ' ').trim() ?? null
+  })).filter((candidate) => candidate.text);
+  candidates.sort((a, b) => priceCenter
+    ? Math.abs(itemCenter(a.item).y - priceCenter.y) - Math.abs(itemCenter(b.item).y - priceCenter.y)
+    : b.item.y - a.item.y);
+  return /\//.test(candidates[0]?.text ?? '') ? null : candidates[0]?.text ?? null;
+}
+
+function page19LabeledReferencePrice(items) {
+  const normalPriceLines = items.map((item) => String(item.text ?? '').trim().match(/^Normalpreis:\s*(\d{1,3}(?:[.,]\d{2})?)$/i))
+    .filter(Boolean);
+  if (normalPriceLines.length === 1) return { label: 'Normalpreis', value: Number(normalPriceLines[0][1].replace(',', '.')) };
+  const labels = items.filter((item) => /^UVP$/i.test(String(item.text ?? '').trim()));
+  const amounts = items.filter((item) => /^\d{1,3}(?:[.,]\d{2})$/.test(String(item.text ?? '').trim()) && Number(item.height ?? 0) < 25);
+  const matches = [];
+  for (const label of labels) {
+    const labelCenter = itemCenter(label);
+    const nearest = amounts
+      .map((amount) => ({ amount, center: itemCenter(amount) }))
+      .filter(({ center }) => Math.abs(center.y - labelCenter.y) <= 24)
+      .sort((a, b) => Math.hypot(a.center.x - labelCenter.x, a.center.y - labelCenter.y)
+        - Math.hypot(b.center.x - labelCenter.x, b.center.y - labelCenter.y))[0];
+    if (nearest) matches.push({ label: String(label.text).trim().replace(':', ''), value: Number(String(nearest.amount.text).replace(',', '.')) });
+  }
+  for (const label of items.filter((item) => /^Normalpreis:?$/i.test(String(item.text ?? '').trim()))) {
+    const center = itemCenter(label);
+    const nearest = amounts
+      .map((amount) => ({ amount, center: itemCenter(amount) }))
+      .filter(({ center: amountCenter }) => Math.hypot(amountCenter.x - center.x, amountCenter.y - center.y) <= 30)
+      .sort((a, b) => Math.hypot(a.center.x - center.x, a.center.y - center.y) - Math.hypot(b.center.x - center.x, b.center.y - center.y))[0];
+    if (nearest && !matches.some((match) => match.label === 'Normalpreis')) {
+      matches.push({ label: 'Normalpreis', value: Number(String(nearest.amount.text).replace(',', '.')) });
+    }
+  }
+  return matches.length === 1 ? matches[0] : null;
+}
+
+/**
+ * Segment the manually verified page-19 grid using its printed cell geometry.
+ * This deliberately returns review-only candidates; it is not a full-leaflet
+ * coverage claim or a generic layout detector.
+ */
+function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null, customRegions = null, minimumPriceTextHeight = 15 } = {}) {
+  if (!page || !Array.isArray(page.items)
+      || !Number.isFinite(page.width) || !Number.isFinite(page.height)) {
+    return { cards: [], unmatchedPrices: [] };
+  }
+  const regions = customRegions
+    ? customRegions.map((region) => ({
+      id: region.id,
+      x0: page.width * region.x0,
+      x1: page.width * region.x1,
+      y0: page.height * region.y0,
+      y1: page.height * region.y1
+    }))
+    : rows.flatMap((row) => row.columns.map((column) => pageGridRegion(page, page.pageNumber, row, column)));
+  const assignments = new Map(regions.map((region) => [region.id, []]));
+  const unmatchedPrices = [];
+  for (const item of page.items) {
+    const price = page19PriceNumber(item, minimumPriceTextHeight);
+    const region = regions.find((candidate) => itemInRegion(item, candidate));
+    if (region) assignments.get(region.id).push(item);
+    else if (price != null) unmatchedPrices.push({ text: item.text, x: item.x, y: item.y, reason: `outside-page-${page.pageNumber}-offer-cell` });
+  }
+  const cards = [];
+  for (const region of regions) {
+    const items = assignments.get(region.id);
+    const priceItems = items.filter((item) => page19PriceNumber(item, minimumPriceTextHeight) != null);
+    if (!priceItems.length) continue;
+    const conditions = items.filter((item) => /mit lidl plus/i.test(String(item.text ?? '')));
+    const conditionalPrices = priceItems.filter((priceItem) => conditions.some((condition) => {
+      const conditionCenter = itemCenter(condition);
+      const priceCenter = itemCenter(priceItem);
+      return conditionCenter.y > priceCenter.y && conditionCenter.y - priceCenter.y <= 120;
+    }));
+    let regularPrices = priceItems.filter((item) => !conditionalPrices.includes(item));
+    const referencePrice = page19LabeledReferencePrice(items);
+    const visualReview = LIDL_PAGE_19_VISUAL_REVIEW_NOTES.get(region.id);
+    const visualReviewNote = visualReview && visualReview.from === validFrom && visualReview.until === validUntil
+      ? visualReview.note : null;
+    if (!regularPrices.length && conditionalPrices.length === 1 && referencePrice?.label === 'Normalpreis') {
+      regularPrices = [{ text: String(referencePrice.value.toFixed(2)), x: 0, y: 0, width: 0, height: 0 }];
+    }
+    const priceResolved = regularPrices.length === 1 && conditionalPrices.length <= 1;
+    const product = page19ProductTitle(items, region.id);
+    const packSizeText = page19PackText(items);
+    const ambiguousPackSize = /\d+(?:[,.]\d+)?\s*\/\s*\d+(?:[,.]\d+)?/.test(packSizeText ?? '');
+    const selectedPrice = priceResolved ? regularPrices[0] : null;
+    const conditionalPrice = conditionalPrices.length === 1 ? conditionalPrices[0] : null;
+    cards.push({
+      cardId: region.id,
+      region,
+      product,
+      price: selectedPrice ? (page19PriceNumber(selectedPrice) ?? Number(String(selectedPrice.text).replace(',', '.'))) : null,
+      priceText: selectedPrice?.text ?? null,
+      loyaltyPrice: conditionalPrice ? page19PriceNumber(conditionalPrice) : null,
+      loyaltyProgram: conditionalPrice ? 'Lidl Plus' : null,
+      packSizeText,
+      unitPriceText: page19UnitPriceText(items, selectedPrice),
+      loyaltyUnitPriceText: conditionalPrice ? page19UnitPriceText(items, conditionalPrice) : null,
+      referencePrice,
+      discountTexts: items.map((item) => String(item.text ?? '').trim()).filter((text) => /^-\s*\d{1,2}\s*%$/.test(text)),
+      promotionText: items.map((item) => String(item.text ?? '').trim()).find((text) => /^\+\s*\d{1,2}\s*%\s*GRATIS$/i.test(text)) ?? null,
+      depositText: items.map((item) => String(item.text ?? '').trim().match(/\d+(?:[,.]\d{1,2})?\s*Pfand/i)?.[0] ?? null).find(Boolean) ?? null,
+      text: [...items].sort((a, b) => b.y - a.y || a.x - b.x).map((item) => String(item.text ?? '').trim()).filter(Boolean).join('\n'),
+      validFrom,
+      validUntil,
+      sourcePageNumber: page.pageNumber,
+      state: product && packSizeText && !ambiguousPackSize && priceResolved && !visualReviewNote ? 'candidate' : 'needs-review',
+      reasons: [
+        ...(!product ? ['Produktname ließ sich innerhalb der Karte nicht isolieren.'] : []),
+        ...(!packSizeText ? ['Packungsangabe fehlt in der Karte.'] : []),
+        ...(ambiguousPackSize ? ['Mehrere alternative Packungsgrößen in derselben Karte; Packung bleibt prüfpflichtig.'] : []),
+        ...(!priceResolved ? ['Mehrere nicht eindeutig bezeichnete Angebotspreise in derselben Karte.'] : []),
+        ...(visualReviewNote ? [visualReviewNote] : [])
+      ]
+    });
+  }
+  return { cards, unmatchedPrices };
+}
+
+export function extractLidlPage17Cards(page, options = {}) {
+  if (page?.pageNumber !== 17) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
+}
+
+export function extractLidlPage18Cards(page, options = {}) {
+  if (page?.pageNumber !== 18) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
+}
+
+export function extractLidlPage19Cards(page, options = {}) {
+  if (page?.pageNumber !== 19) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_19_ROWS, options);
+}
+
+export function extractLidlPage20Cards(page, options = {}) {
+  if (page?.pageNumber !== 20) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_20_REGIONS });
+}
+
+export function extractLidlPage22Cards(page, options = {}) {
+  if (page?.pageNumber !== 22) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_22_REGIONS, minimumPriceTextHeight: 30 });
+}
+
+export const LIDL_PROSPECT_INDEX_URL = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';
+export const LIDL_STORE_URL = 'https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/';
+
+export function isLidlOfficialUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && LIDL_HOSTS.has(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+function isLeafletApiUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && LEAFLET_HOSTS.has(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+export function isLidlProspectIndexUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'endpoints.leaflets.schwarz'
+      && url.pathname === '/v4/overview' && url.searchParams.get('client_locale') === 'lidl/de-DE';
+  } catch { return false; }
+}
+
+function decodeHtml(value = '') {
+  return String(value)
+    .replace(/&amp;/gi, '&').replace(/&quot;|&#34;/gi, '"').replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&#(\d+);/g, (_match, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_match, code) => String.fromCodePoint(Number.parseInt(code, 16)));
+}
+
+function plainText(html = '') {
+  return decodeHtml(String(html).replace(/<(?:script|style|template)\b[^>]*>[\s\S]*?<\/(?:script|style|template)>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function calendarDate(value) {
+  const match = String(value ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
+}
+
+function dateFromGerman(value) {
+  const match = String(value ?? '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  if (!match) return null;
+  const [, day, month, year] = match;
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  return date.toISOString().slice(0, 10) === `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
+    ? date.toISOString().slice(0, 10) : null;
+}
+
+function inside(value, start, end) {
+  return start != null && end != null && value >= start && value <= end;
+}
+
+/** Read only the official Lidl weekly prospect links and their displayed dates. */
+export function extractLidlProspectLinks(html, baseUrl = LIDL_PROSPECT_INDEX_URL) {
+  if (typeof html !== 'string' || !isLidlOfficialUrl(baseUrl)) return [];
+  const results = [];
+  const anchor = /<a\b([^>]*?)href\s*=\s*(["'])(.*?)\2([^>]*)>([\s\S]*?)<\/a>/gi;
+  for (const match of html.matchAll(anchor)) {
+    const attrs = `${match[1]} ${match[4]}`;
+    const urlText = decodeHtml(match[3]);
+    let url;
+    try { url = new URL(urlText, baseUrl); } catch { continue; }
+    const route = url.pathname.match(/^\/l\/prospekte\/(aktionsprospekt-[a-z0-9-]+)\/ar\/\d+\/?$/i);
+    const label = plainText(match[5]);
+    const range = label.match(/(\d{1,2}\.\d{1,2}\.\d{4})\s*[–-]\s*(\d{1,2}\.\d{1,2}\.\d{4})/);
+    const validFrom = range ? dateFromGerman(range[1]) : null;
+    const validUntil = range ? dateFromGerman(range[2]) : null;
+    if (!route || !isLidlOfficialUrl(url.href) || !/Aktionsprospekt/i.test(label)
+        || !validFrom || !validUntil || validFrom > validUntil) continue;
+    results.push({
+      identifier: route[1],
+      flyerId: attrs.match(/\bid=["']flyer-([\da-f-]{36})["']/i)?.[1] ?? null,
+      title: label,
+      url: url.href,
+      validFrom,
+      validUntil
+    });
+  }
+  return [...new Map(results.map((item) => [item.identifier, item])).values()];
+}
+
+export function selectLidlProspectForDate(html, targetDate, baseUrl = LIDL_PROSPECT_INDEX_URL) {
+  const target = calendarDate(targetDate);
+  if (!target) throw new Error('Lidl-Planungstag ist ungültig.');
+  const candidates = extractLidlProspectLinks(html, baseUrl);
+  return candidates.find((candidate) => inside(target, candidate.validFrom, candidate.validUntil)) ?? null;
+}
+
+/** Select the national Lidl weekly flyer from the official Schwarz overview API. */
+export function selectLidlOverviewProspect(overview, targetDate) {
+  const target = calendarDate(targetDate);
+  if (!target) throw new Error('Lidl-Planungstag ist ungültig.');
+  if (overview?.success !== true || !Array.isArray(overview.categories)) return null;
+  const category = overview.categories.find((entry) => entry.name === 'Filial-Angebote');
+  const subcategory = category?.subcategories?.find((entry) => entry.name === 'Unsere Aktionsprospekte');
+  const flyers = Array.isArray(subcategory?.flyers) ? subcategory.flyers : [];
+  const national = flyers.filter((flyer) => flyer.name === 'Aktionsprospekt'
+    && Array.isArray(flyer.regions) && flyer.regions.some((region) => region.type === 'national' && region.code === '0')
+    && inside(target, calendarDate(flyer.offerStartDate), calendarDate(flyer.offerEndDate)));
+  if (national.length !== 1) return null;
+  const flyer = national[0];
+  if (!flyer) return null;
+  let apiUrl;
+  let issueUrl;
+  let pdfUrl;
+  try {
+    apiUrl = new URL(flyer.flyerJson);
+    issueUrl = new URL(flyer.flyerUrlAbsolute);
+    pdfUrl = new URL(flyer.hiResPdfUrl || flyer.pdfUrl);
+  } catch { return null; }
+  if (!isLeafletApiUrl(apiUrl.href) || apiUrl.hostname !== 'endpoints.leaflets.schwarz' || apiUrl.pathname !== '/v4/flyer'
+      || apiUrl.searchParams.get('client') !== 'lidl' || !apiUrl.searchParams.has('flyer_identifier')
+      || !isLidlOfficialUrl(issueUrl.href) || pdfUrl.hostname !== 'assets.leaflets.schwarz'
+      || !pdfUrl.pathname.includes(`/${flyer.id}/`) || !pdfUrl.pathname.toLowerCase().endsWith('.pdf')) return null;
+  return {
+    flyerId: flyer.id,
+    identifier: apiUrl.searchParams.get('flyer_identifier'),
+    title: flyer.title,
+    validFrom: calendarDate(flyer.offerStartDate),
+    validUntil: calendarDate(flyer.offerEndDate),
+    pageCountExpected: null,
+    regions: flyer.regions,
+    pdfUrl: pdfUrl.href,
+    issueUrl: issueUrl.href,
+    apiUrl: apiUrl.href
+  };
+}
+
+/** Confirm the configured Lidl branch from its public JSON-LD store address. */
+export function readLidlStoreAddress(html, expectedAddress) {
+  if (typeof html !== 'string' || typeof expectedAddress !== 'string' || !expectedAddress.trim()) return null;
+  const normalize = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('de-DE').replace(/[^a-z0-9]+/g, ' ').trim();
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let data;
+    try { data = JSON.parse(match[1]); } catch { continue; }
+    const records = Array.isArray(data) ? data : [data, ...(Array.isArray(data['@graph']) ? data['@graph'] : [])];
+    for (const record of records) {
+      if (!record || !/GroceryStore|LocalBusiness|Store/.test(String(record['@type']))) continue;
+      const address = record.address;
+      const visibleAddress = [address?.streetAddress, [address?.postalCode, address?.addressLocality].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      if (visibleAddress && normalize(visibleAddress) === normalize(expectedAddress)) return visibleAddress;
+    }
+  }
+  return null;
+}
+
+function verifyFlyer(flyer, candidate, targetDate) {
+  if (!flyer || flyer.countryCode !== 'DE' || flyer.locale !== 'de-DE' || flyer.clientLocale !== 'lidl/de-DE'
+      || String(flyer.id ?? '') !== String(candidate.flyerId ?? flyer.id ?? '')) return null;
+  const validFrom = calendarDate(flyer.offerStartDate);
+  const validUntil = calendarDate(flyer.offerEndDate);
+  if (!validFrom || !validUntil || validFrom > validUntil || !inside(targetDate, validFrom, validUntil)) return null;
+  if (!Array.isArray(candidate.regions) || !candidate.regions.some((region) => region.type === 'national' && region.code === '0')
+      || !Array.isArray(flyer.regions) || !flyer.regions.some((region) => region.code === '0')) return null;
+  if (!Array.isArray(flyer.pages) || flyer.pages.length === 0) return null;
+  let pdfUrl;
+  try { pdfUrl = new URL(flyer.hiResPdfUrl || flyer.pdfUrl); } catch { return null; }
+  if (!isLeafletApiUrl(pdfUrl.href) || pdfUrl.hostname !== 'assets.leaflets.schwarz'
+      || !pdfUrl.pathname.includes(`/${flyer.id}/`) || !pdfUrl.pathname.toLowerCase().endsWith('.pdf')) return null;
+  const apiUrl = new URL(candidate.apiUrl);
+  return { flyerId: flyer.id, title: flyer.title, validFrom, validUntil, pageCountExpected: flyer.pages.length,
+    regions: flyer.regions ?? [], pdfUrl: pdfUrl.href, issueUrl: candidate.issueUrl ?? candidate.url, apiUrl: apiUrl.href };
+}
+
+export async function readLidlPdfPages(pdfBytes) {
+  if (!(pdfBytes instanceof Uint8Array) || pdfBytes.length === 0 || pdfBytes.length > MAX_PDF_BYTES) {
+    throw new Error('Lidl-PDF ist leer oder überschreitet die erlaubte Größe.');
+  }
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const document = await getDocument({ data: pdfBytes, verbosity: 0 }).promise;
+  const pages = [];
+  try {
+    for (let pageNumber = 1; pageNumber <= document.numPages; pageNumber += 1) {
+      const page = await document.getPage(pageNumber);
+      const content = await page.getTextContent();
+      const items = content.items.filter((item) => typeof item.str === 'string' && item.str.trim()).map((item) => ({
+        text: item.str.trim().replace(/\s+/g, ' '),
+        x: Number(item.transform?.[4] ?? 0),
+        y: Number(item.transform?.[5] ?? 0),
+        width: Number(item.width ?? 0),
+        height: Number(item.height ?? 0)
+      }));
+      pages.push({ pageNumber, width: page.getViewport({ scale: 1 }).width, height: page.getViewport({ scale: 1 }).height, items });
+      page.cleanup();
+    }
+    return pages;
+  } finally {
+    await document.destroy();
+  }
+}
+
+async function fetchLimited(fetchImpl, url, limit, as = 'text') {
+  const response = await fetchImpl(url, { headers: { 'user-agent': 'Vorratskompass/1.0 (public prospect reader)' } });
+  if (!response.ok) throw new Error(`Lidl-Quelle antwortete mit HTTP ${response.status}.`);
+  if (response.url && new URL(response.url).host !== new URL(url).host) throw new Error('Lidl-Quelle leitete auf einen nicht freigegebenen Host um.');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length > limit) throw new Error('Lidl-Quelle überschreitet die erlaubte Antwortgröße.');
+  return as === 'bytes' ? bytes : new TextDecoder().decode(bytes);
+}
+
+export async function collectLidlOfficialProspect({
+  indexUrl = LIDL_PROSPECT_INDEX_URL,
+  storeUrl = LIDL_STORE_URL,
+  expectedAddress,
+  targetDate,
+  fetchImpl = globalThis.fetch,
+  pdfReader = readLidlPdfPages
+} = {}) {
+  if (!isLidlProspectIndexUrl(indexUrl) || !isLidlOfficialUrl(storeUrl)) throw new Error('Lidl-Prospektindex muss die offizielle Schwarz-Übersicht sein.');
+  const target = calendarDate(targetDate);
+  if (!target) throw new Error('Lidl-Planungstag ist ungültig.');
+  if (typeof fetchImpl !== 'function') throw new Error('Lidl-Quellenabruf ist nicht verfügbar.');
+  const startedAt = Date.now();
+  // The official leaflet API avoids the oversized response headers of Lidl's HTML pages.
+  // The national flyer is not proof that it is assigned to the configured branch.
+  const overviewText = await fetchLimited(fetchImpl, indexUrl, MAX_OVERVIEW_BYTES);
+  let overview;
+  try { overview = JSON.parse(overviewText); } catch { throw new Error('Lidl-Prospektübersicht ist kein gültiges JSON.'); }
+  const candidate = selectLidlOverviewProspect(overview, target);
+  if (!candidate) return { status: 'not-available', visibleAddress: null, locationStatus: 'unknown', pagesExpected: null, pagesRead: 0, totalMs: Date.now() - startedAt };
+  const apiUrl = candidate.apiUrl;
+  const apiStartedAt = Date.now();
+  const apiText = await fetchLimited(fetchImpl, apiUrl, MAX_JSON_BYTES);
+  let payload;
+  try { payload = JSON.parse(apiText); } catch { throw new Error('Lidl-Prospektdaten sind kein gültiges JSON.'); }
+  if (payload?.success !== true) throw new Error('Lidl-Prospektdaten bestätigen die Ausgabe nicht.');
+  const metadata = verifyFlyer(payload.flyer, candidate, target);
+  if (!metadata) throw new Error('Lidl-Prospektdaten stimmen nicht mit Ausgabe, Markt oder Planungstag überein.');
+  const sourceAndMetadataMs = Date.now() - startedAt;
+  const pdfDownloadStartedAt = Date.now();
+  const pdfBytes = await fetchLimited(fetchImpl, metadata.pdfUrl, MAX_PDF_BYTES, 'bytes');
+  const pdfDownloadMs = Date.now() - pdfDownloadStartedAt;
+  const pdfExtractionStartedAt = Date.now();
+  const pages = await pdfReader(pdfBytes);
+  const pdfExtractionMs = Date.now() - pdfExtractionStartedAt;
+  const textPageCount = pages.filter((page) => page.items.length > 0).length;
+  return {
+    status: pages.length === metadata.pageCountExpected && textPageCount === metadata.pageCountExpected ? 'available' : 'incomplete',
+    visibleAddress: null,
+    locationStatus: 'unknown',
+    metadata,
+    pagesExpected: metadata.pageCountExpected,
+    pagesRead: pages.length,
+    textPageCount,
+    textItemCount: pages.reduce((count, page) => count + page.items.length, 0),
+    pages,
+    retrievalMs: sourceAndMetadataMs + pdfDownloadMs,
+    sourceMetadataMs: sourceAndMetadataMs,
+    pdfDownloadMs,
+    pdfExtractionMs,
+    totalMs: Date.now() - startedAt,
+    apiMs: apiStartedAt - startedAt
+  };
+}
