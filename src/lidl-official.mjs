@@ -4,6 +4,7 @@ const LIDL_HOSTS = new Set(['lidl.de', 'www.lidl.de']);
 const LEAFLET_HOSTS = new Set(['endpoints.leaflets.schwarz', 'assets.leaflets.schwarz']);
 const MAX_OVERVIEW_BYTES = 8 * 1024 * 1024;
 const MAX_JSON_BYTES = 32 * 1024 * 1024;
+const MAX_STORE_BYTES = 4 * 1024 * 1024;
 const MAX_PDF_BYTES = 120 * 1024 * 1024;
 
 // Page 19 in the 30.11.2026 Lidl leaflet has a visible 3-column card grid.
@@ -590,6 +591,17 @@ export async function collectLidlOfficialProspect({
   if (payload?.success !== true) throw new Error('Lidl-Prospektdaten bestätigen die Ausgabe nicht.');
   const metadata = verifyFlyer(payload.flyer, candidate, target);
   if (!metadata) throw new Error('Lidl-Prospektdaten stimmen nicht mit Ausgabe, Markt oder Planungstag überein.');
+  // The national flyer does not identify a branch.  Independently read the
+  // configured official store page and only accept an exact JSON-LD address
+  // match.  A blocked/unreadable store page remains unknown; it must not make
+  // an otherwise valid prospect fetch fail or turn into a guessed match.
+  let visibleAddress = null;
+  try {
+    const storeHtml = await fetchLimited(fetchImpl, storeUrl, MAX_STORE_BYTES);
+    visibleAddress = readLidlStoreAddress(storeHtml, expectedAddress);
+  } catch {
+    visibleAddress = null;
+  }
   const sourceAndMetadataMs = Date.now() - startedAt;
   const pdfDownload = await fetchProspectPdf(metadata.pdfUrl, {
     fetchImpl,
@@ -604,8 +616,8 @@ export async function collectLidlOfficialProspect({
   const textPageCount = pages.filter((page) => page.items.length > 0).length;
   return {
     status: pages.length === metadata.pageCountExpected && textPageCount === metadata.pageCountExpected ? 'available' : 'incomplete',
-    visibleAddress: null,
-    locationStatus: 'unknown',
+    visibleAddress,
+    locationStatus: visibleAddress ? 'matched' : 'unknown',
     metadata,
     pagesExpected: metadata.pageCountExpected,
     pagesRead: pages.length,

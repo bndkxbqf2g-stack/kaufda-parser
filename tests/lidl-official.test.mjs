@@ -57,6 +57,7 @@ function fetchSequence({ index = overview, api = { success: true, flyer }, pdf =
     calls.push(url);
     if (url === indexUrl) return response(url, JSON.stringify(index), 'application/json');
     if (url.startsWith('https://endpoints.leaflets.schwarz/v4/flyer?')) return response(url, JSON.stringify(api), 'application/json');
+    if (url === storeUrl) return response(url, storeHtml, 'text/html');
     if (url === pdfUrl) return response(url, pdf, 'application/pdf');
     throw new Error(`Unexpected URL ${url}`);
   };
@@ -98,8 +99,8 @@ test('reads the complete official PDF text layer and keeps offer coverage open',
     }
   });
   assert.equal(result.status, 'available');
-  assert.equal(result.visibleAddress, null);
-  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.visibleAddress, 'Am Güßgraben 2, 97225 Zellingen');
+  assert.equal(result.locationStatus, 'matched');
   assert.equal(result.metadata.flyerId, flyerId);
   assert.equal(result.metadata.issueUrl, prospectUrl.replaceAll('&amp;', '&'));
   assert.equal(result.metadata.validFrom, '2026-11-30');
@@ -111,7 +112,7 @@ test('reads the complete official PDF text layer and keeps offer coverage open',
   assert.equal(typeof result.sourceMetadataMs, 'number');
   assert.equal(typeof result.pdfExtractionMs, 'number');
   assert.equal(result.retrievalMs, result.sourceMetadataMs + result.pdfDownloadMs);
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 4);
 });
 
 test('segments Lidl page 19 cards inside printed cells and preserves the eight manual food matches', () => {

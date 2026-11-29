@@ -2554,7 +2554,10 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     expectedCountKind: 'prospect-pages',
     expectedCount: collected.pagesExpected ?? null,
     loadedCardCount: collected.cards?.length ?? 0,
-    targetReached: collected.status === 'available' && collected.pagesRead === collected.pagesExpected,
+    // A complete page traversal is not a visible card target.  Keep this
+    // false for prospect-page sources; completeness is represented by the
+    // page counters and sourceCoverageStatus instead.
+    targetReached: false,
     locationStatus,
     visibleLocation,
     expectedLocation: market.location ?? config.location,
@@ -2809,7 +2812,9 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     expectedCountKind: 'prospect-pages',
     expectedCount: collected.pagesExpected ?? null,
     loadedCardCount: 0,
-    targetReached: collected.status === 'available' && collected.pagesRead === collected.pagesExpected,
+    // Page counts do not establish a visible card target.  The full-feed
+    // verifier must not treat prospect traversal as a card-target success.
+    targetReached: false,
     locationStatus: collected.status === 'mismatch' ? 'mismatch' : collected.visibleAddress ? 'matched' : 'unknown',
     visibleLocation: collected.visibleAddress ?? null,
     expectedLocation: market.officialAddress,
