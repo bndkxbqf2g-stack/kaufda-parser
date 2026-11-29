@@ -347,3 +347,8 @@ Die unabhängige PDF-Prüfung erfasst 18 sichtbare Karten: Seite 57 fünf Food-/
 ## Netto-Abgleichspaket Seiten 60–62
 
 Die unabhängige PDF-Prüfung erfasst 15 Karten: Seite 60 acht Foodkarten, Seite 61 drei Foodkarten plus vier Feuerwerkskarten, Seite 62 vier Feuerwerkskarten ohne Food. Historisch vorhanden sind nur Milch und Lava Cake auf Seite 60. Neun sichtbare Foodkarten fehlen (Protein Pudding, Lätta, Petrella, Milram, President, Dovgan, funny-frisch, Doritos, Chio Popcorn). Feuerwerk wurde korrekt als Nonfood ausgeschlossen. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 63–65
+
+Die unabhängige PDF-Prüfung bestätigt Seite 63 als reine Feuerwerks-/Nonfoodseite (8 Karten, 0 Food). Seite 64 enthält 6 Food-/Getränkekarten; der historische Parser erfasst 3, drei fehlen (Meßmer Wintertee, Lavazza Rossa, Jacobs Espresso). Seite 65 enthält 9 Foodkarten; der historische Parser erfasst 4, fünf fehlen (Manner, Griesson, Leibniz, Mulino Bianco, Dr. Oetker). Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
