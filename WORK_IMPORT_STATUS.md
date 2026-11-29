@@ -48,6 +48,10 @@ ALDI-PDF-Seiten 22–23 sind als Lebensmittelblock vollständig abgeglichen (15/
 
 ALDI-PDF-Seiten 30–34 wurden als Drogerie-/Service-/Telekommunikationsseiten abgegrenzt; keine Food-/Getränkekarten. Der offene ALDI-Rest konzentriert sich damit auf die gemischten Lebensmittel-/Getränkeseiten 25–29.
 
+Der Lebensmittelblock 25–29 ist dokumentiert: Seite 25 enthält 7 Food-Karten, davon 4 erkannt; Seite 26 6/6; Seite 27 8/8; Seite 28 6/7 (Riesengarnelen fehlen); Seite 29 hat keine Food-Karte. Neue bestätigte Fehlkarten: drei auf Seite 25 und eine auf Seite 28.
+
+Die Seiten 2–3 sind abgegrenzt: Seite 2 reine Werbung ohne Karten, Seite 3 7/7 Obst-/Gemüsekarten im Artefakt. Seite 1 bleibt wegen ineinander gesetzter Titel-/Highlightkarten und unsicherer Preiszuordnung offen.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
