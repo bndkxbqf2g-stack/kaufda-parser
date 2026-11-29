@@ -1,6 +1,6 @@
 # Parser-Integration – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29 07:14 UTC**
+GitHub-Prüfstand: **2026-11-29 07:45 UTC**
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 Statusbranch: `codex/offer-feed-status`
 
