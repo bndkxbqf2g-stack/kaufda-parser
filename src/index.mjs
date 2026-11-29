@@ -342,8 +342,8 @@ function normalizeLocationText(value = '') {
 
 function normalizeStreetMatch(value = '') {
   return normalizeLocationText(value)
-    .replace(/\\b(?:strasse|straße|str\\.)(?=\\s|$)/gu, 'str')
-    .replace(/\\s+/gu, ' ')
+    .replace(/\b(?:strasse|straße|str\.)(?=\s|$)/gu, 'str')
+    .replace(/\s+/gu, ' ')
     .trim();
 }
 
@@ -357,7 +357,7 @@ export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
   if (city && !visible.includes(city)) return 'mismatch';
   if (zip && !visible.includes(zip)) return 'mismatch';
   if (street && !normalizeStreetMatch(visible).includes(street)) return 'mismatch';
-  if (streetNumber && !new RegExp('(^|\\\\s)' + streetNumber + '(?=$|[\\\\s,;])', 'u').test(visible)) return 'mismatch';
+  if (streetNumber && !new RegExp('(^|\\s)' + streetNumber + '(?=$|[\\s,;])', 'u').test(visible)) return 'mismatch';
   return 'matched';
 }
 
