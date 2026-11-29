@@ -3,19 +3,19 @@
 Stand: 2026-11-29 (UTC)  
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
-## Verifizierter GitHub-Stand
+## Aktueller GitHub-Stand
 
-- [main](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62): e1640209d68023debd37823e1564784b2b641b62.
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head [554533ecde039a218231c4946741a91f7559154f](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/554533ecde039a218231c4946741a91f7559154f). CI-Lauf [46206565265](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206565265) erfolgreich (npm ci, npm test). Food-Sicherheitsfix damit CI-geprüft, aber noch nicht in main; Fünf-Markt-Abnahme fehlt.
-- [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13): offen, **Draft**, Head [59aed24541f82511c7c8904d30cebb2a64f40bf6](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) erfolgreich. Er bindet Kaufland an Nürnberger Straße 12 und lehnt abweichende/fehlende Adressen im Matcher ab; Live-Ausgabe und Prospektbelege sind dadurch nicht nachgewiesen.
-- Dieses Statusdokument liegt auf codex/offer-feed-integration; main enthält es nicht.
+- main: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62), bestätigt als jüngster main-Commit. Der kombinierte Statuscheck lieferte keine Einzelchecks.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head [145ce6538f7534592fcf3f38b9c2b840d7adbb5a](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/145ce6538f7534592fcf3f38b9c2b840d7adbb5a). CI-Lauf [46206949099](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206949099) erfolgreich. PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
+- [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13): offen, **Draft**, Head [59aed24541f82511c7c8904d30cebb2a64f40bf6](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) erfolgreich.
 
 ## Festgelegte Regeln
 
-- Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim sowie Kaufland **Nürnberger Straße 12, 97076 Würzburg-Grombühl**. Lengfeld ist ausgeschlossen.
+- Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim und Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
+- Würzburg-Lengfeld/Industriestraße ist ausdrücklich das falsche Kaufland-Ziel und darf nicht als Ersatz verwendet werden.
 - ready erfordert Lebensmittelklassifikation mit hoher Konfidenz; Erzeugung und Verify teilen dieselbe Regel.
 - Offizielle Händlerquellen haben Vorrang; KaufDA ist ein gekennzeichneter Fallback.
-- Keine Veröffentlichung eines Teil-, Fixture- oder ungeprüften Feeds. Der historische Feed bleibt unverändert und darf nicht als aktuell gelten.
+- Kein Teil-, Fixture- oder ungeprüfter Feed wird veröffentlicht. Der historische Feed bleibt unverändert und darf nicht als aktuell gelten.
 - Vollständigkeit verlangt Prospektseiten- und Angebotskartenabgleich je Markt.
 - „Prospekt nicht verfügbar“ und technische Fehler sind getrennte Zustände.
 - --date YYYY-MM-DD gilt durchgängig in Europe/Berlin; ohne Angabe bleibt das bisherige Standardverhalten.
@@ -23,17 +23,17 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 ## Offene Konflikte und nächste Schritte
 
-1. **Kaufland-Ziel noch nicht im Grundstand integriert.** PR #13 ist separat und Draft; PR #12 sowie main sind damit noch nicht durchgehend an die Zieladresse gebunden. Nächster Schritt: Standortänderung kontrolliert integrieren und in einem Live-/Quellbeleg Nürnberger Straße 12 bestätigen. Ohne sichtbare Adresse oder eindeutige Filialkennung keine Kaufland-Angebote übernehmen.
-2. **Lokale Änderungen ungeprüft.** Der Checkout /workspace/kaufda-offer-evidence steht auf codex/offer-feed-integration, Commit 6d4671f1672b946b1f1f4f75d9c6dbb187464a79, mit staged/unstaged/untracked Änderungen. /workspace/kaufda-parser steht auf lokalem main, Commit f60678849ebc724edfaacd7442754329bc791f7a, ebenfalls dirty. Beide Checkouts konnten nicht frisch per Git-Fetch abgeglichen werden; keine ihrer lokalen Änderungen gilt als integriert. Nächster Schritt: Diffs gegen aktuelle GitHub-Dateien einzeln zuordnen, erhalten und gezielt übernehmen.
-3. **Planungstag fehlt im geprüften Remote-Stand.** Auf den geprüften PR-Heads ist --date nicht belegt. Nächster Schritt: Datumseingabe samt Kalendertagsvalidierung und Europe/Berlin-Auswertung durch Auswahl, Extraktion, Merge und Verify führen; Standard ohne Option erhalten.
-4. **Quellen- und Angebotsabdeckung nicht belegt.** Für keinen der fünf Märkte liegt hier ein vollständiger offizieller Quellenlauf samt Seiten-/Karteninventar und manueller Referenzprüfung vor. Ein lokaler ALDI-Adapterprototyp ist uncommittiert und unvalidiert. Nächster Schritt: ALDI Ende-zu-Ende mit offizieller Ausgabe prüfen, dann Verfahren marktweise erweitern und für jeden Markt erwartete/gelesene Seiten, Karten, Lücken und Laufzeit belegen.
-5. **Nichtverfügbarkeit und technische Fehler nicht nachgewiesen getrennt.** Nächster Schritt: eigene Statuswerte und Regressionen ergänzen; jeder unvollständige Lauf muss Veröffentlichung verhindern und den letzten geprüften Feed mit Abrufdatum erhalten.
-6. **Feed-/PWA-Abnahme offen.** Historischer Feed ist laut bisheriger Prüfung ungültig/abgelaufen und bleibt unverändert. Nächster Schritt: nach vollständigem Quellenlauf Tests, Konfigurationsvalidierung, Verify, all-check ohne Veröffentlichung sowie Vertragskompatibilität prüfen. Bis dahin kein neuer Feed und keine Vollständigkeitsbehauptung.
+1. **Kaufland-Filialbeleg (Punkt 8):** Kaufland Nürnberger Straße ist in PR #13 konfiguriert und durch CI getestet; Live-Abgleich der Filiale, Angebotskarten und Feedzuordnung ist noch offen. Würzburg-Lengfeld/Industriestraße ist das falsche Ziel. Ohne sichtbare Nürnberger-Straße-Adresse oder eindeutige Filialkennung keine Kaufland-Angebote für das Ziel übernehmen.
+2. **Lokale Änderungen ungeprüft:** /workspace/kaufda-offer-evidence steht lokal auf codex/offer-feed-integration, Commit 6d4671f1672b946b1f1f4f75d9c6dbb187464a79, mit staged/unstaged/untracked Änderungen. /workspace/kaufda-parser steht auf lokalem main, Commit f60678849ebc724edfaacd7442754329bc791f7a, ebenfalls dirty. Die lokalen Zustände wurden nicht frisch per Git-Fetch abgeglichen; keine lokalen Änderungen gelten als integriert. Diffs müssen einzeln gegen die aktuellen GitHub-Dateien geprüft werden.
+3. **Planungstag:** Auf den geprüften Remote-Heads ist --date nicht belegt. Nächster Schritt: Datumseingabe und Europe/Berlin-Auswertung durch Auswahl, Extraktion, Merge und Verify führen; ohne Option das bisherige Standardverhalten erhalten.
+4. **Quellen- und Angebotsabdeckung:** Für keinen der fünf Märkte liegt ein vollständiger offizieller Quellenlauf samt Seiten-/Karteninventar und manueller Referenzprüfung vor. Der lokale ALDI-Adapterprototyp ist uncommittiert und unvalidiert. ALDI Ende-zu-Ende mit offizieller Ausgabe prüfen, dann die weiteren Märkte marktweise abdecken und Seiten/Karten, Lücken sowie Laufzeit belegen.
+5. **Nichtverfügbarkeit und technische Fehler:** Im Remote-Stand ist die getrennte Statusbehandlung nicht nachgewiesen. Eigene Statuswerte und Regressionen ergänzen; jeder unvollständige Lauf muss Veröffentlichung verhindern und den letzten geprüften Feed samt Abrufdatum erhalten.
+6. **Feed-/PWA-Abnahme:** Der historische Feed ist laut bisheriger Prüfung ungültig/abgelaufen und bleibt unverändert. Nach vollständigem Quellenlauf sind Tests, Konfigurationsvalidierung, Verify, all-check ohne Veröffentlichung und Vertragskompatibilität offen. Bis dahin keinen Feed veröffentlichen und keine Vollständigkeit behaupten.
 
 ## Lokaler Prüfstand (nicht GitHub-CI)
 
-Auf dirty /workspace/kaufda-offer-evidence Commit 6d4671f… wurde zuvor validate für fünf Märkte bestanden; npm test ergab 78 bestanden und 2 Lidl-bezogene needs-review-Abweichungen. Der historische Feed scheiterte an Food-/Gültigkeitsprüfungen. Diese Befunde gelten nur für den damaligen lokalen Stand und ersetzen keine aktuelle Remote- oder Markt-Abnahme.
+Auf dem dirty Checkout /workspace/kaufda-offer-evidence, Commit 6d4671f…, wurde zuvor validate für fünf Märkte bestanden; npm test ergab 78 bestanden und zwei Lidl-bezogene needs-review-Abweichungen. Der historische Feed scheiterte an Food-/Gültigkeitsprüfungen. Diese Ergebnisse beziehen sich nur auf diesen damaligen lokalen Stand.
 
 ## Abnahme
 
-Offen: vollständige Referenzprüfung aller fünf Märkte, passende Live-Filialbelege, Seiten- und Kartenabdeckung, Prüfung übersehener Angebote sowie erfolgreicher npm test, Konfigurationsprüfung, Feed-Verify und all-check ohne Veröffentlichung. PR #12 bleibt Draft, bis die Fünf-Markt-Abnahme belegt ist. Payback-Ausbau bleibt außerhalb dieser Grundabnahme.
+Offen sind vollständige Referenzprüfung aller fünf Märkte, Live-Filialbelege, Seiten- und Kartenabdeckung, Prüfung übersehener Angebote sowie npm test, Konfigurationsprüfung, Feed-Verify und all-check ohne Veröffentlichung. PR #12 bleibt Draft bis zum Beleg der Fünf-Markt-Abnahme. Payback-Ausbau bleibt außerhalb dieser Grundabnahme.
