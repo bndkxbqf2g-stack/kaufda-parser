@@ -21,6 +21,13 @@ node src/cli.mjs verify --config kaufda-parser.config.json --input generated/off
 ```
 
 Für die sichtbare Fehlersuche kann `--headed` ergänzt werden. Ein einzelner Markt lässt sich mit `--market <key>` prüfen, ohne alle Märkte erneut zu starten.
+Mit `--date YYYY-MM-DD` lässt sich ein expliziter Planungstag in Europe/Berlin festlegen. Derselbe Tag muss bei `parse`, `merge` und `verify` mitgegeben werden, damit Gültigkeitsgrenzen einheitlich geprüft werden. Ohne Angabe bleibt das bisherige Standardverhalten bestehen.
+
+```sh
+node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
+node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --input-dir generated/parts --output generated/offers.next.json
+node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
+```
 
 ## Konfigurierte Bezugsquellen
 

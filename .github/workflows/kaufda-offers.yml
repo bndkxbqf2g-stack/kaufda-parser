@@ -25,6 +25,10 @@ on:
           - kaufland
         default: all-check
         required: true
+      target_date:
+        description: 'Optionaler Planungstag in Europe/Berlin (YYYY-MM-DD)'
+        type: string
+        required: false
   schedule:
     # Täglich 05:15 UTC.
     - cron: '15 5 * * *'
@@ -43,11 +47,22 @@ jobs:
       market_keys: ${{ steps.selection.outputs.market_keys }}
       assemble_feed: ${{ steps.selection.outputs.assemble_feed }}
       publish: ${{ steps.selection.outputs.publish }}
+      planning_date: ${{ steps.selection.outputs.planning_date }}
     steps:
       - id: selection
         env:
           RUN_SCOPE: ${{ inputs.scope || 'all-check' }}
+          TARGET_DATE: ${{ inputs.target_date || '' }}
         run: |
+          if [ -n "$TARGET_DATE" ]; then
+            if ! [[ "$TARGET_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -d "$TARGET_DATE" +%F 2>/dev/null || true)" != "$TARGET_DATE" ]; then
+              echo 'target_date muss ein gültiger Kalendertag im Format YYYY-MM-DD sein.' >&2
+              exit 2
+            fi
+          else
+            TARGET_DATE="$(TZ=Europe/Berlin date +%F)"
+          fi
+          echo "planning_date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
             echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
             echo 'assemble_feed=true' >> "$GITHUB_OUTPUT"
@@ -99,13 +114,20 @@ jobs:
       - name: Markt erfassen
         env:
           MARKET_KEY: ${{ matrix.market }}
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
         run: |
           mkdir -p generated/parts
-          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" --output "generated/parts/$MARKET_KEY.json"
+          date_args=()
+          if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
+          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" "${date_args[@]}" --output "generated/parts/$MARKET_KEY.json"
       - name: Marktergebnis prüfen
         env:
           MARKET_KEY: ${{ matrix.market }}
-        run: node src/cli.mjs verify --config kaufda-parser.config.json --allow-empty --input "generated/parts/$MARKET_KEY.json"
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+        run: |
+          date_args=()
+          if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
+          node src/cli.mjs verify --config kaufda-parser.config.json "${date_args[@]}" --allow-empty --input "generated/parts/$MARKET_KEY.json"
       - name: Marktstatus ausgeben
         env:
           MARKET_KEY: ${{ matrix.market }}
@@ -146,9 +168,19 @@ jobs:
           path: generated/parts
           merge-multiple: true
       - name: Märkte zusammenführen
-        run: node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
+        env:
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+        run: |
+          date_args=()
+          if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
+          node src/cli.mjs merge --config kaufda-parser.config.json "${date_args[@]}" --input-dir generated/parts --output generated/offers.next.json
       - name: Gesamtfeed prüfen
-        run: node src/cli.mjs verify --config kaufda-parser.config.json --input generated/offers.next.json
+        env:
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+        run: |
+          date_args=()
+          if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
+          node src/cli.mjs verify --config kaufda-parser.config.json "${date_args[@]}" --input generated/offers.next.json
       - name: Laufdaten ausgeben
         run: node -e "const d=require('./generated/offers.next.json'); console.log(JSON.stringify({summary:d.summary,markets:d.markets.map(({market,marketKey,recognizedOfferCount,loadedCardCount,imageOcrAttempted,imageOcrVerified,ocrDiagnostics})=>({market,marketKey,recognizedOfferCount,loadedCardCount,imageOcrAttempted,imageOcrVerified,ocrDiagnostics}))}, null, 2));"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

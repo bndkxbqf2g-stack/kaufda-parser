@@ -166,6 +166,15 @@ function isValidDateOnly(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+/** Validate and preserve an explicit Europe/Berlin calendar date. */
+export function parseTargetDate(value) {
+  return isValidDateOnly(value) ? value : null;
+}
+
+export function resolvePlanningDate(referenceTime = new Date()) {
+  return parseTargetDate(referenceTime) ?? kaufdaCalendarDate.format(new Date(referenceTime));
+}
+
 const kaufdaCalendarDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
 
 function isOutsideOfferPeriod(offer, date) {
@@ -263,9 +272,13 @@ export function normalizeText(value = '') {
 // aktuellen Prospekt und eine separate Online-/Nebenbroschüre. Die aktuelle
 // Kachelansicht ist in der Regel als „NEU“ und mit einer kurzen Gültigkeit
 // markiert. Der Parser darf deshalb nicht blind den ersten Treffer öffnen.
-export function scoreKaufdaMarketResult(value = '') {
+export function scoreKaufdaMarketResult(value = '', { referenceDate = new Date(), targetDate = null } = {}) {
   const text = normalizeText(value).toLocaleLowerCase('de-DE');
+  const validity = nettoSearchResultValidity(value, referenceDate, targetDate);
+  if (validity === 'expired') return Number.NEGATIVE_INFINITY;
   let score = 0;
+  if (validity === 'active') score += 500;
+  if (validity === 'upcoming') score -= 500;
   if (/\bneu\b/u.test(text)) score += 1000;
   if (/demnächst\s+gültig/u.test(text)) score -= 1000;
   if (/\b\d+\s+tage\s+gültig/u.test(text)) score += 100;
@@ -274,31 +287,58 @@ export function scoreKaufdaMarketResult(value = '') {
   return score;
 }
 
-function nettoSearchResultValidity(value = '', referenceDate = new Date()) {
+function nettoSearchResultValidity(value = '', referenceDate = new Date(), targetDate = null) {
   const text = normalizeText(value);
-  const upcoming = /\b(?:demnächst\s+gültig|in\s+\d+\s+tagen?\s+gültig|ab\s+morgen\s+gültig|ab\s+in\s+\d+\s+tagen?\s+gültig)\b/iu;
-  if (upcoming.test(text)) return 'upcoming';
   const reference = new Date(referenceDate);
   if (!Number.isFinite(reference.getTime())) return 'unknown';
   const today = kaufdaCalendarDate.format(reference);
-  const startsOn = text.match(/\b(?:gültig\s+ab|ab)\s*(\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\.?)/i);
-  if (startsOn) {
-    const startDate = parseDate(`gültig bis ${startsOn[1]}`, reference);
-    if (startDate && startDate > today) return 'upcoming';
+  const planningDate = parseTargetDate(targetDate) ?? today;
+  let validFrom = null;
+  let validUntil = null;
+  const relativeStart = text.match(/\b(?:in\s+(\d+)\s+tagen?\s+gültig|ab\s+morgen\s+gültig|ab\s+in\s+(\d+)\s+tagen?\s+gültig)\b/iu);
+  if (relativeStart) {
+    const days = Number(relativeStart[1] ?? relativeStart[2] ?? '1');
+    const startDate = new Date(`${today}T00:00:00.000Z`);
+    startDate.setUTCDate(startDate.getUTCDate() + days);
+    validFrom = startDate.toISOString().slice(0, 10);
   }
+  const startsOn = text.match(/\b(?:gültig\s+ab|ab)\s*(\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\.?)/i);
+  if (startsOn) validFrom = parseDate(`gültig bis ${startsOn[1]}`, reference) ?? validFrom;
+  const dateRange = text.match(RANGE_RE);
   const validity = parseValidity(text, reference);
-  if (validity.validFrom && validity.validFrom > today) return 'upcoming';
-  if (validity.validUntil) return validity.validUntil >= today ? 'active' : 'expired';
-  if (/\b\d+\s+(?:tage?|wochen?)\s+gültig\b|\b(?:nur\s+noch\s+)?heute\s+gültig\b|\bnoch\s+bis\s+(?:heute|morgen)\s+gültig\b|\bendet\s+(?:heute|morgen|in\s+\d+\s+tagen?)\b/iu.test(text)) return 'active';
+  validFrom ??= validity.validFrom;
+  const explicitEnd = text.match(new RegExp(`(?:gültig\\s+bis|bis|endet(?:\\s+am)?)\\s*${DATE_TOKEN}`, 'i'));
+  validUntil = dateRange
+    ? validity.validUntil
+    : explicitEnd
+      ? parseDate(`gültig bis ${explicitEnd[1]}`, reference)
+      : startsOn
+        ? null
+        : validity.validUntil;
+  if (!validUntil) {
+    const relativeEnd = text.match(/\b(?:bis\s+(heute|morgen)\s+gültig|noch\s+bis\s+(heute|morgen)\s+gültig|endet\s+(heute|morgen|in\s+(\d+)\s+tagen?))\b/iu);
+    if (relativeEnd) {
+      const word = (relativeEnd[1] ?? relativeEnd[2] ?? relativeEnd[3]).toLocaleLowerCase('de-DE');
+      const days = word === 'heute' ? 0 : word === 'morgen' ? 1 : Number(relativeEnd[4]);
+      const endDate = new Date(`${today}T00:00:00.000Z`);
+      endDate.setUTCDate(endDate.getUTCDate() + days);
+      validUntil = endDate.toISOString().slice(0, 10);
+    }
+  }
+  if (validFrom && validFrom > planningDate) return 'upcoming';
+  if (validUntil) return validUntil >= planningDate ? 'active' : 'expired';
+  if (validFrom && validFrom <= planningDate) return 'active';
+  if (/\b(?:nur\s+noch\s+)?heute\s+gültig\b/iu.test(text)) return planningDate === today ? 'active' : 'expired';
+  if (/\b\d+\s+(?:tage?|wochen?)\s+gültig\b/iu.test(text)) return 'active';
   return 'unknown';
 }
 
-export function selectNettoMarketResult(values = [], { referenceDate = new Date(), foodTerms = DEFAULT_FOOD_TERMS, excludeTerms = DEFAULT_EXCLUDE_TERMS, nonFoodTerms = DEFAULT_NON_FOOD_TERMS } = {}) {
+export function selectNettoMarketResult(values = [], { referenceDate = new Date(), targetDate = null, foodTerms = DEFAULT_FOOD_TERMS, excludeTerms = DEFAULT_EXCLUDE_TERMS, nonFoodTerms = DEFAULT_NON_FOOD_TERMS } = {}) {
   const evaluated = values.map((value, index) => {
     const candidate = typeof value === 'string' ? { text: value } : (value ?? {});
     const text = normalizeText(candidate.text ?? candidate.innerText ?? '');
     const labels = uniqueStrings([...(Array.isArray(candidate.imageLabels) ? candidate.imageLabels.flatMap((image) => [image?.alt, image?.title]) : []), candidate.alt, candidate.title].map((label) => normalizeText(label ?? '')).filter(Boolean));
-    const validity = nettoSearchResultValidity(text, referenceDate);
+    const validity = nettoSearchResultValidity(text, referenceDate, targetDate);
     const combinedText = normalizeText([text, ...labels].join(' '));
     const onlineExclusive = /\b(?:online|exklusive\s+angebote)\b/iu.test(combinedText);
     const currentOffersLabel = labels.some((label) => /\baktuelle\s+angebote\b/iu.test(label));
@@ -1397,7 +1437,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
     && isPlanningReadyClassification(classification)
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
-    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, kaufdaCalendarDate.format(new Date(fetchedAt)))
+    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
   );
   const complete = planningReady;
   const offer = {
@@ -2255,8 +2295,10 @@ export function assertSafeOutputTarget(configInput, outputPath, marketKey = null
   }
 }
 
-export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null } = {}) {
-  const config = mergeConfig(configInput);
+export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
+  const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
+  if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+  const config = mergeConfig({ ...configInput, targetDate: planningDate });
   assertSafeOutputTarget(config, outputPath, marketKey);
   if (debugSpread != null && (!Number.isInteger(debugSpread) || debugSpread < 1 || debugSpread % 2 === 0)) {
     throw new Error('--debug-spread muss die ungerade Startseite eines Spreads sein (z. B. 41).');
@@ -2329,7 +2371,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
             candidateTexts.push(candidate);
           }
           if (nettoMarket) {
-            const selection = selectNettoMarketResult(candidateTexts, { referenceDate: new Date(), foodTerms: [...config.classification.foodTerms, ...(market.includeTerms ?? [])], excludeTerms: config.excludeTerms, nonFoodTerms: config.classification.nonFoodTerms });
+            const selection = selectNettoMarketResult(candidateTexts, { referenceDate: new Date(), targetDate: planningDate, foodTerms: [...config.classification.foodTerms, ...(market.includeTerms ?? [])], excludeTerms: config.excludeTerms, nonFoodTerms: config.classification.nonFoodTerms });
             if (selection.index == null) {
               const reason = selection.reason === 'ambiguous-current-offer-evidence' ? 'Mehrere aktuell gültige Netto-Angebotskacheln sind gleich plausibel.' : 'Kein aktuell gültiger Netto-Treffer mit eindeutigem Angebots- oder Lebensmittelbeleg gefunden.';
               throw new Error(`${reason} Es wurde kein Treffer geöffnet.`);
@@ -2338,7 +2380,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           } else {
             let selectedScore = Number.NEGATIVE_INFINITY;
             for (let index = 0; index < candidateTexts.length; index += 1) {
-              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text);
+              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text, { referenceDate: new Date(), targetDate: planningDate });
               if (candidateScore > selectedScore) { selectedIndex = index; selectedScore = candidateScore; }
             }
           }
@@ -2394,8 +2436,8 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   const document = buildOffersDocument({ config, results, offers });
   if (outputPath) {
     const validation = marketKey
-      ? validateOutputDocument(document, { allowEmptyOffers: true })
-      : validateFullOutputDocument(document, config);
+      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate })
+      : validateFullOutputDocument(document, config, planningDate);
     if (!validation.valid) throw new Error(`Angebotsdatei wird wegen fehlgeschlagener Markt-/Feed-Prüfung nicht geschrieben: ${validation.errors.join('; ')}`);
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     await fs.writeFile(outputPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
@@ -2447,15 +2489,17 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
   };
 }
 
-export function mergeMarketDocuments(configInput, documents = []) {
-  const config = mergeConfig(configInput);
+export function mergeMarketDocuments(configInput, documents = [], targetDate = null) {
+  const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
+  if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+  const config = mergeConfig({ ...configInput, targetDate: planningDate });
   if (documents.length !== config.markets.length) {
     throw new Error(`Erwartet wurden ${config.markets.length} Marktdateien, erhalten wurden ${documents.length}.`);
   }
   const configuredKeys = new Set(config.markets.map((market) => market.key));
   const documentsByMarket = new Map();
   documents.forEach((document, index) => {
-    const validation = validateOutputDocument(document, { allowEmptyOffers: true });
+    const validation = validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate });
     if (!validation.valid) {
       throw new Error(`Marktdatei ${index + 1} ist ungültig: ${validation.errors.join('; ')}`);
     }
@@ -2485,7 +2529,7 @@ export function mergeMarketDocuments(configInput, documents = []) {
     offers: results.flatMap((result) => result.offers),
     fetchedAt: new Date().toISOString()
   });
-  const validation = validateFullOutputDocument(merged, config);
+  const validation = validateFullOutputDocument(merged, config, planningDate);
   if (!validation.valid) throw new Error(`Zusammengeführter Gesamtfeed ist ungültig: ${validation.errors.join('; ')}`);
   return merged;
 }
@@ -2516,7 +2560,7 @@ export function validateConfig(configInput) {
   return { valid: errors.length === 0, errors, config };
 }
 
-export function validateOutputDocument(document, { allowEmptyOffers = false } = {}) {
+export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null } = {}) {
   const summary = document?.summary ?? {};
   const errors = [];
   const offers = Array.isArray(document?.offers) ? document.offers : [];
@@ -2547,6 +2591,8 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
     }
   });
   const marketByKey = new Map(markets.map((market) => [market?.marketKey, market]));
+  const planningDate = targetDate == null ? null : parseTargetDate(targetDate);
+  if (targetDate != null && !planningDate) errors.push('targetDate muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   offers.forEach((offer, index) => {
     const prefix = `offers[${index}]`;
     if (!offer || typeof offer !== 'object') {
@@ -2568,6 +2614,9 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
     if (offer.planningStatus === 'ready' && !isPlanningReadyClassification(offer.classification)) {
       errors.push(`${prefix} darf planningStatus=ready nur mit classification=food und confidence=high tragen.`);
     }
+    if (planningDate && offer.planningStatus === 'ready' && isOutsideOfferPeriod(offer, planningDate)) {
+      errors.push(`${prefix} liegt am ${planningDate} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
+    }
     if (!['matched', 'unknown'].includes(offer.marketLocationStatus)) errors.push(`${prefix}.marketLocationStatus ist nicht sicher.`);
     if (!isKaufdaSourceUrl(offer.sourceUrl)) errors.push(`${prefix}.sourceUrl muss auf KaufDA zeigen.`);
     if (!isValidTimestamp(offer.capturedAt) || !isValidTimestamp(offer.fetchedAt)) errors.push(`${prefix} benötigt gültige Zeitstempel.`);
@@ -2588,7 +2637,8 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
 }
 
 export function validateFullOutputDocument(document, configInput, referenceTime = new Date()) {
-  const { valid: _valid, errors, warnings } = validateOutputDocument(document);
+  const date = resolvePlanningDate(referenceTime);
+  const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date });
   const config = mergeConfig(configInput);
   const configuredMarkets = new Map(config.markets.map((market) => [market.key, market]));
   const marketByKey = new Map();
@@ -2623,16 +2673,12 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
   for (const key of configuredMarkets.keys()) {
     if (!marketByKey.has(key)) errors.push(`Konfigurierter Markt fehlt im Gesamtfeed: ${key}.`);
   }
-  const date = kaufdaCalendarDate.format(referenceTime);
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   for (const [index, offer] of offers.entries()) {
     if (!offer) continue;
     const market = marketByKey.get(offer.marketKey);
     if (!market || offer.market !== market.market || offer.store !== market.store || offer.marketLocationStatus !== market.locationStatus) {
       errors.push(`offers[${index}] passt nicht zum zugeordneten Markt im Gesamtfeed.`);
-    }
-    if (offer.planningStatus === 'ready' && isOutsideOfferPeriod(offer, date)) {
-      errors.push(`offers[${index}] liegt am ${date} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
     }
   }
   return { valid: errors.length === 0, errors, warnings };

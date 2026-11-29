@@ -4,7 +4,7 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parseCliArgs } from './cli-args.mjs';
-import { loadConfig, mergeConfig, mergeMarketDocuments, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
+import { loadConfig, mergeConfig, mergeMarketDocuments, parseTargetDate, resolvePlanningDate, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
 
 function help() {
   console.log(`kaufda-parser ${'0.2.0'}
@@ -23,6 +23,9 @@ Beispiele:
   node src/cli.mjs parse --config kaufda-parser.config.json --market Lidl-Zellingen --output generated/parts/Lidl-Zellingen.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --output generated/parts/Kaufland-Wuerzburg.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --debug-spread 41 --output generated/parts/Kaufland-Wuerzburg.json
+  node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
+  node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --input-dir generated/parts --output generated/offers.next.json
+  node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
   node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
   node src/cli.mjs verify --input generated/offers.json
   node src/cli.mjs parse --market Aldi-Sued --headed
@@ -134,9 +137,11 @@ async function main() {
       process.exitCode = 1;
       return;
     }
+    const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
+    if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
     const result = options['allow-empty']
-      ? validateOutputDocument(document, { allowEmptyOffers: true })
-      : validateFullOutputDocument(document, config);
+      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate })
+      : validateFullOutputDocument(document, config, targetDate);
     result.warnings.forEach((warning) => console.warn(`Warnung: ${warning}`));
     if (!result.valid) {
       console.error(result.errors.join('\n'));
@@ -150,10 +155,12 @@ async function main() {
   }
   if (command === 'merge') {
     if (!check.valid) throw new Error(check.errors.join('; '));
+    const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
+    if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
     const inputDirectory = path.resolve(options['input-dir'] ?? path.join(config.output.directory, 'parts'));
     const inputFiles = (await fs.readdir(inputDirectory)).filter((name) => name.endsWith('.json')).sort();
     const documents = await Promise.all(inputFiles.map(async (name) => JSON.parse(await fs.readFile(path.join(inputDirectory, name), 'utf8'))));
-    const document = mergeMarketDocuments(config, documents);
+    const document = mergeMarketDocuments(config, documents, targetDate);
     const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     await fs.writeFile(outputPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
@@ -170,7 +177,8 @@ async function main() {
     marketKey: options.market ?? null,
     headed: Boolean(options.headed),
     debugProspect: Boolean(options['debug-prospect']),
-    debugSpread: options['debug-spread'] == null ? null : options['debug-spread'] === true ? Number.NaN : Number(options['debug-spread'])
+    debugSpread: options['debug-spread'] == null ? null : options['debug-spread'] === true ? Number.NaN : Number(options['debug-spread']),
+    targetDate: options.date == null ? null : String(options.date)
   });
   console.log(JSON.stringify(document.summary, null, 2));
   console.log(`Ausgabe: ${outputPath}`);
