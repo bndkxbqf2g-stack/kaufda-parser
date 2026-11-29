@@ -32,6 +32,8 @@ Die Stichprobe der offiziellen ALDI-PDF-Seite 8 ist dokumentiert: 10 sichtbare K
 
 Die Stichprobe der offiziellen ALDI-PDF-Seite 9 ist dokumentiert: 7 Kartenfelder, 6 technisch vertreten; Vanillestange fehlt und Kornschatz bleibt wegen fehlender Packungsgröße `needs-review`. 24 ALDI-Seiten sind ungeprüft.
 
+Die Stichprobe der offiziellen ALDI-PDF-Seite 10 ist dokumentiert: 9 Karten, 5 erkannt; H-Milch bleibt wegen mehrerer Preisanker ungeklärt, Jaffa Cake, alkoholfreier Winterpunsch und Glühwein fehlen. 23 ALDI-Seiten sind ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
