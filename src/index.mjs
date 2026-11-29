@@ -60,8 +60,21 @@ export const DEFAULT_FOOD_TERMS = [
   'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
   'limonade', 'cola', 'energy', 'smoothie', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
-  'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks'
+  'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
+  'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
+  'grünkohl', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
+
+const FOOD_TERM_INFLECTIONS = {
+  orange: ['n'],
+  banane: ['n'],
+  tomate: ['n'],
+  clementine: ['n'],
+  zitrone: ['n'],
+  kartoffel: ['n'],
+  kiwi: ['s'],
+  champignon: ['s']
+};
 
 export const DEFAULT_NON_FOOD_TERMS = [
   'duftkerze', 'kerze', 'geschirr', 'porzellan', 'serviergeschirr',
@@ -216,12 +229,14 @@ function stableHash(value) {
   return createHash('sha256').update(String(value)).digest('hex').slice(0, 20);
 }
 
-function termsFound(text, terms = []) {
+function termsFound(text, terms = [], inflections = {}) {
   const lowered = normalizeText(text).toLocaleLowerCase('de-DE');
   const tokens = lowered.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return uniqueStrings(terms).filter((term) => {
     const candidate = term.toLocaleLowerCase('de-DE');
     if (candidate.includes(' ') || candidate.includes('-')) return lowered.includes(candidate);
+    const suffixes = inflections[candidate] ?? [];
+    if (suffixes.some((suffix) => tokens.some((token) => token.endsWith(`${candidate}${suffix}`)))) return true;
     return tokens.some((token) => {
       if (token === candidate) return true;
       if (!((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3)) return false;
@@ -1015,7 +1030,7 @@ export function classifyFood(name, context = '', configInput = {}) {
   const text = `${normalizeText(name)} ${normalizeText(context)}`.trim();
   if (!config.foodOnly) return { label: 'food', confidence: 'unverified', reasons: ['foodOnly deaktiviert'], matches: [] };
 
-  const foodMatches = termsFound(text, config.classification.foodTerms);
+  const foodMatches = termsFound(text, config.classification.foodTerms, FOOD_TERM_INFLECTIONS);
   const nonFoodMatches = termsFound(text, [...config.excludeTerms, ...config.classification.nonFoodTerms]);
   const uncertainMatches = termsFound(text, config.classification.uncertainTerms);
   const includeTerms = config.includeTerms ?? [];
