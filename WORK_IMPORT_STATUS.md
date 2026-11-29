@@ -113,3 +113,6 @@ Historische Laufberichte und vollständige Soll-/Differenzlisten stehen im [Abna
 - Marktartefakte: ALDI 15327451964, Lidl 15326538618, EDEKA 15327171725, Netto 15327228001, Kaufland 15327630847.
 - Lidl-Artefakt: 78/78 Seiten gelesen, 108 Karten geladen, 95 erkannt, 31 Food-Karten; Seite 28 liefert nach dem Layoutfix keine automatisch zugeordneten Karten und bleibt prüfpflichtig.
 - Die technische Verifikation ist bestanden; die unabhängige vollständige Fünf-Markt-Abnahme fehlt weiterhin.
+
+
+Lidl-PDF-Seite 31 wurde als gezielte Stichprobe des unbekannten Layouts gelesen: Die sichtbaren Karten enthalten ausschließlich Wein beziehungsweise Portwein; eine Lebensmittelkarte ist auf dieser Seite nicht belegt. Die Seite bleibt technisch `unknown-layout`, zählt aber nicht als bestätigte Food-Fehlkarte.
