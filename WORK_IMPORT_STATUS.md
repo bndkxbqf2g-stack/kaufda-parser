@@ -12,6 +12,20 @@ Die kompakte Soll-/Differenzliste steht in [`manual-audit/acceptance-2026-11-30.
 
 Der Stand ist auf PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23), Head [`3d934ac792bd60b75280df80d1c7b3a3a71bec56`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/3d934ac792bd60b75280df80d1c7b3a3a71bec56), gepusht. PR #23 bleibt Draft; für diesen neuen Head ist noch kein GitHub-`all-check` belegt.
 
+Der danach mit TinyFish gestartete `all-check` [#46277687114](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114) lief auf dem späteren Status-Head [`108127cfdd31e6d62883cdb2850c25e728eb2c31`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/108127cfdd31e6d62883cdb2850c25e728eb2c31) mit `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, `verify-feed` und die technischen Einzelmarktprüfungen waren erfolgreich; `publish` wurde übersprungen. Das ist ein technischer Laufnachweis, keine fachliche Vollabnahme.
+
+### Artefakte und fachlicher Stand aus Run #46277687114
+
+| Markt | Artefakt | Karten | erkannte Angebote | Food | Quelle/Abdeckung | Status |
+|---|---:|---:|---:|---:|---|---|
+| ALDI SÜD Zellingen | [15317185983](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15317185983) | 132 | 103 | 101 | KaufDA-Fallback nach HTTP 403, `cards-read-offers-not-verified` | offen |
+| Lidl Zellingen | [15316613502](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15316613502) | 181 | 148 | 52 | offizielles PDF 78/78 Seiten, 52 unbekannte Layouts | offen |
+| EDEKA Zellingen | [15316664162](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15316664162) | 198 | 165 | 144 | KaufDA-Fallback nach HTTP 403, `cards-read-offers-not-verified` | offen |
+| Netto Thüngersheim | [15317096631](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15317096631) | 115 | 104 | 103 | KaufDA, 83 Seiten sichtbar, keine Kartensollzahl | offen |
+| Kaufland Würzburg-Grombühl | [15316477445](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15316477445) | 447 | 184 | 165 | offizieller Viewer DE5103; 62 Karten räumlich, DE4873-Links review-only | offen |
+
+Der geprüfte Gesamtfeed [Artefakt 15317052475](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15317052475) meldet `marketCount=5`, `recognizedOfferCount=704`, `foodOfferCount=462`, `loadedCardCount=1073`, `planningReadyOfferCount=136`, `planningReviewOfferCount=326`, `incompleteMarketCount=5` und `completenessStatus=incomplete`. `verify-feed` war technisch erfolgreich, weil unvollständige Märkte als Warn-/Sperrstatus zulässig sind; eine Veröffentlichung ist dadurch nicht freigegeben. Historische Feeds blieben unverändert.
+
 | Markt | Originalquelle | Aktueller belegter Abgleich | Sperre |
 |---|---|---|---|
 | ALDI SÜD Zellingen | offizielles KW49-PDF, 34/34 Seiten abrufbar | PDF-Seite 4: 8/8 Sollkarten, 0 bestätigte Differenzen; 198 Kartenfelder im Lauf | übrige 33 Seiten nicht unabhängig inventarisiert |
