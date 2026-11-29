@@ -99,3 +99,10 @@ Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karte
 - Kein Merge und keine Veröffentlichung bei `completenessStatus=incomplete`; historische Feeds bleiben unverändert.
 
 Historische Laufberichte und vollständige Soll-/Differenzlisten stehen im [Abnahmearchiv](manual-audit/acceptance-2026-11-30.md), im [Quellenmanifest](manual-audit/original-source-manifest-2026-11-30.json) und in der Git-Historie. Die ältere Übergabekopie auf `codex/offer-feed-status` ist veraltet.
+
+
+### Aktueller Remote-Prüfstand
+
+- PR #23 / Branch `codex/offer-feed-unified` steht für den Lidl-Fix auf Remote-Head `722bdad66faca52fc9b66585757ffb41444f9696` (Parser- und Regressionstest-Synchronisierung).
+- [all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde mit `scope=all-check` und `target_date=2026-11-30` gestartet und war beim letzten Abruf `in_progress`.
+- Der frühere Lauf [#46303821178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46303821178) lief noch auf dem alten Head `402bdbeda1219e0bc1fa1833086562f3a2be2a56` und gilt nicht als Prüfung des Lidl-Fixes.
