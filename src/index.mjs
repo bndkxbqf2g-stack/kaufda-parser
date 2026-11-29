@@ -13,7 +13,12 @@ import {
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
 import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl } from './kaufland-official.mjs';
-import { collectLidlOfficialProspect, extractLidlPageCards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
+import {
+  collectLidlOfficialProspect,
+  extractLidlProspectPageCards,
+  isLidlOfficialUrl,
+  isLidlProspectIndexUrl
+} from './lidl-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -59,11 +64,12 @@ export const DEFAULT_FOOD_TERMS = [
   'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
   'sonnenblumenöl', 'rapsöl', 'olivenöl', 'speiseöl', 'pflanzenöl',
-  'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
+  'suppe', 'soße', 'sauce', 'saucen', 'sauces', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
   'limonade', 'cola', 'energy', 'smoothie', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
   'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
   'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
+  'babybel', 'gnocchi', 'spezi',
   'grünkohl', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
 
@@ -2878,11 +2884,14 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   }
   const available = collected.status === 'available';
   const referenceCounts = new Map([[17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
-  const segmentedPages = available ? collected.pages.map((page) => ({
-    pageNumber: page.pageNumber,
-    expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,
-    ...extractLidlPageCards(page, { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil })
-  })) : [];
+  const segmentedPages = available ? collected.pages.map((page) => {
+    const options = { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil };
+    return {
+      pageNumber: page.pageNumber,
+      expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,
+      ...extractLidlProspectPageCards(page, options)
+    };
+  }) : [];
   const segmentedCards = segmentedPages.flatMap((page) => page.cards);
   const unmatchedPrices = segmentedPages.flatMap((page) => page.unmatchedPrices.map((item) => ({ ...item, pageNumber: page.pageNumber })));
   const fetchedAt = new Date().toISOString();

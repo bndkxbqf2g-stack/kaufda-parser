@@ -6,6 +6,22 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` ist **veraltet** und darf nicht mehr als aktueller Arbeitsstand importiert werden.
 
+## Aktiver Abnahmezyklus (lokaler Prüfstand 2026-11-29)
+
+Die kompakte Soll-/Differenzliste steht in [`manual-audit/acceptance-2026-11-30.md`](manual-audit/acceptance-2026-11-30.md). Sie trennt unabhängig aus Originalquellen abgelesene Karten von Parserwerten und markiert nicht belegte Felder ausdrücklich als offen.
+
+| Markt | Originalquelle | Aktueller belegter Abgleich | Sperre |
+|---|---|---|---|
+| ALDI SÜD Zellingen | offizielles KW49-PDF, 34/34 Seiten abrufbar | PDF-Seite 4: 8/8 Sollkarten, 0 bestätigte Differenzen; 198 Kartenfelder im Lauf | übrige 33 Seiten nicht unabhängig inventarisiert |
+| Lidl Zellingen | offizielles PDF, 78/78 Seiten abrufbar | PDF-Seite 19: 8 sichtbare Lebensmittel-/Getränkekarten plus 3 Nachbarn; 7 food-Angebote normalisiert, Alkohol bleibt Prüffall | 52 unbekannte Layouts; Regioncode 0 ist national, keine vollständige Filialabdeckung |
+| EDEKA Zellingen | offizielle Angebotsseite Markt-ID 023738 | 4 Kartenanker mit Produkt/Packung/Preis/Bedingung dokumentiert; 248 Karten geladen | keine Prospektseiten und keine vollständige unabhängige Kartenliste |
+| Netto Marken-Discount Thüngersheim | offizielle Filialseite 4371 | Filialseite liefert HTTP 200 mit leerem Angebotsbody; kein sicherer Kartenbeleg | KaufDA-Viewer `net::ERR_CERT_AUTHORITY_INVALID`; Markt bleibt `unavailable/unknown` |
+| Kaufland Grombühl | offizieller Viewer DE5103, Nürnberger Straße 12 | PDF-Seite 1: 7 food-Karten sichtbar; Zieladresse im Seitenfuß belegt | lokaler Lauf erkannte 0 Preise; Produktlinks `DE4873` nicht auf DE5103 übertragbar |
+
+Lidl wurde dafür gezielt erweitert: bekannte Referenzseiten 17/18/19/20/22 werden vor dem generischen Layoutdetektor mit ihren belegten Kartenregionen verarbeitet; unbekannte Seiten bleiben `needs-review`. Die Lebensmittelklassifikation erkennt die auf Seite 19 sichtbaren Begriffe Babybel, Gnocchi, Sauces und Spezi. `sourcePage` bleibt eine konkrete Seiten-URL; gedruckte Seiten- und Kartenkennung bleiben getrennte Belegfelder.
+
+Lokale Nachweise (nicht als GitHub-Run ausgeben): `npm test` erfolgreich, Konfigurationsprüfung erfolgreich, `git diff --check` erfolgreich. Der Lidl-Lauf wurde mit Ziel 2026-11-30 erneut ausgeführt und blieb wegen 52 unbekannter Layouts `incomplete`; ALDI/EDEKA/Kaufland stammen aus den lokalen aktuellen Quellenläufen, Netto ist blockiert. Ein neuer GitHub-`all-check` wurde in dieser Umgebung nicht dispatcht. Es wurde kein Feed geschrieben, gemergt oder veröffentlicht.
+
 ## Neuester Prüfstand: Run #46256776374
 
 PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft**. Der technische Code-Head des dokumentierten Laufs ist [`99ecf508f2438ea2bb544c9325a47b2328909c24`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/99ecf508f2438ea2bb544c9325a47b2328909c24); danach wurden ausschließlich Statusdokumente ergänzt. Der nicht veröffentlichende `all-check` [#46256776374](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46256776374) lief mit `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, alle Einzelmarkt-Verify-Schritte und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Der zugehörige PR-Testlauf [#46257224110](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46257224110) war erfolgreich. Es wurde kein Feed veröffentlicht.

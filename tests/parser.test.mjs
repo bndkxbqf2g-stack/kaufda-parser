@@ -1462,7 +1462,11 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
     ['Jingold Jumbo Kiwis', 'Stück'],
     ['Weihenstephan Schlagsahne', '250 g Packung'],
     ['Storck Toffifee', 'versch. Sorten, 125 g'],
-    ['Mövenpick Caffè Crema', 'versch. Sorten, ganze Bohnen, 1 kg']
+    ['Mövenpick Caffè Crema', 'versch. Sorten, ganze Bohnen, 1 kg'],
+    ['Babybel Mini Original', 'versch. Sorten, je 200 g'],
+    ['Bürger Gnocchi XXL', 'versch. Sorten, gekühlt, je 1 kg'],
+    ['Thomy Les Sauces Hollandaise', 'versch. Sorten, je 300 ml'],
+    ['Paulaner Spezi', 'versch. Sorten, koffeinhaltig, 12er-Pack']
   ]) {
     assert.equal(classifyFood(name, context).label, 'food', `${name} muss trotz üblicher Plural- oder Variantenform als Lebensmittel erkannt werden`);
     assert.equal(classifyFood(name, context).confidence, 'high', `${name} braucht eine klare Lebensmittelklassifikation`);

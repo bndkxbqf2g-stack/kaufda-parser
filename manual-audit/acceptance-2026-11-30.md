@@ -1,0 +1,120 @@
+# Abnahme-Soll und Differenzen – Angebotswoche 2026-11-30
+
+Stand: 2026-11-29 UTC, Branch `codex/offer-feed-unified`. Diese Datei ist ein
+kompakter, öffentlicher Abnahmebeleg. Sie enthält keine Sitzungsdaten und keine
+privaten Dateien. Eine Sollzeile gilt nur als unabhängig belegt, wenn sie aus
+der verlinkten Originalseite/-PDF abgelesen wurde; Parserwerte werden nicht als
+Sollwerte verwendet.
+
+## Quellen und Marktstatus
+
+| Markt | Originalquelle / Filiale | Quelle erreichbar | unabhängige Soll-Liste | Parser-/Abnahmestatus |
+|---|---|---|---|---|
+| ALDI SÜD Zellingen | [KW49-PDF](https://prospekt.aldi-sued.de/kw49-26-op-mp), Würzburger Straße 74 | ja, 34 Seiten | Seite 4 vollständig (8 Karten); übrige Seiten offen | 198 Karten geladen, 195 erkannt, 92 food, `incomplete` |
+| Lidl Zellingen | [offizieller Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ), Filiale Am Güßgraben 2 | ja, PDF 78/78 Seiten | Seite 19 vollständig (8 Lebensmittel/Getränke + 3 Nachbarn); übrige Seiten offen | 181 Kartenfelder, 148 erkannt, 52 food, 52 unbekannte Layouts, `incomplete` |
+| EDEKA Zellingen | [offizielle Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/), Markt-ID 023738 | ja, strukturierte Karten | keine seitenweise Liste (Quelle liefert keine Prospektseiten) | 248 Karten geladen, 121 food, `offers-read-not-verified`/`incomplete` |
+| Netto Marken-Discount Thüngersheim | [Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), Filiale 4371 | Filialseite HTTP 200, leerer Angebotsbody; KaufDA-Abruf TLS-Fehler | nicht erstellt; Quelle nicht lesbar | kein aktueller Parserabgleich, fachlicher Blocker |
+| Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | 447 Kartenfelder, 0 erkannte Preise im lokalen Lauf, `incomplete`; DE4873 bleibt gesperrt |
+
+## Unabhängige Sollkarten und Abgleich
+
+### ALDI SÜD – PDF-Seite 4 (Mo. 30.11.–Sa. 05.12.)
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | erwarteter Lebensmittelstatus | Parserabgleich |
+|---:|---|---|---:|---:|---|---|
+| 1 | Bio-Hackfleisch, fettreduziert | 400 g | 6,49 € | 4,99 € | food | erkannt, Werte gleich |
+| 2 | MEINE METZGEREI Schnitzel | 500 g | 4,49 € | 3,33 € | food | erkannt, Werte gleich |
+| 3 | Bio-Wintersteaks | 600 g | 6,29 € | 5,29 € | food | erkannt, Werte gleich |
+| 4 | MEINE METZGEREI Puten-Minifilets | 400 g | 5,59 € | 4,59 € | food | erkannt, Werte gleich |
+| 5 | MEINE METZGEREI Hähnchen-Ofenschale | 450 g | 4,99 € | 3,99 € | food | erkannt, Werte gleich |
+| 6 | MEINE METZGEREI Hüftsteak | variable Gewichte, Beispiel 253 g | 5,56 € | 4,99 € | food, Menge prüfen | erkannt, `needs-review` wegen variabler Packung |
+| 7 | MEINE METZGEREI Hähnchen-Unterkeulen | 1 kg | – | 4,39 € | food | erkannt, Wert gleich |
+| 8 | MEINE METZGEREI Minutensteaks | 400 g | 3,45 € | 2,79 € | food | erkannt, Werte gleich |
+
+Beleg: offizielles PDF, gedruckte Seite 2 (PDF-Seite 4), Textpositionen und
+Aktions-/Normalpreise im Original. Diese Stichprobe hat 8/8 Karten ohne
+Fehltreffer; sie ersetzt keine Prüfung der übrigen 33 Seiten.
+
+### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
+
+| Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
+|---:|---|---|---:|---:|---|---|
+| 1 | BERGADER Bergbauern Käse | 250 g | – | 2,99 € | food | erkannt, `needs-review` |
+| 2 | BABYBEL Mini Original | 200 g | 4,79 € UVP | 3,33 € | food | erkannt, `needs-review` |
+| 3 | BÜRGER Gnocchi XXL | 1 kg | 4,99 € UVP | 3,49 € | food | erkannt, `needs-review` |
+| 4 | THOMY Les Sauces Hollandaise | 300 ml | – | 0,99 € | food | erkannt, `needs-review` |
+| 5 | PFANNER Eistee | 2 l | 2,19 € UVP | 1,29 € | food | erkannt, `needs-review` |
+| 6 | PAULANER Spezi | 12 × 0,33 l, zzgl. 3,00 € Pfand | 11,39 € UVP | 7,99 €; Lidl Plus 7,49 € | food | erkannt, Plus-Bedingung getrennt, `needs-review` |
+| 7 | RED BULL Energy Drink | 6 × 0,25 l, zzgl. 1,50 € Pfand | 7,45 € UVP | 5,29 € | food | erkannt, `needs-review` |
+| 8 | BACARDI Rum | 1,5 l | 27,99 € UVP | 18,99 € | Alkohol; nur Prüffall | Kartenfeld sichtbar, nicht `ready` |
+
+Nachbarn Softlan, Floralys und Sheba sind sichtbar, aber erwartungsgemäß
+`nonfood`/Tierfutter und nicht Teil der Lebensmittel-Sollmenge. Die Parser-
+Warnung meldet 8/8 Kartenfelder, der normalisierte Feed enthält jedoch nur
+7 food-Angebote; die Alkoholkarte bleibt daher als eigenständige offene
+Zuordnung zu prüfen. Die generischen unbekannten Layouts (52 Seiten) bleiben
+`needs-review`.
+
+### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
+
+Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
+Prospektseiten- oder Kartengrenze für einen unabhängigen Seitenabgleich. Als
+belegte Sollanker gelten daher nur die direkt sichtbaren Kartenfelder:
+
+| Karten-ID (Quelle) | Produkt | Packung | Normalpreis | Aktions-/App-Preis | erwarteter Status |
+|---|---|---|---:|---:|---|
+| `4f15162a-2815-4d02-b8ff-15a5e2e12740` | Salatgurke | 1 Stück | 0,69 € | 0,69 € | food |
+| `ef88611e-5881-4c83-86a5-8088d1efb912` | Müllermilch | 400 ml | 0,69 € | 0,59 € EDEKA-App | food |
+| `26465ba3-af03-4224-9ba6-b1aebe9b7690` | Storck Toffifee | 125 g | 0,99 € | 0,99 € | food |
+| `e21688eb-39b4-467f-9244-66191eb228c8` | Mövenpick Caffè Crema | 1 kg | 13,99 € | 12,99 € EDEKA-App | food |
+
+Diese vier Karten sind Quellenanker, keine vollständige Soll-Liste. Die
+restlichen 244 Karten und ihre Feldzuordnung bleiben offen; daher kein
+Vollständigkeitsurteil.
+
+### Netto – Quelle blockiert
+
+Die offizielle Filialseite ist erreichbar, liefert aber beim aktuellen Abruf
+einen leeren Angebotsbody. Der KaufDA-Viewer scheitert in der Ausführungs-
+umgebung mit `net::ERR_CERT_AUTHORITY_INVALID`. Es gibt deshalb keine sichere
+aktuelle Originalkarte, aus der Produkt, Packung und Preise abgelesen werden
+könnten. Nächster Prüfschritt: denselben Prospekt über einen funktionierenden,
+öffentlichen TLS-gesicherten Viewer oder ein offizielles PDF sichern; bis dahin
+bleibt Netto `unavailable/unknown` und gesperrt.
+
+### Kaufland – PDF-Seite 1, Ziel DE5103
+
+Die Fußzeile der Originalseite nennt ausdrücklich Nürnberger Straße 12,
+97076 Würzburg-Grombühl (DE5103) neben weiteren Filialen. Deshalb sind die
+Karten für den Zielmarkt sichtbar, aber wegen widersprüchlicher Produktlinks
+`DE4873` nicht automatisch planning-ready.
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | erwarteter Status | Parserabgleich |
+|---:|---|---|---:|---:|---|---|
+| 1 | Frisches Hähnchen-Oberkeulenfleisch „Pollo Fino“ | 500 g | 3,99 € | 2,99 € | food | lokal 0 erkannt; fehlend |
+| 2 | JACOBS Krönung/Origins/CAFÉ HAG Kaffee | 450–500 g | 9,99 € | 5,99 €, XTRA 4,99 € | food | lokal 0 erkannt; `DE4873` review |
+| 3 | Deutsche Speisekartoffeln | 2,5 kg | 2,79 € | 1,89 € | food | lokal 0 erkannt; fehlend |
+| 4 | Ehrmann Almighurt | 150 g | 0,89 € | 0,29 € | food | lokal 0 erkannt; fehlend |
+| 5 | Dr. Oetker Die Ofenfrische/Tradizionale | 385–415 g | 3,69 € | 1,79 € | food | lokal 0 erkannt; fehlend |
+| 6 | Toffifee | 125 g | 1,49 € | 0,99 € | food | lokal 0 erkannt; fehlend |
+| 7 | Coca-Cola/Fanta | 2 l PET, zzgl. 0,25 € Pfand | 2,29 € | 1,29 € | food | lokal 0 erkannt; fehlend |
+| 8 | Pampers Windeln/Pants | 76–132 Stück | 28,79 € | 19,99 € | nonfood | nicht im food-Soll |
+
+Ein Karten-/Produktbeleg mit `DE4873` darf nicht auf `DE5103` übertragen
+werden. Bis eine konsistente Ziel-Filialkennung an Produkt, Karte und Preis
+vorliegt, bleiben auch sichtbare DE5103-Seitenkarten `needs-review`.
+
+## Zusammenfassung der Differenzen
+
+- ALDI Seite 4: 8/8 Sollkarten erkannt, keine bestätigte Abweichung; 33 Seiten
+  und ihre Karten sind noch nicht unabhängig inventarisiert.
+- Lidl Seite 19: 7 food-Angebote normalisiert, eine Alkoholkarte bleibt offen;
+  52 unbekannte Layoutseiten und die branchenspezifische Zuordnung der
+  nationalen Region 0 verhindern Vollständigkeit.
+- EDEKA: 4 Quellenanker belegt, 244 Karten ungeprüft; keine Seitenabdeckung.
+- Netto: keine aktuelle Sollkarte wegen leerer offizieller Antwort/TLS-Blocker.
+- Kaufland Seite 1: 7 food-Sollkarten sichtbar, Parserlauf erkannte 0 Preise;
+  `DE4873` verhindert eine ready-Freigabe.
+
+Keiner der fünf Märkte ist vollständig abgenommen. Kein neuer Feed wurde
+geschrieben oder veröffentlicht; historische Feeds bleiben unverändert.

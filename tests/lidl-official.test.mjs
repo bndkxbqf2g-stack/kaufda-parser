@@ -11,6 +11,7 @@ import {
   extractLidlPage19Cards,
   extractLidlPage20Cards,
   extractLidlPage22Cards,
+  extractLidlProspectPageCards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
   selectLidlOverviewProspect,
@@ -156,6 +157,28 @@ test('segments Lidl page 19 cards inside printed cells and preserves the eight m
   }
   assert.ok(!cards.get('p19-row-1-c2').text.includes('BABYBEL'));
   assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
+});
+
+test('dispatches audited Lidl reference pages before the generic layout detector', () => {
+  const reference = extractLidlProspectPageCards(page19Golden.page, page19Golden.expectedValidity);
+  assert.equal(reference.cards.length, 11);
+  assert.equal(reference.cards.find((card) => card.cardId === 'p19-row-2-c1')?.product, 'BÜRGER Gnocchi XXL');
+
+  const unknown = extractLidlProspectPageCards({
+    pageNumber: 41,
+    width: 600,
+    height: 800,
+    items: [
+      { text: 'MÜSLI', x: 55, y: 690, width: 100, height: 16 },
+      { text: '500 g', x: 55, y: 660, width: 65, height: 14 },
+      { text: '2.49*', x: 72, y: 620, width: 55, height: 32 },
+      { text: 'KÄSE', x: 355, y: 690, width: 90, height: 16 },
+      { text: '250 g', x: 355, y: 660, width: 65, height: 14 },
+      { text: '1.99*', x: 372, y: 620, width: 55, height: 32 }
+    ]
+  });
+  assert.equal(unknown.status, 'unknown-layout');
+  assert.equal(unknown.cards.length, 0);
 });
 
 test('parse → Einzelmarkt-Verify behält konkrete Lidl-Seiten-URL und getrennte Kartenbelege', async () => {
@@ -388,8 +411,9 @@ test('classifies the eight page-19 food/drink cards separately from neighboring 
   }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z'));
   assert.equal(assessments.filter((item) => item.recognized && item.classification.label !== 'nonfood').length, 8);
   assert.equal(assessments.filter((item) => item.classification.label === 'nonfood').length, 3);
-  assert.equal(assessments.find((item) => item.name === 'FLORALYS Küchentücher').classification.label, 'nonfood');
-  assert.ok(assessments.find((item) => item.name === 'PAULANER Spezi').recognized);
+  const productOf = (item) => item.name ?? item.offer?.product ?? item.reviewItem?.product;
+  assert.equal(assessments.find((item) => productOf(item) === 'FLORALYS Küchentücher').classification.label, 'nonfood');
+  assert.ok(assessments.find((item) => productOf(item) === 'PAULANER Spezi').recognized);
 });
 
 test('reports an absent target-week prospect without confusing it with a location match', async () => {

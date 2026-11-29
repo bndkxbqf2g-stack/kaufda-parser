@@ -376,6 +376,30 @@ export function extractLidlPage22Cards(page, options = {}) {
   return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_22_REGIONS, minimumPriceTextHeight: 30 });
 }
 
+/**
+ * Use the audited printed-cell geometry where it exists and the generic
+ * detector everywhere else. Unsupported layouts intentionally remain review.
+ */
+export function extractLidlProspectPageCards(page, options = {}) {
+  const extractor = {
+    17: extractLidlPage17Cards,
+    18: extractLidlPage18Cards,
+    19: extractLidlPage19Cards,
+    20: extractLidlPage20Cards,
+    22: extractLidlPage22Cards
+  }[page?.pageNumber] ?? extractLidlPageCards;
+  const result = extractor(page, options);
+  // The audited extractors are evidence-backed layouts.  Preserve the
+  // generic detector's own status, but do not report an audited page as an
+  // unknown layout merely because its helper predates the status field.
+  return {
+    ...result,
+    status: result.status ?? (extractor === extractLidlPageCards ? 'unknown-layout' : 'grid-detected'),
+    reason: result.reason ?? null,
+    confidence: result.confidence ?? (extractor === extractLidlPageCards ? 0 : 1)
+  };
+}
+
 export const LIDL_PROSPECT_INDEX_URL = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';
 export const LIDL_STORE_URL = 'https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/';
 
