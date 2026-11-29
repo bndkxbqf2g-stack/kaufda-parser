@@ -4,10 +4,11 @@ Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://gith
 
 ## Aktueller Prüfstand
 
-- Doku-Stand des geprüften Prüfstands: `7ef746077b3056566592920e9a8fc36a26610ed0` (reiner Doku-Stand; spätere Statuscommits können den PR-Head weiterbewegen).
-- Fachlicher Code-Head: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
-- Fachlicher all-check: [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616), `scope=all-check`, `target_date=2026-11-30`; alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen.
+- PR-Head zum Prüfzeitpunkt: `8bb3df6e2b702a790593ac970c2e1797808c0f7e` (Dokumentationscommit; kein neuer fachlicher Lauf).
+- Fachlicher Code-Head des letzten All-checks: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
+- Letzter fachlicher all-check: [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616), `scope=all-check`, `target_date=2026-11-30`; alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen.
 - Laufwerte: `recognizedOfferCount=819`, `foodOfferCount=403`, `uncertainCount=480`, `planningReadyOfferCount=194`, `targetCardCount=0`, `targetPageCount=195`, `incompleteMarketCount=5`, `completenessStatus=incomplete`, `reviewItemsTruncated=true`.
+- Nachfolgende CI [Tests #46316718349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46316718349) auf dem Dokumentations-Head war erfolgreich; sie ersetzt keinen neuen fachlichen all-check.
 - Der Lauf belegt technische Verify, aber keine vollständige unabhängige Fünf-Markt-Abnahme. Historischer Feed unverändert; kein Feed veröffentlicht.
 
 Historischer Code-Head: [`c9b9396e487cc56795be80748682f0768fd3ae94`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c9b9396e487cc56795be80748682f0768fd3ae94). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
