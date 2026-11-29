@@ -261,6 +261,14 @@ Salzlake 5,99 €. Im vorhandenen Seitenartefakt sind nur Schmelzkäse, Bioland
 Käse und Weißkäse vertreten; sechs Karten bleiben offen. Dieser Abgleich ist
 eine Layoutstichprobe, keine vollständige Lidl-Abnahme.
 
+Seite 25 enthält sieben sichtbare Lebensmittelkarten: drei Favorina-
+Weihnachtsmänner (200 g für 1,79 €, 130 g für 1,59 €, 75 g für 0,79 €),
+Smarties Riesennolle 120 g für 1,49 €, Ferrero Küsschen 89 g für 4,29 € und
+Raffaello 120 g für 5,99 €; die musikalische Plüschfigur ist Nonfood. Im
+aktuellen Lidl-Artefakt ist für `sourcePageNumber=25` keine Karte vorhanden
+(0/7). Die sieben Food-Karten sind daher bestätigte Fehlkarten; eine
+Vollabnahme bleibt gesperrt.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
