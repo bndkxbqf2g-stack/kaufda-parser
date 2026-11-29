@@ -10,7 +10,7 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 Die kompakte Soll-/Differenzliste steht in [`manual-audit/acceptance-2026-11-30.md`](manual-audit/acceptance-2026-11-30.md). Sie trennt unabhängig aus Originalquellen abgelesene Karten von Parserwerten und markiert nicht belegte Felder ausdrücklich als offen.
 
-Der Stand ist auf PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23), Head [`2a7dee85e71a32489525aeff87cd12160a0f0376`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/2a7dee85e71a32489525aeff87cd12160a0f0376), gepusht. PR #23 bleibt Draft; für diesen neuen Head ist noch kein GitHub-`all-check` belegt.
+Der Stand ist auf PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23), Head [`3d934ac792bd60b75280df80d1c7b3a3a71bec56`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/3d934ac792bd60b75280df80d1c7b3a3a71bec56), gepusht. PR #23 bleibt Draft; für diesen neuen Head ist noch kein GitHub-`all-check` belegt.
 
 | Markt | Originalquelle | Aktueller belegter Abgleich | Sperre |
 |---|---|---|---|
