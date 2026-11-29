@@ -938,3 +938,34 @@ Die Originalseiten 36–38 wurden gerendert und visuell abgegrenzt. Alkoholische
 | 38/6 | Crunchy Flakes, versch. Sorten | 250 g | 2,29 € | erkannt, needs-review |
 
 **Paketbefund:** Insgesamt 16 unabhängige Karten, 5 historische Parserkarten und 11 bestätigt fehlend. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 39–41
+
+Die Originalseiten 39–41 wurden gerendert und visuell geprüft. Allgemeine Geschenk-/Serviceflächen sowie die Kaffeemaschine auf Seite 40 wurden nicht als Food-Karten gezählt.
+
+**Seite 39 – 5 Süßwarenkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 39/1 | Schoko Rosinen | 200 g | 1,69 € | **fehlend** |
+| 39/2 | Schoko-Milch-Riegel | 200 g | 1,99 € | **fehlend** |
+| 39/3 | Schokoladentafel, versch. Sorten | 295–300 g | 2,49 € | **fehlend** |
+| 39/4 | Schoko-Keks-Riegel | 300 g | 2,99 € | **fehlend** |
+| 39/5 | Pralinenmischung | 300 g / 28 Stück | 5,49 € | erkannt, needs-review |
+
+**Seitenbefund:** 5 sichtbare Karten, 1 Parserzuordnung, 4 fehlend.
+
+**Seite 40 – 1 Lebensmittelkarte**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 40/1 | Coffee B Balls, versch. Sorten | 4 Stück, 51–54 g je Packung | 10,00 € bei 4 Packungen | **ambig**: Parser „d’Oro Espresso“, 51–54 g, 10,00 € ohne sichtbaren Coffee-Balls-Kartenbeleg |
+
+Die Coffee-B-Kaffeemaschine ist Nonfood; der Netto-App-Gutschein ist eine Bedingung der Nonfood-Karte und kein Lebensmittelpreis.
+
+**Seite 41 – keine Food-Karte**
+
+Die Seite enthält Geschenk-/Gutscheinkarten, Telekom-/Prepaid-Werbung und eine allgemeine Fitnessproduktfläche ohne einzeln zuordenbare Lebensmittelkarte. Sie erzeugt keine Food-Fehlkarten.
+
+**Paketbefund:** Insgesamt 6 unabhängige Food-Karten, 1 bestätigte Parserzuordnung, 4 bestätigt fehlend und 1 ambig. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
