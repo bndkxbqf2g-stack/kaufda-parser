@@ -186,6 +186,14 @@ function isAllowedPublishedSourceUrl(value, marketKey) {
   if (isKaufdaSourceUrl(value)) return true;
   if (marketKey === 'Edeka-Zellingen') return isEdekaOfficialUrl(value);
   if (marketKey === 'Lidl-Zellingen') return isLidlOfficialUrl(value);
+  if (marketKey === 'Kaufland-Wuerzburg') {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && ['leaflets.kaufland.com', 'filiale.kaufland.de'].includes(url.hostname.toLowerCase());
+    } catch {
+      return false;
+    }
+  }
   if (marketKey !== 'Aldi-Sued-Zellingen') return false;
   try {
     const url = new URL(value);
@@ -1321,10 +1329,12 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       : explicitWeightBasis && unit.unit === '100 g'
         ? unit.amount
         : null;
-  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice ?? kauflandConditions.loyaltyPrice;
+  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice
+    ?? kauflandConditions.loyaltyPrice
+    ?? (Number.isFinite(raw.loyaltyPrice) ? raw.loyaltyPrice : null);
   const loyaltyPriceConflict = hasConflictingAppPrice(price, reportedLoyaltyPrice, activationRequired);
   const loyaltyPrice = loyaltyPriceConflict ? null : reportedLoyaltyPrice;
-  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram;
+  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram ?? raw.loyaltyProgram ?? null;
   const purchaseLimitText = edekaPriceBlocks?.purchaseLimitText ?? kauflandConditions.purchaseLimitText;
   const priceReviewReason = loyaltyPriceConflict
     ? 'Der zugeordnete App-Preis ist nicht niedriger als der Preis ohne App.'
@@ -2355,6 +2365,7 @@ function buildMarketResult(market, config, startedAt) {
     sourceUrl: market.url ?? null,
     sourceMode: market.sourceMode ?? 'kaufda',
     sourceStatus: 'not-attempted',
+    sourceProvenance: null,
     offerCategory: market.offerCategory ?? config.offerCategory ?? null,
     collectionMode: market.collectionMode ?? 'tiles',
     offerCategoryStatus: 'not-attempted',
@@ -2438,8 +2449,27 @@ async function scanKaufdaFallbackPage(page, market, config, planningDate) {
     sourceStatus: scan.completenessStatus === 'failed' ? 'failed' : 'fallback',
     sourceUrl: page.url(),
     fallbackSource: 'kaufda',
-    fallbackTargetDate: planningDate
+    fallbackTargetDate: planningDate,
+    // Tile scrolling is not a proof that every offer card in the fallback
+    // issue was read.  Keep the fallback explicitly partial until a card
+    // count/coverage proof is available.
+    completenessStatus: 'incomplete',
+    sourceCoverageStatus: 'cards-read-offers-not-verified',
+    targetReached: false
   };
+}
+
+function normalizeSourceProvenance(result, market) {
+  const existing = result.sourceProvenance ?? {};
+  result.sourceProvenance = {
+    primary: existing.primary ?? {
+      sourceMode: result.sourceMode ?? market.sourceMode ?? 'kaufda',
+      sourceUrl: result.sourceUrl ?? market.url ?? null,
+      status: result.sourceStatus ?? 'not-attempted'
+    },
+    fallback: existing.fallback ?? null
+  };
+  return result;
 }
 
 async function tryKaufdaFallback(browser, market, config, planningDate) {
@@ -2585,7 +2615,10 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
   if (locationStatus === 'mismatch') offers = [];
   const coverageComplete = collected.pagesRead === collected.pagesExpected;
   const unresolved = reviewItems.length > 0 || unrecognizedCount > 0 || locationStatus !== 'matched';
-  const completenessStatus = collected.status === 'available' && coverageComplete && !unresolved ? 'complete' : 'incomplete';
+  // The official adapter proves page traversal, but not one-to-one offer-card
+  // coverage.  Do not claim complete until card coverage has its own evidence.
+  const cardCoverageVerified = collected.cardCoverageStatus === 'complete';
+  const completenessStatus = collected.status === 'available' && coverageComplete && cardCoverageVerified && !unresolved ? 'complete' : 'incomplete';
   return {
     ...base,
     sourceStatus: collected.status,
@@ -2840,13 +2873,18 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   const foodAssessments = cardAssessments.filter((item) => item.classification?.label !== 'nonfood');
   const offers = foodAssessments.map((item) => item.offer).filter(Boolean).map((offer) => {
     const card = segmentedCards.find((candidate) => candidate.cardId === offer.sourceId);
+    const cardLoyaltyPrice = Number.isFinite(card?.loyaltyPrice)
+      && Number.isFinite(offer.price)
+      && card.loyaltyPrice < offer.price
+      ? card.loyaltyPrice
+      : null;
     return {
       ...offer,
-      ...(card?.loyaltyPrice != null ? {
-        loyaltyPrice: card.loyaltyPrice,
+      ...(cardLoyaltyPrice != null ? {
+        loyaltyPrice: cardLoyaltyPrice,
         loyaltyProgram: card.loyaltyProgram,
         loyaltyActivationRequired: false,
-        evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: card.loyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
+        evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
       } : {}),
       marketLocationStatus: 'unknown',
       status: 'needs-review',
@@ -2859,8 +2897,13 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
       ? offers.find((offer) => offer.sourceId === item.offer.sourceId) ?? item.reviewItem
       : item.reviewItem;
     const card = segmentedCards.find((candidate) => candidate.cardId === reviewItem?.sourceId);
-    return reviewItem && card?.loyaltyPrice != null
-      ? { ...reviewItem, loyaltyPrice: card.loyaltyPrice, loyaltyProgram: card.loyaltyProgram, loyaltyActivationRequired: false }
+    const cardLoyaltyPrice = Number.isFinite(card?.loyaltyPrice)
+      && Number.isFinite(reviewItem?.price)
+      && card.loyaltyPrice < reviewItem.price
+      ? card.loyaltyPrice
+      : null;
+    return reviewItem && cardLoyaltyPrice != null
+      ? { ...reviewItem, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram, loyaltyActivationRequired: false }
       : reviewItem;
   }).filter(Boolean);
   reviewItems.push(...unmatchedPrices.map((item) => ({
@@ -2968,7 +3011,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           }
         }
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
         continue;
       }
       if (market.sourceMode === 'edeka-official-offers') {
@@ -2999,23 +3042,23 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           }
         }
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
         continue;
       }
       if (market.sourceMode === 'kaufland-official-index') {
         try { Object.assign(result, await scanKauflandOfficialIndex(market, config, planningDate)); }
         catch (error) { result.sourceMode = market.sourceMode; result.sourceUrl = market.officialViewerUrl ?? null; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
-        result.finishedAt = new Date().toISOString(); results.push(result); continue;
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
       }
       if (market.sourceMode === 'lidl-official-prospect') {
         try { Object.assign(result, await scanLidlOfficialProspect(market, config, planningDate)); }
         catch (error) { result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
-        result.finishedAt = new Date().toISOString(); results.push(result); continue;
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
       }
       if (!market.url) {
         result.errors.push('Keine KaufDA-URL konfiguriert.');
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
         continue;
       }
       const context = await browser.newContext(buildBrowserContextOptions(config, market));
@@ -3106,7 +3149,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
             Object.assign(result, scan);
           }
           result.finishedAt = new Date().toISOString();
-          results.push(result);
+          results.push(normalizeSourceProvenance(result, market));
           continue;
         }
         const selectedPageFailure = kaufdaPageFailure(page.url());
@@ -3141,12 +3184,12 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         }
         Object.assign(result, scan);
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
       } catch (error) {
         if (market.sourceMode === 'aldi-official-prospect') result.sourceStatus = 'failed';
         result.errors.push(error instanceof Error ? error.message : String(error));
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
       } finally {
         await context.close();
       }
@@ -3334,6 +3377,11 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
+    if (['aldi-official-prospect', 'edeka-official-offers'].includes(market?.sourceMode)
+        && market?.completenessStatus === 'complete'
+        && market?.sourceCoverageStatus !== 'cards-verified') {
+      errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) darf ohne belegte Angebotskartenabdeckung nicht complete sein.`);
+    }
     if (market?.completenessStatus === 'failed' || marketErrors.length > 0) {
       const detail = marketErrors.length ? ` ${marketErrors.join(' ')}` : '';
       errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) ist fehlgeschlagen; ein Teilfeed darf nicht veröffentlicht werden.${detail}`);

@@ -146,6 +146,27 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   });
 });
 
+test('offizielle ALDI-/EDEKA-Ergebnisse dürfen ohne Kartenabdeckung nicht complete sein', () => {
+  const document = buildOffersDocument({
+    config: mergeConfig(),
+    results: [{
+      marketKey: 'Aldi-Sued-Zellingen',
+      sourceMode: 'aldi-official-prospect',
+      sourceStatus: 'available',
+      sourceCoverageStatus: 'pages-read-offers-not-verified',
+      locationStatus: 'matched',
+      completenessStatus: 'complete',
+      errors: [],
+      offers: []
+    }],
+    offers: [],
+    fetchedAt: '2026-11-29T00:00:00.000Z'
+  });
+  const validation = validateOutputDocument(document, { allowEmptyOffers: true });
+  assert.equal(validation.valid, false);
+  assert.match(validation.errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
+});
+
 test('Kaufland erfasst eindeutige Direktlinks aus dem Angebotsraster statt Navigation und Nachbarcontainer', () => {
   const nutellaRecord = kauflandGridFixture.records[1];
   const duplicateNutella = {

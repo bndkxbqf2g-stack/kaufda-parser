@@ -195,13 +195,25 @@ jobs:
           }));
           console.log(JSON.stringify({ summary: d.summary, market: d.markets[0], offers }, null, 2));
           NODE
+      - name: Marktartefakt flach ablegen
+        if: always()
+        env:
+          MARKET_KEY: ${{ matrix.market }}
+        run: |
+          rm -rf generated/upload
+          mkdir -p generated/upload/parts generated/upload/diagnostics
+          if [ -f "generated/parts/$MARKET_KEY.json" ]; then
+            cp "generated/parts/$MARKET_KEY.json" "generated/upload/parts/$MARKET_KEY.json"
+          fi
+          for file in generated/diagnostics/$MARKET_KEY.*; do
+            [ -f "$file" ] || continue
+            cp "$file" "generated/upload/diagnostics/$(basename "$file")"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: market-${{ matrix.market }}
-          path: |
-            generated/parts/${{ matrix.market }}.json
-            generated/diagnostics/${{ matrix.market }}.*
+          path: generated/upload
           if-no-files-found: error
           retention-days: 1
       - name: Marktfehler erneut sichtbar machen
@@ -222,7 +234,7 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: market-*
-          path: generated/parts
+          path: generated
           merge-multiple: true
       - name: Märkte zusammenführen
         env:

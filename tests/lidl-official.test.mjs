@@ -306,6 +306,27 @@ test('leaves a price outside any printed offer cell unassigned', () => {
   assert.ok(result.cards.every((card) => card.price !== 9.99 && card.loyaltyPrice !== 9.99));
 });
 
+test('treats a Lidl Plus price that is not lower than the card price as review-only', async () => {
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const assessment = assessOffer({
+    cardId: 'lidl-invalid-plus-price',
+    name: 'True Fruits Smoothie',
+    text: 'True Fruits Smoothie 250 ml Mit Lidl Plus',
+    price: 2.29,
+    priceText: '2,29 €',
+    packSizeText: '250 ml',
+    loyaltyPrice: 2.69,
+    loyaltyProgram: 'Lidl Plus',
+    sourceUrl: prospectUrl.replaceAll('&amp;', '&'),
+    source: 'lidl-official-prospect',
+    validity: { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05' }
+  }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z');
+  assert.equal(assessment.offer.loyaltyPrice, null);
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+  assert.match(assessment.offer.evidence.price.reviewReason, /nicht niedriger/);
+});
+
 test('classifies the eight page-19 food/drink cards separately from neighboring nonfood and pet food', async () => {
   const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
   const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
