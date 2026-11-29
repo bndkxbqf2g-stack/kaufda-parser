@@ -83,6 +83,10 @@ Plüsch-/Textilartikeln. Das aktuelle Artefakt liefert 0 Angebote; nur die zwei
 eindeutigen Food-Karten werden als bestätigte Fehlkarten gezählt, die Mischkarten
 bleiben `needs-review`.
 
+Lidl-Seite 28 zeigt fünf Karten; das Artefakt enthält vier. Bestätigte Fehler:
+Gourmet-Salami 1,99 € ist mit „Ab Mo. 30.11.“ falsch benannt, Ziegenfrischkäse
+ist mit 5,00 € statt 3,99 € belegt, und Paleta Serrana 42,99 € Lidl Plus fehlt.
+
 Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
 ## Regeln und Freigabesperren
