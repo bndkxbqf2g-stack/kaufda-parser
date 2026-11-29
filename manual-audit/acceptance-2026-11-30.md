@@ -246,6 +246,13 @@ abgegrenzte Lebensmittelkarte: Fin Carré Tafelschokolade, 100 g, 0,65 € statt
 0,79 €. Diese Karte ist im Artefakt vorhanden und bleibt wegen des nicht
 vollständig belegten Gesamt-Layouts `needs-review`.
 
+Seite 23 liefert unabhängig fünf sichtbare Schokoladenkarten: Fin Carré
+Tafelschokolade Nuss 100 g für 0,99 €, Nussknacker 100 g für 0,99 €,
+Zartbitter/Noisette 100 g für 0,75 €, Edel Tafelschokolade 200 g für 1,69 €
+mit Lidl Plus sowie ein Tafelschokoladen-Sortiment 100 g für 0,75 €. Ein
+aktuelles Marktartefakt mit `sourcePageNumber=23` lag für diesen Schritt nicht
+vor; der Parservergleich bleibt deshalb ungeprüft und die Seite `needs-review`.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
