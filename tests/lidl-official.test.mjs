@@ -6,6 +6,7 @@ import {
   extractLidlPage17Cards,
   extractLidlPage18Cards,
   extractLidlPage19Cards,
+  extractLidlPage20Cards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
   selectLidlOverviewProspect,
@@ -38,6 +39,7 @@ const overview = { success: true, categories: [{ name: 'Filial-Angebote', subcat
 const page19Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page19-golden.json', import.meta.url), 'utf8'));
 const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-golden.json', import.meta.url), 'utf8'));
 const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
+const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -201,6 +203,27 @@ test('segments Lidl page 18 food cards without inventing the empty neighbor cell
   }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z');
   assert.equal(assessment.classification.label, 'uncertain');
   assert.equal(assessment.recognized, true);
+});
+
+test('segments all eight Lidl page 20 offers without crossing its irregular card boundaries', () => {
+  const result = extractLidlPage20Cards(page20Golden.page, page20Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(cards.size, 8, 'page 20 visibly contains eight separate food/beverage offer cards');
+  assert.deepEqual(result.unmatchedPrices, []);
+  for (const expected of page20Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    assert.equal(card.validFrom, page20Golden.expectedValidity.validFrom, expected.cardId);
+    assert.equal(card.validUntil, page20Golden.expectedValidity.validUntil, expected.cardId);
+    assert.equal(card.state, expected.needsReview ? 'needs-review' : 'candidate', expected.cardId);
+  }
+  assert.equal(cards.get('p20-bottom-c1').price, 3.39, 'the adjacent small 3.99 reference price is not the offer price');
+  assert.equal(cards.get('p20-bottom-c2').price, 13.99, 'the adjacent 17.99 reference price belongs to this bottle only');
+  assert.equal(cards.get('p20-top-milka').unitPriceText, null, 'two visible pack/unit variants are not collapsed to one unit price');
+  assert.equal(cards.get('p20-row-2-c2').unitPriceText, null, 'four visible pack/unit variants remain unresolved');
 });
 
 test('leaves a price outside any printed offer cell unassigned', () => {
