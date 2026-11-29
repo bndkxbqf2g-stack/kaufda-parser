@@ -175,6 +175,16 @@ Seite 14 enthält fünf Karten für Schlafbekleidung, Thermosocken und Geschenkk
 
 Die sechs Seiten enthalten ausschließlich Haushaltswaren, Küchenzubehör, Werkzeuge, Deko, Pflanzen, Spielzeug und Silvester-/Gartenartikel. Die visuelle Prüfung fand auf keiner dieser Seiten eine Lebensmittel- oder Getränkekarte; die fehlenden Food-Angebote im Artefakt sind daher erwartungsgemäß. Diese Gruppierung ist eine Bereichsabgrenzung, keine Preisabnahme.
 
+### ALDI SÜD – PDF-Seiten 22–24 (Lebensmittelblock)
+
+| Seite | Unabhängig sichtbare Karten | Im Artefakt | Neue Differenzen |
+|---:|---:|---:|---|
+| 22 | 9 Lebensmittel-/Getränkekarten (u. a. Kinder Pinguí, Buko, Skyr, Ayran/Kefir, H-Milch, BellaCrema, Alpro) | 9 | keine fehlende Karte; alle bleiben `needs-review`, da der Viewer keine durchgestrichenen Vergleichspreise liefert |
+| 23 | 6 Lebensmittelkarten (Zwiebel-/Sauerbraten, Mini-Salami, Pasta, Vollkornreis, Jamón, Kürbiskernöl) | 6 | keine fehlende Karte; Preis-/Packungsbelege vorhanden, aber ohne Normalpreis `needs-review` |
+| 24 | 10 Karten: Schweinebraten, Entenkeulen, Gewürzmühle, Wintergewürz, Olivenöl, weiterer Schweinebraten, Spirituosen-Sammelfeld, Penfolds, Côtes du Roussillon und Geldermann | 4 | Gewürzmühle, Wintergewürz, weiterer Schweinebraten, Spirituosen-Sammelfeld, Penfolds, Côtes du Roussillon und Geldermann fehlen bzw. bleiben als eigenständige Karten ungeklärt |
+
+Die Seiten 22–23 sind vollständig als Kartenmenge abgeglichen; Seite 24 bleibt wegen sechs fehlender/mehrdeutiger Karten offen.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
