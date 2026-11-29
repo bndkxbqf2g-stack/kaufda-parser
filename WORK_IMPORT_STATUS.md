@@ -8,11 +8,14 @@ Fachlicher Remote-Code-Head: [`722bdad66faca52fc9b66585757ffb41444f9696`](https:
 
 [all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) · `scope=all-check` · `target_date=2026-11-30`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig.
 
-Nach dem Lidl-Layoutfix `0b4dcc1` bestehen die lokalen Prüfungen (`npm test`,
-`npm run validate`, `git diff --check`). Der GitHub-Connector allein kann
-Workflow-Läufe lesen, stellt aber keine `workflow_dispatch`-Operation bereit;
-die lokale CLI-Anmeldung war ebenfalls nicht verwendbar. Die fachliche
-Abnahme- und Veröffentlichungssperre bleibt unverändert.
+Nach dem Lidl-Layoutfix `0b4dcc1` und dem lokalen Folgefix `544eb96`
+(Nonfood-Begriffe für Batterien/Parfum/WC-Reiniger) bestehen die lokalen
+Prüfungen (`npm test`, `npm run validate`, `git diff --check`). `544eb96` ist
+noch nicht Bestandteil des Remote-Code-Heads und wurde daher noch nicht durch
+Actions geprüft. Der GitHub-Connector allein kann Workflow-Läufe lesen, stellt
+aber keine `workflow_dispatch`-Operation bereit; die lokale CLI-Anmeldung war
+ebenfalls nicht verwendbar. Die fachliche Abnahme- und Veröffentlichungssperre
+bleibt unverändert.
 
 Der erste TinyFish-Dispatch [Run #46303821178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46303821178)
 lief noch auf dem alten Remote-Head und zählt nicht als Fixprüfung.
@@ -109,6 +112,20 @@ Lebensmitteln/Obst und Gemüse. Seite 77 ist eine Spenden-/Serviceseite und
 ebenfalls kein Food-Soll. Die Food-Seiten 72–76 und 78 bleiben ein getrenntes
 Prüfpaket; die 62 unbekannten Lidl-Layouts und die Veröffentlichungssperre
 bleiben unverändert.
+
+Lidl-PDF-Seiten 72–78 bilden den nächsten Food-Block. Die unabhängige
+Sollzählung aus dem Original ergibt 31 Lebensmittelkarten: Seite 72 = 4,
+Seite 73 = 7, Seite 74 = 1, Seite 75 = 8, Seite 76 = 8, Seite 77 = 0
+(Spenden-/Service) und Seite 78 = 3. Im Lauf-119-Artefakt waren davon nur
+drei Karten auf Seite 75 als Lebensmittel vertreten; 28 Food-Karten fehlten.
+Zusätzlich wurden auf Seite 74 VARTA-Batterien und JAWHARA-Eau-de-Parfum als
+`food` klassifiziert, obwohl die Originalseite sie als Nonfood zeigt. Der
+Klassifikator enthält dafür jetzt die expliziten Begriffe `batterien`,
+`parfum`, `eau de parfum`, `eau de toilette` und `wc frisch`; die bestehende
+Ausgabe bleibt bis zu einem neuen Actions-Lauf unverändert. Seite 75 enthält
+außerdem einen fehlerhaften Produktnamen (`1 kg = 13.22/9.92`) für die
+Funny-Frisch-Karte. Die Seiten 72–78 sind damit als bestätigte Differenzen
+dokumentiert, aber nicht als vollständig behoben.
 
 Lidl-Seite 25 ist im aktuellen Artefakt vollständig leer (`sourcePageNumber=25`:
 0 Angebote), obwohl sieben sichtbare Food-Karten vorhanden sind. Die
