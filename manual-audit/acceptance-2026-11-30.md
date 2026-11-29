@@ -8,11 +8,11 @@ Sollwerte verwendet.
 
 ## Aktueller Prüfstand
 
-- PR-Head zum Prüfzeitpunkt: `8bb3df6e2b702a790593ac970c2e1797808c0f7e` (Dokumentationscommit; kein neuer fachlicher Lauf).
+- Dokumentationssnapshot vor dieser Aktualisierung: PR-Head `e33caf00bf3b2cddf11c2f0d7e0af7174e5ef15e` (reiner Doku-Commit; kein neuer fachlicher Lauf).
 - Fachlicher Code-Head des letzten all-checks: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
 - Letzter all-check [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616) auf `2026-11-30`: fünf Marktjobs und Verify erfolgreich, Publish übersprungen.
 - Ergebnis: `819` erkannte Angebote, `403` Food, `194` ready, `targetCardCount=0`, `targetPageCount=195`, `incompleteMarketCount=5`, `completenessStatus=incomplete`, `reviewItemsTruncated=true`.
-- Nachfolgende CI [Tests #46316718349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46316718349) war auf dem Dokumentations-Head erfolgreich; eine fachliche Vollabnahme fehlt weiterhin.
+- CI [Tests #46317654810](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46317654810) und Push-Check [#46317650207](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46317650207) waren auf diesem Dokumentationssnapshot erfolgreich; eine fachliche Vollabnahme fehlt weiterhin.
 - Diese Werte sind der aktuelle technische Prüfstand; die unabhängigen Soll-Listen und der vollständige Kartenabgleich bleiben offen.
 
 ## Quellen und historische Marktstände
