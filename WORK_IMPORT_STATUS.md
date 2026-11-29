@@ -1,6 +1,6 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29, nach Lauf #46251653249**
+GitHub-Prüfstand: **2026-11-29, nach all-check #46253362734 und Tests #46254028372**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
