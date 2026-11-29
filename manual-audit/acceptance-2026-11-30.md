@@ -10,11 +10,11 @@ Sollwerte verwendet.
 
 | Markt | Originalquelle / Filiale | Quelle erreichbar | unabhängige Soll-Liste | Parser-/Abnahmestatus |
 |---|---|---|---|---|
-| ALDI SÜD Zellingen | [KW49-PDF](https://prospekt.aldi-sued.de/kw49-26-op-mp), Würzburger Straße 74 | ja, 34 Seiten | Seite 4 vollständig (8 Karten); übrige Seiten offen | 198 Karten geladen, 195 erkannt, 92 food, `incomplete` |
-| Lidl Zellingen | [offizieller Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ), Filiale Am Güßgraben 2 | ja, PDF 78/78 Seiten | Seite 19 vollständig (8 Lebensmittel/Getränke + 3 Nachbarn); übrige Seiten offen | 181 Kartenfelder, 148 erkannt, 52 food, 52 unbekannte Layouts, `incomplete` |
-| EDEKA Zellingen | [offizielle Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/), Markt-ID 023738 | ja, strukturierte Karten | keine seitenweise Liste (Quelle liefert keine Prospektseiten) | 248 Karten geladen, 121 food, `offers-read-not-verified`/`incomplete` |
-| Netto Marken-Discount Thüngersheim | [Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), Filiale 4371 | Filialseite HTTP 200, leerer Angebotsbody; KaufDA-Abruf TLS-Fehler | nicht erstellt; Quelle nicht lesbar | kein aktueller Parserabgleich, fachlicher Blocker |
-| Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | 447 Kartenfelder, 0 erkannte Preise im lokalen Lauf, `incomplete`; DE4873 bleibt gesperrt |
+| ALDI SÜD Zellingen | [KW49-PDF](https://prospekt.aldi-sued.de/kw49-26-op-mp), Würzburger Straße 74 | ja, 34 Seiten | Seite 4 vollständig (8 Karten); übrige Seiten offen | all-check #46280203700: 132 Karten geladen, 103 erkannt, 101 food, KaufDA-Fallback wegen HTTP 403, `incomplete` |
+| Lidl Zellingen | [offizieller Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ), Filiale Am Güßgraben 2 | ja, PDF 78/78 Seiten | Seite 19 vollständig (8 Lebensmittel/Getränke + 3 Nachbarn); übrige Seiten offen | all-check #46280203700: 181 Kartenfelder, 148 erkannt, 55 food, 52 unbekannte Layouts, `incomplete` |
+| EDEKA Zellingen | [offizielle Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/), Markt-ID 023738 | ja, strukturierte Karten | keine seitenweise Liste (Quelle liefert keine Prospektseiten) | all-check #46280203700: 248 Karten geladen/erkannt, 123 food, Standort matched, `incomplete` |
+| Netto Marken-Discount Thüngersheim | [Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), Filiale 4371 | Filialseite HTTP 200, leerer Angebotsbody; KaufDA-Kartenabruf liefert nur Teilabdeckung | nicht erstellt; keine belastbare Kartensollzahl | all-check #46280203700: 115 Karten geladen, 104 erkannt, 103 food, `incomplete` |
+| Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | all-check #46280203700: 447 Kartenfelder, 184 erkannt, 165 food, `incomplete`; DE4873 bleibt gesperrt |
 
 ## Unabhängige Sollkarten und Abgleich
 
@@ -106,15 +106,18 @@ vorliegt, bleiben auch sichtbare DE5103-Seitenkarten `needs-review`.
 
 ## Zusammenfassung der Differenzen
 
-- ALDI Seite 4: 8/8 Sollkarten erkannt, keine bestätigte Abweichung; 33 Seiten
+- ALDI Seite 4: 8/8 Sollkarten erkannt, keine bestätigte Abweichung; der aktuelle
+  Workflow lief über KaufDA-Fallback (HTTP 403 der offiziellen Indexquelle), 33 Seiten
   und ihre Karten sind noch nicht unabhängig inventarisiert.
 - Lidl Seite 19: 7 food-Angebote normalisiert, eine Alkoholkarte bleibt offen;
   52 unbekannte Layoutseiten und die branchenspezifische Zuordnung der
   nationalen Region 0 verhindern Vollständigkeit.
 - EDEKA: 4 Quellenanker belegt, 244 Karten ungeprüft; keine Seitenabdeckung.
-- Netto: keine aktuelle Sollkarte wegen leerer offizieller Antwort/TLS-Blocker.
-- Kaufland Seite 1: 7 food-Sollkarten sichtbar, Parserlauf erkannte 0 Preise;
-  `DE4873` verhindert eine ready-Freigabe.
+- Netto: 115 KaufDA-Karten geladen, aber keine unabhängige Kartensollzahl und keine
+  vollständige Prospektabdeckung.
+- Kaufland Seite 1: 7 food-Sollkarten sichtbar; der aktuelle Workflow erkannte 184
+  Karten insgesamt, die Ziel-Filialzuordnung der DE4873-Detaillinks verhindert aber
+  weiterhin eine ready-Freigabe.
 
 Keiner der fünf Märkte ist vollständig abgenommen. Kein neuer Feed wurde
 geschrieben oder veröffentlicht; historische Feeds bleiben unverändert.
