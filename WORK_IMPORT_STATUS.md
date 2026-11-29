@@ -4,7 +4,7 @@ Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://gith
 
 ## Dokumentationsstand nach Netto-Quellenkorrektur
 
-Aktueller Branch-Head: [`2267b94deedd511ddad1c7c3287b79f5fa1bfeb0`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/2267b94deedd511ddad1c7c3287b79f5fa1bfeb0). Die beiden automatisch ausgelösten Dokumentations-/Testschecks [#46320304321](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46320304321) (push) und [#46320307708](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46320307708) (Pull Request) sind erfolgreich. Diese Checks prüfen den Dokumentationsstand; sie sind kein neuer fachlicher all-check.
+Quellenkorrektur-Commit: [`2267b94deedd511ddad1c7c3287b79f5fa1bfeb0`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/2267b94deedd511ddad1c7c3287b79f5fa1bfeb0); der aktuelle Dokumentations-Head enthält zusätzlich diese Übergabeaktualisierung. Die beiden automatisch ausgelösten Dokumentations-/Testschecks [#46320304321](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46320304321) (push) und [#46320307708](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46320307708) (Pull Request) sind erfolgreich. Diese Checks prüfen den Dokumentationsstand; sie sind kein neuer fachlicher all-check.
 
 ## Aktueller Prüfstand
 
