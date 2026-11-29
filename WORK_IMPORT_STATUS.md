@@ -6,7 +6,7 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 ## Aktueller GitHub-Stand
 
 - main: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62), bestätigt als jüngster main-Commit. Der kombinierte Statuscheck lieferte keine Einzelchecks.
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, aktueller Head [eb1c854cd8aa17df88120f2341ece58504d5e624](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/eb1c854cd8aa17df88120f2341ece58504d5e624). CI-Lauf [46209034378](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46209034378) erfolgreich. PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, aktueller Head [f5612140f10dd81389d39554b26b3c55f3882ba5](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/f5612140f10dd81389d39554b26b3c55f3882ba5). CI-Lauf [46213417583](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46213417583) erfolgreich. PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
 - [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13): offen, **Draft**, aktueller Head [59aed24541f82511c7c8904d30cebb2a64f40bf6](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) erfolgreich.
 
 ## Festgelegte Regeln
