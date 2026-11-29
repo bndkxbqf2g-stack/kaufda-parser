@@ -6,22 +6,22 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 ## Aktueller GitHub-Stand
 
 - `main`: Commit [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). Derselbe SHA ist die Basis von PR #12.
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt; Branch `codex/offer-feed-integration`, aktueller Head [4e4cc70b7a3037cbee13358f1fdef158665c573d](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4e4cc70b7a3037cbee13358f1fdef158665c573d). Der PR umfasst 9 Commits und 3 Dateien: `src/index.mjs`, `tests/parser.test.mjs`, diese Statusdatei.
-- Neuester auf dem PR-Head gefundener CI-Lauf: [#46204397500](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46204397500), Workflow „Tests“, Run 152, abgeschlossen mit Erfolg. Job `test`: `npm ci --no-audit --no-fund` erfolgreich; `npm test` erfolgreich, 72 Tests bestanden, 0 fehlgeschlagen.
-- Der Lauf #46204397500 enthält **keine** Schritte für Konfigurationsvalidierung, Feed-Verify oder einen Fünf-Markt-Lauf. Diese Prüfungen sind durch diesen CI-Lauf nicht belegt.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt; Branch `codex/offer-feed-integration`, Head im geprüften GitHub-Snapshot [7d1a0aa7a0293238e89afa6aa3d3e6a7dfad95fd](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/7d1a0aa7a0293238e89afa6aa3d3e6a7dfad95fd). Der PR umfasst 10 Commits und 3 Dateien: `src/index.mjs`, `tests/parser.test.mjs`, diese Statusdatei. Dieser Snapshot gilt unmittelbar vor dem folgenden Statusdatei-Commit; Parser- und Testdateien wurden bei der Aktualisierung nicht geändert.
+- Neuester auf dem geprüften PR-Head gefundener CI-Lauf: [#46205001185](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205001185), Workflow „Tests“, Run 154, abgeschlossen mit Erfolg. Job `test`: `npm ci --no-audit --no-fund` erfolgreich; `npm test` erfolgreich, 72 Tests bestanden, 0 fehlgeschlagen.
+- Der Lauf #46205001185 enthält **keine** Schritte für Konfigurationsvalidierung, Feed-Verify oder einen Fünf-Markt-Lauf. Diese Prüfungen sind durch diesen CI-Lauf nicht belegt.
 - PR-Beschreibung bestätigt: Die vollständige manuelle Fünf-Markt-Abnahme ist noch offen. PR #12 bleibt bis dahin Draft.
 
 ## Änderungen in PR #12
 
 Der PR verlangt für `planningStatus=ready` eine Klassifikation `food` mit hoher Konfidenz und weist `nonfood` aus dem Lebensmittelfeed zurück. Die Tests prüfen unter anderem die Lidl-Karten Hirschbraten, Smoothie und Bio-Gurken sowie die gemeinsame Freigabe durch Erzeugung und Verify.
 
-Belege: [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12), [Quellcode auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/index.mjs), [Tests auf PR-Head](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/4e4cc70b7a3037cbee13358f1fdef158665c573d/tests/parser.test.mjs).
+Belege: [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12), [Quellcode auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/src/index.mjs), [Tests auf geprüftem PR-Head](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/7d1a0aa7a0293238e89afa6aa3d3e6a7dfad95fd/tests/parser.test.mjs).
 
 ## Offene Punkte
 
 1. **Fünf-Markt-Abnahme fehlt.** PR #12 nennt sie ausdrücklich als ausstehend. Benötigt werden vollständige, belegte Referenzvergleiche je Markt, bevor der Draft abgeschlossen wird. [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12)
 
-2. **Konfigurationsvalidierung fehlt im jüngsten PR-CI-Lauf.** Lauf #46204397500 enthält laut Job-Schritten nur Installation und `npm test`; ein `validate`-Schritt ist nicht enthalten. Ein aktueller, auf GitHub belegter separater Validierungslauf wurde in diesem Prüfschritt nicht gefunden. [Run #46204397500](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46204397500)
+2. **Konfigurationsvalidierung fehlt im jüngsten PR-CI-Lauf.** Lauf #46205001185 enthält laut Job-Schritten nur Installation und `npm test`; ein `validate`-Schritt ist nicht enthalten. Ein aktueller, auf GitHub belegter separater Validierungslauf wurde in diesem Prüfschritt nicht gefunden. [Run #46205001185](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205001185)
 
 3. **Feed-Verify fehlt im jüngsten PR-CI-Lauf.** Ein Verify-Erfolg für den aktuellen PR-Head ist nicht belegt. Das auf main veröffentlichte HANDOFF dokumentiert als älteren Stand einen fehlgeschlagenen Verify wegen des ausgefallenen Marktes Kaufland und den abgebrochenen Workflow [#45525048828](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/45525048828); es belegt keinen aktuellen Feedzustand. [HANDOFF.md auf main/e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/HANDOFF.md)
 
