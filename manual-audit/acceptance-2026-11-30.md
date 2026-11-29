@@ -482,6 +482,22 @@ nicht vor. Der manuelle Lauf
 lief auf `main` statt auf PR #23 und scheiterte bei Netto und Kaufland; er ist
 kein fachlicher Prüfstand für den Integrationsbranch.
 
+### All-check #125 – korrektes Zieldatum, technische Prüfung bestanden
+
+Der manuelle Lauf [#46311227687](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46311227687)
+auf `bb77532a43f7f739684148447070fad27570fc8c` übernahm laut
+`select-markets`-Log korrekt `TARGET_DATE=2026-11-30`. Alle fünf Marktjobs,
+`test-and-validate` und `verify-feed` waren erfolgreich; `publish` wurde
+übersprungen. Das verifizierte Artefakt
+[15330231645](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46311227687/artifacts/15330231645)
+enthält 1.110 geladene Karten, 818 erkannte Angebote und 403 Food-Angebote;
+`targetCardCount=0`, `incompleteMarketCount=5` und
+`completenessStatus=incomplete` bleiben bestehen. Marktweise bleiben die
+unabhängigen Soll-Listen und Kartenabgleiche unvollständig: Lidl 62 unbekannte
+Layouts und 300 ungeordnete Preisanker, ALDI 113 Reviewkarten, EDEKA 111
+prüfpflichtige Angebote ohne Prospekt-Sollzahl, Netto nur Kachelliste ohne
+Angebotssollzahl und Kaufland 62 Karten mit gesperrter DE4873-Zuordnung.
+
 ### All-check #123 – Datumsübergabe fehlerhaft
 
 Der all-check [#46309809367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309809367)
