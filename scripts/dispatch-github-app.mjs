@@ -15,10 +15,10 @@ try {
     ref: args.ref || 'codex/offer-feed-unified',
     scope: args.scope || 'all-check',
     targetDate: args['target-date'] || '',
+    checkName: args['check-name'] || 'KaufDA all-check',
   });
   console.log(JSON.stringify(result));
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Workflow-Dispatcher fehlgeschlagen.');
   process.exitCode = 1;
 }
-
