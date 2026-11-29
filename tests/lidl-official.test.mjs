@@ -22,7 +22,7 @@ const indexHtml = `<a id="flyer-${flyerId}" data-track-id="${flyerId}" href="${p
 const flyer = {
   id: flyerId, title: '30.11.2026 – 05.12.2026', locale: 'de-DE', clientLocale: 'lidl/de-DE',
   countryCode: 'DE', offerStartDate: '2026-11-30', offerEndDate: '2026-12-05',
-  regions: [{ type: 'national', code: '0' }], hiResPdfUrl: pdfUrl, pages: [{ number: 1 }, { number: 2 }]
+  regions: [{ code: '0' }], hiResPdfUrl: pdfUrl, pages: [{ number: 1 }, { number: 2 }]
 };
 const overviewFlyer = {
   id: flyerId, name: 'Aktionsprospekt', title: flyer.title, offerStartDate: flyer.offerStartDate,
@@ -92,6 +92,10 @@ test('reads the complete official PDF text layer and keeps offer coverage open',
   assert.equal(result.pagesRead, 2);
   assert.equal(result.textPageCount, 2);
   assert.equal(result.textItemCount, 2);
+  assert.equal(typeof result.pdfDownloadMs, 'number');
+  assert.equal(typeof result.sourceMetadataMs, 'number');
+  assert.equal(typeof result.pdfExtractionMs, 'number');
+  assert.equal(result.retrievalMs, result.sourceMetadataMs + result.pdfDownloadMs);
   assert.equal(calls.length, 3);
 });
 

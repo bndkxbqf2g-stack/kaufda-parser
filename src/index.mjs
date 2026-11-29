@@ -2586,6 +2586,8 @@ async function scanLidlOfficialProspect(market, planningDate) {
     categoryScoped: false,
     timings: {
       sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfDownloadMs: collected.pdfDownloadMs ?? null,
+      sourceMetadataMs: collected.sourceMetadataMs ?? null,
       pdfExtractionMs: collected.pdfExtractionMs ?? null,
       hotspotFetchMs: 0,
       totalSourceMs: collected.totalMs ?? Date.now() - startedAt,

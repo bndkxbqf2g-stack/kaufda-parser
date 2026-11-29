@@ -167,7 +167,8 @@ function verifyFlyer(flyer, candidate, targetDate) {
   const validFrom = calendarDate(flyer.offerStartDate);
   const validUntil = calendarDate(flyer.offerEndDate);
   if (!validFrom || !validUntil || validFrom > validUntil || !inside(targetDate, validFrom, validUntil)) return null;
-  if (!Array.isArray(flyer.regions) || !flyer.regions.some((region) => region.type === 'national' && region.code === '0')) return null;
+  if (!Array.isArray(candidate.regions) || !candidate.regions.some((region) => region.type === 'national' && region.code === '0')
+      || !Array.isArray(flyer.regions) || !flyer.regions.some((region) => region.code === '0')) return null;
   if (!Array.isArray(flyer.pages) || flyer.pages.length === 0) return null;
   let pdfUrl;
   try { pdfUrl = new URL(flyer.hiResPdfUrl || flyer.pdfUrl); } catch { return null; }
@@ -243,9 +244,12 @@ export async function collectLidlOfficialProspect({
   const metadata = verifyFlyer(payload.flyer, candidate, target);
   if (!metadata) throw new Error('Lidl-Prospektdaten stimmen nicht mit Ausgabe, Markt oder Planungstag überein.');
   const sourceAndMetadataMs = Date.now() - startedAt;
-  const pdfStartedAt = Date.now();
+  const pdfDownloadStartedAt = Date.now();
   const pdfBytes = await fetchLimited(fetchImpl, metadata.pdfUrl, MAX_PDF_BYTES, 'bytes');
+  const pdfDownloadMs = Date.now() - pdfDownloadStartedAt;
+  const pdfExtractionStartedAt = Date.now();
   const pages = await pdfReader(pdfBytes);
+  const pdfExtractionMs = Date.now() - pdfExtractionStartedAt;
   const textPageCount = pages.filter((page) => page.items.length > 0).length;
   return {
     status: pages.length === metadata.pageCountExpected && textPageCount === metadata.pageCountExpected ? 'available' : 'incomplete',
@@ -257,8 +261,10 @@ export async function collectLidlOfficialProspect({
     textPageCount,
     textItemCount: pages.reduce((count, page) => count + page.items.length, 0),
     pages,
-    retrievalMs: sourceAndMetadataMs,
-    pdfExtractionMs: Date.now() - pdfStartedAt,
+    retrievalMs: sourceAndMetadataMs + pdfDownloadMs,
+    sourceMetadataMs: sourceAndMetadataMs,
+    pdfDownloadMs,
+    pdfExtractionMs,
     totalMs: Date.now() - startedAt,
     apiMs: apiStartedAt - startedAt
   };
