@@ -449,3 +449,22 @@ aber die Filialbindung der einzelnen Produktbelege nicht eindeutig. Keine der
 
 Keiner der fünf Märkte ist vollständig abgenommen. Kein neuer Feed wurde
 geschrieben oder veröffentlicht; historische Feeds bleiben unverändert.
+
+### Actions-Nachweis nach Nonfood-Klassifikationsfix
+
+[all-check #46307035391](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391)
+lief auf Code-Head `0c60a474e60ba42a01714c087b22a53f859f3cf1`; alle fünf
+Marktjobs, `verify-feed` und die Regressionstests waren erfolgreich,
+`publish` wurde übersprungen. Das Feed-Artefakt
+[15328901006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328901006)
+meldet 1.111 geladene Karten, 819 erkannte Angebote, 405 Food-Angebote,
+483 unklare, 155 verworfene und 279 nicht erkannte Karten;
+`incompleteMarketCount=5` und `completenessStatus=incomplete` bleiben bestehen.
+
+Der Lauf bestätigt den Nonfood-Fix auf Lidl-Seite 74: VARTA-Batterien und
+JAWHARA-Eau-de-Parfum erscheinen nicht mehr als Food-Angebote. Die Seiten
+72–78 bleiben fachlich unvollständig (31 unabhängige Food-Karten, davon nur
+3 Parserkarten auf Seite 75). Der anschließende Grundpreisnamen-Fix
+`6e039d3f3419632cab64c23d3149ee63341f20d1` ist bereits auf dem Remote-Branch,
+war aber noch nicht Bestandteil dieses Actions-Laufs; dafür ist ein neuer
+Lauf erforderlich.
