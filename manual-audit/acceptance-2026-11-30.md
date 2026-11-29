@@ -699,3 +699,62 @@ Seite 18 enthält ausschließlich Pflanzen, Dekoration und Gutscheine; Seite 20 
 ### Netto – unabhängige Seitenabgrenzung PDF-Seiten 21–23
 
 Die Originalseiten 21–23 wurden visuell geprüft. Seite 21 ist eine Spendenaktion, Seiten 22–23 zeigen ausschließlich Spielwaren und dauerhaftes Nonfood-Sortiment. Auf keiner der drei Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar; es werden daher keine Food-Fehlkarten gezählt. Netto bleibt wegen der offenen Food-Karten auf anderen Seiten `incomplete`.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 24–26
+
+Die Originalseiten 24–26 wurden aus dem gesicherten offiziellen Netto-PDF gerendert und visuell geprüft. Die Einträge bleiben unabhängig von der historischen KaufDA-Kachelquelle.
+
+**Seite 24 – 7 Lebensmittel-/Getränkekarten, 1 Nonfood-Nachbar**
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis/Referenz | Aktions-/App-Preis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 24/1 | Lindt Weihnachtsmann, versch. Sorten | 70 g | 2,19 € / UVP 3,69 € | 1,99 €, Netto-App 1,99 € | erkannt, needs-review; Kachelbeleg ohne PDF-Kartengrenze |
+| 24/2 | Smarties Riesenrolle | 120–130 g | 2,79 € | 1,79 € | **fehlend** |
+| 24/3 | Mentos, versch. Sorten | 187,5–190 g | UVP 2,89 € | 1,99 € | **fehlend** |
+| 24/4 | Nestlé Riegel, versch. Sorten | 130–166 g | nicht sichtbar | 1,99 € | **fehlend** |
+| 24/5 | Alpia Party Crunch | 130 g | UVP 2,89 € | 1,99 € | erkannt, needs-review; Kachelname „Party Crunch“ |
+| 24/6 | Ferrero Küsschen | 178–186 g | UVP 3,99 € | 2,99 € | **fehlend** |
+| 24/7 | Maoam Kracher | 200 g | nicht sichtbar | 1,29 € | erkannt, needs-review; Kachelname „Kracher“ |
+| 24/8 | Dumpling Würfel | verschiedene Farben | nicht angegeben | 2,99 € | nonfood, korrekt nicht im Food-Soll |
+
+**Seitenbefund:** 7 Food-/Getränkekarten, 3 historische Parserkarten und 4 bestätigte fehlende Karten. Die Dumpling-Karte ist Nonfood und wird nicht als Lebensmittel gezählt.
+
+**Seite 25 – 14 sichtbar bepreiste Lebensmittelkarten**
+
+Die obere Fläche enthält sechs eigenständige Karten; die untere Milka-Fläche enthält acht nummerierte, jeweils separat bepreiste Artikelzeilen. Diese acht Zeilen werden als einzelne Angebotskarten geführt, weil Produkt, Packung, Preis und Grundpreis jeweils separat sichtbar sind.
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 25/1 | Lindt Lindor Pralinenkugeln | 375 g | 8,99 € | erkannt, needs-review; Kachelwert 2,00 € ist nicht derselbe sichtbare Preisbeleg |
+| 25/2 | Balconi Rollino | 222 g | 1,11 € | **fehlend** |
+| 25/3 | Balconi Snacks | 400 g | 2,22 € | **fehlend** |
+| 25/4 | Choco Crossies oder Choclait Chips | 115–150 g | 2,22 € | **fehlend** |
+| 25/5 | Nippon Puffreis-Schokolade | 200–225 g | 1,79 € App / 1,99 € regulär | **fehlend**, Mehrfachpreis prüfpflichtig |
+| 25/6 | Ferrero Rocher | 250 g | 4,99 € | erkannt, needs-review; Kachelwert 4,99 € |
+| 25/7 | Milka Weihnachtsmischbeutel | 121 g | 3,49 € | **fehlend** |
+| 25/8 | Milka Snowballs, versch. Sorten | 112 g | 3,29 € | **fehlend** |
+| 25/9 | Milka & Oreo Weihnachtsmischung | 212 g | 5,49 € | **fehlend** |
+| 25/10 | Milka Weihnachtstäfelchen | 150 g | 3,49 € | **fehlend** |
+| 25/11 | Milka Weihnachtsfreunde | 120 g | 2,99 € | **fehlend** |
+| 25/12 | Milka Naps Weihnachtsmann | 115 g | 3,79 € | **fehlend** |
+| 25/13 | Milka Mini Weihnachtsmänner | 120 g | 2,99 € | **fehlend** |
+| 25/14 | Milka Schneemann | 50 g | 1,29 € | **fehlend** |
+
+**Seitenbefund:** 14 unabhängige Food-Karten, 2 historische Parserkarten und 12 bestätigte fehlende Karten. Bei Nippon sind regulärer und App-Preis derselben Karte getrennt als Bedingungen dokumentiert; kein Preis wurde zusammengeführt.
+
+**Seite 26 – 7 Getränkekarten**
+
+Die Seite enthält ausschließlich alkoholische Getränke und einen alkoholhaltigen Jack-Daniels-&-Cola-Mix. Sie bleiben im Lebensmittel-/Getränkeumfang, aber die sichtbaren Kachelwerte sind kein unabhängiger PDF-Kartenbeleg.
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 26/1 | Jim Beam Black aged 7 years | 0,7 l | 16,99 € | **fehlend** |
+| 26/2 | Jack Daniels & Cola | 6 × 0,33 l, zzgl. 1,50 € Pfand | 9,99 € | erkannt, ready im historischen Kachelfeed; unabhängiger Kartenbeleg fehlt |
+| 26/3 | Berentzen Winter Creamers | 0,7 l | 6,99 € | **fehlend** |
+| 26/4 | Le Filou Weine, versch. Sorten | 1 l | 3,33 € | **fehlend** |
+| 26/5 | Rosemount Founders Edition Chardonnay oder Shiraz | 0,75 l | 4,79 € | **fehlend** |
+| 26/6 | 1112 Grauburgunder oder Spätburgunder | 0,75 l | 3,99 € | **fehlend** |
+| 26/7 | Jules Mumm, versch. Sorten | 0,75 l | 3,99 € | erkannt, needs-review; Packung im Kachelbeleg leer |
+
+**Paketbefund:** Insgesamt 28 unabhängige Lebensmittel-/Getränkekarten auf Seiten 24–26, davon 7 historische Parserkarten vorhanden und 21 bestätigt fehlend. Die drei Seiten sind damit kein vollständiger Marktabschluss; Netto bleibt incomplete. Kein Parserlauf, All-check oder Feed wurde gestartet.
