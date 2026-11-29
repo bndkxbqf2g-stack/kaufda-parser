@@ -66,6 +66,8 @@ Quelle: gesichertes offizielles KW49-PDF, Seitenbeleg [`page/5`](https://prospek
 
 **Abgeschlossener Einzelschritt:** 6 von 8 sichtbaren Karten sind im erwarteten Status behandelt; 2 Food-Karten (Dr. Oetker Backmischung, Heinz Ketchup) fehlen im ALDI-Artefakt. Die beiden Nonfood-/Tierbedarfskarten wurden nicht fälschlich als Lebensmittel veröffentlicht. Dieses Ergebnis ist unabhängig aus der PDF-Seite abgelesen und keine zweite Auswertung der Parserdaten. Die übrigen 32 ALDI-Seiten bleiben ungeprüft.
 
+**Rohartefakt-Prüfung:** Die Markt-ZIP [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) und der Gesamtfeed [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319564621) wurden extrahiert und die `summary`-/Marktfelder direkt geprüft. Für ALDI bestätigen die Rohdaten `expectedPageCount=34`, `loadedPageCount=34`, `loadedCardCount=198`, `recognizedOfferCount=195`, `foodOfferCount=92`, `unrecognizedCount=3`, `completenessStatus=incomplete`; vier Angebote mit `sourcePageNumber=5` stimmen bei Produkt, Packung und Preis mit den unabhängigen Karten 2, 3, 4 und 7 überein. Die fehlenden Karten 1 und 5 sind im Rohartefakt nicht vorhanden; Karten 6 und 8 fehlen als Food-Angebote entsprechend ihrer erwarteten Nonfood-/Tierklassifikation. Im Gesamtfeed sind `targetCardCount=0` und `reviewItemsTruncated=true` gesetzt; technische Verify-Erfolge ersetzen daher keine Vollständigkeitsabnahme.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
