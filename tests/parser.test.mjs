@@ -1423,6 +1423,26 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.equal(classifyFood('Schweinefleisch').label, 'food');
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('reis'), false);
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('eis'), false);
+  for (const [name, context] of [
+    ['Clementinen', 'verschiedene Sorten, 750 g Netz'],
+    ['EDEKA Herzstücke Speisekartoffeln', '2 kg Netz'],
+    ['SanLucar Orangen', '1,5 kg Jutesack'],
+    ['EDEKA Bio Zitronen', '500 g Netz'],
+    ['Tafeläpfel rot', '1 kg'],
+    ['Gut & Günstig Erdnüsse', '400 g Packung'],
+    ['Chiquita Bananen', '1 kg'],
+    ['Gut & Günstig Champignons', '400 g Packung'],
+    ['EDEKA Herzstücke Mini Pflaumentomaten', '250 g Packung'],
+    ['Jingold Jumbo Kiwis', 'Stück'],
+    ['Weihenstephan Schlagsahne', '250 g Packung'],
+    ['Storck Toffifee', 'versch. Sorten, 125 g'],
+    ['Mövenpick Caffè Crema', 'versch. Sorten, ganze Bohnen, 1 kg']
+  ]) {
+    assert.equal(classifyFood(name, context).label, 'food', `${name} muss trotz üblicher Plural- oder Variantenform als Lebensmittel erkannt werden`);
+    assert.equal(classifyFood(name, context).confidence, 'high', `${name} braucht eine klare Lebensmittelklassifikation`);
+  }
+  assert.equal(classifyFood('Kohle').label, 'uncertain');
+  assert.equal(classifyFood('Fairtrade Rosen', '20er Bund').label, 'uncertain');
   assert.equal(classifyFood('Duftkerze Scandinavian Forest').label, 'nonfood');
   assert.equal(classifyFood('Herzerwärmer').label, 'uncertain');
   assert.equal(isLikelyFood('Salami', mergeConfig()), true);
