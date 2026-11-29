@@ -273,6 +273,33 @@ test('automatische Erkennung meldet bekannte unregelmäßige Layouts nicht als v
   assert.equal(unknown.unmatchedPrices.length, 8);
 });
 
+
+
+test('lässt ein unregelmäßiges Zwei-zu-Drei-Raster vollständig prüfpflichtig', () => {
+  const irregular = {
+    pageNumber: 28,
+    width: 600,
+    height: 800,
+    items: [
+      { text: '42.99*', x: 205, y: 40, width: 55, height: 32 },
+      { text: '3.99*', x: 405, y: 40, width: 55, height: 32 },
+      { text: '2.99*', x: 95, y: 220, width: 55, height: 32 },
+      { text: '1.99*', x: 250, y: 220, width: 55, height: 32 },
+      { text: '3.49*', x: 405, y: 220, width: 55, height: 32 },
+      { text: 'PALETA SERRANA', x: 20, y: 70, width: 120, height: 16 },
+      { text: 'DELUXE ZIEGENFRISCHKÄSE', x: 315, y: 70, width: 180, height: 16 },
+      { text: 'DELUXE SALAMI TRIO', x: 40, y: 270, width: 160, height: 16 },
+      { text: 'GOURMET-SALAMI', x: 200, y: 270, width: 140, height: 16 },
+      { text: 'DELUXE SALAMI', x: 390, y: 270, width: 120, height: 16 }
+    ]
+  };
+  const result = extractLidlPageCards(irregular, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
+  assert.equal(result.status, 'unknown-layout');
+  assert.equal(result.reason, 'inconsistent-column-count');
+  assert.equal(result.cards.length, 0);
+  assert.equal(result.unmatchedPrices.length, 5);
+});
+
 test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {
   const result = extractLidlPage17Cards(page17Golden.page, page17Golden.expectedValidity);
   const cards = new Map(result.cards.map((card) => [card.cardId, card]));
