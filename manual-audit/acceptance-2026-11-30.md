@@ -171,6 +171,10 @@ Die Seite enthält sieben sichtbare Bekleidungs- und Schuhkarten (Strickkleid, R
 
 Seite 14 enthält fünf Karten für Schlafbekleidung, Thermosocken und Geschenkkarten; Seite 15 enthält sechs Karten für Arbeits-/Freizeitbekleidung, Socken und Pantoletten. Beide Seiten haben keine Lebensmittel- oder Getränkekarte; das Artefakt enthält folgerichtig keine Food-Angebote für `sourcePageNumber=14` oder `15`.
 
+### ALDI SÜD – PDF-Seiten 16–21 (Nichtlebensmittel-Abgrenzung)
+
+Die sechs Seiten enthalten ausschließlich Haushaltswaren, Küchenzubehör, Werkzeuge, Deko, Pflanzen, Spielzeug und Silvester-/Gartenartikel. Die visuelle Prüfung fand auf keiner dieser Seiten eine Lebensmittel- oder Getränkekarte; die fehlenden Food-Angebote im Artefakt sind daher erwartungsgemäß. Diese Gruppierung ist eine Bereichsabgrenzung, keine Preisabnahme.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
