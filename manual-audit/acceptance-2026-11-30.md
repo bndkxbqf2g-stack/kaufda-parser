@@ -121,6 +121,22 @@ Die visuelle Prüfung ergab zehn getrennte Karten: sechs Lebensmittel/Tiefkühlk
 
 **Einzelschritt-Ergebnis:** 6/6 Lebensmittelkarten sind erkannt; 4 sichtbare Wein-Karten fehlen im Food-Angebotsteil und müssen als Getränkestatus separat geklärt werden. Die übrigen 25 ALDI-Seiten bleiben ungeprüft.
 
+### ALDI SÜD – PDF-Seite 9 (unabhängige Einzelprüfung)
+
+Die visuelle Prüfung ergab sieben Lebensmittel-/Backkarten. Sechs sind im Artefakt vorhanden; die Vanillestange fehlt. Kornschatz ist ohne Packungsgröße als `needs-review` erfasst.
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich |
+|---:|---|---|---:|---:|---|
+| 1 | Milsani Gouda | 450 g | 4,29 € | 2,99 € | erkannt, `ready` |
+| 2 | Französische Weichkäse-Spezialität | 180 bzw. 200 g | 2,99 € | 2,29 € | erkannt, `needs-review` |
+| 3 | Gut Drei Eichen Leberwurst im Becher | 175 g | 1,29 € | 1,11 € | erkannt, `ready` |
+| 4 | Goldähren Dinkel-Sandwich | 750 g | 1,69 € | 1,29 € | erkannt, `ready` |
+| 5 | Milsani High Protein Pudding | 200 g | 0,89 € | 0,59 € | erkannt, `ready` |
+| 6 | Vanillestange | je Stück | 0,69 € | 0,45 € | **fehlend** |
+| 7 | Kornschatz | je Stück | 0,49 € | 0,39 € | erkannt, `needs-review` (Packung fehlt) |
+
+**Einzelschritt-Ergebnis:** 6/7 Kartenfelder sind technisch vertreten; die klar sichtbare Food-Karte Vanillestange fehlt. Kornschatz bleibt wegen fehlender Packungsgröße prüfpflichtig. Die übrigen 24 ALDI-Seiten bleiben ungeprüft.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
