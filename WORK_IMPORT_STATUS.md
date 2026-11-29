@@ -342,3 +342,8 @@ Die Nutzerfreigabe hebt die pauschale DE4873-Kartensperre auf: DE4873-Detail-URL
 ## Netto-Abgleichspaket Seiten 57–59
 
 Die unabhängige PDF-Prüfung erfasst 18 sichtbare Karten: Seite 57 fünf Food-/Getränkekarten plus einen Weichspüler-Nachbarn, Seite 58 sechs Foodkarten plus Rosen, Seite 59 sieben Foodkarten. Historisch vorhanden sind auf Seite 57 Mineralwasser, Heidelbeeren und Fruchtgummi; auf Seite 58 Möhren, Birnen, Kartoffeln und Zwiebeln; auf Seite 59 Wachteln, Schweine-Schinkenbraten und Steinbutt. Bestätigt fehlend: Tafelspitz, Weihnachts-Süßwarengruppe, Zitronen, Rosenkohl, Mini Wiener, Edelsalami, Pfälzer Leberwurst und Spanferkel-Rollbraten. Die Wachtelzeile trägt im Parser die falsche Packungsangabe „21g“ und bleibt `needs-review`. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 60–62
+
+Die unabhängige PDF-Prüfung erfasst 15 Karten: Seite 60 acht Foodkarten, Seite 61 drei Foodkarten plus vier Feuerwerkskarten, Seite 62 vier Feuerwerkskarten ohne Food. Historisch vorhanden sind nur Milch und Lava Cake auf Seite 60. Neun sichtbare Foodkarten fehlen (Protein Pudding, Lätta, Petrella, Milram, President, Dovgan, funny-frisch, Doritos, Chio Popcorn). Feuerwerk wurde korrekt als Nonfood ausgeschlossen. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
