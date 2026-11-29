@@ -308,3 +308,8 @@ Die unabhängige PDF-Prüfung erfasst 16 Karten: Seite 36 vier (2 Parser, 2 fehl
 ## Netto-Abgleichspaket Seiten 39–41 (2026-11-29)
 
 Die unabhängige PDF-Prüfung erfasst 6 Food-Karten: Seite 39 fünf (1 Parser, 4 fehlend), Seite 40 eine (ambige Parserzeile ohne sichere Coffee-Balls-Zuordnung), Seite 41 keine Food-Karte. Geschenk-/Serviceflächen und die Kaffeemaschine wurden ausgeschlossen. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 42–44 (2026-11-29)
+
+Die drei Originalseiten wurden als reine Nichtlebensmittel-/Serviceflächen bestätigt: Geschenkkarten/Prepaid, Holiday-on-Ice-Veranstaltung und Hygieneprodukte. Keine Food-Karten, keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
