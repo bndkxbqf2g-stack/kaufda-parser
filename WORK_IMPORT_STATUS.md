@@ -18,6 +18,10 @@ Feed-Artefakt [15319564621](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 | Netto Thüngersheim | [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) | KaufDA-Fallback, 117 Kartenfelder, 106 erkannt | keine belastbare Kartensollzahl |
 | Kaufland Grombühl | [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345) | offizieller Viewer DE5103, 59 Seiten, Standort matched, 62 Food-Karten | jeder Kartenbeleg `detailLinkStore=DE4873` bei `targetStore=5103`; alle review-only |
 
+EDEKA-Zusatzbeleg: Clementinen, 2,3-kg-Kiste, 3,49 € regulär bzw. 2,99 €
+EDEKA-App, maximal drei Kisten; Gültigkeit 29.11.–05.12. Die 113 übrigen
+prüfpflichtigen Karten verhindern weiterhin die Vollabnahme.
+
 ## Abgeschlossener begrenzter Abgleich: ALDI PDF-Seite 5
 
 [Abnahmebeleg](manual-audit/acceptance-2026-11-30.md) und [ALDI-Artefakt 15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) belegen acht sichtbare Karten. Vier Food-Karten stimmen direkt über `sourcePageNumber=5` überein: Iglo Schlemmerfilet 2,49 € / 380 g, Iglo Rahm-Spinat 1,79 € / 750 g, Fuze Tea 0,99 € / 1,25 l und Melitta Filterkaffee 4,99 € / 500 g. Dr. Oetker Backmischung und Heinz Ketchup fehlen; Perwoll und Purina One wurden korrekt nicht als Food ausgegeben. Die übrigen 32 ALDI-Seiten bleiben ungeprüft.
