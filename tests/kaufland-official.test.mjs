@@ -5,6 +5,7 @@ import {
   isKauflandOfficialViewerUrl,
   parseKauflandFlyerPayload
 } from '../src/kaufland-official.mjs';
+import { runParser } from '../src/index.mjs';
 
 const viewerUrl = 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103';
 const flyerId = '01a211a4-5d55-79e3-8d73-f7de6c99a281';
@@ -90,4 +91,39 @@ test('Kaufland reports an unavailable issue separately from a technical fetch er
     targetDate: '2026-11-30',
     fetchImpl: async () => new Response('blocked', { status: 403 })
   }), /HTTP 403/);
+});
+
+test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg review-only', async () => {
+  const config = {
+    location: { city: 'Würzburg', zip: '97076' },
+    markets: [{
+      key: 'Kaufland-Wuerzburg',
+      label: 'Kaufland Würzburg',
+      store: 'Kaufland',
+      url: 'https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076',
+      sourceMode: 'kaufland-official-index',
+      officialViewerUrl: viewerUrl,
+      officialFlyerIdentifier: 'DE_de_KDZ1_5103_D49',
+      officialAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+      location: { city: 'Würzburg', zip: '97076', address: 'Nürnberger Straße 12' },
+      requirePackForPlanning: true,
+      requireFoodConfidenceForPlanning: true
+    }]
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify(payload()), {
+    status: 200,
+    headers: { 'content-type': 'application/json' }
+  });
+  try {
+    const document = await runParser(config, { marketKey: 'Kaufland-Wuerzburg', targetDate: '2026-11-30' });
+    assert.equal(document.offers.length, 0);
+    assert.equal(document.markets[0].sourceMode, 'kaufland-official-index');
+    assert.equal(document.markets[0].locationStatus, 'unknown');
+    assert.equal(document.markets[0].completenessStatus, 'incomplete');
+    assert.equal(document.markets[0].loadedCardCount, 1);
+    assert.equal(document.reviewItems.length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
