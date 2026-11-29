@@ -23,6 +23,7 @@ import {
   normalizeOffer,
   PUBLISHED_OFFER_FIELDS,
   parseDate,
+  parseTargetDate,
   parseOfferCount,
   parsePackSize,
   parsePrice,
@@ -66,6 +67,13 @@ test('CLI erkennt ein alleinstehendes Flag am Argumentende', () => {
     _: ['parse'],
     'debug-spread': '41'
   });
+});
+
+test('Expliziter Planungstag ist ein gültiger Kalendertag ohne Zeitzonenverschiebung', () => {
+  assert.equal(parseTargetDate('2026-11-30'), '2026-11-30');
+  assert.equal(parseTargetDate('2026-02-29'), null);
+  assert.equal(parseTargetDate('2026-11-31'), null);
+  assert.equal(parseTargetDate('30.11.2026'), null);
 });
 
 test('Playwright-Lauf bleibt im einheitlichen KaufDA-Kartenlayout', () => {
@@ -273,6 +281,24 @@ test('Netto-Auswahl erkennt Gültig ab trotz weiterer Datumsangabe', () => {
   assert.equal(result.index, 1);
   assert.equal(result.candidates[0].validity, 'upcoming');
   assert.equal(result.candidates[1].validity, 'active');
+});
+
+test('Marktquellenauswahl bewertet die Ausgabe am expliziten Planungstag', () => {
+  const result = selectNettoMarketResult([
+    { text: 'Netto Marken-Discount\nGültig bis 29.11.2026', imageLabels: [{ alt: 'Aktuelle Angebote' }] },
+    { text: 'Netto Marken-Discount\nGültig ab 30.11.2026 bis 06.12.2026', imageLabels: [{ alt: 'Aktuelle Angebote' }] },
+    { text: 'Netto Marken-Discount\nEndet morgen', imageLabels: [{ alt: 'Aktuelle Angebote' }] }
+  ], { referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30' });
+  assert.equal(result.index, 1);
+  assert.equal(result.candidates[0].validity, 'expired');
+  assert.equal(result.candidates[1].validity, 'active');
+  assert.equal(result.candidates[2].validity, 'expired');
+  assert.equal(scoreKaufdaMarketResult('Aktuelle Angebote · gültig bis 29.11.2026', {
+    referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30'
+  }), Number.NEGATIVE_INFINITY);
+  assert.notEqual(scoreKaufdaMarketResult('In 2 Tagen gültig', {
+    referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30'
+  }), Number.NEGATIVE_INFINITY);
 });
 
 test('KaufDA-Fehlweiterleitungen werden als Quellenfehler erkannt', () => {
@@ -2072,6 +2098,36 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   assert.match(errorsFor([{ ...result, loadedCardCount: 0 }]), /Kartenziel/);
   assert.match(errorsFor([{ ...result, expectedCountKind: 'prospect-pages' }]), /targetReached benötigt eine sichtbare Kartenzahl/);
   assert.match(errorsFor([result], [{ ...offer, store: 'Netto' }]), /passt nicht zum zugeordneten Markt/);
+});
+
+test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify erhalten', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured], targetDate: '2026-11-30' });
+  const fetchedAt = '2026-11-29T20:00:00.000Z';
+  const assessment = assessOffer({
+    ...fixture.cards[0],
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  }, configured, config, fetchedAt);
+  assert.equal(assessment.offer.planningStatus, 'ready');
+  const planningOffer = { ...assessment.offer, marketLocationStatus: 'matched' };
+
+  const result = {
+    market: configured.label, marketKey: configured.key, store: configured.store,
+    visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach', locationStatus: 'matched',
+    completenessStatus: 'complete', expectedCountKind: 'cards', expectedCardCount: 1,
+    loadedCardCount: 1, recognizedOfferCount: 1, targetReached: true, errors: [],
+    offers: [planningOffer]
+  };
+  const document = buildOffersDocument({ config, results: [result], offers: [planningOffer], fetchedAt });
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
+  assert.match(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-29' }).errors.join(' '), /außerhalb seiner Gültigkeit/);
+  assert.equal(validateFullOutputDocument(document, config, '2026-11-30').valid, true);
+  assert.match(validateFullOutputDocument(document, config, new Date(fetchedAt)).errors.join(' '), /außerhalb seiner Gültigkeit/);
+
+  const merged = mergeMarketDocuments(config, [document], '2026-11-30');
+  assert.equal(merged.offers[0].planningStatus, 'ready');
+  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29'), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
 });
 
 test('Einzelmarktlauf darf den konfigurierten Gesamtfeed nicht überschreiben', () => {
