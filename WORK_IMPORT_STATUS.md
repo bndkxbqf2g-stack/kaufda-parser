@@ -1,6 +1,6 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29, nach Lauf #46249629913**
+GitHub-Prüfstand: **2026-11-29, nach Lauf #46251653249**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
@@ -12,25 +12,25 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 ### Aktueller Integrationslauf
 
-PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der zuletzt geprüfte Code-/Workflowstand ist [`6a72aa1`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6a72aa1); der Code-Fix selbst steht in [`a8a0ef9b33e7559daacbd349849dd7bb416e08cf`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/a8a0ef9b33e7559daacbd349849dd7bb416e08cf). Die Statusdatei wurde danach in einem separaten Dokumentationscommit aktualisiert. Der Lauf [#46249629913](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46249629913) lief auf `codex/offer-feed-unified`, `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate` und alle fünf Einzelmarktjobs einschließlich ihrer Markt-Verify-Schritte waren erfolgreich. Der abschließende `verify-feed` scheiterte weiterhin; `publish` wurde übersprungen. Es wurde kein Feed veröffentlicht.
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der geprüfte Code-Head für Lauf [#46251653249](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/92f8300c4264820ad8bb3825b4f3b4fa4f6cddc0) enthält die Lidl-Header- und Statusweitergabe-Fixes. Der Lauf lief auf `codex/offer-feed-unified`, `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate` und alle fünf Einzelmarktjobs einschließlich ihrer Markt-Verify-Schritte waren erfolgreich. `verify-feed` scheiterte ausschließlich an Kaufland; `publish` wurde nicht ausgelöst. Es wurde kein Feed veröffentlicht.
 
-Die aktuelle Lidl-Korrektur aus Commit `a8a0ef9` liest die konfigurierte offizielle Filialseite tatsächlich aus und akzeptiert nur einen exakten JSON-LD-Adressabgleich. Im GitHub-Lauf blieb die Filialseite nicht sichtbar bestätigbar; der Status bleibt deshalb korrekt `unknown`. Außerdem wird eine vollständige Prospektseitenzählung nicht mehr fälschlich als sichtbares Kartenziel (`targetReached`) ausgegeben. Lokal sind `npm test`, Konfigurationsprüfung und `git diff --check` erfolgreich.
+Die Lidl-Korrekturen aus [`2e1a1b1`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/2e1a1b15d85122a13b4fdacd26b5c360c3dfbb58) und [`92f8300`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/92f8300c4264820ad8bb3825b4f3b4fa4f6cddc0) akzeptieren nur einen exakten JSON-LD-Adressabgleich, umgehen die nachgewiesene Node-Headergrenze ausschließlich für die offizielle Filialseite und propagieren den bestätigten Standort in die Angebote. Lauf `#46251653249` bestätigt `visibleLocation=Am Güßgraben 2, 97225 Zellingen`, `locationStatus=matched` und `11` manuell erwartete Karten auf den Referenzseiten. Die reine Prospektseitenzählung bleibt vom Kartenziel getrennt. Lokal sind `npm test` (118/118), Konfigurationsprüfung und `git diff --check` erfolgreich.
 
 Der behobene Lidl-Schemafehler aus [#46245787992](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46245787992) betraf `sourcePage` und `evidence.sourcePage`: Beide Felder enthielten vorher eine Textbeschreibung statt einer URI. Commit `4d5dd4a` verwendet nun die konkrete Lidl-Prospektseiten-URL mit `#page=N`; Seitennummer und Kartenkennung bleiben in `sourcePageNumber` und `sourceId`. Die Regression „parse → Einzelmarkt-Verify“ prüft zusätzlich das JSON-Schema mit einem echten Lidl-Kartenfixture.
 
-**Technische Einzelmarkt-Verifikation:** 5/5 Marktdateien wurden in Lauf `#46249629913` technisch erzeugt, als Artefakt abgelegt und durch den jeweiligen `--allow-empty`-Markt-Verify geprüft. **Gesamtfeed-Verifikation:** nicht erfolgreich; der Merge bleibt gesperrt.
+**Technische Einzelmarkt-Verifikation:** 5/5 Marktdateien wurden in Lauf `#46251653249` technisch erzeugt, als Artefakt abgelegt und durch den jeweiligen `--allow-empty`-Markt-Verify geprüft. **Gesamtfeed-Verifikation:** nicht erfolgreich; der Merge bleibt gesperrt.
 
 | Markt | Artefakt | Erkannte Karten | Food-Angebote | Review | Ergebnis |
 |---|---:|---:|---:|---:|---|
-| ALDI SÜD Zellingen | `15305243545` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
-| EDEKA Zellingen | `15304973981` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
-| Lidl Zellingen | `15305198733` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
-| Netto Thüngersheim | `15305890632` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
-| Kaufland Würzburg | `15305631139` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| ALDI SÜD Zellingen | `15306238528` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| EDEKA Zellingen | `15306730733` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Lidl Zellingen | `15306306789` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Netto Thüngersheim | `15306127389` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Kaufland Würzburg | `15306087368` | – | – | – | Einzelmarkt-Verify erfolgreich; `incomplete` |
 
-Die Artefakte stammen aus Lauf `#46249629913`; die Karten-/Food-Zahlen wurden in dieser Statuskopie nicht erneut übernommen, weil sie für die aktuelle Diagnose nicht erforderlich sind und keinen Nachweis vollständiger Prospektabdeckung darstellen.
+Die Artefakte stammen aus Lauf `#46251653249`; die Karten-/Food-Zahlen sind Laufmetriken und kein Nachweis vollständiger Prospektabdeckung.
 
-**Fachliche Vollständigkeitsgrenzen aus `verify-feed`:** Lidl meldet weiterhin keinen sichtbaren Marktstandort. Kaufland meldet keinen sichtbaren Marktstandort und keine sichtbare Karte mit Produkt und Preis. Die frühere Lidl-Fehlermeldung zur Kartenzielzahl ist behoben. EDEKA, ALDI und Netto sind jeweils `incomplete` ohne belegte vollständige Prospekt-/Kartenabdeckung. Der historische Feed bleibt unverändert.
+**Fachliche Vollständigkeitsgrenzen aus `verify-feed`:** Lidl ist jetzt standortseitig bestätigt, bleibt aber wegen unvollständiger Layoutabdeckung `incomplete`. Kaufland meldet weiterhin keinen sichtbaren Standortbeleg und keine sichtbare Karte mit Produkt und Preis; die widersprüchlichen Produktlinks mit `DE4873` verhindern eine Übernahme für Ziel-Filiale `5103`. EDEKA, ALDI und Netto sind jeweils `incomplete` ohne belegte vollständige Prospekt-/Kartenabdeckung. Der historische Feed bleibt unverändert.
 
 ### Auswertung Workflow #46241912100
 
@@ -58,6 +58,10 @@ Die folgenden PRs sind offen und **Draft**. Ihre genannten Tests-Läufe waren er
 | [#21 Lebensmittel-Pluralformen](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/21) | [`4f54c141b8c0e2da06d03c1a00a7303f746ceacd`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4f54c141b8c0e2da06d03c1a00a7303f746ceacd) | [#46223916444](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46223916444) |
 | [#22 Lidl-Prospektpilot](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/22) | [`fbd71dcb5f65ec282c128c371d23727a32b10de2`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/fbd71dcb5f65ec282c128c371d23727a32b10de2) | [#46231207431](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46231207431) |
 
+### PR #15 Mergebarkeit
+
+PR [#15](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/15) ist weiterhin **Draft** und laut GitHub `mergeable=CONFLICTING`, `mergeStateStatus=DIRTY`. Der PR-Head ist [`4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4834e6e7d3dd3efb32bcc82dfe17cffb5360e68f), die Basis ist `codex/explicit-planning-date`. Ein lokaler, nicht schreibender `git merge-tree` bestätigt einen echten Inhaltskonflikt ausschließlich in `WORK_IMPORT_STATUS.md`; Parserdateien zeigen dabei keinen Konflikt. PR #15 wurde nicht gemergt und ist nicht Bestandteil von PR #23. Seine ALDI-Änderungen dürfen erst nach separater Konfliktauflösung und Prüfung übernommen werden.
+
 PR #12 enthält den Food-Sicherheitsfix, ist nicht in `main` und bleibt bis zur Fünf-Markt-Abnahme Draft. PR #14 bleibt Draft, baut auf `codex/offer-feed-integration` (PR #12) auf und ist nach Aktualisierung auf dessen aktuellen Head `fa01e6a…` laut GitHub mergebar. Der Mergekonflikt betraf nur die Statusdatei und wurde zugunsten der Basisversion aufgelöst; CI-Lauf #46225885620 ist erfolgreich.
 
 ## Festgelegte Regeln
@@ -79,6 +83,6 @@ PR #12 enthält den Food-Sicherheitsfix, ist nicht in `main` und bleibt bis zur 
 
 ## Veröffentlichung
 
-Kein neuer Angebotsfeed wurde veröffentlicht. PR #12–#22 bleiben Draft; die vollständige Fünf-Markt-Abnahme fehlt.
+Kein neuer Angebotsfeed wurde veröffentlicht. PR #12–#23 bleiben Draft; die vollständige Fünf-Markt-Abnahme fehlt.
 
 Work kann diese Datei über GitHub importieren: [WORK_IMPORT_STATUS.md](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/codex/offer-feed-unified/WORK_IMPORT_STATUS.md). Die ältere Importkopie auf `codex/offer-feed-status` ist veraltet.
