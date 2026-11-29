@@ -1,6 +1,16 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import {
+  aldiViewerPageRoute,
+  buildAldiViewerPageUrl,
+  collectAldiOfficialProspect,
+  extractAldiProductRecords,
+  isAldiOfficialUrl,
+  readAldiPdfPageValidity,
+  readAldiViewerMetadata,
+  selectAldiProspectForDate
+} from './aldi-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -18,7 +28,7 @@ export const PUBLISHED_OFFER_FIELDS = Object.freeze([
   'minimumPurchaseAmount', 'minimumPurchaseQuantity', 'minimumPurchaseUnit', 'minimumPurchaseText', 'purchaseLimitText',
   'unitPrice', 'unitPriceUnit', 'unitPriceText',
   'validFrom', 'validUntil', 'validTo',
-  'sourceUrl', 'sourcePage', 'source', 'sourceId', 'capturedAt', 'fetchedAt', 'evidence',
+  'sourceUrl', 'sourcePage', 'sourcePageNumber', 'source', 'sourceId', 'capturedAt', 'fetchedAt', 'evidence',
   'classification', 'fieldStatus',
   'status', 'reviewStatus', 'planningStatus'
 ]);
@@ -39,7 +49,7 @@ export const DEFAULT_EXCLUDE_TERMS = [
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'spare ribs', 'rippchen', 'hirschbraten',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
@@ -151,6 +161,17 @@ function isKaufdaSourceUrl(value) {
     const url = new URL(value);
     return url.protocol === 'https:' && ['kaufda.de', 'www.kaufda.de'].includes(url.hostname.toLocaleLowerCase('de-DE'));
   } catch (_) {
+    return false;
+  }
+}
+
+function isAllowedPublishedSourceUrl(value, marketKey) {
+  if (isKaufdaSourceUrl(value)) return true;
+  if (marketKey !== 'Aldi-Sued-Zellingen') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && ['aldi-sued.de', 'www.aldi-sued.de', 'prospekt.aldi-sued.de'].includes(url.hostname.toLowerCase());
+  } catch {
     return false;
   }
 }
@@ -1258,6 +1279,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validity = raw.validity ?? parseValidity(raw.validityText || text, fetchedAt);
   const validFrom = raw.validFrom ?? validity.validFrom ?? null;
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
+  const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validity.status !== 'complete';
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
     ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
@@ -1381,6 +1403,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   if (!Number.isFinite(price)) reasons.push('Angebotspreis fehlt oder ist ungültig.');
   if (pack.ambiguous) reasons.push('Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.');
   if (priceReviewReason) reasons.push(priceReviewReason);
+  if (validityBlocksPlanning) reasons.push('Gültigkeit ist für den Planungspreis nicht vollständig belegt.');
   if (activationRequired) reasons.push('Rabatt erfordert eine Aktivierung; der Preis ist nicht ohne Weiteres verfügbar.');
   if (weightUnitUnknown) reasons.push('Gewichtsabhängiger Thekenpreis ohne erkennbare Bezugsmenge.');
   if (recognized && classification.label === 'nonfood') {
@@ -1425,6 +1448,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
         validUntil,
         sourceUrl,
+        sourcePage: raw.sourcePage ?? null,
+        sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+        source: raw.source ?? 'kaufda-visible-public-page',
+        sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
         classification,
         fieldStatus,
         evidence,
@@ -1447,7 +1474,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
     name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
-    && isPlanningReadyClassification(classification)
+    && isPlanningReadyClassification(classification) && !validityBlocksPlanning
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
     && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
   );
@@ -1489,7 +1516,8 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     unitPriceText: unit.text,
     sourceUrl,
     sourcePage: raw.sourcePage ?? null,
-    source: 'kaufda-visible-public-page',
+    sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+    source: raw.source ?? 'kaufda-visible-public-page',
     sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
     capturedAt: fetchedAt,
     fetchedAt,
@@ -2260,6 +2288,8 @@ function buildMarketResult(market, config, startedAt) {
     store: market.store ?? marketLabel(market),
     location: market.location ?? config.location,
     sourceUrl: market.url ?? null,
+    sourceMode: market.sourceMode ?? 'kaufda',
+    sourceStatus: 'not-attempted',
     offerCategory: market.offerCategory ?? config.offerCategory ?? null,
     collectionMode: market.collectionMode ?? 'tiles',
     offerCategoryStatus: 'not-attempted',
@@ -2270,6 +2300,7 @@ function buildMarketResult(market, config, startedAt) {
     finishedAt: null,
     expectedCardCount: null,
     expectedPageCount: null,
+    loadedPageCount: 0,
     expectedCountKind: null,
     loadedCardCount: 0,
     imageOcrAttempted: 0,
@@ -2307,6 +2338,123 @@ export function assertSafeOutputTarget(configInput, outputPath, marketKey = null
   }
 }
 
+async function readAldiVisibleKaufdaLocation(market) {
+  if (!isKaufdaSourceUrl(market.url)) return null;
+  const response = await fetch(market.url, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok || !isKaufdaSourceUrl(response.url || market.url)) return null;
+  const html = await response.text();
+  const button = html.match(/<button\b[^>]*aria-label=["']Standort ändern["'][^>]*>/i)?.[0];
+  return button?.match(/\btitle=["']([^"']+)["']/i)?.[1]?.replaceAll('&amp;', '&').trim() ?? null;
+}
+
+async function scanAldiOfficialProspect(market, config, planningDate) {
+  const fetchedAt = new Date().toISOString();
+  const locationCheckStartedAt = Date.now();
+  let visibleLocation = null;
+  try { visibleLocation = await readAldiVisibleKaufdaLocation(market); } catch { /* location remains unknown; do not block official extraction */ }
+  const locationStatus = matchVisibleLocation(visibleLocation, market.location ?? config.location);
+  const locationCheckMs = Date.now() - locationCheckStartedAt;
+  const collected = await collectAldiOfficialProspect({ indexUrl: market.officialProspectUrl, targetDate: planningDate });
+  const base = {
+    sourceMode: 'aldi-official-prospect',
+    sourceStatus: collected.status,
+    sourceUrl: collected.metadata?.viewerUrl ?? market.officialProspectUrl,
+    officialIssueUrl: collected.selection?.candidate?.url ?? null,
+    issueValidityDates: collected.metadata?.validityDates ?? [],
+    expectedPageCount: collected.pagesExpected ?? null,
+    loadedPageCount: collected.pagesRead ?? 0,
+    sourceCoverageStatus: collected.status === 'available' ? 'pages-read-offers-not-verified' : collected.status,
+    hotspotCount: collected.hotspotCount ?? 0,
+    productHotspotCount: collected.productHotspotCount ?? 0,
+    unpricedProductCount: collected.unpricedProductCount ?? 0,
+    expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected ?? null,
+    loadedCardCount: collected.cards?.length ?? 0,
+    targetReached: collected.status === 'available' && collected.pagesRead === collected.pagesExpected,
+    locationStatus,
+    visibleLocation,
+    expectedLocation: market.location ?? config.location,
+    pageUrl: collected.metadata?.viewerUrl ?? null,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    timings: {
+      locationCheckMs,
+      sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfExtractionMs: collected.pdfExtractionMs ?? null,
+      hotspotFetchMs: collected.hotspotFetchMs ?? null,
+      totalSourceMs: collected.totalMs ?? null,
+      ocrMs: 0
+    }
+  };
+  if (collected.status === 'not-available') {
+    return {
+      ...base,
+      completenessStatus: 'incomplete',
+      offers: [], reviewItems: [], recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [`Kein offizieller ALDI-Prospekt für ${planningDate} verfügbar.`], errors: []
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base,
+      sourceStatus: 'failed',
+      completenessStatus: 'failed',
+      offers: [], reviewItems: [], recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: collected.spreadErrors ?? ['ALDI-Prospekt konnte nicht vollständig gelesen werden.']
+    };
+  }
+
+  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, {
+    ...config,
+    categoryScopeActive: false,
+    targetDate: planningDate
+  }, fetchedAt));
+  let offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({
+    ...offer,
+    marketLocationStatus: locationStatus,
+    ...(locationStatus === 'matched' ? {} : { status: 'needs-review', reviewStatus: 'needs-review', planningStatus: 'needs-review' })
+  }));
+  const reviewItems = assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood');
+  for (const assessment of assessments) {
+    if (assessment.offer?.planningStatus === 'needs-review') reviewItems.push(assessment.offer);
+  }
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
+  const recognizedOfferCount = assessments.filter((item) => item.recognized).length;
+  if (locationStatus === 'mismatch') offers = [];
+  const coverageComplete = collected.pagesRead === collected.pagesExpected;
+  const unresolved = reviewItems.length > 0 || unrecognizedCount > 0 || locationStatus !== 'matched';
+  const completenessStatus = collected.status === 'available' && coverageComplete && !unresolved ? 'complete' : 'incomplete';
+  return {
+    ...base,
+    sourceStatus: collected.status,
+    completenessStatus,
+    recognizedOfferCount,
+    foodOfferCount: offers.length,
+    categoryOfferCount: offers.length,
+    uncertainCount,
+    rejectedCount: nonfoodCount + assessments.filter((item) => item.state === 'rejected' && item.classification?.label !== 'nonfood').length,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    warnings: [
+      ...(coverageComplete ? [] : [`Nur ${collected.pagesRead}/${collected.pagesExpected} Prospektseiten gelesen.`]),
+      ...(collected.status === 'incomplete' ? ['Der offizielle Viewer liefert keine verifizierte Preis-/Angebotskarte für jede Prospektseite; die vollständige Erfassung bleibt offen.'] : []),
+      ...(collected.unpricedProductCount ? [`${collected.unpricedProductCount} Viewer-Produktverknüpfungen hatten keinen Preis und wurden nicht als Angebot übernommen.`] : []),
+      ...(unresolved ? [`${reviewItems.length + unrecognizedCount} Angebotskarten bleiben prüfpflichtig.`] : []),
+      ...(locationStatus === 'unknown' ? ['KaufDA hat den Zielort in der öffentlichen Suche nicht sichtbar bestätigt; Preise bleiben prüfpflichtig.'] : [])
+    ],
+    errors: []
+  };
+}
+
 export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
@@ -2316,13 +2464,32 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
     throw new Error('--debug-spread muss die ungerade Startseite eines Spreads sein (z. B. 41).');
   }
   const { chromium } = await import('playwright');
-  const browser = await chromium.launch({ headless: !headed });
+  const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
+  const needsBrowser = selectedMarkets.some((market) => market.sourceMode !== 'aldi-official-prospect');
+  const browser = needsBrowser ? await chromium.launch({
+    headless: !headed,
+    ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
+  }) : null;
   const results = [];
   try {
     for (const market of config.markets) {
       if (marketKey && market.key !== marketKey) continue;
       const startedAt = new Date().toISOString();
       const result = buildMarketResult(market, config, startedAt);
+      if (market.sourceMode === 'aldi-official-prospect') {
+        try {
+          const scan = await scanAldiOfficialProspect(market, config, planningDate);
+          Object.assign(result, scan);
+        } catch (error) {
+          result.sourceMode = market.sourceMode;
+          result.sourceStatus = 'failed';
+          result.completenessStatus = 'failed';
+          result.errors.push(error instanceof Error ? error.message : String(error));
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(result);
+        continue;
+      }
       if (!market.url) {
         result.errors.push('Keine KaufDA-URL konfiguriert.');
         result.finishedAt = new Date().toISOString();
@@ -2399,6 +2566,27 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           await marketResults.nth(selectedIndex).click();
           await page.waitForTimeout(market.afterMarketClickWaitMs ?? 5000);
         }
+        if (market.sourceMode === 'aldi-official-prospect') {
+          const snapshot = await readKaufdaSnapshot(page, market);
+          const visibleLocation = snapshot.locationText ?? null;
+          const locationStatus = matchVisibleLocation(visibleLocation, market.location ?? config.location);
+          if (locationStatus === 'mismatch') {
+            Object.assign(result, {
+              sourceMode: market.sourceMode,
+              sourceStatus: 'failed',
+              visibleLocation,
+              locationStatus,
+              completenessStatus: 'failed',
+              errors: ['Der sichtbare KaufDA-Standort passt nicht zu ALDI SÜD Zellingen; offizielle Angebote wurden nicht übernommen.']
+            });
+          } else {
+            const scan = await scanAldiOfficialProspect(page, market, config, planningDate, locationStatus, visibleLocation);
+            Object.assign(result, scan);
+          }
+          result.finishedAt = new Date().toISOString();
+          results.push(result);
+          continue;
+        }
         const selectedPageFailure = kaufdaPageFailure(page.url());
         if (selectedPageFailure) throw new Error(selectedPageFailure);
         let scan;
@@ -2433,6 +2621,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         result.finishedAt = new Date().toISOString();
         results.push(result);
       } catch (error) {
+        if (market.sourceMode === 'aldi-official-prospect') result.sourceStatus = 'failed';
         result.errors.push(error instanceof Error ? error.message : String(error));
         result.finishedAt = new Date().toISOString();
         results.push(result);
@@ -2441,7 +2630,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       }
     }
   } finally {
-    await browser.close();
+    await browser?.close();
   }
 
   const offers = dedupeOffers(results.flatMap((result) => result.offers ?? []));
@@ -2482,6 +2671,9 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
     completenessStatus: errorCount === marketCount || !marketCount ? 'failed' : incompleteMarketCount ? 'incomplete' : 'complete',
     planningReadyOfferCount: normalizedOffers.filter((offer) => offer.planningStatus === 'ready').length,
     planningReviewOfferCount: normalizedOffers.filter((offer) => offer.planningStatus !== 'ready').length,
+    reviewItemCount: results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0),
+    reviewItemsTruncated: results.some((result) => result.reviewItemsTruncated === true)
+      || results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0) > config.maxReviewItems,
     planningCompletenessStatus: incompleteMarketCount > 0
       ? 'partial'
       : normalizedOffers.length
@@ -2563,6 +2755,8 @@ export function validateConfig(configInput) {
     if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
     if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
+    if (market.sourceMode && !(market.sourceMode === 'aldi-official-prospect' && isAldiSued)) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+    if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
     if (market.interpretationProfile && !profileAllowed) errors.push(`markets[${index}].interpretationProfile ist für diesen Markt nicht zulässig`);
@@ -2630,7 +2824,7 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
       errors.push(`${prefix} liegt am ${planningDate} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
     }
     if (!['matched', 'unknown'].includes(offer.marketLocationStatus)) errors.push(`${prefix}.marketLocationStatus ist nicht sicher.`);
-    if (!isKaufdaSourceUrl(offer.sourceUrl)) errors.push(`${prefix}.sourceUrl muss auf KaufDA zeigen.`);
+    if (!isAllowedPublishedSourceUrl(offer.sourceUrl, offer.marketKey)) errors.push(`${prefix}.sourceUrl ist keine für diesen Markt freigegebene Quelle.`);
     if (!isValidTimestamp(offer.capturedAt) || !isValidTimestamp(offer.fetchedAt)) errors.push(`${prefix} benötigt gültige Zeitstempel.`);
     if (!isValidDateOnly(offer.validFrom) || !isValidDateOnly(offer.validUntil)) errors.push(`${prefix} enthält ein ungültiges Gültigkeitsdatum.`);
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
