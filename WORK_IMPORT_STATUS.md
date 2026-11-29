@@ -47,12 +47,18 @@ Feed-Artefakt [15328901006](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 | ALDI SÜD Zellingen | [15328108041](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328108041) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Detailbelege auf Seite 1 und 24 offen |
 | Lidl Zellingen | [15328287533](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328287533) | offizielles PDF, 78/78 Seiten, 108 Kartenfelder, 92 erkannt, 32 Food | 62 unbekannte Layouts, 300 ungeordnete Preisanker; Seiten 72–78 weiterhin lückenhaft |
 | EDEKA Zellingen | [15328860346](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328860346) | offizielle Marktseite, 248 Karten erkannt, 123 Food | keine unabhängige Prospekt-Soll-Liste |
-| Netto Thüngersheim | [15328552142](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328552142) | KaufDA-Fallback, 110 Kartenfelder, 100 erkannt, 99 Food | keine belastbare Kartensollzahl |
+| Netto Thüngersheim | [unabhängiger PDF-Evidenzbeleg](manual-audit/netto-2026-11-30-independent.json) | offizielles PDF, 83/83 Seiten, 30.11.–05.12.2026, `storeid=4371` = Am Straßacker 1, SHA `0cc05fd3…c903c`; 419 räumliche Preisanker auf 74 Seiten | Kartenrollen und PDF↔Parser-Abgleich noch `needs-review`; letzter Parserstand war KaufDA-Kachelquelle |
 | Kaufland Grombühl | [15328681591](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328681591) | offizieller Viewer DE5103, 59 Seiten, 447 Kartenfelder, 184 erkannt, 165 Food | DE4873 gesperrt; vollständiger Seitenabgleich offen |
 
 EDEKA-Zusatzbeleg: Clementinen, 2,3-kg-Kiste, 3,49 € regulär bzw. 2,99 €
 EDEKA-App, maximal drei Kisten; Gültigkeit 29.11.–05.12. Die 113 übrigen
 prüfpflichtigen Karten verhindern weiterhin die Vollabnahme.
+
+## Netto-Quelle korrigiert – 2026-11-29
+
+Die offizielle Netto-Quelle ist erreichbar und gesichert: [Viewerseite](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371) → [barrierefreies PDF](https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf), 83 Seiten, gültig 30.11.–05.12.2026, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`. Die offizielle Filialseite [4371](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371) bestätigt Am Straßacker 1, 97291 Thüngersheim und verlinkt den Montag-Prospekt; der Zielmarkt ist damit eindeutig.
+
+Der neue [parserunabhängige Evidenzbestand](manual-audit/netto-2026-11-30-independent.json) enthält alle 83 Seiten, 74 Seiten mit Preisanker-Evidenz und 419 räumlich gruppierte Kandidaten (216 Food-Kandidatenseiten, 155 Nonfood-/Service-, 48 gemischt/unklar). Kandidaten bewahren Seiten-/Bounding-Box-Belege; Produkt, Packung sowie Normal-/Aktionspreis bleiben bei nicht eindeutiger Kartengrenze `needs-review`. Der historische Parserlauf ist nicht seitenvergleichbar (`loadedPageCount=0`, KaufDA-Kacheln statt PDF-Karten). Netto ist daher nicht mehr `unavailable`, aber weiterhin `incomplete`; kein All-check wurde gestartet.
 
 ## Abgeschlossener begrenzter Abgleich: ALDI PDF-Seite 5
 
