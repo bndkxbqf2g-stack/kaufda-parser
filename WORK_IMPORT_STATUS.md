@@ -283,3 +283,8 @@ Angebote aus DE4873-Detail-URLs werden nicht mehr pauschal aus Karten entfernt, 
 ## Aktueller Dokumentations-Head
 
 Die Netto-Abnahmefortschreibung und die Kaufland-Linkregel liegen nun auf Commit 38e4b7433164604e48f931c1e6b9a9ee92e49196 (PR #23, weiterhin Draft und nicht mergebar). Der letzte fachliche all-check bleibt #46314838616 auf Code-Head c42c24b; dieser neue Commit enthält ausschließlich Dokumentation. Für 1c394f2 wurde beim Statusabgleich noch kein neuer Actions-Lauf zurückgegeben; die bisherigen Dokumentationschecks bleiben der letzte belegte CI-Stand. Kein neuer all-check, kein Merge und keine Veröffentlichung.
+
+
+## Netto-Abgleichspaket Seiten 27–29 (2026-11-29)
+
+Die unabhängige PDF-Prüfung erfasst 17 sichtbare Lebensmittel-/Getränkekarten: Seite 27 drei Getränkekarten (1 Parser, 2 fehlend), Seite 28 sechs Food-Karten (3 Parser, 2 fehlend, 1 Fehlzuordnung „Obst“ statt Granatapfelkerne), Seite 29 acht Food-Karten (2 Parser, 6 fehlend). Die einzelnen Produkt-, Packungs- und Preisbelege stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
