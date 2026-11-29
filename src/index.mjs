@@ -597,7 +597,7 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   if (!Array.isArray(blocks) || blocks.length < 2) return null;
   const rows = blocks.map((block) => ({
     ...block,
-    amount: parsePrice(block.amountText),
+    amount: parseGermanNumber(String(block.amountText ?? '').replace(/[^\d.,-]/g, '')),
     normalizedLabel: normalizeText(block.label).toLocaleLowerCase('de-DE'),
     conditions: normalizeText(block.conditions ?? '')
   }));
@@ -607,7 +607,10 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   const cardPrice = parsePriceDetails(priceText);
   if (!Number.isFinite(cardPrice.currentPrice)) return null;
   const appRows = offerRows.filter((row) => /\bapp(?:-preis)?\b/i.test(`${row.normalizedLabel} ${row.conditions}`));
-  const standardRows = offerRows.filter((row) => !appRows.includes(row));
+  const standardRows = offerRows.filter((row) => !appRows.includes(row))
+    .filter((row, index, rows) => rows.findIndex((candidate) => candidate.amount === row.amount
+      && candidate.conditions === row.conditions
+      && candidate.unitPriceText === row.unitPriceText) === index);
   if (appRows.length === 1 && standardRows.length === 1
       && cardPrice.currentPrice === appRows[0].amount
       && (regularRows.length <= 1)) {
