@@ -423,6 +423,8 @@ und Bounding-Box-Beleg; Produkt-, Packungs- und Preisrolle bleibt
 `needs-review`, sobald Nachbarkarten oder Normal-/Aktionspreise nicht eindeutig
 trennbar sind. Es wurden keine Werte ergänzt oder aus dem Parser übernommen.
 
+Ein separater, deterministischer Vergleich [netto-2026-11-30-parser-comparison.json](./netto-2026-11-30-parser-comparison.json) ordnet die 103 lokal erhaltenen Parserangebote über ihre `sourceUrl`-Seitenparameter den 83 PDF-Seiten zu: 103/103 sind einer Seite zugeordnet, 97/103 zeigen Produkt-Token im Originalseitentext, sechs bleiben schwach/ohne Texttreffer. Das ist ein Text-/Seitenabgleich, kein visueller Kartenbeleg; Preis-, Packungs- und Nachbarkartenzuordnung bleibt daher `needs-review`. Die sechs schwachen Fälle sind im JSON einzeln aufgeführt.
+
 Der Vergleich mit dem zuletzt verfügbaren Netto-Parserartefakt bleibt deshalb
 fachlich offen: dessen 83 erwartete Seiten, 0 geladene Prospektseiten, 115
 KaufDA-Kacheln, 104 erkannte und 103 Food-Angebote stammen aus der Kachelquelle
