@@ -12,7 +12,7 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 ### Aktueller Integrationslauf
 
-PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Integrations-Head ist [`85d5e081657b61eaae58af85e5c4c05504025344`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/85d5e081657b61eaae58af85e5c4c05504025344). Der zugehörige erfolgreiche Testlauf ist [#46243598547](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46243598547). Ein vollständiger `all-check` für den 30.11.2026 ist nach der Änderung noch offen; ein Workflow-Dispatch ist über den verfügbaren GitHub-Connector nicht freigegeben.
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Integrations-Head ist [`17d55508271352e655228c3e288501cee71315d3`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/17d55508271352e655228c3e288501cee71315d3) (Dokumentationsänderung). Der letzte erfolgreiche Testlauf des Parserstands davor ist [#46243792801](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46243792801); der neue Head enthält keine Parseränderung. Ein vollständiger `all-check` für den 30.11.2026 ist noch offen; ein Workflow-Dispatch ist über den verfügbaren GitHub-Connector nicht freigegeben.
 
 ### Auswertung Workflow #46241912100
 
