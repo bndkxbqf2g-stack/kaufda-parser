@@ -64,6 +64,10 @@ Die offizielle Netto-Quelle ist erreichbar und gesichert: [Viewerseite](https://
 
 Der neue [parserunabhängige Evidenzbestand](manual-audit/netto-2026-11-30-independent.json) enthält alle 83 Seiten, 74 Seiten mit Preisanker-Evidenz und 419 räumlich gruppierte Kandidaten (216 Food-Kandidatenseiten, 155 Nonfood-/Service-, 48 gemischt/unklar). Kandidaten bewahren Seiten-/Bounding-Box-Belege; Produkt, Packung sowie Normal-/Aktionspreis bleiben bei nicht eindeutiger Kartengrenze `needs-review`. Der historische Parserlauf ist nicht seitenvergleichbar (`loadedPageCount=0`, KaufDA-Kacheln statt PDF-Karten). Netto ist daher nicht mehr `unavailable`, aber weiterhin `incomplete`; kein All-check wurde gestartet.
 
+## Netto-Abgleichspaket Seiten 4–5
+
+Die Original-PDF-Seiten 4 und 5 wurden visuell abgeglichen: 14 getrennte Food-Karten, davon 5 im historischen Parserartefakt vorhanden und 9 bestätigt fehlend. Seite 4: Passionsfrüchte und Erdbeeren erkannt; Ananas, Mango, Bananen, Avocado und Himbeeren fehlen. Seite 5: Gurken, Snackradieschen und Tomaten stimmen bei Produkt, Packung und Preis; Eisbergsalat, Champignons, Chinakohl und Hokkaido fehlen. Die beiden Seite-4-Treffer bleiben needs-review, weil der historische Lauf nur KaufDA-Kacheln ohne PDF-Kartenbeleg enthielt. Details stehen in der Abnahmedatei. Netto bleibt incomplete; kein All-check wurde gestartet.
+
 ## Abgeschlossener begrenzter Abgleich: ALDI PDF-Seite 5
 
 [Abnahmebeleg](manual-audit/acceptance-2026-11-30.md) und [ALDI-Artefakt 15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) belegen acht sichtbare Karten. Vier Food-Karten stimmen direkt über `sourcePageNumber=5` überein: Iglo Schlemmerfilet 2,49 € / 380 g, Iglo Rahm-Spinat 1,79 € / 750 g, Fuze Tea 0,99 € / 1,25 l und Melitta Filterkaffee 4,99 € / 500 g. Dr. Oetker Backmischung und Heinz Ketchup fehlen; Perwoll und Purina One wurden korrekt nicht als Food ausgegeben. Die übrigen 32 ALDI-Seiten bleiben ungeprüft.
