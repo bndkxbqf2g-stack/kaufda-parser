@@ -97,6 +97,9 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   const netto = config.markets.find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const aldi = config.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
   assert.equal(kaufland.collectionMode, 'tiles');
+  assert.equal(kaufland.sourceMode, 'kaufland-official-index');
+  assert.equal(kaufland.officialFlyerIdentifier, 'DE_de_KDZ1_5103_D49');
+  assert.match(kaufland.officialAddress, /Nürnberger Straße 12/);
   assert.equal(kaufland.interpretationProfile, 'kaufland-v1');
   assert.equal(kaufland.browser, undefined);
   assert.deepEqual(buildBrowserContextOptions(config, kaufland).viewport, { width: 870, height: 675 });
@@ -724,7 +727,9 @@ test('Prospektseitenzahl ist kein Kachelziel; Scroll-Ende bestimmt die Kachelabd
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: false }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'cards' }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: true, scrollExhausted: false, expectedCountKind: 'cards' }), 'complete');
-  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'prospect-pages' }), 'complete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'prospect-pages' }), 'incomplete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', expectedCountKind: 'prospect-pages', expectedPageCount: 83, loadedPageCount: 83, pageTraversalStatus: 'complete' }), 'complete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', expectedCountKind: 'prospect-pages', expectedPageCount: 83, loadedPageCount: 0, pageTraversalStatus: 'incomplete', scrollExhausted: true }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'unknown', scrollExhausted: true }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'mismatch', scrollExhausted: true }), 'failed');
   assert.equal(marketCollectionStatus({ loadedCardCount: 0, locationStatus: 'matched', scrollExhausted: true }), 'failed');

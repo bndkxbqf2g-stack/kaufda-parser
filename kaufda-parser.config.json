@@ -82,6 +82,7 @@
       },
       "sourceMode": "aldi-official-prospect",
       "officialProspectUrl": "https://www.aldi-sued.de/prospekte",
+      "fallbackSource": "kaufda",
       "requireCompleteValidityForPlanning": true,
       "url": "https://www.kaufda.de/search?query=ALDI+SÜD&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
       "productGroups": [
@@ -103,6 +104,7 @@
       "officialMarketUrl": "https://www.edeka.de/maerkte/023738/",
       "officialStoreId": "023738",
       "officialAddress": "EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen",
+      "fallbackSource": "kaufda",
       "location": {
         "city": "Zellingen",
         "zip": "97225",
@@ -201,6 +203,7 @@
       "key": "Kaufland-Wuerzburg",
       "label": "Kaufland Würzburg-Grombühl",
       "store": "Kaufland",
+    "sourceMode": "kaufland-official-index",
       "collectionMode": "tiles",
       "interpretationProfile": "kaufland-v1",
       "location": {
@@ -211,6 +214,9 @@
         "district": "Grombühl"
       },
       "url": "https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076",
+    "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
+    "officialFlyerIdentifier": "DE_de_KDZ1_5103_D49",
+    "officialAddress": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
       "productGroups": [
         "food"
       ],

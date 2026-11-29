@@ -155,6 +155,19 @@ test('segments Lidl page 19 cards inside printed cells and preserves the eight m
   assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
 });
 
+test('ordnet einen vertikal nahen Lidl-Plus-Preis aus einem anderen Preisblock nicht zu', () => {
+  const page = structuredClone(page19Golden.page);
+  page.items = page.items.filter((item) => !(item.text === '7.49*' && item.x < 50));
+  page.items.push({ text: '6.49*', x: 116, y: 231.7323, width: 50, height: 40 });
+  const result = extractLidlPage19Cards(page, page19Golden.expectedValidity);
+  const card = result.cards.find((candidate) => candidate.cardId === 'p19-row-3-c1');
+  assert.ok(card);
+  assert.equal(card.price, null);
+  assert.equal(card.loyaltyPrice, null);
+  assert.equal(card.loyaltyProgram, null);
+  assert.equal(card.state, 'needs-review');
+});
+
 test('detects a prospect card grid from price geometry without page-specific coordinates', () => {
   const independentGrid = {
     pageNumber: 41,

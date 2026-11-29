@@ -700,8 +700,29 @@ export function parseOfferCount(value) {
   return parseOfferCountDetails(value).count;
 }
 
-export function marketCollectionStatus({ loadedCardCount = 0, locationStatus = 'unknown', targetReached = false, scrollExhausted = false, expectedCountKind = null } = {}) {
-  if (!loadedCardCount || locationStatus === 'mismatch') return 'failed';
+export function marketCollectionStatus({
+  loadedCardCount = 0,
+  locationStatus = 'unknown',
+  targetReached = false,
+  scrollExhausted = false,
+  expectedCountKind = null,
+  expectedPageCount = null,
+  loadedPageCount = null,
+  pageTraversalStatus = null
+} = {}) {
+  if (locationStatus === 'mismatch') return 'failed';
+  // A prospect-page counter is not a card counter. Reaching the end of a
+  // KaufDA scroll therefore cannot prove coverage when no page traversal
+  // evidence was recorded (the Netto 0/83 case in run #99).
+  if (expectedCountKind === 'prospect-pages') {
+    if (loadedPageCount == null || expectedPageCount == null) return 'incomplete';
+    const pagesComplete = Number.isInteger(loadedPageCount)
+      && Number.isInteger(expectedPageCount)
+      && loadedPageCount >= expectedPageCount
+      && pageTraversalStatus !== 'failed';
+    return pagesComplete && locationStatus === 'matched' ? 'complete' : 'incomplete';
+  }
+  if (!loadedCardCount) return 'failed';
   if (locationStatus !== 'matched') return 'incomplete';
   const scrollCanConfirmCoverage = expectedCountKind !== 'cards';
   return targetReached || (scrollCanConfirmCoverage && scrollExhausted) ? 'complete' : 'incomplete';
@@ -2370,6 +2391,68 @@ function buildMarketResult(market, config, startedAt) {
   };
 }
 
+/** Run KaufDA only as an explicitly labelled fallback after an official source fails. */
+async function scanKaufdaFallbackPage(page, market, config, planningDate) {
+  if (!isKaufdaSourceUrl(market.url)) throw new Error('KaufDA-Fallback-URL ist nicht freigegeben.');
+  await page.goto(market.url, { waitUntil: 'domcontentloaded', timeout: market.navigationTimeoutMs ?? 90000 });
+  await page.waitForTimeout(market.initialWaitMs ?? 3500);
+  const initialFailure = kaufdaPageFailure(page.url());
+  if (initialFailure) throw new Error(initialFailure);
+  const marketResults = page.getByRole('listitem').filter({ hasText: market.store ?? market.label ?? market.key });
+  const marketResultCount = await marketResults.count();
+  if (!marketResultCount) throw new Error(`Kein KaufDA-Fallback-Treffer für ${market.label ?? market.key} gefunden.`);
+  const candidates = [];
+  for (let index = 0; index < marketResultCount; index += 1) {
+    candidates.push({ index, text: await marketResults.nth(index).innerText().catch(() => '') });
+  }
+  const scored = candidates.map((candidate) => ({
+    ...candidate,
+    score: scoreKaufdaMarketResult(candidate.text, { referenceDate: new Date(), targetDate: planningDate })
+  })).filter((candidate) => Number.isFinite(candidate.score));
+  if (!scored.length) throw new Error('KaufDA-Fallback lieferte keinen aktuell gültigen Treffer.');
+  const bestScore = Math.max(...scored.map((candidate) => candidate.score));
+  const best = scored.filter((candidate) => candidate.score === bestScore);
+  if (best.length !== 1) throw new Error('KaufDA-Fallback-Treffer ist für den Zielmarkt nicht eindeutig.');
+  await marketResults.nth(best[0].index).click();
+  await page.waitForTimeout(market.afterMarketClickWaitMs ?? 5000);
+  const offersTab = page.getByRole('tab', { name: /^Angebote$/i }).first();
+  const fallbackTab = page.getByRole('button', { name: /^Angebote\s*(?:\(|\d|$)/i }).first();
+  const tab = (await offersTab.count()) ? offersTab : fallbackTab;
+  if (!await tab.count()) throw new Error('KaufDA-Fallback-Angebotsansicht ist nicht sichtbar.');
+  await tab.click();
+  await page.waitForTimeout(market.afterOffersTabWaitMs ?? 2500);
+  const bodyText = await page.locator('body').innerText().catch(() => '');
+  const count = parseOfferCountDetails(bodyText);
+  const categoryScan = await activateOfferCategory(page, market, config);
+  const scan = await collectOffersFromPage(page, market, {
+    ...config,
+    categoryScopeActive: categoryScan.status === 'selected'
+  }, count.count, count.kind);
+  scan.offerCategory = categoryScan.label;
+  scan.offerCategoryStatus = categoryScan.status;
+  scan.categoryScoped = categoryScan.status === 'selected';
+  scan.collectionMode = 'tiles';
+  return {
+    ...scan,
+    sourceMode: 'kaufda-fallback',
+    sourceStatus: scan.completenessStatus === 'failed' ? 'failed' : 'fallback',
+    sourceUrl: page.url(),
+    fallbackSource: 'kaufda',
+    fallbackTargetDate: planningDate
+  };
+}
+
+async function tryKaufdaFallback(browser, market, config, planningDate) {
+  if (market.fallbackSource !== 'kaufda' || !browser) return null;
+  const context = await browser.newContext(buildBrowserContextOptions(config, market));
+  const page = await context.newPage();
+  try {
+    return await scanKaufdaFallbackPage(page, market, config, planningDate);
+  } finally {
+    await context.close();
+  }
+}
+
 export function assertSafeOutputTarget(configInput, outputPath, marketKey = null) {
   if (!marketKey || !outputPath) return;
   const config = mergeConfig(configInput);
@@ -2818,7 +2901,8 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   }
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
-  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect'].includes(market.sourceMode));
+  const needsBrowser = selectedMarkets.some((market) => market.fallbackSource === 'kaufda'
+    || !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect'].includes(market.sourceMode));
   const browser = needsBrowser ? await chromium.launch({
     headless: !headed,
     ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
@@ -2834,10 +2918,25 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           const scan = await scanAldiOfficialProspect(market, config, planningDate);
           Object.assign(result, scan);
         } catch (error) {
-          result.sourceMode = market.sourceMode;
-          result.sourceStatus = 'failed';
-          result.completenessStatus = 'failed';
-          result.errors.push(error instanceof Error ? error.message : String(error));
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, {
+              sourceProvenance: {
+                primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectUrl, status: 'failed', error: officialError },
+                fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+              },
+              warnings: [`Offizielle ALDI-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])],
+              errors: fallback.errors ?? []
+            });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode;
+            result.sourceStatus = 'failed';
+            result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle ALDI-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
         }
         result.finishedAt = new Date().toISOString();
         results.push(result);
@@ -2848,10 +2947,25 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           const scan = await scanEdekaOfficialOffers(market, config, planningDate);
           Object.assign(result, scan);
         } catch (error) {
-          result.sourceMode = market.sourceMode;
-          result.sourceStatus = 'failed';
-          result.completenessStatus = 'failed';
-          result.errors.push(error instanceof Error ? error.message : String(error));
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, {
+              sourceProvenance: {
+                primary: { sourceMode: market.sourceMode, sourceUrl: market.officialMarketUrl, status: 'failed', error: officialError },
+                fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+              },
+              warnings: [`Offizielle EDEKA-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])],
+              errors: fallback.errors ?? []
+            });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode;
+            result.sourceStatus = 'failed';
+            result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialMarketUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle EDEKA-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
         }
         result.finishedAt = new Date().toISOString();
         results.push(result);

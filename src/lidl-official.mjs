@@ -71,6 +71,22 @@ function itemInRegion(item, region) {
   return center.x >= region.x0 && center.x < region.x1 && center.y >= region.y0 && center.y < region.y1;
 }
 
+function isLidlPlusPriceForCondition(priceItem, condition, region) {
+  const conditionCenter = itemCenter(condition);
+  const priceCenter = itemCenter(priceItem);
+  if (conditionCenter.y <= priceCenter.y || conditionCenter.y - priceCenter.y > 120) return false;
+  const conditionLeft = condition.x;
+  const conditionRight = condition.x + Math.max(0, condition.width ?? 0);
+  const priceLeft = priceItem.x;
+  const priceRight = priceItem.x + Math.max(0, priceItem.width ?? 0);
+  const horizontalOverlap = Math.max(0, Math.min(conditionRight, priceRight) - Math.max(conditionLeft, priceLeft));
+  // Keep the label and price in the same printed price block. A nearby
+  // price from a neighbouring block must not become an app price merely
+  // because it is vertically close (the offers[29] failure in run #99).
+  const maxCenterDistance = Math.max(24, (region.x1 - region.x0) * 0.18);
+  return horizontalOverlap > 0 || Math.abs(conditionCenter.x - priceCenter.x) <= maxCenterDistance;
+}
+
 function page19PriceNumber(item, minimumHeight = 15) {
   const text = String(item.text ?? '').trim();
   if (!LIDL_PAGE_19_PRICE_RE.test(text) || Number(item.height ?? 0) < minimumHeight) return null;
@@ -195,11 +211,8 @@ function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null,
     const priceItems = items.filter((item) => page19PriceNumber(item, minimumPriceTextHeight) != null);
     if (!priceItems.length) continue;
     const conditions = items.filter((item) => /mit lidl plus/i.test(String(item.text ?? '')));
-    const conditionalPrices = priceItems.filter((priceItem) => conditions.some((condition) => {
-      const conditionCenter = itemCenter(condition);
-      const priceCenter = itemCenter(priceItem);
-      return conditionCenter.y > priceCenter.y && conditionCenter.y - priceCenter.y <= 120;
-    }));
+    const conditionalPrices = priceItems.filter((priceItem) => conditions.some((condition) =>
+      isLidlPlusPriceForCondition(priceItem, condition, region)));
     let regularPrices = priceItems.filter((item) => !conditionalPrices.includes(item));
     const referencePrice = page19LabeledReferencePrice(items);
     const visualReview = LIDL_PAGE_19_VISUAL_REVIEW_NOTES.get(region.id);
