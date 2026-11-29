@@ -515,3 +515,7 @@ Prospekt als nicht verfügbar, Kaufland war technisch erfolgreich, blieb aber
 fachlich unvollständig. `verify-feed` und `publish` wurden übersprungen. Der
 Lauf wird nicht als Montag-Abnahme gewertet. Ein korrigierter TinyFish-Dispatch
 hängt bei der Navigation und hat noch keine GitHub-Run-ID.
+
+## Technischer Lauf #46314838616
+
+Der Dispatcher startete den Lauf über die GitHub-App erfolgreich. Alle Marktjobs und `verify-feed` bestanden, `publish` blieb übersprungen. Die Ausgabe bleibt wegen fünf unvollständiger Märkte, `targetCardCount=0` und gekürzter Reviewliste fachlich gesperrt. Die unabhängigen Soll-Listen und der vollständige Kartenabgleich sind weiterhin offen; dieser Lauf ist kein Nachweis vollständiger Abnahme.

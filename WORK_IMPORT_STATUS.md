@@ -190,3 +190,11 @@ Abnahmekriterien.
 - Kein Merge und keine Veröffentlichung bei `completenessStatus=incomplete`; historische Feeds bleiben unverändert.
 
 Historische Laufberichte und vollständige Soll-/Differenzlisten stehen im [Abnahmearchiv](manual-audit/acceptance-2026-11-30.md), im [Quellenmanifest](manual-audit/original-source-manifest-2026-11-30.json) und in der Git-Historie. Die ältere Übergabekopie auf `codex/offer-feed-status` ist veraltet.
+
+## All-check #46314838616 – Dispatcher-Verifikation
+
+- Run: [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616), Head `c42c24b4885128b39b177fd0a51ad45327ea53c9`, `scope=all-check`, `target_date=2026-11-30`.
+- Alle fünf Marktjobs und `verify-feed` erfolgreich; `publish` übersprungen. Dispatcher-Start über GitHub-App-Installationstoken bestätigt.
+- Zusammenfassung: `recognizedOfferCount=819`, `foodOfferCount=403`, `uncertainCount=480`, `rejectedCount=157`, `unrecognizedCount=279`, `loadedCardCount=1111`, `targetCardCount=0`, `targetPageCount=195`, `planningReadyOfferCount=194`, `planningReviewOfferCount=209`, `reviewItemsTruncated=true`.
+- `completenessStatus=incomplete`, `incompleteMarketCount=5`, `errorCount=0`; technische Verify-Prüfung bestanden, unabhängige Fünf-Markt-Abnahme weiterhin offen. Historischer Feed unverändert, kein Feed veröffentlicht.
+- Artefakt: [verified-market-feed](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616/artifacts/15331921311).
