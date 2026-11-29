@@ -269,3 +269,12 @@ Die offiziellen PDF-Seiten 18 und 20 wurden als reine Nonfood-/Service-/Gewinnsp
 ## Netto-Seitenabgrenzung 21–23
 
 Seite 21 ist eine Spendenaktion; Seiten 22–23 sind reine Spielwaren-/Nonfood-Seiten. Keine der drei Originalseiten enthält Food-Karten. Sie werden daher nicht als Parserfehlkarten gezählt. Die vollständige Netto-Abnahme bleibt wegen der offenen Food-Karten anderer Seiten incomplete.
+
+
+## Netto-Abgleichspaket Seiten 24–26 (2026-11-29)
+
+Die Original-PDF-Seiten 24–26 wurden unabhängig gerendert und abgeglichen; Quelle bleibt das offizielle 83-Seiten-PDF für storeid=4371 (Thüngersheim). Seite 24 enthält 7 Food-/Getränkekarten plus 1 Nonfood-Karte; der historische Kachelparser liefert 3 passende Namen, 4 Food-Karten fehlen. Seite 25 enthält 14 separat bepreiste Food-Karten (6 obere Karten plus 8 nummerierte Milka-Zeilen); der historische Parser liefert 2, 12 fehlen. Seite 26 enthält 7 Getränkekarten; der historische Parser liefert 2, 5 fehlen. Details und Preisbedingungen stehen in manual-audit/acceptance-2026-11-30.md. Die Kachelquelle belegt keine PDF-Kartengrenze; vorhandene Treffer bleiben daher needs-review. Netto bleibt incomplete, kein All-check oder Feed wurde gestartet.
+
+## Kaufland-Linkregel nach Nutzerfreigabe
+
+Angebote aus DE4873-Detail-URLs werden nicht mehr pauschal aus Karten entfernt, wenn sie innerhalb des validierten offiziellen DE5103-Prospekts liegen; der Parser verarbeitet sie wie andere Produktkarten. DE4873 bleibt jedoch kein eigenständiger Standortbeleg. Der Zielmarkt wird ausschließlich durch den offiziellen Viewer/Prospekt DE_de_KDZ1_5103_D49/Region 5103 und die bestätigte Filiale Nürnberger Straße 12, 97076 Würzburg-Grombühl belegt. Damit gilt gleiche Angebotslogik bei getrennt ausgewiesener Herkunft; keine ungeprüfte Filialzuordnung und keine automatische ready-Freigabe.
