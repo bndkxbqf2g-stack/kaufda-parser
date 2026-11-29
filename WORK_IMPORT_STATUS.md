@@ -257,3 +257,7 @@ Die offiziellen PDF-Seiten 12–14 wurden unabhängig visuell geprüft. Seite 12
 ## Nachweis Netto-Paket 12–14
 
 Abnahmebeleg-Commit [5b6f9f5](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/5b6f9f5cc4e9ebff5bbd6e220a8257afc736f647) enthält die unabhängige Soll-/Differenzliste für Netto-PDF-Seiten 12–14. Der zugehörige Testlauf [#46322028352](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46322028352) war erfolgreich. Der aktuelle Status-Commit 250b34908b04ccc48a502060b46047cd052e8611 wurde in [#46322054701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46322054701) ebenfalls erfolgreich getestet. Das Paket belegt 19 unabhängige Food-Karten, 4 historische Parserkarten und 15 bestätigte Fehlkarten; Netto bleibt incomplete. Kein neuer All-check und keine Veröffentlichung.
+
+## Netto-Abgleichspaket Seiten 15–17
+
+Die offiziellen PDF-Seiten 15–17 wurden unabhängig visuell geprüft: 18 Food-Karten insgesamt, 4 im historischen Parserartefakt und 14 bestätigt fehlend. Erkannte Karten sind Schoko-Winterkissen und Buttercroissant (Seite 15), Laugenstange mit Käse (Seite 16) sowie Finntoastbrötchen Roggen (Seite 17). Die kleine Referenz-/Mehrfachpreiszeile der Kaiser-/Mohn-/Sesambrötchen bleibt ungeklärt. Die vollständige Tabelle steht in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
