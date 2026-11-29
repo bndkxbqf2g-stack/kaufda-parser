@@ -694,3 +694,8 @@ Seite 18 enthält ausschließlich Pflanzen, Dekoration und Gutscheine; Seite 20 
 | 19/7 | Orangen | 1,5 kg Netz | UVP 3,99 € | 2,99 € | erkannt, ready |
 
 **Paketbefund:** 7 unabhängige Food-Karten auf Seite 19, 2 historische Parserkarten vorhanden und 5 bestätigt fehlend. Seiten 18 und 20 sind fachlich als Nonfood-/Service-/Gewinnspielseiten abgegrenzt und erzeugen keine Food-Fehlkarten. Die Netto-Abnahme bleibt `incomplete`; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängige Seitenabgrenzung PDF-Seiten 21–23
+
+Die Originalseiten 21–23 wurden visuell geprüft. Seite 21 ist eine Spendenaktion, Seiten 22–23 zeigen ausschließlich Spielwaren und dauerhaftes Nonfood-Sortiment. Auf keiner der drei Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar; es werden daher keine Food-Fehlkarten gezählt. Netto bleibt wegen der offenen Food-Karten auf anderen Seiten `incomplete`.
