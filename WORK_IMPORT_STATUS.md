@@ -265,3 +265,7 @@ Die offiziellen PDF-Seiten 15–17 wurden unabhängig visuell geprüft: 18 Food-
 ## Netto-Abgleichspaket Seiten 18–20
 
 Die offiziellen PDF-Seiten 18 und 20 wurden als reine Nonfood-/Service-/Gewinnspielseiten abgegrenzt. Seite 19 enthält 7 unabhängige Food-Karten; 2 sind im historischen Parserartefakt vorhanden (Lieblings-Clementinen und Orangen), 5 fehlen (Walnüsse, Maronen, Erdnüsse, Nikolaus-Apfel, Clementinen-Jutesack). Netto bleibt incomplete; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
+
+## Netto-Seitenabgrenzung 21–23
+
+Seite 21 ist eine Spendenaktion; Seiten 22–23 sind reine Spielwaren-/Nonfood-Seiten. Keine der drei Originalseiten enthält Food-Karten. Sie werden daher nicht als Parserfehlkarten gezählt. Die vollständige Netto-Abnahme bleibt wegen der offenen Food-Karten anderer Seiten incomplete.
