@@ -1,6 +1,24 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29, nach all-check #46256776374 für 2026-11-30**
+## Neuester Prüfstand: all-check #46281092273
+
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft**; der aktuelle Branch-Head ist [`212ef7b125ec6ab55198a81f167366505dfa5547`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/212ef7b125ec6ab55198a81f167366505dfa5547). Der über TinyFish gestartete [all-check #46281092273](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273) lief auf `codex/offer-feed-unified` mit `scope=all-check` und `target_date=2026-11-30`. Alle fünf Marktjobs, Merge und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Es wurde nichts gemergt oder veröffentlicht.
+
+Der Lauf ist technisch erfolgreich, aber fachlich weiterhin unvollständig: `marketCount=5`, `recognizedOfferCount=880`, `foodOfferCount=433`, `loadedCardCount=1190`, `uncertainCount=523`, `planningReadyOfferCount=198`, `planningReviewOfferCount=235`, `incompleteMarketCount=5`, `completenessStatus=incomplete`. Der Verify-Erfolg ist daher kein Nachweis einer vollständigen Angebotskartenabdeckung.
+
+| Markt | Artefakt | Quelle/Stand | Karten / erkannt / Food | Fachlicher Status |
+|---|---:|---|---:|---|
+| ALDI SÜD Zellingen | [15318226433](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15318226433) | offizieller Prospekt `kw49-26-op-mp`, Standort matched; HTTP-403 ist in diesem Lauf nicht mehr aufgetreten | 198 / 195 / 92 | `incomplete`, 34 Seiten gelesen, Kartenabdeckung offen |
+| Lidl Zellingen | [15317848553](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15317848553) | offizielles PDF, 78/78 Seiten, Standort matched | 181 / 148 / 55 | `incomplete`, 52 unbekannte Layoutseiten |
+| EDEKA Zellingen | [15318535508](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15318535508) | offizielle Marktseite, Standort matched | 248 / 248 / 123 | `incomplete`, keine Prospektseitenabdeckung |
+| Netto Thüngersheim | [15318297411](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15318297411) | KaufDA, Standort matched; 83 Seiten sichtbar | 116 / 105 / 104 | `incomplete`, keine belastbare Kartensollzahl |
+| Kaufland Grombühl | [15317464982](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15317464982) | offizieller Viewer DE5103, Standort matched | 447 / 184 / 165 | `incomplete`, DE4873-Produktlinks review-only |
+
+Der verifizierte Gesamtfeed liegt als [Artefakt 15317967420](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46281092273/artifacts/15317967420) vor. ALDI verwendet in diesem Lauf erstmals den offiziellen Prospekt (`sourceMode=aldi-official-prospect`, 34/34 Seiten, 198 Kartenfelder); der vorherige HTTP-403-Fallback auf KaufDA ist damit für diesen Lauf nicht mehr maßgeblich. Die neue ALDI-Header-Regression ist in `212ef7b` enthalten. Die vollständige manuelle ALDI-Seiten-/Kartenabnahme fehlt weiterhin.
+
+Die übrigen Sperren bleiben bestehen: Lidl hat 52 unbekannte Layouts trotz 78/78 gelesener Seiten; EDEKA liefert 248 strukturierte Karten, aber keine unabhängige Prospektseitenliste; Netto hat nur die sichtbare KaufDA-Kachelliste ohne Kartensollzahl; Kaufland bestätigt DE5103/Nürnberger Straße 12, ordnet die Detail-Produktlinks aber weiterhin DE4873 zu. Kein Markt ist vollständig abgenommen, und der historische Feed blieb unverändert.
+
+Historischer GitHub-Prüfstand: **2026-11-29, nach all-check #46256776374 für 2026-11-30**; der aktuelle Prüfstand steht oben bei #46281092273.
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
