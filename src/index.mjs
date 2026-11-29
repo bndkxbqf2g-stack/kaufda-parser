@@ -2893,7 +2893,10 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
         loyaltyActivationRequired: false,
         evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
       } : {}),
-      marketLocationStatus: 'unknown',
+      // Propagate the independently verified store-page result to each
+      // offer.  Keeping this as `unknown` even after an exact address match
+      // makes merge verification reject every Lidl offer as a false mismatch.
+      marketLocationStatus: base.locationStatus,
       status: 'needs-review',
       reviewStatus: 'needs-review',
       planningStatus: 'needs-review'
