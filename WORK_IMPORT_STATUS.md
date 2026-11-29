@@ -2,14 +2,17 @@
 
 Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt Draft.
 
-Fachlicher Remote-Code-Head: [`6e039d3f3419632cab64c23d3149ee63341f20d1`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6e039d3f3419632cab64c23d3149ee63341f20d1). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
+Fachlicher Remote-Code-Head: [`c6c919aebba2a9b64cde02a76dd8d1cb82f2c314`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c6c919aebba2a9b64cde02a76dd8d1cb82f2c314). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
 
 ## Letzter technischer Prüfstand
 
-[all-check #46307035391](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391) · `scope=all-check` · `target_date=2026-11-30` · Code-Head `0c60a474e60ba42a01714c087b22a53f859f3cf1`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig. Der Folgefix `6e039d3f3419632cab64c23d3149ee63341f20d1` ist noch nicht durch Actions geprüft.
+[all-check #46308126759](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46308126759) · `scope=all-check` · `target_date=2026-11-30` · Code-Head `d0e479340fe48d4a87be74ebf86a2f25bfb473f7`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig. Der anschließende Lidl-Namensfix ist jetzt in `c6c919aebba2a9b64cde02a76dd8d1cb82f2c314` enthalten, aber noch nicht durch einen all-check geprüft.
 
-Nach dem Lidl-Layoutfix `0b4dcc1`, dem Nonfood-Fix `544eb96` und dem lokalen
-Folgefix `4bfe233` (Grundpreiszeilen werden nicht als Produktnamen gewählt)
+Der automatische Actions-Testlauf [#46309248006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309248006) auf `c6c919aebba2a9b64cde02a76dd8d1cb82f2c314` ist erfolgreich. Der manuell ausgelöste Lauf [#46308812826](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46308812826) lief dagegen auf `main` (`e1640209…`) und scheiterte bei Netto (kein gültiger Treffer) und Kaufland (offers[1] ohne gültigen Kern-/Standortstatus); er ist kein Prüfstand für PR #23.
+
+Nach dem Lidl-Layoutfix `0b4dcc1`, dem Nonfood-Fix `544eb96` und dem Folgefix
+`b312278`/Remote `c6c919a` (hyphenierte Produktzeilen werden verbunden,
+Grundpreis- und generische Sortenzeilen nicht als Produktnamen gewählt)
 bestehen die lokalen
 Prüfungen (`npm test`, `npm run validate`, `git diff --check`). `4bfe233` ist
 noch nicht Bestandteil des letzten all-check-Laufs und wurde daher noch nicht durch

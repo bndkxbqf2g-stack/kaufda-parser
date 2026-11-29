@@ -468,3 +468,16 @@ JAWHARA-Eau-de-Parfum erscheinen nicht mehr als Food-Angebote. Die Seiten
 `6e039d3f3419632cab64c23d3149ee63341f20d1` ist bereits auf dem Remote-Branch,
 war aber noch nicht Bestandteil dieses Actions-Laufs; dafür ist ein neuer
 Lauf erforderlich.
+
+### Nachfolgender Lidl-Namensfix und manueller Lauf
+
+Der Folgecommit `c6c919aebba2a9b64cde02a76dd8d1cb82f2c314` verbindet bei der
+Lidl-PDF-Auslese getrennte Produktzeilen wie `FUNNY-`/`FRISCH` und ignoriert
+generische Zeilen wie `Versch. Sorten.`. `npm test`, `npm run validate` und
+`git diff --check` sind lokal erfolgreich; der automatische Testlauf
+[#46309248006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309248006)
+ist ebenfalls erfolgreich. Ein neuer all-check auf diesem Commit liegt noch
+nicht vor. Der manuelle Lauf
+[#46308812826](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46308812826)
+lief auf `main` statt auf PR #23 und scheiterte bei Netto und Kaufland; er ist
+kein fachlicher Prüfstand für den Integrationsbranch.
