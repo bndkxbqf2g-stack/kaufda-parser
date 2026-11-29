@@ -415,6 +415,34 @@ test('Kategorieangebote mit unsicherem Produkt bleiben trotz OCR-Warnung und feh
   assert.equal(result.offer.planningStatus, 'needs-review');
 });
 
+test('prüfpflichtige Prospektkarten behalten ihre Seitenbelege und Gesamtzahl', () => {
+  const aldi = {
+    key: 'Aldi-Sued-Zellingen', label: 'ALDI SÜD Zellingen', store: 'ALDI SÜD',
+    interpretationProfile: 'aldi-sued-v1', requireFoodConfidenceForPlanning: true
+  };
+  const assessment = assessOffer({
+    name: 'Hüftsteak', text: 'Hüftsteak\nverschiedene Gewichte, z. B. 253 g\n4,99 €',
+    priceText: '4,99 €', packSizeText: 'verschiedene Gewichte, z. B. 253 g',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw49-26-op-mp/product/123',
+    sourcePage: 'https://prospekt.aldi-sued.de/kw49-26-op-mp/page/4-5',
+    sourcePageNumber: 4, source: 'aldi-official-prospect-viewer', sourceId: 'spread:123'
+  }, aldi, mergeConfig({ targetDate: '2026-11-30' }), '2026-11-29T10:00:00Z');
+
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+  assert.equal(assessment.offer.sourcePageNumber, 4);
+  assert.equal(assessment.offer.sourcePage, 'https://prospekt.aldi-sued.de/kw49-26-op-mp/page/4-5');
+  assert.equal(assessment.offer.sourceId, 'spread:123');
+
+  const document = buildOffersDocument({
+    config: mergeConfig({ markets: [aldi] }),
+    results: [{ ...aldi, marketKey: aldi.key, locationStatus: 'matched', collectionMode: 'official-prospect', completenessStatus: 'incomplete', reviewItems: [assessment.offer], reviewItemCount: 33, reviewItemsTruncated: true }],
+    offers: []
+  });
+  assert.equal(document.summary.reviewItemCount, 33);
+  assert.equal(document.summary.reviewItemsTruncated, true);
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
+});
+
 test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsbereit frei', () => {
   const aldi = {
     key: 'Aldi-Sued-Zellingen',
@@ -499,6 +527,53 @@ test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsberei
   assert.equal(twoVariantResult.offer.price, 1.99);
   assert.equal(twoVariantResult.offer.fieldStatus.price, 'needs-review');
   assert.equal(twoVariantResult.offer.planningStatus, 'needs-review');
+});
+
+test('offizielle ALDI-Produktquelle ist nur für ALDI zulässig und vollständige Gültigkeit ist Pflicht', () => {
+  const aldi = {
+    key: 'Aldi-Sued-Zellingen', label: 'ALDI SÜD Zellingen', store: 'ALDI SÜD',
+    interpretationProfile: 'aldi-sued-v1', requireCompleteValidityForPlanning: true
+  };
+  const config = mergeConfig({
+    targetDate: '2026-11-30',
+    location: { city: 'Zellingen', zip: '97225' },
+    markets: [aldi],
+    imageOcr: { enabled: false, required: false }
+  });
+  const raw = {
+    name: 'Bio-Hackfleisch vom Rind',
+    text: 'Bio-Hackfleisch vom Rind\n400-g-Packung\n4,99 €',
+    priceText: '4,99 € 6,49 €',
+    price: 4.99,
+    priceDetails: { currentPrice: 4.99, previousPrice: 6.49, discountAmount: null, type: 'offer-with-previous' },
+    packSizeText: '400-g-Packung',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw49-26-op/product/123',
+    sourcePage: 'https://prospekt.aldi-sued.de/kw49-26-op/page/4-5',
+    sourcePageNumber: 4,
+    source: 'aldi-official-prospect-viewer',
+    validity: { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: '30.11.–5.12.' }
+  };
+  const complete = assessOffer(raw, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(complete.planningStatus, 'ready');
+  assert.equal(complete.source, 'aldi-official-prospect-viewer');
+  assert.equal(complete.sourcePageNumber, 4);
+
+  const partial = assessOffer({ ...raw, validity: { status: 'partial', validFrom: '2026-11-30', validUntil: null } }, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(partial.planningStatus, 'needs-review');
+
+  const document = buildOffersDocument({
+    config,
+    results: [{
+      market: aldi.label, marketKey: aldi.key, store: aldi.store, locationStatus: 'matched',
+      visibleLocation: 'ALDI SÜD Zellingen 97225', expectedCountKind: 'prospect-pages',
+      recognizedOfferCount: 1, completenessStatus: 'complete', errors: []
+    }],
+    offers: [{ ...complete, marketLocationStatus: 'matched' }],
+    fetchedAt: '2026-11-29T12:00:00Z'
+  });
+  assert.equal(validateOutputDocument(document).valid, true);
+  document.offers[0].marketKey = 'Edeka-Zellingen';
+  assert.match(validateOutputDocument(document).errors.join(' '), /keine für diesen Markt freigegebene Quelle/);
 });
 
 test('ALDI SÜD blockiert belegte Wein- und Spirituosenangebote lokal', () => {
@@ -1322,6 +1397,9 @@ test('Packung und Angebotspreis reichen für die Rezeptplanung ohne Grundpreis o
 test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensmittel', () => {
   assert.equal(classifyFood('Salami').label, 'food');
   assert.equal(classifyFood('BBQ Spare Ribs vom Schwein').label, 'food');
+  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks']) {
+    assert.equal(classifyFood(item).label, 'food', `${item} muss als Lebensmittel erkannt werden`);
+  }
   assert.equal(isLikelyFood('BBQ Spare Ribs vom Schwein', mergeConfig()), true);
   assert.equal(classifyFood('Schwein').label, 'uncertain');
   assert.equal(classifyFood('Rotwein').label, 'nonfood');
