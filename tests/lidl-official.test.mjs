@@ -90,6 +90,7 @@ test('reads the complete official PDF text layer and keeps offer coverage open',
   assert.equal(result.visibleAddress, null);
   assert.equal(result.locationStatus, 'unknown');
   assert.equal(result.metadata.flyerId, flyerId);
+  assert.equal(result.metadata.issueUrl, prospectUrl.replaceAll('&amp;', '&'));
   assert.equal(result.metadata.validFrom, '2026-11-30');
   assert.equal(result.pagesExpected, 2);
   assert.equal(result.pagesRead, 2);

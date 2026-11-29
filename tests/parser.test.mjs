@@ -573,7 +573,7 @@ test('offizielle ALDI-Produktquelle ist nur für ALDI zulässig und vollständig
   });
   assert.equal(validateOutputDocument(document).valid, true);
   document.offers[0].marketKey = 'Edeka-Zellingen';
-  assert.match(validateOutputDocument(document).errors.join(' '), /keine für diesen Markt freigegebene Quelle/);
+  assert.match(validateOutputDocument(document).errors.join(' '), /nicht freigegeben/);
 });
 
 test('ALDI SÜD blockiert belegte Wein- und Spirituosenangebote lokal', () => {

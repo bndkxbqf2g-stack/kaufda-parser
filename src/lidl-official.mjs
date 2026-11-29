@@ -350,7 +350,7 @@ function verifyFlyer(flyer, candidate, targetDate) {
       || !pdfUrl.pathname.includes(`/${flyer.id}/`) || !pdfUrl.pathname.toLowerCase().endsWith('.pdf')) return null;
   const apiUrl = new URL(candidate.apiUrl);
   return { flyerId: flyer.id, title: flyer.title, validFrom, validUntil, pageCountExpected: flyer.pages.length,
-    regions: flyer.regions ?? [], pdfUrl: pdfUrl.href, issueUrl: candidate.url, apiUrl: apiUrl.href };
+    regions: flyer.regions ?? [], pdfUrl: pdfUrl.href, issueUrl: candidate.issueUrl ?? candidate.url, apiUrl: apiUrl.href };
 }
 
 export async function readLidlPdfPages(pdfBytes) {

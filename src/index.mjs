@@ -3103,7 +3103,9 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
       errors.push(`${prefix} liegt am ${planningDate} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
     }
     if (!['matched', 'unknown'].includes(offer.marketLocationStatus)) errors.push(`${prefix}.marketLocationStatus ist nicht sicher.`);
-    if (!isAllowedPublishedSourceUrl(offer.sourceUrl, offer.marketKey)) errors.push(`${prefix}.sourceUrl ist keine für diesen Markt freigegebene Quelle.`);
+    if (!isAllowedPublishedSourceUrl(offer.sourceUrl, offer.marketKey)) {
+      errors.push(`${prefix}.sourceUrl ist für Markt ${offer.marketKey ?? 'unbekannt'} nicht freigegeben: ${offer.sourceUrl ?? 'fehlt'}.`);
+    }
     if (!isValidTimestamp(offer.capturedAt) || !isValidTimestamp(offer.fetchedAt)) errors.push(`${prefix} benötigt gültige Zeitstempel.`);
     if (!isValidDateOnly(offer.validFrom) || !isValidDateOnly(offer.validUntil)) errors.push(`${prefix} enthält ein ungültiges Gültigkeitsdatum.`);
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
