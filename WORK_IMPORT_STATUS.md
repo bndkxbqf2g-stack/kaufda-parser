@@ -293,3 +293,8 @@ Die unabhängige PDF-Prüfung erfasst 17 sichtbare Lebensmittel-/Getränkekarten
 ## Netto-Abgleichspaket Seiten 30–32 (2026-11-29)
 
 Die unabhängige PDF-Prüfung erfasst 16 sichtbare Food-Karten: Seite 30 vier (1 Parser, 3 fehlend), Seite 31 fünf (0 Parser, 5 fehlend), Seite 32 sieben (0 Parser, 7 fehlend). Alle Varianten wurden innerhalb ihrer jeweiligen Karte belassen. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 33–35 (2026-11-29)
+
+Die unabhängige PDF-Prüfung erfasst 22 sichtbare Karten: Seite 33 acht (4 plausible Parserzuordnungen, 4 fehlend), Seite 34 acht (1, 7 fehlend), Seite 35 sechs (4 plausible, 1 fehlend, 1 ambig). Die Parserzeile „Apfel“ ist ohne Packungs-/Kartenbeleg nicht sicher der Wasser-mit-Geschmack-Karte zuzuordnen. Seite 35 enthält außerdem eine separate Bionade-Payback-Bedingung. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
