@@ -237,3 +237,14 @@ Diese Prüfung verwendet ausschließlich öffentlich erreichbare Händlerquellen
 | Kaufland Grombühl | [offizielle Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [DE5103-Viewer](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103), [DE4873-Filiale](https://filiale.kaufland.de/service/filiale/wuerzburg-lengfeld-4873.html) | DE5103/Nürnberger Straße 12 ist bestätigt. DE4873 gehört zu Würzburg-Lengfeld, Rötelstraße 35, und ist damit eine andere Filiale. | Keine DE4873-Produktkarte wird der Ziel-Filiale zugeordnet. Der DE5103-Viewer ist in der Textprüfung nicht zugänglich; vollständiger Kartenabgleich bleibt offen. |
 
 **Abnahmestatus:** Die Quellen- und Standortnachweise sind teilweise bestätigt, aber keine der fünf Märkte besitzt damit bereits eine vollständig unabhängige Seiten-/Karten-Soll-Liste mit geklärten Parserdifferenzen. Keine Freigabe, kein Merge und keine Veröffentlichung.
+
+
+## GitHub-App-Dispatcher und Check-Run-Reporter – 2026-11-30
+
+Auf dem Branch-Head `602dfa25fe67401a54dd64f677bac3508bf0b9c3` wurde der Check-Run-Reporter ergänzt:
+
+- `src/github-check-reporter.mjs` erstellt bzw. aktualisiert einen Check-Run idempotent über die externe Actions-Run-ID.
+- Der App-Dispatcher kann beim Start von `scope=all-check` einen initialen `KaufDA all-check`-Run anlegen; Geheimnisse bleiben ausschließlich in der Dispatcher-Umgebung.
+- `.github/workflows/kaufda-check-reporter.yml` aktualisiert den Check bei `workflow_run`-Ereignissen und benötigt nur `actions: read`, `checks: write` und `contents: read`.
+- Unit- und Integrationstests sind erfolgreich: [Push #46321514778](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46321514778) und [Pull-Request #46321543256](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46321543256).
+- Die Reporterdatei wird erst wirksam, sobald sie auf dem Standardbranch vorhanden ist. Bis dahin bleibt die fachliche All-check-/Abnahmesperre unverändert. Kein All-check, kein Merge und keine Veröffentlichung wurden durch diese Änderung ausgelöst.
