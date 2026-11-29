@@ -806,3 +806,45 @@ Die Original-PDF-Seiten 27–29 wurden unabhängig gerendert und visuell abgegli
 | 29/8 | Burrata di bufala | 100 g | 1,69 € | **fehlend** |
 
 **Paketbefund:** Insgesamt 17 unabhängige Karten, 6 historische Parserkarten, 11 fehlend und 1 zusätzliche Fehlzuordnung innerhalb der vorhandenen Treffer. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 30–32
+
+Die Original-PDF-Seiten 30–32 wurden gerendert und unabhängig aus dem Seitenlayout abgegrenzt. Varianten innerhalb einer Karte wurden nicht als zusätzliche Karten gezählt.
+
+**Seite 30 – 4 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 30/1 | Schottischer Räucherlachs | 100 g | 3,49 € | erkannt, ready im historischen Kachelfeed; PDF-Kartenbeleg jetzt sichtbar |
+| 30/2 | Fleischsalat, versch. Sorten | 200 g | 0,99 € | **fehlend** |
+| 30/3 | Rinderfond oder Gemüsefond | 400 ml | 2,29 € | **fehlend** |
+| 30/4 | Sahnepudding, Schoko oder Vanille | 500 g | 1,39 € | **fehlend** |
+
+**Seitenbefund:** 4 sichtbare Food-Karten, 1 historische Parserkarte, 3 fehlend.
+
+**Seite 31 – 5 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 31/1 | Premium Knusper Müsli, versch. Sorten | 500 g | 3,49 € | **fehlend** |
+| 31/2 | Dinkelflocken, extra zart | 500 g | 1,19 € | **fehlend** |
+| 31/3 | Nuss-Nougat-Creme | 400 g | 3,29 € | **fehlend** |
+| 31/4 | Chocoluv, versch. Sorten | 150 g | 2,99 € | **fehlend** |
+| 31/5 | Schokolade, versch. Sorten | 90 g | 1,49 € | **fehlend** |
+
+**Seitenbefund:** 5 sichtbare Food-Karten, keine historische Parserkarte, 5 fehlend.
+
+**Seite 32 – 7 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Preis | Parserabgleich |
+|---|---|---|---:|---|
+| 32/1 | Knorr Feinkost-Sauce, versch. Sorten | 250 ml | 1,00 € | **fehlend** |
+| 32/2 | Mondamin Soßenbinder, hell oder dunkel | 250 g | 1,29 € | **fehlend** |
+| 32/3 | Knorr Feinschmecker Suppe, versch. Sorten | 0,5–0,75 l | 1,00 € | **fehlend** |
+| 32/4 | Knorr Feinschmecker Sauce, versch. Sorten | 250 ml | 0,79 € | **fehlend** |
+| 32/5 | Pfanni Kartoffel Püree, versch. Sorten | 1,5 l | 1,49 € | **fehlend** |
+| 32/6 | Knorr Pasta Pot, versch. Sorten | 59–82 g | 1,00 € | **fehlend** |
+| 32/7 | Knorr Salat Krönung, versch. Sorten | 5 × 90 ml | 0,79 € | **fehlend** |
+
+**Paketbefund:** Insgesamt 16 unabhängige Karten, 1 historische Parserkarte und 15 bestätigt fehlend. Netto bleibt incomplete; kein Parserlauf, All-check oder Feed wurde gestartet.
