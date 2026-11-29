@@ -6,8 +6,8 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 ## Verifizierter GitHub-Stand
 
 - `main`: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62).
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt. Branch `codex/offer-feed-integration`; Code-Head vor diesem Dokumentationsupdate: [f1e7413c0ca0f1f4bc82a33c678f4e8e15077091](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/f1e7413c0ca0f1f4bc82a33c678f4e8e15077091); der Statuscommit davor änderte ausschließlich diese Datei. PR-Basis ist `main` bei `e164020…`.
-- CI-Lauf [46205238349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205238349) auf dem vorherigen Head: Workflow „Tests“ erfolgreich. Die Job-Schritte belegen `npm ci --no-audit --no-fund` und `npm test`; sie belegen weder Konfigurationsvalidierung noch Feed-Verify oder Markt-Vollständigkeit. Lauf [46205914663](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205914663) für den Statuscommit `f1e7413…` war bei der Prüfung noch in Arbeit; `npm test` war beendet, Cleanup-Schritte liefen.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt. Branch `codex/offer-feed-integration`; PR-Head vor diesem Dokumentationsupdate: [abd4fbe2a73824cc529a0ecc053eef15ac3a51cd](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/abd4fbe2a73824cc529a0ecc053eef15ac3a51cd). Die beiden letzten Commits `f1e7413…` und `abd4fbe…` änderten nur diese Statusdatei; Parser-/Testcode wurde nicht geändert. PR-Basis ist `main` bei `e164020…`.
+- CI-Lauf [46205238349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205238349) auf dem vorherigen Head: Workflow „Tests“ erfolgreich. Die Job-Schritte belegen `npm ci --no-audit --no-fund` und `npm test`; sie belegen weder Konfigurationsvalidierung noch Feed-Verify oder Markt-Vollständigkeit. Lauf [46205980096](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205980096) auf Head `abd4fbe…` ist inzwischen ebenfalls erfolgreich; Job-Schritte bestätigen `npm ci` und `npm test`.
 - Die vollständige Fünf-Markt-Abnahme fehlt laut PR-Beschreibung weiterhin. PR #12 bleibt Draft, bis sie separat belegt ist.
 - `WORK_IMPORT_STATUS.md` war auf `main` bei `e164020…` nicht vorhanden. Dieses Register liegt auf dem PR-Branch.
 
@@ -22,7 +22,7 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 ## Konfliktregister: Remote, PR und lokale Checkouts
 
-1. **Kaufland-Filiale – Entscheidung ersetzt ältere Annahmen.** `main` enthält nur `city: Würzburg` und eine Suche um Zellingen; damit ist keine Filiale fest gebunden. Der PR-Head hat dieselbe ungenaue Kaufland-Konfiguration. Ein lokaler, uncommitteter Konfigurationsstand benennt ausdrücklich Würzburg-Lengfeld, Industriestraße 3–5. Beides widerspricht der jetzt verbindlichen Nürnberger Straße. Bis zur gezielten Konfigurations-, Suchtreffer-, Karten- und Feed-Prüfung ist Kaufland für das Ziel **nicht abgenommen**. [main-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/kaufda-parser.config.json), [PR-Branch-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/deafb45c56bb69cdf4b235c23b50feb04f4573af/kaufda-parser.config.json)
+1. **Kaufland-Filiale – Entscheidung ersetzt ältere Annahmen.** `main` enthält nur `city: Würzburg` und eine Suche um Zellingen; damit ist keine Filiale fest gebunden. Der PR-Head hat dieselbe ungenaue Kaufland-Konfiguration. Ein lokaler, uncommitteter Konfigurationsstand benennt ausdrücklich Würzburg-Lengfeld, Industriestraße 3–5. Beides widerspricht der jetzt verbindlichen Nürnberger Straße. Bis zur gezielten Konfigurations-, Suchtreffer-, Karten- und Feed-Prüfung ist Kaufland für das Ziel **nicht abgenommen**. [main-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/e1640209d68023debd37823e1564784b2b641b62/kaufda-parser.config.json), [PR-Branch-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/abd4fbe2a73824cc529a0ecc053eef15ac3a51cd/kaufda-parser.config.json)
 
 2. **Food-Sicherheitsfix.** PR #12 verlangt für planungsbereite Angebote Food-Klassifikation mit hoher Konfidenz und fügt Regressionen hinzu. Der aktuelle PR-CI-Lauf ist erfolgreich, aber der Fix ist nicht auf `main`, nicht gemergt und noch nicht durch die Fünf-Markt-Abnahme freigegeben. Keine Testklassifikation ohne sichtbaren Produktbeleg ändern.
 
@@ -55,5 +55,5 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 - [main, Commit e164020…](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62)
 - [PR #12, Draft](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12)
-- [CI-Lauf 46205238349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205238349)
+- [CI-Lauf 46205980096](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205980096)
 - [PR-Head-Konfiguration](https://github.com/bndkxbqf2g-stack/kaufda-parser/blob/deafb45c56bb69cdf4b235c23b50feb04f4573af/kaufda-parser.config.json)
