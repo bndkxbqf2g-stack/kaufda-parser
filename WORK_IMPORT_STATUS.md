@@ -288,3 +288,8 @@ Die Netto-Abnahmefortschreibung und die Kaufland-Linkregel liegen nun auf Commit
 ## Netto-Abgleichspaket Seiten 27–29 (2026-11-29)
 
 Die unabhängige PDF-Prüfung erfasst 17 sichtbare Lebensmittel-/Getränkekarten: Seite 27 drei Getränkekarten (1 Parser, 2 fehlend), Seite 28 sechs Food-Karten (3 Parser, 2 fehlend, 1 Fehlzuordnung „Obst“ statt Granatapfelkerne), Seite 29 acht Food-Karten (2 Parser, 6 fehlend). Die einzelnen Produkt-, Packungs- und Preisbelege stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 30–32 (2026-11-29)
+
+Die unabhängige PDF-Prüfung erfasst 16 sichtbare Food-Karten: Seite 30 vier (1 Parser, 3 fehlend), Seite 31 fünf (0 Parser, 5 fehlend), Seite 32 sieben (0 Parser, 7 fehlend). Alle Varianten wurden innerhalb ihrer jeweiligen Karte belassen. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete; kein All-check oder Feed wurde gestartet.
