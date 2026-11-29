@@ -47,7 +47,7 @@ export const DEFAULT_EXCLUDE_TERMS = [
   'spülmittel', 'reiniger', 'toilettenpapier', 'küchenrolle', 'taschentücher',
   'serviette', 'tierfutter', 'katzen', 'hundefutter', 'pflanze', 'blume',
   'werkzeug', 'klemmbaustein', 'spielzeug', 'textil', 'bekleidung', 'schuh',
-  'batterie', 'led-', 'papierlicht', 'deko', 'möbel', 'wein', 'sekt', 'bier',
+  'batterie', 'batterien', 'parfum', 'eau de parfum', 'eau de toilette', 'wc frisch', 'led-', 'papierlicht', 'deko', 'möbel', 'wein', 'sekt', 'bier',
   'spirituose', 'tabak', 'duftkerze', 'kerze', 'geschirr', 'porzellan',
   'tischleuchte', 'pullover', 'streichhölzer', 'akku', 'kerzen', 'kasserolle',
   'gusseisen', 'brotbacktopf', 'topf', 'besteck', 'badematte', 'pyjama',

@@ -1480,6 +1480,10 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.equal(paperTowels.label, 'nonfood');
   assert.equal(paperTowels.matches.includes('reis'), false);
   assert.equal(classifyFood('Duftkerze Scandinavian Forest').label, 'nonfood');
+  for (const item of ['VARTA Longlife Batterien', 'JAWHARA Eau de Parfum', 'WC Frisch Selbst Aktiv']) {
+    assert.equal(classifyFood(item).label, 'nonfood', `${item} muss als Nonfood erkannt werden`);
+    assert.equal(classifyFood(item).confidence, 'high');
+  }
   assert.equal(classifyFood('Herzerwärmer').label, 'uncertain');
   assert.equal(isLikelyFood('Salami', mergeConfig()), true);
   assert.equal(isLikelyFood('LED-Papierlicht', mergeConfig()), false);
