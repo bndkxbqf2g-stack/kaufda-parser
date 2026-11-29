@@ -26,6 +26,8 @@ Der danach mit TinyFish gestartete `all-check` [#46277687114](https://github.com
 
 Der geprüfte Gesamtfeed [Artefakt 15317052475](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46277687114/artifacts/15317052475) meldet `marketCount=5`, `recognizedOfferCount=704`, `foodOfferCount=462`, `loadedCardCount=1073`, `planningReadyOfferCount=136`, `planningReviewOfferCount=326`, `incompleteMarketCount=5` und `completenessStatus=incomplete`. `verify-feed` war technisch erfolgreich, weil unvollständige Märkte als Warn-/Sperrstatus zulässig sind; eine Veröffentlichung ist dadurch nicht freigegeben. Historische Feeds blieben unverändert.
 
+Als Reaktion auf diesen Befund sperrt `.github/workflows/kaufda-offers.yml` die `publish`-Stufe nun zusätzlich, wenn der Gesamtfeed nicht `completenessStatus=complete` mit `incompleteMarketCount=0` meldet oder ein Markt selbst unvollständig ist. Der `all-check`-Diagnosepfad bleibt unverändert. Der aktuelle Lauf 46277687114 wurde vor dieser Workflow-Dokumentationsänderung ausgeführt; sein Publish-Schritt war ohnehin übersprungen.
+
 | Markt | Originalquelle | Aktueller belegter Abgleich | Sperre |
 |---|---|---|---|
 | ALDI SÜD Zellingen | offizielles KW49-PDF, 34/34 Seiten abrufbar | PDF-Seite 4: 8/8 Sollkarten, 0 bestätigte Differenzen; 198 Kartenfelder im Lauf | übrige 33 Seiten nicht unabhängig inventarisiert |

@@ -272,6 +272,25 @@ jobs:
         with:
           name: verified-market-feed
           path: generated
+      - name: Veröffentlichungsfreigabe prüfen
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const document = JSON.parse(fs.readFileSync('generated/offers.next.json', 'utf8'));
+          const markets = Array.isArray(document.markets) ? document.markets : [];
+          const incompleteMarkets = markets.filter((market) => market?.completenessStatus !== 'complete');
+          const summaryComplete = document.summary?.completenessStatus === 'complete'
+            && document.summary?.incompleteMarketCount === 0;
+          if (!summaryComplete || incompleteMarkets.length > 0) {
+            console.error(JSON.stringify({
+              message: 'Veröffentlichung gesperrt: der Gesamtfeed ist fachlich unvollständig.',
+              completenessStatus: document.summary?.completenessStatus ?? null,
+              incompleteMarketCount: document.summary?.incompleteMarketCount ?? null,
+              incompleteMarkets: incompleteMarkets.map((market) => market?.marketKey ?? market?.market ?? 'unbekannt')
+            }, null, 2));
+            process.exit(1);
+          }
+          NODE
       - run: mv generated/offers.next.json generated/offers.json
       - run: git diff --check
       - name: Änderungen veröffentlichen
