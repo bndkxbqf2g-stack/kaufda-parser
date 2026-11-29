@@ -43,6 +43,7 @@
         "erdnuss", "garnelen", "gulasch", "hirschbraten", "nutella", "rapsöl",
         "räucherlachs", "romatomaten", "spitzkohl", "tiramisu", "zucchini"
       ],
+      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel"],
       "location": { "city": "Zellingen", "zip": "97225", "lat": 49.9016992, "lng": 9.812895 },
       "url": "https://www.kaufda.de/search?query=Lidl&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
       "productGroups": ["food"]

@@ -12,7 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
-import { collectLidlOfficialProspect, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
+import { collectLidlOfficialProspect, extractLidlPage19Cards, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -171,6 +171,7 @@ function isKaufdaSourceUrl(value) {
 function isAllowedPublishedSourceUrl(value, marketKey) {
   if (isKaufdaSourceUrl(value)) return true;
   if (marketKey === 'Edeka-Zellingen') return isEdekaOfficialUrl(value);
+  if (marketKey === 'Lidl-Zellingen') return isLidlOfficialUrl(value);
   if (marketKey !== 'Aldi-Sued-Zellingen') return false;
   try {
     const url = new URL(value);
@@ -227,7 +228,7 @@ function termsFound(text, terms = []) {
       if (token === candidate) return true;
       if (!((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3)) return false;
       // Preislabels such as "Festpreis" must not classify an offer as rice.
-      if (candidate === 'reis' && /(?:fest|grund|angebots?|aktions?|basis)preis$/u.test(token)) return false;
+      if (candidate === 'reis' && /(?:fest|grund|normal|angebots?|aktions?|basis)preis$/u.test(token)) return false;
       return token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein'));
     });
   });
@@ -2555,7 +2556,7 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
-async function scanLidlOfficialProspect(market, planningDate) {
+async function scanLidlOfficialProspect(market, config, planningDate) {
   const startedAt = Date.now();
   const collected = await collectLidlOfficialProspect({
     indexUrl: market.officialProspectUrl,
@@ -2611,14 +2612,81 @@ async function scanLidlOfficialProspect(market, planningDate) {
     };
   }
   const available = collected.status === 'available';
+  const goldenPage = available ? collected.pages.find((page) => page.pageNumber === 19) : null;
+  const segmented = goldenPage
+    ? extractLidlPage19Cards(goldenPage, { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil })
+    : { cards: [], unmatchedPrices: [] };
+  const fetchedAt = new Date().toISOString();
+  const cardAssessments = segmented.cards.map((card) => assessOffer({
+    ...card,
+    name: card.product,
+    text: card.text,
+    price: card.price,
+    priceText: card.priceText,
+    packSizeText: card.packSizeText,
+    unitPriceText: card.unitPriceText,
+    validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil, text: `Prospektseite 19: ${card.validFrom} bis ${card.validUntil}` },
+    sourceUrl: `${collected.metadata.issueUrl}#page=19`,
+    source: 'lidl-official-prospect',
+    sourcePage: `Lidl-Aktionsprospekt Seite 19, Karte ${card.cardId}`,
+    cardId: card.cardId
+  }, market, { ...config, targetDate: planningDate, categoryScopeActive: false }, fetchedAt));
+  const foodAssessments = cardAssessments.filter((item) => item.classification?.label !== 'nonfood');
+  const offers = foodAssessments.map((item) => item.offer).filter(Boolean).map((offer) => {
+    const card = segmented.cards.find((candidate) => candidate.cardId === offer.sourceId);
+    return {
+      ...offer,
+      ...(card?.loyaltyPrice != null ? {
+        loyaltyPrice: card.loyaltyPrice,
+        loyaltyProgram: card.loyaltyProgram,
+        loyaltyActivationRequired: false,
+        evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: card.loyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
+      } : {}),
+      marketLocationStatus: 'unknown',
+      status: 'needs-review',
+      reviewStatus: 'needs-review',
+      planningStatus: 'needs-review'
+    };
+  });
+  const reviewItems = foodAssessments.map((item) => {
+    const reviewItem = item.offer
+      ? offers.find((offer) => offer.sourceId === item.offer.sourceId) ?? item.reviewItem
+      : item.reviewItem;
+    const card = segmented.cards.find((candidate) => candidate.cardId === reviewItem?.sourceId);
+    return reviewItem && card?.loyaltyPrice != null
+      ? { ...reviewItem, loyaltyPrice: card.loyaltyPrice, loyaltyProgram: card.loyaltyProgram, loyaltyActivationRequired: false }
+      : reviewItem;
+  }).filter(Boolean);
+  reviewItems.push(...segmented.unmatchedPrices.map((item) => ({
+    market: market.label,
+    sourceUrl: `${collected.metadata.issueUrl}#page=19`,
+    sourcePageNumber: 19,
+    source: 'lidl-official-prospect',
+    evidence: { price: { visibleText: item.text, currentPrice: null } },
+    state: 'needs-review',
+    reasons: ['Preisanker liegt außerhalb aller dokumentierten Angebotskartenfelder.']
+  })));
+  const nonfoodCount = cardAssessments.filter((item) => item.classification?.label === 'nonfood' || item.state === 'rejected').length;
+  const uncertainCount = foodAssessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = foodAssessments.filter((item) => item.state === 'unrecognized').length;
   return {
     ...base,
     completenessStatus: 'incomplete',
-    recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
-    reviewItemCount: 0, reviewItemsTruncated: false, offers: [], reviewItems: [],
+    loadedCardCount: segmented.cards.length,
+    recognizedOfferCount: foodAssessments.filter((item) => item.recognized).length,
+    foodOfferCount: foodAssessments.filter((item) => item.classification?.label === 'food').length,
+    uncertainCount,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
     warnings: [
       ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
-      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); Textbelege wurden noch nicht zu Angebotskarten und Preisen zugeordnet. Die Angebotsabdeckung bleibt offen.`] : []),
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); Seite 19 wurde räumlich in ${segmented.cards.length} Kartenfelder segmentiert. Die übrigen Prospektseiten sind noch nicht auf Angebotskarten geprüft; die Gesamtabdeckung bleibt offen.`] : []),
+      ...(available && segmented.cards.length ? [`Seite 19: ${foodAssessments.filter((item) => item.recognized).length}/8 manuell erwartete Lebensmittel-/Getränkekarten erkannt; ${nonfoodCount} Nonfood-/Tierfutter-Nachbarkarten ausgeschlossen.`] : []),
+      ...(segmented.unmatchedPrices.length ? [`Seite 19 enthält ${segmented.unmatchedPrices.length} Preisanker außerhalb der bekannten Kartenfelder; diese bleiben ungeordnet.`] : []),
       ...(available && collected.textPageCount !== collected.pagesExpected ? [`PDF-Text ist nur auf ${collected.textPageCount}/${collected.pagesExpected} Seiten verfügbar; lokale OCR-/Layoutprüfung erforderlich.`] : []),
       ...(available && collected.metadata?.regions?.some((region) => region.code === '0') ? ['Die Prospektmetadaten nennen Regioncode 0; eine gesonderte Zuordnung dieser Ausgabe zur Ziel-Filiale ist nicht belegt.'] : [])
     ],
@@ -2677,7 +2745,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       }
       if (market.sourceMode === 'lidl-official-prospect') {
         try {
-          const scan = await scanLidlOfficialProspect(market, planningDate);
+          const scan = await scanLidlOfficialProspect(market, config, planningDate);
           Object.assign(result, scan);
         } catch (error) {
           result.sourceMode = market.sourceMode;

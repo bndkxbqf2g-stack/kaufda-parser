@@ -1406,6 +1406,12 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.equal(classifyFood('Schweinefleisch').label, 'food');
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('reis'), false);
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('eis'), false);
+  const paperTowelsConfig = mergeConfig({
+    classification: { nonFoodTerms: ['Küchentücher'] }
+  });
+  const paperTowels = classifyFood('FLORALYS Küchentücher', 'Normalpreis: 4.99', paperTowelsConfig);
+  assert.equal(paperTowels.label, 'nonfood');
+  assert.equal(paperTowels.matches.includes('reis'), false);
   assert.equal(classifyFood('Duftkerze Scandinavian Forest').label, 'nonfood');
   assert.equal(classifyFood('Herzerwärmer').label, 'uncertain');
   assert.equal(isLikelyFood('Salami', mergeConfig()), true);
