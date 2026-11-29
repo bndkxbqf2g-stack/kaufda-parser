@@ -328,3 +328,12 @@ Die drei Originalseiten sind reine Nonfood-/Onlinewerbung (Bekleidung, Accessoir
 ## Netto-Abgleichspaket Seiten 51–53 (2026-11-29)
 
 Die drei Originalseiten sind reine Nonfood-Seiten (Garten-/Freizeitgeräte, Bettwäsche, Dekor/Kleidung/Heizkissen). Keine Food-Karten und keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
+
+
+## Netto-Abgleichspaket Seiten 54–56
+
+Die unabhängige PDF-Prüfung bestätigt Seiten 54–55 als reine Nonfood-/Dekorationsseiten (je 4 Karten, 0 Parserangebote). Seite 56 enthält drei Food-/Getränkekarten (Zott Sahnejoghurt 0,39 € / 140 g; Lorenz Crunchips/NicNac’s 1,00 € / 110–150 g; Rispentomaten 1,99 € / 1 kg) sowie eine konditionale Mehrfachkauf-Alkoholkartenfläche. Der historische Parser liefert nur eine generische „Kräuterlikör oder Winteredition“-Zeile zu 9,99 €; diese bleibt wegen fehlender sicherer Produkt-/Packungs-/Bedingungszuordnung `needs-review`. Drei sichtbare Food-/Getränkekarten fehlen, acht Nonfood-Karten werden korrekt nicht als Food gezählt. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+## Kaufland-Entscheidung
+
+Die Nutzerfreigabe hebt die pauschale DE4873-Kartensperre auf: DE4873-Detail-URLs werden innerhalb des validierten offiziellen DE5103-Prospekts extraktionsseitig wie andere Karten behandelt. DE4873 ist weiterhin kein eigenständiger Filialbeleg; Viewer/Region 5103 und die bestätigte Nürnberger Straße 12 bleiben erforderlich. Die fachliche Karten-/Preisabnahme ist offen, daher erfolgt keine automatische `ready`-Freigabe und keine Veröffentlichung.
