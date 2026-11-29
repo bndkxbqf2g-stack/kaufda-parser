@@ -79,6 +79,10 @@ Die eigentliche Vorratskompass-PWA ist nicht in diesem Repository enthalten. Der
 4. Abhängigkeitsaudit erneut ausführen, sobald `registry.npmjs.org` aus der Umgebung erreichbar ist.
 5. Für ein PWA-Audit das separate Vorratskompass-PWA-Repository verbinden.
 
+## Lidl-Prospektpilot (29.11.2026)
+
+Im Branch `codex/lidl-official-prospect` wird Lidl von KaufDA-Kacheln auf einen offiziellen, fail-closed Prospekt-Pilot umgestellt. Die frühere Lidl-HTML-Prospektseite lieferte im Arbeitskontext Antwortheader oberhalb des Node-Fetch-Limits; der Adapter nutzt stattdessen die öffentliche Schwarz-Übersichts-API und verlangt genau eine nationale Ausgabe für den expliziten Planungstag. Er verifiziert Detailmetadaten und liest Seiten-Textpositionen aus dem PDF. Die nationale Ausgabe belegt keine Zuordnung zur Filiale Am Güßgraben 2; daher steht der Standort auf `unknown`, der Lauf bleibt unvollständig und erzeugt keine Angebote. Eine Zuordnung von Text zu Angebotskarten und ein vollständiger Abgleich gegen Originalseiten fehlen weiterhin. Tests decken Auswahl, Datumsgrenzen, Regional-/Mehrdeutigkeitsablehnung und den fehlenden Filialbeleg ab. Dieser Pilot ist nicht als Fünf-Markt-Abnahme zu werten.
+
 ## Lokale Prüfkommandos
 
 ```sh

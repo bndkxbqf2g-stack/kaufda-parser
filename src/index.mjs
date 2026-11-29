@@ -12,6 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
+import { collectLidlOfficialProspect, isLidlOfficialUrl, isLidlProspectIndexUrl } from './lidl-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2554,6 +2555,75 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
+async function scanLidlOfficialProspect(market, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectLidlOfficialProspect({
+    indexUrl: market.officialProspectUrl,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate
+  });
+  const base = {
+    sourceMode: 'lidl-official-prospect',
+    sourceStatus: collected.status,
+    sourceUrl: collected.metadata?.apiUrl ?? market.officialProspectUrl,
+    officialIssueUrl: collected.metadata?.issueUrl ?? null,
+    issueValidityDates: collected.metadata ? [collected.metadata.validFrom, collected.metadata.validUntil] : [],
+    expectedPageCount: collected.pagesExpected ?? null,
+    loadedPageCount: collected.pagesRead ?? 0,
+    sourceCoverageStatus: collected.status === 'available' ? 'pages-read-offers-not-verified' : collected.status,
+    expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected ?? null,
+    loadedCardCount: 0,
+    targetReached: collected.status === 'available' && collected.pagesRead === collected.pagesExpected,
+    locationStatus: collected.status === 'mismatch' ? 'mismatch' : collected.visibleAddress ? 'matched' : 'unknown',
+    visibleLocation: collected.visibleAddress ?? null,
+    expectedLocation: market.officialAddress,
+    pageUrl: collected.metadata?.issueUrl ?? null,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    timings: {
+      sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfExtractionMs: collected.pdfExtractionMs ?? null,
+      hotspotFetchMs: 0,
+      totalSourceMs: collected.totalMs ?? Date.now() - startedAt,
+      ocrMs: 0
+    }
+  };
+  if (collected.status === 'mismatch') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0,
+      reviewItemsTruncated: false, recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0,
+      rejectedCount: 0, unrecognizedCount: 0, warnings: [],
+      errors: [`Die offizielle Lidl-Filialseite bestätigt nicht ${market.officialAddress}.`]
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base, sourceStatus: 'failed', completenessStatus: 'failed', offers: [], reviewItems: [],
+      reviewItemCount: 0, reviewItemsTruncated: false, recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0, warnings: [],
+      errors: collected.errors ?? ['Der offizielle Lidl-Prospekt konnte nicht gelesen werden.']
+    };
+  }
+  const available = collected.status === 'available';
+  return {
+    ...base,
+    completenessStatus: 'incomplete',
+    recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+    reviewItemCount: 0, reviewItemsTruncated: false, offers: [], reviewItems: [],
+    warnings: [
+      ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); Textbelege wurden noch nicht zu Angebotskarten und Preisen zugeordnet. Die Angebotsabdeckung bleibt offen.`] : []),
+      ...(available && collected.textPageCount !== collected.pagesExpected ? [`PDF-Text ist nur auf ${collected.textPageCount}/${collected.pagesExpected} Seiten verfügbar; lokale OCR-/Layoutprüfung erforderlich.`] : []),
+      ...(available && collected.metadata?.regions?.some((region) => region.code === '0') ? ['Die Prospektmetadaten nennen Regioncode 0; eine gesonderte Zuordnung dieser Ausgabe zur Ziel-Filiale ist nicht belegt.'] : [])
+    ],
+    errors: []
+  };
+}
+
 export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
@@ -2564,7 +2634,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   }
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
-  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers'].includes(market.sourceMode));
+  const needsBrowser = selectedMarkets.some((market) => !['aldi-official-prospect', 'edeka-official-offers', 'lidl-official-prospect'].includes(market.sourceMode));
   const browser = needsBrowser ? await chromium.launch({
     headless: !headed,
     ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
@@ -2592,6 +2662,20 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'edeka-official-offers') {
         try {
           const scan = await scanEdekaOfficialOffers(market, config, planningDate);
+          Object.assign(result, scan);
+        } catch (error) {
+          result.sourceMode = market.sourceMode;
+          result.sourceStatus = 'failed';
+          result.completenessStatus = 'failed';
+          result.errors.push(error instanceof Error ? error.message : String(error));
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(result);
+        continue;
+      }
+      if (market.sourceMode === 'lidl-official-prospect') {
+        try {
+          const scan = await scanLidlOfficialProspect(market, planningDate);
           Object.assign(result, scan);
         } catch (error) {
           result.sourceMode = market.sourceMode;
@@ -2869,12 +2953,18 @@ export function validateConfig(configInput) {
     if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
     const isEdeka = market.key === 'Edeka-Zellingen';
+    const isLidl = market.key === 'Lidl-Zellingen';
     if (market.sourceMode && !((market.sourceMode === 'aldi-official-prospect' && isAldiSued)
-        || (market.sourceMode === 'edeka-official-offers' && isEdeka))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+        || (market.sourceMode === 'edeka-official-offers' && isEdeka)
+        || (market.sourceMode === 'lidl-official-prospect' && isLidl))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
     if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
     if (market.sourceMode === 'edeka-official-offers' && (!isEdekaOfficialUrl(market.officialMarketUrl)
         || !/^\d{6,8}$/.test(String(market.officialStoreId ?? '')) || !market.officialAddress)) {
       errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
+    }
+    if (market.sourceMode === 'lidl-official-prospect' && (!isLidlProspectIndexUrl(market.officialProspectUrl)
+        || !isLidlOfficialUrl(market.officialStoreUrl) || !market.officialAddress)) {
+      errors.push(`markets[${index}] benötigt für lidl-official-prospect offizielle Prospekt-/Filial-URLs und eine Filialadresse`);
     }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
