@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-11-29T16:00:00Z",
+  "retrievedAt": "2026-11-29T22:46:00Z",
   "note": "Originale wurden lokal außerhalb des öffentlichen Repositories gesichert. Nur URL, Hash und Seitenzahl werden versioniert; die Dateien sind keine privaten Sitzungsdaten.",
   "sources": [
     {
@@ -44,10 +44,18 @@
     },
     {
       "market": "Netto Marken-Discount Thüngersheim",
-      "source": "official-store-page",
-      "url": "https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371",
-      "status": "blocked",
-      "independentCardList": "blocked: current official page has no usable offer body; KaufDA fallback has no independent card denominator"
+      "source": "official-prospect-pdf",
+      "url": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+      "status": "secured",
+      "independentCardList": "evidence inventory secured: 83/83 pages, 419 spatial price-anchor candidates; product/pack/price-role associations remain needs-review pending visual card confirmation",
+      "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+      "storeId": "4371",
+      "storeAddress": "Am Straßacker 1, 97291 Thüngersheim",
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-05",
+      "localArtifact": "/tmp/netto-hz49_kisa.pdf",
+      "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+      "pageCount": 83
     }
   ]
 }
