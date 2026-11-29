@@ -248,3 +248,8 @@ Auf dem Branch-Head `602dfa25fe67401a54dd64f677bac3508bf0b9c3` wurde der Check-R
 - `.github/workflows/kaufda-check-reporter.yml` aktualisiert den Check bei `workflow_run`-Ereignissen und benötigt nur `actions: read`, `checks: write` und `contents: read`.
 - Unit- und Integrationstests sind erfolgreich: [Push #46321514778](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46321514778) und [Pull-Request #46321543256](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46321543256).
 - Die Reporterdatei wird erst wirksam, sobald sie auf dem Standardbranch vorhanden ist. Bis dahin bleibt die fachliche All-check-/Abnahmesperre unverändert. Kein All-check, kein Merge und keine Veröffentlichung wurden durch diese Änderung ausgelöst.
+
+
+## Netto-Abgleichspaket Seiten 12–14
+
+Die offiziellen PDF-Seiten 12–14 wurden unabhängig visuell geprüft. Seite 12 enthält 6 Food-Karten, Seite 13 enthält 6 Food-Karten; die große BioBio-10%-Fläche ist keine einzelne Produktkarte. Seite 14 enthält 7 Food-Karten. Zusammen sind 19 Karten belegt. Im historischen Parserartefakt erscheinen 4: Gnocchetti (12/5), Plätzchenteig (13/6), Hummer (14/1) und Mälzer & Fu Eis (14/4). Damit sind 15 Karten bestätigt fehlend. Die Detailtabelle mit Produkt, Packung, sichtbaren Normal-/Aktions-/App-Preisen und offenen McCain-Preisfeldern steht in [acceptance-2026-11-30.md](manual-audit/acceptance-2026-11-30.md). Netto bleibt `incomplete`; kein neuer All-check wurde gestartet.
