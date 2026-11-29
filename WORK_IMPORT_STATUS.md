@@ -8,7 +8,7 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 ## Neuester Prüfstand: all-check #46280203700
 
-PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft** und steht auf Code-Head [`a7b422b2fb4c8ecd4a3dba765310544f3c9e5193`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/a7b422b2fb4c8ecd4a3dba765310544f3c9e5193). Der Commit ergänzt browserähnliche Request-Header für den offiziellen EDEKA-Angebotsabruf und einen Regressionstest. Lokale Prüfungen (`npm test`, Konfigurationsvalidierung, `git diff --check`) waren erfolgreich.
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt **Draft**. Der fachliche Code-Head des Laufs ist [`a7b422b2fb4c8ecd4a3dba765310544f3c9e5193`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/a7b422b2fb4c8ecd4a3dba765310544f3c9e5193); danach wurde nur diese Übergabe dokumentarisch aktualisiert. Der Code-Commit ergänzt browserähnliche Request-Header für den offiziellen EDEKA-Angebotsabruf und einen Regressionstest. Lokale Prüfungen (`npm test`, Konfigurationsvalidierung, `git diff --check`) waren erfolgreich.
 
 Der über TinyFish gestartete, nicht veröffentlichende [all-check #46280203700](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46280203700) lief auf `codex/offer-feed-unified` mit `scope=all-check` und `target_date=2026-11-30`. `select-markets`, `test-and-validate`, alle fünf Marktjobs, Merge und `verify-feed` waren erfolgreich; `publish` wurde übersprungen. Es wurde nichts gemergt und kein Feed veröffentlicht.
 
