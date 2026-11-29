@@ -85,6 +85,23 @@ Die visuelle Prüfung des offiziellen Originals ergab acht getrennte Lebensmitte
 
 **Einzelschritt-Ergebnis:** 6/8 unabhängigen Sollkarten sind im Rohartefakt vorhanden; Trolli Fruchtgummi und Biscotto Spritzgebäck fehlen. Die Karten 1, 3, 4, 5 und 7 sind preis-/packungsgleich `ready`; Karte 6 bleibt wegen der Variantenpackung `needs-review`. Die übrigen 27 ALDI-Seiten bleiben ungeprüft.
 
+### ALDI SÜD – PDF-Seite 7 (unabhängige Einzelprüfung)
+
+Die visuelle Prüfung des offiziellen Originals ergab acht Lebensmittelkarten:
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich im Artefakt 15320097065 |
+|---:|---|---|---:|---:|---|
+| 1 | GOURMET FINEST CUISINE Pesto | 190 g Glas | 1,99 € | 1,19 € | **fehlend** |
+| 2 | GOURMET FINEST CUISINE Festtagssauce | 340 g | 1,69 € | 1,19 € | erkannt, Preis/Packung gleich, `ready` |
+| 3 | GOURMET FINEST CUISINE Fleischgericht in Soße | 350 bzw. 400 g | 3,99 € | 2,99 € | erkannt, `needs-review` wegen Variantenpackung |
+| 4 | GOURMET FINEST CUISINE Knusperente | 320 g | 5,99 € | 4,19 € | erkannt, Preis/Packung gleich, `ready` |
+| 5 | Pfirsiche oder Birnen | 580-ml-Glas, Abtropfgewicht 330 g | 2,29 € | 1,59 € | **fehlend** |
+| 6 | GOURMET FINEST CUISINE Rehmedaillons oder Rehgulasch | 300 bzw. 400 g | 8,99 € | 6,59 € | erkannt, `needs-review` wegen Variantenpackung |
+| 7 | GOURMET FINEST CUISINE Fruchtaufstrich | 250-g-Glas | 1,49 € | 0,99 € | **fehlend** |
+| 8 | GOURMET FINEST CUISINE Salami | 200 g | 3,99 € | 2,59 € | erkannt, Preis/Packung gleich, `ready` |
+
+**Einzelschritt-Ergebnis:** 5/8 unabhängigen Sollkarten sind im Rohartefakt vorhanden; Pesto, Pfirsiche/Birnen und Fruchtaufstrich fehlen. Die beiden Variantenkarten bleiben `needs-review`; die übrigen drei erkannten Karten stimmen bei Preis und Packung überein. Die übrigen 26 ALDI-Seiten bleiben ungeprüft.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
