@@ -8,6 +8,7 @@ Sollwerte verwendet.
 
 ## Aktueller Prüfstand
 
+- Beleg-CI [#46318525661](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46318525661) und Push-Check [#46318523178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46318523178) auf diesem Dokumentationsstand: erfolgreich.
 - Dokumentationssnapshot vor dieser Aktualisierung: PR-Head `e33caf00bf3b2cddf11c2f0d7e0af7174e5ef15e` (reiner Doku-Commit; kein neuer fachlicher Lauf).
 - Fachlicher Code-Head des letzten all-checks: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
 - Letzter all-check [#46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616) auf `2026-11-30`: fünf Marktjobs und Verify erfolgreich, Publish übersprungen.
