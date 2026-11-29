@@ -25,6 +25,7 @@ function page({ storeId = '023738', shownAddress = address, validFrom = '30.11.2
     <p>Marktadresse: <a href="/maerkte/${storeId}/">${shownAddress}</a></p>
     <article data-tracking-event="${encoded}"><a href="#angebot-product-1">Müllermilch</a>
       <span class="sr-only">App Preis von 0.59€</span><span class="sr-only">Festpreis von 0.69€</span>
+      <span class="sr-only">Rabattierter Preis von 0.69€</span>
       <p>verschiedene Sorten, 400 ml</p></article>`;
 }
 
@@ -43,8 +44,19 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(result.cards[0].sourceUrl, `${offersUrl}#angebot-product-1`);
   assert.deepEqual(result.cards[0].priceBlocks, [
     { label: 'Angebotspreis', amountText: '0.59', conditions: 'EDEKA App' },
+    { label: 'Angebotspreis', amountText: '0.69', conditions: '' },
     { label: 'Angebotspreis', amountText: '0.69', conditions: '' }
   ]);
+
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: false });
+  const assessment = assessOffer(result.cards[0], market, config, '2026-11-29T12:00:00.000Z').offer;
+  assert.equal(assessment.price, 0.69);
+  assert.equal(assessment.loyaltyPrice, 0.59);
+  assert.equal(assessment.loyaltyProgram, 'EDEKA App');
+  assert.equal(assessment.planningStatus, 'ready');
 });
 
 test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume getrennt', () => {
