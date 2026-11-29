@@ -1,10 +1,10 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29, nach Lauf #46241912100**
+GitHub-Prüfstand: **2026-11-29, nach Lauf #46247213688**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
-Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` bleibt unverändert, bis dieser Stand von Work übernommen wurde.
+Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` ist **veraltet** und darf nicht mehr als aktueller Arbeitsstand importiert werden.
 
 ## GitHub-Status
 
@@ -12,7 +12,23 @@ Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronis
 
 ### Aktueller Integrationslauf
 
-PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Integrations-Head ist [`17d55508271352e655228c3e288501cee71315d3`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/17d55508271352e655228c3e288501cee71315d3) (Dokumentationsänderung). Der letzte erfolgreiche Testlauf des Parserstands davor ist [#46243792801](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46243792801); der neue Head enthält keine Parseränderung. Ein vollständiger `all-check` für den 30.11.2026 ist noch offen; ein Workflow-Dispatch ist über den verfügbaren GitHub-Connector nicht freigegeben.
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der aktuelle Integrations-Head ist [`4d5dd4aca3bad0de2a8653369ce76bbf85a48afb`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/4d5dd4aca3bad0de2a8653369ce76bbf85a48afb). Der Lauf [#46247213688](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46247213688) wurde für `codex/offer-feed-unified`, `scope=all-check` und `target_date=2026-11-30` gestartet. `test-and-validate`, `select-markets` und alle fünf Einzelmarktjobs einschließlich ihrer Markt-Verify-Schritte waren erfolgreich. Der abschließende `verify-feed` scheiterte; `publish` wurde übersprungen. Es wurde kein Feed veröffentlicht.
+
+Der behobene Lidl-Schemafehler aus [#46245787992](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46245787992) betraf `sourcePage` und `evidence.sourcePage`: Beide Felder enthielten vorher eine Textbeschreibung statt einer URI. Commit `4d5dd4a` verwendet nun die konkrete Lidl-Prospektseiten-URL mit `#page=N`; Seitennummer und Kartenkennung bleiben in `sourcePageNumber` und `sourceId`. Die Regression „parse → Einzelmarkt-Verify“ prüft zusätzlich das JSON-Schema mit einem echten Lidl-Kartenfixture.
+
+**Technische Einzelmarkt-Verifikation:** 5/5 Marktdateien wurden in Lauf `#46247213688` technisch erzeugt, als Artefakt abgelegt und durch den jeweiligen `--allow-empty`-Markt-Verify geprüft. **Gesamtfeed-Verifikation:** nicht erfolgreich; der Merge bleibt gesperrt.
+
+| Markt | Artefakt | Erkannte Karten | Food-Angebote | Review | Ergebnis |
+|---|---:|---:|---:|---:|---|
+| ALDI SÜD Zellingen | `15304747014` | 132 | 101 | 31 | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| EDEKA Zellingen | `15304138643` | 198 | 144 | 50 | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Lidl Zellingen | `15304810845` | 172 | 45 | 384 | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Netto Thüngersheim | `15305015935` | 118 | 103 | 15 | Einzelmarkt-Verify erfolgreich; `incomplete` |
+| Kaufland Würzburg | `15303899833` | 447 | 0 | 396 | Einzelmarkt-Verify erfolgreich; `incomplete` |
+
+Die Artefakte stammen aus Lauf `#46247213688`; die Karten-/Food-Zahlen sind Laufmetriken und kein Nachweis vollständiger Prospektabdeckung.
+
+**Fachliche Vollständigkeitsgrenzen aus `verify-feed`:** Lidl meldet fehlenden sichtbaren Marktstandort und fehlende belegte Zielkartenzahl; Kaufland meldet fehlenden sichtbaren Marktstandort und keine sichtbare Karte mit Produkt und Preis. EDEKA, ALDI und Netto sind jeweils `incomplete` ohne belegte vollständige Prospekt-/Kartenabdeckung. Der historische Feed bleibt unverändert.
 
 ### Auswertung Workflow #46241912100
 
