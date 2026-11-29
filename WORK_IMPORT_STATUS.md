@@ -26,6 +26,8 @@ Die Roh-ZIPs des [Gesamtfeeds 15319564621](https://github.com/bndkxbqf2g-stack/k
 
 Die anschließende Stichprobe der offiziellen ALDI-PDF-Seite 6 ist in der Abnahmedatei dokumentiert: 8 sichtbare Karten, 6 im Artefakt, Trolli Fruchtgummi und Biscotto Spritzgebäck fehlen; Riesen/Werther’s bleibt wegen Variantenpackung `needs-review`. Die übrigen 27 ALDI-Seiten sind ungeprüft.
 
+Die nächste Stichprobe der offiziellen ALDI-PDF-Seite 7 ist ebenfalls dokumentiert: 8 sichtbare Karten, 5 im Artefakt, Pesto, Pfirsiche/Birnen und Fruchtaufstrich fehlen; Fleischgericht und Rehmedaillons/Rehgulasch bleiben wegen Variantenpackungen `needs-review`. Die übrigen 26 ALDI-Seiten sind ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
