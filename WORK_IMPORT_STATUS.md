@@ -106,3 +106,12 @@ Historische Laufberichte und vollständige Soll-/Differenzlisten stehen im [Abna
 - PR #23 / Branch `codex/offer-feed-unified` steht für den Lidl-Fix auf Remote-Head `722bdad66faca52fc9b66585757ffb41444f9696` (Parser- und Regressionstest-Synchronisierung).
 - [all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde mit `scope=all-check` und `target_date=2026-11-30` gestartet und war beim letzten Abruf `in_progress`.
 - Der frühere Lauf [#46303821178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46303821178) lief noch auf dem alten Head `402bdbeda1219e0bc1fa1833086562f3a2be2a56` und gilt nicht als Prüfung des Lidl-Fixes.
+
+
+### Abgeschlossener Fix-Lauf
+
+- [all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) lief auf Head `722bdad66faca52fc9b66585757ffb41444f9696`; alle fünf Marktjobs und `verify-feed` erfolgreich, Veröffentlichung übersprungen.
+- Feed-Artefakt: [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327472105). Zusammenfassung: 5 Märkte, 1114 geladene Karten, 824 erkannte Angebote, 409 Food-Angebote, 486 unklare, 151 verworfene, 280 nicht erkannte; `incompleteMarketCount=5`, `completenessStatus=incomplete`, `reviewItemsTruncated=true`.
+- Marktartefakte: ALDI 15327451964, Lidl 15326538618, EDEKA 15327171725, Netto 15327228001, Kaufland 15327630847.
+- Lidl-Artefakt: 78/78 Seiten gelesen, 108 Karten geladen, 95 erkannt, 31 Food-Karten; Seite 28 liefert nach dem Layoutfix keine automatisch zugeordneten Karten und bleibt prüfpflichtig.
+- Die technische Verifikation ist bestanden; die unabhängige vollständige Fünf-Markt-Abnahme fehlt weiterhin.
