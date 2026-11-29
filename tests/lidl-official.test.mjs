@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   collectLidlOfficialProspect,
+  extractLidlPage17Cards,
   extractLidlPage19Cards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
@@ -34,6 +35,7 @@ const overviewFlyer = {
 };
 const overview = { success: true, categories: [{ name: 'Filial-Angebote', subcategories: [{ name: 'Unsere Aktionsprospekte', flyers: [overviewFlyer] }] }] };
 const page19Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page19-golden.json', import.meta.url), 'utf8'));
+const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-golden.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -144,6 +146,27 @@ test('segments Lidl page 19 cards inside printed cells and preserves the eight m
   }
   assert.ok(!cards.get('p19-row-1-c2').text.includes('BABYBEL'));
   assert.ok(!cards.get('p19-row-2-c3').text.includes('THOMY'));
+});
+
+test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {
+  const result = extractLidlPage17Cards(page17Golden.page, page17Golden.expectedValidity);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(result.cards.length, page17Golden.expectedFoodCards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+  for (const expected of page17Golden.expectedFoodCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing spatial card ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `${expected.cardId} missing visible evidence: ${evidence}`);
+  }
+  assert.equal(cards.get('p17-row-1-c3').loyaltyPrice, 2.99);
+  assert.equal(cards.get('p17-row-2-c3').loyaltyPrice, 1.19);
+  assert.deepEqual(cards.get('p17-row-3-c3').referencePrice, { label: 'Normalpreis', value: 2.19 });
+  assert.equal(cards.get('p17-row-3-c3').loyaltyPrice, 1.19);
+  assert.deepEqual(cards.get('p17-row-4-c3').referencePrice, { label: 'Normalpreis', value: 7.99 });
+  assert.equal(cards.get('p17-row-4-c3').loyaltyPrice, 5.99);
 });
 
 test('leaves a price outside any printed offer cell unassigned', () => {

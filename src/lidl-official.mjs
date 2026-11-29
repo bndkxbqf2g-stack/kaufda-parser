@@ -7,6 +7,12 @@ const MAX_PDF_BYTES = 120 * 1024 * 1024;
 // Page 19 in the 30.11.2026 Lidl leaflet has a visible 3-column card grid.
 // These rectangles follow the printed cell boundaries (coordinates are ratios
 // of the PDF page size), not nearest-text distance across the whole page.
+const LIDL_PAGE_17_ROWS = [
+  { id: 'row-1', minY: 0.71, maxY: 0.95, columns: [0, 1, 2] },
+  { id: 'row-2', minY: 0.49, maxY: 0.71, columns: [0, 1, 2] },
+  { id: 'row-3', minY: 0.27, maxY: 0.49, columns: [0, 1, 2] },
+  { id: 'row-4', minY: 0.025, maxY: 0.27, columns: [0, 1, 2] }
+];
 const LIDL_PAGE_19_ROWS = [
   { id: 'row-1', minY: 0.711, maxY: 0.945, columns: [1, 2] },
   { id: 'row-2', minY: 0.486, maxY: 0.711, columns: [0, 1, 2] },
@@ -17,13 +23,14 @@ const LIDL_PAGE_19_COLUMN_COUNT = 3;
 const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2})\*?$/;
 const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
 const LIDL_PAGE_19_IGNORED_BRANDS = new Set(['UVP', 'XXL', 'LIDL PLUS']);
+const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
 const LIDL_PAGE_19_VISUAL_REVIEW_NOTES = new Map([
   ['p19-row-2-c2', { from: '2026-11-30', until: '2026-12-05', note: 'Auf der Karte ist „+20% GRATIS“ sichtbar, aber nicht im PDF-Textlayer enthalten; lokale OCR konnte die Packungsbedingung nicht zuverlässig lesen.' }]
 ]);
 
-function page19Region(page, row, column) {
+function pageGridRegion(page, pageNumber, row, column) {
   return {
-    id: `p19-${row.id}-c${column + 1}`,
+    id: `p${pageNumber}-${row.id}-c${column + 1}`,
     x0: page.width * column / LIDL_PAGE_19_COLUMN_COUNT,
     x1: page.width * (column + 1) / LIDL_PAGE_19_COLUMN_COUNT,
     y0: page.height * row.minY,
@@ -59,6 +66,7 @@ function page19ProductTitle(items) {
   for (const item of words.slice(brandIndex + 1)) {
     const text = String(item.text ?? '').trim();
     if (!text || LIDL_PAGE_19_TITLE_STOP_RE.test(text)) break;
+    if (LIDL_CARD_TITLE_TAG_RE.test(text)) continue;
     if (/^(?:UVP|Normalpreis:|Mit Lidl Plus)$/i.test(text) || /^\d/.test(text) || /%|€|\*/.test(text)) continue;
     title.push(text);
     if (title.length >= 4) break;
@@ -69,7 +77,7 @@ function page19ProductTitle(items) {
 function page19PackText(items) {
   return [...items].sort((a, b) => b.y - a.y || a.x - b.x)
     .map((item) => String(item.text ?? '').trim())
-    .map((text) => text.match(/\bje\s+\d+(?:[,.]\d+)?\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
+    .map((text) => text.match(/\bje\s+\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
     .find(Boolean) ?? null;
 }
 
@@ -101,6 +109,16 @@ function page19LabeledReferencePrice(items) {
         - Math.hypot(b.center.x - labelCenter.x, b.center.y - labelCenter.y))[0];
     if (nearest) matches.push({ label: String(label.text).trim().replace(':', ''), value: Number(String(nearest.amount.text).replace(',', '.')) });
   }
+  for (const label of items.filter((item) => /^Normalpreis:?$/i.test(String(item.text ?? '').trim()))) {
+    const center = itemCenter(label);
+    const nearest = amounts
+      .map((amount) => ({ amount, center: itemCenter(amount) }))
+      .filter(({ center: amountCenter }) => Math.hypot(amountCenter.x - center.x, amountCenter.y - center.y) <= 30)
+      .sort((a, b) => Math.hypot(a.center.x - center.x, a.center.y - center.y) - Math.hypot(b.center.x - center.x, b.center.y - center.y))[0];
+    if (nearest && !matches.some((match) => match.label === 'Normalpreis')) {
+      matches.push({ label: 'Normalpreis', value: Number(String(nearest.amount.text).replace(',', '.')) });
+    }
+  }
   return matches.length === 1 ? matches[0] : null;
 }
 
@@ -109,19 +127,19 @@ function page19LabeledReferencePrice(items) {
  * This deliberately returns review-only candidates; it is not a full-leaflet
  * coverage claim or a generic layout detector.
  */
-export function extractLidlPage19Cards(page, { validFrom = null, validUntil = null } = {}) {
-  if (!page || page.pageNumber !== 19 || !Array.isArray(page.items)
+function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null } = {}) {
+  if (!page || !Array.isArray(page.items)
       || !Number.isFinite(page.width) || !Number.isFinite(page.height)) {
     return { cards: [], unmatchedPrices: [] };
   }
-  const regions = LIDL_PAGE_19_ROWS.flatMap((row) => row.columns.map((column) => page19Region(page, row, column)));
+  const regions = rows.flatMap((row) => row.columns.map((column) => pageGridRegion(page, page.pageNumber, row, column)));
   const assignments = new Map(regions.map((region) => [region.id, []]));
   const unmatchedPrices = [];
   for (const item of page.items) {
     const price = page19PriceNumber(item);
     const region = regions.find((candidate) => itemInRegion(item, candidate));
     if (region) assignments.get(region.id).push(item);
-    else if (price != null) unmatchedPrices.push({ text: item.text, x: item.x, y: item.y, reason: 'outside-page-19-offer-cell' });
+    else if (price != null) unmatchedPrices.push({ text: item.text, x: item.x, y: item.y, reason: `outside-page-${page.pageNumber}-offer-cell` });
   }
   const cards = [];
   for (const region of regions) {
@@ -165,7 +183,7 @@ export function extractLidlPage19Cards(page, { validFrom = null, validUntil = nu
       text: [...items].sort((a, b) => b.y - a.y || a.x - b.x).map((item) => String(item.text ?? '').trim()).filter(Boolean).join('\n'),
       validFrom,
       validUntil,
-      sourcePageNumber: 19,
+      sourcePageNumber: page.pageNumber,
       state: product && packSizeText && priceResolved && !visualReviewNote ? 'candidate' : 'needs-review',
       reasons: [
         ...(!product ? ['Produktname ließ sich innerhalb der Karte nicht isolieren.'] : []),
@@ -176,6 +194,16 @@ export function extractLidlPage19Cards(page, { validFrom = null, validUntil = nu
     });
   }
   return { cards, unmatchedPrices };
+}
+
+export function extractLidlPage17Cards(page, options = {}) {
+  if (page?.pageNumber !== 17) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_17_ROWS, options);
+}
+
+export function extractLidlPage19Cards(page, options = {}) {
+  if (page?.pageNumber !== 19) return { cards: [], unmatchedPrices: [] };
+  return extractLidlGridCards(page, LIDL_PAGE_19_ROWS, options);
 }
 
 export const LIDL_PROSPECT_INDEX_URL = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';

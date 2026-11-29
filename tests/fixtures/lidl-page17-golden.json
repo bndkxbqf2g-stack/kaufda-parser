@@ -1,0 +1,1154 @@
+{
+  "sourceUrl": "https://assets.leaflets.schwarz/leaflets/pdfs/01a216f1-9cd1-7c44-8578-8c3f225ff220/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf",
+  "pageNumber": 17,
+  "expectedValidity": {
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05"
+  },
+  "manualReview": {
+    "method": "visuelle Prüfung der offiziellen PDF-Seite, ergänzt durch Textlayer-Positionen",
+    "expectedFoodCardCount": 12,
+    "notes": [
+      "Regulärer und Lidl-Plus-Preis gehören in den Karten p17-row-1-c3 und p17-row-2-c3 zu je derselben Karte.",
+      "SANELLA und BERTOLLI zeigen einen Lidl-Plus-Preis plus Normalpreis.",
+      "Mehrere Artikel zeigen alternative Packungsgrößen; diese bleiben in der Planung prüfpflichtig."
+    ]
+  },
+  "expectedFoodCards": [
+    {
+      "cardId": "p17-row-1-c1",
+      "product": "MILKA/DAIM/ ALMONDY Torte",
+      "price": 4.44,
+      "packSizeText": "Je 400/420 g",
+      "evidence": [
+        "MILKA/DAIM/",
+        "ALMONDY",
+        "Torte",
+        "4.44*"
+      ]
+    },
+    {
+      "cardId": "p17-row-1-c2",
+      "product": "ERGÜLLÜ Antipasti Creme",
+      "price": 1.99,
+      "packSizeText": "Je 125/200 g",
+      "evidence": [
+        "ERGÜLLÜ",
+        "Antipasti Creme",
+        "1.99*"
+      ]
+    },
+    {
+      "cardId": "p17-row-1-c3",
+      "product": "MILKA Tafelschokolade",
+      "price": 3.29,
+      "packSizeText": "Je 250/275/276/300 g",
+      "evidence": [
+        "MILKA",
+        "Tafelschokolade",
+        "3.29*",
+        "2.99*",
+        "Mit Lidl Plus"
+      ]
+    },
+    {
+      "cardId": "p17-row-2-c1",
+      "product": "APPEL Zarte Filets vom Hering",
+      "price": 1.11,
+      "packSizeText": "Je 200 g",
+      "evidence": [
+        "APPEL",
+        "Zarte Filets",
+        "vom Hering",
+        "1.11*"
+      ]
+    },
+    {
+      "cardId": "p17-row-2-c2",
+      "product": "CHESTER’S Mega Balls/ Mega Twisted",
+      "price": 1.29,
+      "packSizeText": "Je 100/80 g",
+      "evidence": [
+        "CHESTER’S",
+        "Mega Balls/",
+        "Mega Twisted",
+        "1.29*"
+      ]
+    },
+    {
+      "cardId": "p17-row-2-c3",
+      "product": "OREO Kekse",
+      "price": 1.49,
+      "packSizeText": "Je 154/157 g",
+      "evidence": [
+        "OREO",
+        "Kekse",
+        "1.49*",
+        "1.19*",
+        "Mit Lidl Plus"
+      ]
+    },
+    {
+      "cardId": "p17-row-3-c1",
+      "product": "MÖVEN PICK Caffè/ Espresso",
+      "price": 13.99,
+      "packSizeText": "Je 1 kg",
+      "evidence": [
+        "MÖVEN",
+        "PICK",
+        "Caffè/",
+        "Espresso",
+        "13.99*"
+      ]
+    },
+    {
+      "cardId": "p17-row-3-c2",
+      "product": "WEIHEN STEPHAN Haltbare Milch",
+      "price": 0.99,
+      "packSizeText": "Je 1 l",
+      "evidence": [
+        "WEIHEN",
+        "STEPHAN",
+        "Haltbare",
+        "Milch",
+        "0.99*"
+      ]
+    },
+    {
+      "cardId": "p17-row-3-c3",
+      "product": "SANELLA",
+      "price": 2.19,
+      "packSizeText": "Je 400 g",
+      "evidence": [
+        "SANELLA",
+        "1.19*",
+        "Normalpreis:",
+        "2.19"
+      ]
+    },
+    {
+      "cardId": "p17-row-4-c1",
+      "product": "BUMBU Rum & Co The Original",
+      "price": 26.99,
+      "packSizeText": "Je 0,7 l",
+      "evidence": [
+        "BUMBU",
+        "Rum & Co",
+        "The Original",
+        "26.99*"
+      ]
+    },
+    {
+      "cardId": "p17-row-4-c2",
+      "product": "BALLANTINE’S Finest Blended Scotch Whisky",
+      "price": 10.99,
+      "packSizeText": "Je 0,7 l",
+      "evidence": [
+        "BALLANTINE’S",
+        "Finest Blended",
+        "Scotch Whisky",
+        "10.99*"
+      ]
+    },
+    {
+      "cardId": "p17-row-4-c3",
+      "product": "BERTOLLI Olivenöl",
+      "price": 7.99,
+      "packSizeText": "Je 500 ml",
+      "evidence": [
+        "BERTOLLI",
+        "Olivenöl",
+        "5.99*",
+        "Mit Lidl Plus",
+        "Normalpreis: 7.99"
+      ]
+    }
+  ],
+  "page": {
+    "pageNumber": 17,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "2.99*",
+        "x": 320.5276,
+        "y": 581.811,
+        "width": 57.92000000000001,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 378.4469,
+        "y": 602.889,
+        "width": 4.925184,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 383.372,
+        "y": 603.811,
+        "width": 2.1075000000000004,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 323.9291,
+        "y": 634.3687,
+        "width": 37.71299999999996,
+        "height": 6.5
+      },
+      {
+        "text": "-40%",
+        "x": 323.9291,
+        "y": 618.3687,
+        "width": 45.24000000000001,
+        "height": 20
+      },
+      {
+        "text": "1 kg = 11.96/10.87/10.83/9.97",
+        "x": 316.6919,
+        "y": 581.811,
+        "width": 82.9413100000001,
+        "height": 6.7
+      },
+      {
+        "text": "UVP",
+        "x": 349.7636,
+        "y": 668.4243,
+        "width": 10.636200000000015,
+        "height": 6
+      },
+      {
+        "text": "4.99",
+        "x": 349.7636,
+        "y": 662.4243,
+        "width": 10.391100000000023,
+        "height": 6
+      },
+      {
+        "text": "3.29*",
+        "x": 323.9291,
+        "y": 645.9167,
+        "width": 28.459999999999994,
+        "height": 20
+      },
+      {
+        "text": "-34%",
+        "x": 325.7106,
+        "y": 664.1361,
+        "width": 19.43699999999993,
+        "height": 10
+      },
+      {
+        "text": "1.19*",
+        "x": 320.5276,
+        "y": 406.7717,
+        "width": 50.04000000000001,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 370.566,
+        "y": 427.8497,
+        "width": 4.925184,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 375.4912,
+        "y": 428.7717,
+        "width": 2.1075000000000004,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 323.9291,
+        "y": 459.3293,
+        "width": 37.71299999999996,
+        "height": 6.5
+      },
+      {
+        "text": "-37%",
+        "x": 323.9291,
+        "y": 443.3293,
+        "width": 41.7,
+        "height": 20
+      },
+      {
+        "text": "1 kg = 7.73/7.58",
+        "x": 317.3243,
+        "y": 406.7717,
+        "width": 43.5835000000001,
+        "height": 6.7
+      },
+      {
+        "text": "UVP",
+        "x": 350.5706,
+        "y": 493.3849,
+        "width": 11.556000000000001,
+        "height": 6
+      },
+      {
+        "text": "1.89",
+        "x": 350.5706,
+        "y": 487.3849,
+        "width": 10.283999999999999,
+        "height": 6
+      },
+      {
+        "text": "1.49*",
+        "x": 323.9291,
+        "y": 470.8774,
+        "width": 26.32000000000003,
+        "height": 20
+      },
+      {
+        "text": "-21%",
+        "x": 325.8226,
+        "y": 489.0968,
+        "width": 20.019999999999982,
+        "height": 10
+      },
+      {
+        "text": "MILKA",
+        "x": 323.7664,
+        "y": 726.7568,
+        "width": 27.590000000000092,
+        "height": 10
+      },
+      {
+        "text": "Tafelschokolade",
+        "x": 323.71639999999996,
+        "y": 715.2568,
+        "width": 63.45900000000004,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten. Je 250/275/276/300 g",
+        "x": 323.7166,
+        "y": 704.556,
+        "width": 112.81439999999999,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 13.16/",
+        "x": 323.7166,
+        "y": 695.556,
+        "width": 35.42319999999999,
+        "height": 8
+      },
+      {
+        "text": "11.96/11.92/",
+        "x": 323.7166,
+        "y": 686.556,
+        "width": 35.07999999999999,
+        "height": 8
+      },
+      {
+        "text": "10.97",
+        "x": 323.7166,
+        "y": 677.556,
+        "width": 15.311999999999994,
+        "height": 8
+      },
+      {
+        "text": "-28%",
+        "x": 78.7973,
+        "y": 268.0367,
+        "width": 40.204800000000006,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 128.085,
+        "y": 276.3363,
+        "width": 16.29504000000001,
+        "height": 9
+      },
+      {
+        "text": "19.49",
+        "x": 128.085,
+        "y": 267.3363,
+        "width": 18.79200000000003,
+        "height": 9
+      },
+      {
+        "text": "13.99*",
+        "x": 75.3828,
+        "y": 231.74620000000002,
+        "width": 70.72,
+        "height": 40
+      },
+      {
+        "text": "-44%",
+        "x": 80.9358,
+        "y": 443.0522,
+        "width": 41.126400000000004,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 131.1647,
+        "y": 451.3518,
+        "width": 16.29504000000001,
+        "height": 9
+      },
+      {
+        "text": "1.99",
+        "x": 131.1647,
+        "y": 442.3518,
+        "width": 14.385600000000016,
+        "height": 9
+      },
+      {
+        "text": "1.11*",
+        "x": 77.48959999999998,
+        "y": 406.7617,
+        "width": 46.92,
+        "height": 40
+      },
+      {
+        "text": "7.99",
+        "x": 436.6705,
+        "y": 77.9137,
+        "width": 14.80031999999999,
+        "height": 9
+      },
+      {
+        "text": "5.99*",
+        "x": 371.6068,
+        "y": 56.6929,
+        "width": 52.45759999999999,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 423.4819,
+        "y": 77.7709,
+        "width": 4.7774496,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 428.1236,
+        "y": 78.6929,
+        "width": 2.0442750000000003,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 375.0084,
+        "y": 108.9906,
+        "width": 37.71299999999996,
+        "height": 6.5
+      },
+      {
+        "text": "-25%",
+        "x": 375.0084,
+        "y": 92.9906,
+        "width": 42.280000000000015,
+        "height": 20
+      },
+      {
+        "text": "-29%",
+        "x": 229.6402,
+        "y": 92.9735,
+        "width": 40.49279999999999,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 279.2558,
+        "y": 101.273,
+        "width": 16.29504000000001,
+        "height": 9
+      },
+      {
+        "text": "15.49",
+        "x": 279.2558,
+        "y": 92.273,
+        "width": 18.62784000000002,
+        "height": 9
+      },
+      {
+        "text": "10.99*",
+        "x": 226.1839,
+        "y": 56.68289999999999,
+        "width": 73.80000000000001,
+        "height": 40
+      },
+      {
+        "text": "-22%",
+        "x": 73.2402,
+        "y": 92.9735,
+        "width": 42.68000000000001,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 125.097,
+        "y": 101.2731,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "34.99",
+        "x": 125.097,
+        "y": 92.2731,
+        "width": 21.762,
+        "height": 9
+      },
+      {
+        "text": "26.99*",
+        "x": 69.72980000000001,
+        "y": 56.68299999999999,
+        "width": 76.23999999999998,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 93.4216,
+        "y": 619.4716,
+        "width": 49.062400000000004,
+        "height": 16
+      },
+      {
+        "text": "4.44*",
+        "x": 90.00480000000002,
+        "y": 581.801,
+        "width": 57.280000000000015,
+        "height": 40
+      },
+      {
+        "text": "2.19",
+        "x": 434.2931,
+        "y": 252.9531,
+        "width": 14.831999999999972,
+        "height": 9
+      },
+      {
+        "text": "1.19*",
+        "x": 371.0974,
+        "y": 231.7323,
+        "width": 50.04000000000001,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 421.1358,
+        "y": 252.8103,
+        "width": 4.925184,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 426.061,
+        "y": 253.7323,
+        "width": 2.1075000000000004,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 374.4989,
+        "y": 284.0299,
+        "width": 37.71299999999996,
+        "height": 6.5
+      },
+      {
+        "text": "-45%",
+        "x": 374.4989,
+        "y": 268.0299,
+        "width": 40.24319999999996,
+        "height": 20
+      },
+      {
+        "text": "-37%",
+        "x": 234.2219,
+        "y": 268.0128,
+        "width": 41.7,
+        "height": 20
+      },
+      {
+        "text": "1.59",
+        "x": 285.1147,
+        "y": 271.7242,
+        "width": 15.156000000000002,
+        "height": 9
+      },
+      {
+        "text": "0.99*",
+        "x": 230.67239999999998,
+        "y": 231.72230000000002,
+        "width": 60.080000000000034,
+        "height": 40
+      },
+      {
+        "text": "MÖVEN",
+        "x": 103.3413,
+        "y": 364.4528,
+        "width": 30.959999999999987,
+        "height": 10
+      },
+      {
+        "text": "PICK",
+        "x": 103.34130000000002,
+        "y": 352.9528,
+        "width": 20.699999999999985,
+        "height": 10
+      },
+      {
+        "text": "Caffè/",
+        "x": 103.29130000000002,
+        "y": 341.4528,
+        "width": 24.93,
+        "height": 10
+      },
+      {
+        "text": "Espresso",
+        "x": 103.29130000000002,
+        "y": 329.9528,
+        "width": 34.14999999999999,
+        "height": 10
+      },
+      {
+        "text": "Caffè in",
+        "x": 103.2914,
+        "y": 319.252,
+        "width": 23.18400000000001,
+        "height": 8
+      },
+      {
+        "text": "versch. Sorten.",
+        "x": 103.2914,
+        "y": 310.252,
+        "width": 43.7992,
+        "height": 8
+      },
+      {
+        "text": "Ganze Bohnen.",
+        "x": 103.2914,
+        "y": 301.252,
+        "width": 44.912,
+        "height": 8
+      },
+      {
+        "text": "Je 1 kg",
+        "x": 103.2914,
+        "y": 292.252,
+        "width": 19.695999999999994,
+        "height": 8
+      },
+      {
+        "text": "OREO",
+        "x": 366.357,
+        "y": 507.0739,
+        "width": 23.369999999999997,
+        "height": 10
+      },
+      {
+        "text": "Kekse",
+        "x": 366.307,
+        "y": 495.5739,
+        "width": 22.979999999999986,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten. Je 154/157 g",
+        "x": 366.3071,
+        "y": 484.8731,
+        "width": 81.9592,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 9.68/9.49",
+        "x": 366.3071,
+        "y": 475.8731,
+        "width": 47.29599999999996,
+        "height": 8
+      },
+      {
+        "text": "BERTOLLI",
+        "x": 390.8661,
+        "y": 181.371,
+        "width": 39.80000000000013,
+        "height": 10
+      },
+      {
+        "text": "Olivenöl",
+        "x": 390.8161,
+        "y": 169.871,
+        "width": 33.63000000000001,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 390.8162,
+        "y": 159.1702,
+        "width": 44.39920000000002,
+        "height": 8
+      },
+      {
+        "text": "Je 500 ml",
+        "x": 390.8162,
+        "y": 150.1702,
+        "width": 29.263999999999953,
+        "height": 8
+      },
+      {
+        "text": "1 l = 11.98",
+        "x": 390.8162,
+        "y": 141.1702,
+        "width": 27.575999999999965,
+        "height": 8
+      },
+      {
+        "text": "Normalpreis: 7.99",
+        "x": 390.8162,
+        "y": 132.1702,
+        "width": 52.24719999999997,
+        "height": 8
+      },
+      {
+        "text": "1 l = 15.98",
+        "x": 390.8162,
+        "y": 123.1702,
+        "width": 28.479999999999965,
+        "height": 8
+      },
+      {
+        "text": "APPEL",
+        "x": 14.2231,
+        "y": 449.4724,
+        "width": 26.12000000000001,
+        "height": 10
+      },
+      {
+        "text": "Zarte Filets",
+        "x": 14.173100000000005,
+        "y": 437.9724,
+        "width": 43.449,
+        "height": 10
+      },
+      {
+        "text": "vom Hering",
+        "x": 14.173100000000005,
+        "y": 426.4724,
+        "width": 45.62999999999999,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 14.1732,
+        "y": 415.7717,
+        "width": 44.39920000000001,
+        "height": 8
+      },
+      {
+        "text": "Je 200 g; 1 kg = 5.55",
+        "x": 14.1732,
+        "y": 406.7717,
+        "width": 59.89520000000002,
+        "height": 8
+      },
+      {
+        "text": "BALLANTINE’S",
+        "x": 226.2365,
+        "y": 158.197,
+        "width": 58.75000000000008,
+        "height": 10
+      },
+      {
+        "text": "Finest Blended",
+        "x": 226.1865,
+        "y": 146.697,
+        "width": 58.71000000000001,
+        "height": 10
+      },
+      {
+        "text": "Scotch Whisky",
+        "x": 226.1865,
+        "y": 135.197,
+        "width": 57.629999999999974,
+        "height": 10
+      },
+      {
+        "text": "40 % vol",
+        "x": 226.1866,
+        "y": 124.4962,
+        "width": 25.143999999999984,
+        "height": 8
+      },
+      {
+        "text": "Je 0,7 l; 1 l = 15.70",
+        "x": 226.1866,
+        "y": 115.4962,
+        "width": 52.839999999999954,
+        "height": 8
+      },
+      {
+        "text": "BUMBU",
+        "x": 69.7822,
+        "y": 158.5171,
+        "width": 31.129999999999978,
+        "height": 10
+      },
+      {
+        "text": "Rum & Co",
+        "x": 69.73219999999999,
+        "y": 147.0171,
+        "width": 37.71999999999999,
+        "height": 10
+      },
+      {
+        "text": "The Original",
+        "x": 69.73219999999999,
+        "y": 135.5171,
+        "width": 48.62999999999999,
+        "height": 10
+      },
+      {
+        "text": "40 % vol",
+        "x": 69.7323,
+        "y": 124.8163,
+        "width": 25.144000000000013,
+        "height": 8
+      },
+      {
+        "text": "Je 0,7 l; 1 l = 38.56",
+        "x": 69.7323,
+        "y": 115.8163,
+        "width": 53.99200000000001,
+        "height": 8
+      },
+      {
+        "text": "MILKA/DAIM/",
+        "x": 14.1732,
+        "y": 633.5118,
+        "width": 58.699,
+        "height": 10
+      },
+      {
+        "text": "ALMONDY",
+        "x": 14.1732,
+        "y": 622.0118,
+        "width": 41.339,
+        "height": 10
+      },
+      {
+        "text": "Torte",
+        "x": 14.1732,
+        "y": 610.5118,
+        "width": 19.93,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten. Tiefge-",
+        "x": 14.1732,
+        "y": 599.811,
+        "width": 66.73760000000001,
+        "height": 8
+      },
+      {
+        "text": "froren. Je 400/420 g",
+        "x": 14.1732,
+        "y": 590.811,
+        "width": 61.232,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 11.10/10.57",
+        "x": 14.1732,
+        "y": 581.811,
+        "width": 49.767199999999995,
+        "height": 8
+      },
+      {
+        "text": "SANELLA",
+        "x": 320.3149,
+        "y": 278.4569,
+        "width": 35.480000000000004,
+        "height": 10
+      },
+      {
+        "text": "Je 400 g",
+        "x": 320.3149,
+        "y": 267.7562,
+        "width": 25.807999999999957,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 2.98",
+        "x": 320.3149,
+        "y": 258.7562,
+        "width": 31.20799999999996,
+        "height": 8
+      },
+      {
+        "text": "Normalpreis:",
+        "x": 320.3149,
+        "y": 249.75619999999998,
+        "width": 38.4472,
+        "height": 8
+      },
+      {
+        "text": "2.19",
+        "x": 320.3149,
+        "y": 240.75619999999998,
+        "width": 11.40000000000001,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 5.48",
+        "x": 320.3149,
+        "y": 231.75619999999998,
+        "width": 31.07999999999996,
+        "height": 8
+      },
+      {
+        "text": "WEIHEN",
+        "x": 259.7088,
+        "y": 344.93,
+        "width": 34.04000000000012,
+        "height": 10
+      },
+      {
+        "text": "STEPHAN",
+        "x": 259.7088,
+        "y": 333.43,
+        "width": 38.110000000000134,
+        "height": 10
+      },
+      {
+        "text": "Haltbare",
+        "x": 259.6588,
+        "y": 321.93,
+        "width": 33.81900000000001,
+        "height": 10
+      },
+      {
+        "text": "Milch",
+        "x": 259.6588,
+        "y": 310.43,
+        "width": 22.53,
+        "height": 10
+      },
+      {
+        "text": "3,5/1,5 % Fett.",
+        "x": 259.6589,
+        "y": 299.7292,
+        "width": 41.25599999999997,
+        "height": 8
+      },
+      {
+        "text": "Je 1 l",
+        "x": 259.6589,
+        "y": 290.7292,
+        "width": 14.431999999999956,
+        "height": 8
+      },
+      {
+        "text": "-35%",
+        "x": 231.8583,
+        "y": 443.0522,
+        "width": 41.800000000000004,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 282.7885,
+        "y": 451.3518,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "1.99",
+        "x": 282.7885,
+        "y": 442.3518,
+        "width": 15.525,
+        "height": 9
+      },
+      {
+        "text": "1.29*",
+        "x": 228.3777,
+        "y": 406.7617,
+        "width": 54.28000000000004,
+        "height": 40
+      },
+      {
+        "text": "CHESTER’S",
+        "x": 167.294,
+        "y": 449.4717,
+        "width": 43.37099999999997,
+        "height": 10
+      },
+      {
+        "text": "Mega Balls/",
+        "x": 167.244,
+        "y": 437.9717,
+        "width": 46.62899999999999,
+        "height": 10
+      },
+      {
+        "text": "Mega Twisted",
+        "x": 167.244,
+        "y": 426.4717,
+        "width": 53.318999999999974,
+        "height": 10
+      },
+      {
+        "text": "Je 100/80 g",
+        "x": 167.2433,
+        "y": 415.7677,
+        "width": 35.552,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 12.90/16.13",
+        "x": 167.2433,
+        "y": 406.7677,
+        "width": 51.14319999999997,
+        "height": 8
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 89.5068,
+        "y": 201.3455,
+        "width": 54.32399999999999,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 242.5777,
+        "y": 201.3455,
+        "width": 54.324,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 89.5068,
+        "y": 551.4169,
+        "width": 54.32399999999999,
+        "height": 9
+      },
+      {
+        "text": "Großtafel",
+        "x": 404.6814,
+        "y": 720.787,
+        "width": 39.63149999999995,
+        "height": 9
+      },
+      {
+        "text": "Exklusiv bei Lidl",
+        "x": 229.4938,
+        "y": 551.4169,
+        "width": 67.26510000000003,
+        "height": 9
+      },
+      {
+        "text": "-26%",
+        "x": 233.7697,
+        "y": 618.0916,
+        "width": 40.70399999999999,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 283.791,
+        "y": 626.3911,
+        "width": 16.29504000000001,
+        "height": 9
+      },
+      {
+        "text": "2.69",
+        "x": 283.791,
+        "y": 617.3911,
+        "width": 15.672959999999994,
+        "height": 9
+      },
+      {
+        "text": "1.99*",
+        "x": 230.07059999999998,
+        "y": 581.801,
+        "width": 54.360000000000014,
+        "height": 40
+      },
+      {
+        "text": "ERGÜLLÜ",
+        "x": 167.294,
+        "y": 622.0118,
+        "width": 37.69099999999996,
+        "height": 10
+      },
+      {
+        "text": "Antipasti Creme",
+        "x": 167.2441,
+        "y": 610.5118,
+        "width": 59.344600000000035,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 167.2441,
+        "y": 599.811,
+        "width": 44.39919999999999,
+        "height": 8
+      },
+      {
+        "text": "Gekühlt. Je 125/200 g",
+        "x": 167.2441,
+        "y": 590.811,
+        "width": 60.861680000000035,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 15.92/9.95",
+        "x": 167.2441,
+        "y": 581.811,
+        "width": 49.38319999999995,
+        "height": 8
+      },
+      {
+        "text": "Ab Mo. 30.11. bis Sa. 5.12.",
+        "x": 105.5202,
+        "y": 763.6576,
+        "width": 257.2297000000001,
+        "height": 23
+      },
+      {
+        "text": "*Dieser Artikel kann aufgrund begrenzter Vorratsmenge bereits im Laufe des ersten Angebotstages ausverkauft sein",
+        "x": 14.1732,
+        "y": 18.3386,
+        "width": 258.8897999999999,
+        "height": 5.7
+      },
+      {
+        "text": "d)",
+        "x": 14.1732,
+        "y": 13.2367,
+        "width": 2.6304960000000004,
+        "height": 3.3231
+      },
+      {
+        "text": "Angebot ausschließlich für Nutzer der Lidl Plus App. Es gelten die Angebots-/Couponbedingungen in der Lidl Plus App. Mehr Infos unter lidlplus.de",
+        "x": 17.4858,
+        "y": 11.3386,
+        "width": 330.2484000000003,
+        "height": 5.7
+      },
+      {
+        "text": "7",
+        "x": 448.8723,
+        "y": 18.3386,
+        "width": 4.671,
+        "height": 9
+      },
+      {
+        "text": "LHZ – 49/2026 – DE",
+        "x": 408.6219,
+        "y": 11.3386,
+        "width": 44.9220000000001,
+        "height": 6
+      }
+    ]
+  }
+}
