@@ -18,7 +18,13 @@ Der verifizierte Gesamtfeed liegt als [Artefakt 15317967420](https://github.com/
 
 Die übrigen Sperren bleiben bestehen: Lidl hat 52 unbekannte Layouts trotz 78/78 gelesener Seiten; EDEKA liefert 248 strukturierte Karten, aber keine unabhängige Prospektseitenliste; Netto hat nur die sichtbare KaufDA-Kachelliste ohne Kartensollzahl; Kaufland bestätigt DE5103/Nürnberger Straße 12, ordnet die Detail-Produktlinks aber weiterhin DE4873 zu. Kein Markt ist vollständig abgenommen, und der historische Feed blieb unverändert.
 
-Historischer GitHub-Prüfstand: **2026-11-29, nach all-check #46256776374 für 2026-11-30**; der aktuelle Prüfstand steht oben bei #46281092273.
+## Abnahmefortsetzung und Originalquellen
+
+Die erreichbaren offiziellen Originale wurden außerhalb des öffentlichen Repositories gesichert und mit Hash/Seitenzahl in `manual-audit/original-source-manifest-2026-11-30.json` festgehalten: ALDI 34 Seiten, Lidl 78 Seiten und Kaufland DE5103 57 Seiten. Die Dateien selbst werden wegen Größe und Quellenrechten nicht in das Repository kopiert. Die unabhängige Soll-Liste ist nur für ALDI Seite 4, Lidl Seite 19/Referenzseiten und Kaufland Seite 1 vollständig abgegrenzt; EDEKA hat keine Prospektseitenquelle, Netto aktuell keinen nutzbaren Original-Angebotsbody. Diese beiden Märkte bleiben daher ausdrücklich blockiert/unvollständig.
+
+Der nächste nicht veröffentlichende Workflow wurde über TinyFish gestartet: [all-check #46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Branch `codex/offer-feed-unified`, `scope=all-check`, `target_date=2026-11-30`. Zum Zeitpunkt dieser Dokumentation waren `select-markets` und `test-and-validate` erfolgreich; die fünf Marktjobs liefen noch. Ein Ergebnis und neue Artefakte dürfen erst nach Abschluss als fachlicher Prüfstand eingetragen werden.
+
+ Historischer GitHub-Prüfstand: **2026-11-29, nach all-check #46256776374 für 2026-11-30**; der aktuelle Prüfstand steht oben bei #46281092273.
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
