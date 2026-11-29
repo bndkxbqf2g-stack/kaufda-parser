@@ -2,16 +2,17 @@
 
 Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt Draft.
 
-Fachlicher Remote-Code-Head: [`722bdad66faca52fc9b66585757ffb41444f9696`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/722bdad66faca52fc9b665857ffb41444f9696). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
+Fachlicher Remote-Code-Head: [`6e039d3f3419632cab64c23d3149ee63341f20d1`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6e039d3f3419632cab64c23d3149ee63341f20d1). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
 
 ## Letzter technischer Prüfstand
 
-[all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) · `scope=all-check` · `target_date=2026-11-30`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig.
+[all-check #46307035391](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391) · `scope=all-check` · `target_date=2026-11-30` · Code-Head `0c60a474e60ba42a01714c087b22a53f859f3cf1`. Alle fünf Marktjobs und `verify-feed` erfolgreich, `publish` übersprungen; der Feed bleibt fachlich unvollständig. Der Folgefix `6e039d3f3419632cab64c23d3149ee63341f20d1` ist noch nicht durch Actions geprüft.
 
-Nach dem Lidl-Layoutfix `0b4dcc1` und dem lokalen Folgefix `544eb96`
-(Nonfood-Begriffe für Batterien/Parfum/WC-Reiniger) bestehen die lokalen
-Prüfungen (`npm test`, `npm run validate`, `git diff --check`). `544eb96` ist
-noch nicht Bestandteil des Remote-Code-Heads und wurde daher noch nicht durch
+Nach dem Lidl-Layoutfix `0b4dcc1`, dem Nonfood-Fix `544eb96` und dem lokalen
+Folgefix `4bfe233` (Grundpreiszeilen werden nicht als Produktnamen gewählt)
+bestehen die lokalen
+Prüfungen (`npm test`, `npm run validate`, `git diff --check`). `4bfe233` ist
+noch nicht Bestandteil des letzten all-check-Laufs und wurde daher noch nicht durch
 Actions geprüft. Der GitHub-Connector allein kann Workflow-Läufe lesen, stellt
 aber keine `workflow_dispatch`-Operation bereit; die lokale CLI-Anmeldung war
 ebenfalls nicht verwendbar. Die fachliche Abnahme- und Veröffentlichungssperre
@@ -20,15 +21,15 @@ bleibt unverändert.
 Der erste TinyFish-Dispatch [Run #46303821178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46303821178)
 lief noch auf dem alten Remote-Head und zählt nicht als Fixprüfung.
 
-Feed-Artefakt [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327472105): `marketCount=5`, `loadedCardCount=1114`, `recognizedOfferCount=824`, `foodOfferCount=409`, `uncertainCount=486`, `rejectedCount=151`, `unrecognizedCount=280`, `targetCardCount=0`, `planningReadyOfferCount=194`, `planningReviewOfferCount=215`, `reviewItemsTruncated=true`, `incompleteMarketCount=5`, `completenessStatus=incomplete`.
+Feed-Artefakt [15328901006](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328901006): `marketCount=5`, `loadedCardCount=1111`, `recognizedOfferCount=819`, `foodOfferCount=405`, `uncertainCount=483`, `rejectedCount=155`, `unrecognizedCount=279`, `targetCardCount=0`, `planningReadyOfferCount=193`, `planningReviewOfferCount=212`, `reviewItemsTruncated=true`, `incompleteMarketCount=5`, `completenessStatus=incomplete`.
 
 | Markt | Artefakt | Aktueller Beleg | Sperre |
 |---|---|---|---|
-| ALDI SÜD Zellingen | [15327451964](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327451964) | offizieller Prospekt, 198 Kartenfelder, 195 erkannt, 92 Food | Detailbelege auf Seite 1 und 24 offen |
-| Lidl Zellingen | [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) | offizielles PDF, 78/78 Seiten, 108 Kartenfelder, 95 erkannt, 31 Food | 62 unbekannte Layouts, 300 ungeordnete Preisanker; Seite 28 fail-closed |
-| EDEKA Zellingen | [15327171725](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327171725) | offizielle Marktseite, 248/248 Karten erkannt, 123 Food | keine unabhängige Prospekt-Soll-Liste |
-| Netto Thüngersheim | [15327228001](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327228001) | KaufDA-Fallback, 113 Kartenfelder, 102 erkannt, 101 Food | keine belastbare Kartensollzahl |
-| Kaufland Grombühl | [15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) | offizieller Viewer DE5103, 447 Kartenfelder, 184 erkannt, 165 Food | DE4873 gesperrt; vollständiger Seitenabgleich offen |
+| ALDI SÜD Zellingen | [15328108041](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328108041) | offizieller Prospekt, 34/34 Seiten, 198 Kartenfelder, 195 erkannt, 92 Food | Detailbelege auf Seite 1 und 24 offen |
+| Lidl Zellingen | [15328287533](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328287533) | offizielles PDF, 78/78 Seiten, 108 Kartenfelder, 92 erkannt, 32 Food | 62 unbekannte Layouts, 300 ungeordnete Preisanker; Seiten 72–78 weiterhin lückenhaft |
+| EDEKA Zellingen | [15328860346](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328860346) | offizielle Marktseite, 248 Karten erkannt, 123 Food | keine unabhängige Prospekt-Soll-Liste |
+| Netto Thüngersheim | [15328552142](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328552142) | KaufDA-Fallback, 110 Kartenfelder, 100 erkannt, 99 Food | keine belastbare Kartensollzahl |
+| Kaufland Grombühl | [15328681591](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46307035391/artifacts/15328681591) | offizieller Viewer DE5103, 59 Seiten, 447 Kartenfelder, 184 erkannt, 165 Food | DE4873 gesperrt; vollständiger Seitenabgleich offen |
 
 EDEKA-Zusatzbeleg: Clementinen, 2,3-kg-Kiste, 3,49 € regulär bzw. 2,99 €
 EDEKA-App, maximal drei Kisten; Gültigkeit 29.11.–05.12. Die 113 übrigen
