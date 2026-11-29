@@ -1,3 +1,5 @@
+import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
+
 const VIEWER_HOST = 'leaflets.kaufland.com';
 const API_HOST = 'endpoints.leaflets.schwarz';
 const CARD_HOST = 'filiale.kaufland.de';
@@ -53,6 +55,130 @@ function readCard(link, page, pdfPageNumber, viewerUrl) {
     pageAltText: String(page.altText ?? ''),
     sourceUrl: `${viewerUrl.replace(/\/$/, '')}/view/flyer/page/${page.number}`
   };
+}
+
+function cleanPdfText(value) {
+  return String(value ?? '').replace(/\s+/g, ' ').trim();
+}
+
+function normalizedPercent(value, total) {
+  return Number.isFinite(value) && Number.isFinite(total) && total > 0 ? value / total * 100 : null;
+}
+
+function pdfItemTop(item, page) {
+  return normalizedPercent(page.height - Number(item.y ?? 0) - Number(item.height ?? 0), page.height);
+}
+
+function pdfPrice(item) {
+  const match = cleanPdfText(item.text).match(/^(\d{1,3}(?:[.,]\d{2}))$/);
+  if (!match || Number(item.height ?? 0) < 5) return null;
+  const value = Number(match[1].replace(',', '.'));
+  return Number.isFinite(value) ? { ...item, value, text: match[1].replace('.', ',') } : null;
+}
+
+function cardPdfRegion(card, page, pageCards) {
+  const x0 = Number(card.bounds.left);
+  const x1 = x0 + Number(card.bounds.width);
+  const top = Number(card.bounds.top);
+  const peersBelow = pageCards
+    .filter((candidate) => candidate !== card
+      && candidate.bounds.left < x1 && candidate.bounds.left + candidate.bounds.width > x0
+      && candidate.bounds.top > top)
+    .map((candidate) => candidate.bounds.top)
+    .sort((a, b) => a - b);
+  const nextTop = peersBelow[0] ?? 100;
+  return {
+    x0: Math.max(0, x0 - 2),
+    x1: Math.min(100, x1 + 2),
+    y0: Math.max(0, top - 1),
+    y1: Math.min(100, Math.max(top + Number(card.bounds.height) + 1, nextTop - 0.75))
+  };
+}
+
+function withinRegion(item, page, region) {
+  const x = normalizedPercent(Number(item.x ?? 0) + Number(item.width ?? 0) / 2, page.width);
+  const y = pdfItemTop(item, page);
+  return Number.isFinite(x) && Number.isFinite(y)
+    && x >= region.x0 && x <= region.x1 && y >= region.y0 && y <= region.y1;
+}
+
+/**
+ * Attach only spatially bounded PDF text to official cards. This does not
+ * trust detail-link storeName values and never decides publication status.
+ */
+export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
+  if (!Array.isArray(cards) || !Array.isArray(pdfPages)) return cards;
+  const result = [];
+  for (const card of cards) {
+    const page = pdfPages.find((candidate) => candidate.pageNumber === card.pdfPageNumber);
+    if (!page || !Array.isArray(page.items)) {
+      result.push(card);
+      continue;
+    }
+    const pageCards = cards.filter((candidate) => candidate.pdfPageNumber === card.pdfPageNumber);
+    const region = cardPdfRegion(card, page, pageCards);
+    const items = page.items.filter((item) => withinRegion(item, page, region));
+    const prices = items.map(pdfPrice).filter(Boolean);
+    const uniquePrices = [...new Map(prices.map((item) => [
+      `${item.text}|${Math.round(item.x)}|${Math.round(pdfItemTop(item, page) * 10)}`,
+      item
+    ])).values()];
+    if (!uniquePrices.length) {
+      result.push(card);
+      continue;
+    }
+    const xtraReference = items.find((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text)));
+    const directXtraLabels = items.filter((item) => /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
+    const xtraReferenceTop = xtraReference ? pdfItemTop(xtraReference, page) : null;
+    const discountLabels = xtraReference && Number.isFinite(xtraReferenceTop)
+      ? items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text))
+        && pdfItemTop(item, page) > xtraReferenceTop)
+      : [];
+    const loyaltyLabels = discountLabels.length ? [discountLabels.sort((a, b) => pdfItemTop(b, page) - pdfItemTop(a, page))[0]] : directXtraLabels;
+    const loyaltyCandidates = uniquePrices.filter((price) => loyaltyLabels.some((label) => {
+      const labelTop = pdfItemTop(label, page);
+      const priceTop = pdfItemTop(price, page);
+      return Number.isFinite(labelTop) && Number.isFinite(priceTop)
+        && priceTop >= labelTop && priceTop - labelTop <= 12;
+    }));
+    const loyalty = loyaltyCandidates.sort((a, b) => {
+      const labelTop = pdfItemTop(loyaltyLabels[0], page);
+      const aDistance = Math.abs(pdfItemTop(a, page) - labelTop);
+      const bDistance = Math.abs(pdfItemTop(b, page) - labelTop);
+      return aDistance - bDistance;
+    })[0] ?? null;
+    const regular = uniquePrices.filter((price) => price !== loyalty)
+      .sort((a, b) => Number(b.height ?? 0) - Number(a.height ?? 0));
+    const current = regular[0] ?? null;
+    const previous = regular[1] ?? null;
+    if (!current) {
+      result.push(card);
+      continue;
+    }
+    const priceParts = [`${current.text} €`];
+    if (previous) priceParts.push(`statt ${previous.text} €`);
+    if (loyalty) priceParts.push(`Kaufland Card XTRA ${loyalty.text} €`);
+    const text = items
+      .sort((a, b) => pdfItemTop(a, page) - pdfItemTop(b, page) || Number(a.x ?? 0) - Number(b.x ?? 0))
+      .map((item) => cleanPdfText(item.text))
+      .filter(Boolean)
+      .join('\n');
+    result.push({
+      ...card,
+      pdfText: text,
+      pdfPriceText: priceParts.join(' '),
+      pdfPriceEvidence: {
+        pageNumber: card.pdfPageNumber,
+        cardId: card.cardId,
+        product: card.name,
+        currentPrice: current.value,
+        previousPrice: previous?.value ?? null,
+        loyaltyPrice: loyalty?.value ?? null,
+        region
+      }
+    });
+  }
+  return result;
 }
 
 /** Validate and index the official Kaufland leaflet metadata without promoting unpriced cards. */
@@ -190,7 +316,7 @@ export async function collectKauflandOfficialProspect({
   const length = Number(response.headers.get('content-length'));
   if (Number.isFinite(length) && length > MAX_RESPONSE_BYTES) throw new Error('Kaufland-Viewer-Metadaten überschreiten die erlaubte Größe.');
   const payload = await response.json();
-  const collected = parseKauflandFlyerPayload(payload, { viewerUrl: viewer.href, targetDate, flyerIdentifier });
+  let collected = parseKauflandFlyerPayload(payload, { viewerUrl: viewer.href, targetDate, flyerIdentifier });
   let visibleAddress = null;
   let locationStatus = 'unknown';
   if (storeUrl && expectedAddress) {
@@ -228,6 +354,33 @@ export async function collectKauflandOfficialProspect({
       } catch {
         // A blocked/unreadable store page must remain unknown, never guessed.
       }
+    }
+  }
+  if (collected.status === 'available' && collected.flyer?.pdfUrl) {
+    try {
+      const pdfDownload = await fetchProspectPdf(collected.flyer.pdfUrl, {
+        fetchImpl,
+        maxBytes: 120 * 1024 * 1024,
+        allowUrl: (value) => {
+          const url = safeHttpsUrl(value, PDF_HOST);
+          return Boolean(url && url.pathname.includes(`/${collected.flyer.id}/`) && url.pathname.toLowerCase().endsWith('.pdf'));
+        }
+      });
+      const pdfExtractionStartedAt = Date.now();
+      const pdfPages = await readProspectPdfTextPages(pdfDownload.bytes);
+      collected = {
+        ...collected,
+        cards: enrichKauflandCardsFromPdf(collected.cards, pdfPages),
+        pdfTextStatus: pdfPages.length === collected.standardPageCount ? 'available' : 'incomplete',
+        pdfTextPages: pdfPages.length,
+        pdfTextItemCount: pdfPages.reduce((sum, page) => sum + page.items.length, 0),
+        pdfSha256: pdfDownload.sha256,
+        pdfCacheHit: pdfDownload.cacheHit,
+        pdfDownloadMs: pdfDownload.elapsedMs,
+        pdfExtractionMs: Date.now() - pdfExtractionStartedAt
+      };
+    } catch {
+      collected = { ...collected, pdfTextStatus: 'failed', pdfTextPages: 0, pdfTextItemCount: 0 };
     }
   }
   return { ...collected, visibleAddress, locationStatus, apiUrl: apiUrl.href, retrievalMs: Date.now() - startedAt };

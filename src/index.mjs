@@ -2744,15 +2744,33 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
   const assessments = collected.cards.map((card) => assessOffer({
     cardId: card.cardId,
     name: card.name,
-    text: card.name,
-    priceText: '',
+    text: [card.name, card.pdfText, card.pdfPriceText].filter(Boolean).join('\n'),
+    priceText: card.pdfPriceText ?? '',
+    packSizeText: card.pdfText ?? '',
     source: 'kaufland-official-prospect-index',
     sourceUrl: card.sourceUrl,
     sourcePage: card.pageTitle || `Seite ${card.sourcePageNumber}`,
     sourcePageNumber: card.sourcePageNumber,
-    imageProductStatus: 'not-required'
+    marketLocationStatus: collected.locationStatus,
+    imageProductStatus: 'not-required',
+    validFrom: collected.flyer?.metadataStartDate ?? null,
+    validUntil: collected.flyer?.metadataEndDate ?? null
   }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, fetchedAt));
-  const reviewItems = assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood');
+  // The PDF card text is a defensible product/price observation, but the
+  // structured detail URL still says DE4873. Keep every promoted card
+  // explicitly review-only until that branch mapping is resolved.
+  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({
+    ...offer,
+    marketLocationStatus: collected.locationStatus,
+    status: 'needs-review',
+    reviewStatus: 'needs-review',
+    planningStatus: 'needs-review',
+    evidence: { ...offer.evidence, source: { ...(offer.evidence?.source ?? {}), detailLinkStore: 'DE4873', targetStore: '5103', status: 'needs-review' } }
+  }));
+  const reviewItems = [
+    ...offers,
+    ...assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood')
+  ];
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const base = {
     sourceMode: 'kaufland-official-index',
@@ -2774,17 +2792,19 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     targetReached: false,
     completenessStatus: collected.status === 'failed' ? 'failed' : 'incomplete',
     recognizedOfferCount: assessments.filter((item) => item.recognized).length,
-    foodOfferCount: 0,
+    foodOfferCount: assessments.filter((item) => item.classification?.label === 'food').length,
     uncertainCount: assessments.filter((item) => item.classification?.label === 'uncertain').length,
     rejectedCount: nonfoodCount,
     unrecognizedCount: assessments.filter((item) => item.state === 'unrecognized').length,
     reviewItemCount: reviewItems.length,
     reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
-    offers: [],
+    offers,
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
-    timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, ocrMs: 0 },
+    timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, pdfTextMs: collected.pdfExtractionMs ?? null, ocrMs: 0 },
     warnings: collected.status === 'not-available' ? [`Kein offizieller Kaufland-Prospekt für ${planningDate} verfügbar.`] : [
       'Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; alle Karten bleiben review-only.',
+      ...(collected.pdfTextStatus === 'available' ? [`PDF-Text ordnet ${offers.length} Karten räumlich Produkt, Packung und Preis zu; wegen der widersprüchlichen DE4873-Detailkennung bleiben sie review-only.`] : []),
+      ...(collected.pdfTextStatus === 'failed' ? ['Der offizielle Kaufland-PDF-Text konnte nicht gelesen werden; Karten bleiben ohne Preisbeleg review-only.'] : []),
       ...(collected.locationStatus === 'matched' ? [] : ['Die offizielle Filialseite konnte die Nürnberger Straße 12 nicht sichtbar bestätigen; Standortstatus bleibt unknown.']),
       ...(collected.promotionPageCount ? [`${collected.promotionPageCount} Promotionsseiten haben keinen strukturierten Produktkartenindex.`] : [])
     ],

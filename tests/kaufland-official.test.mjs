@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   collectKauflandOfficialProspect,
+  enrichKauflandCardsFromPdf,
   isKauflandOfficialViewerUrl,
   isKauflandOfficialStoreUrl,
   parseKauflandFlyerPayload
@@ -110,6 +111,35 @@ test('Kaufland accepts only the exact official Grombühl store address as a loca
   });
   assert.equal(result.locationStatus, 'matched');
   assert.equal(result.visibleAddress, 'Nürnberger Straße 12, 97076 Würzburg');
+});
+
+test('Kaufland PDF text assigns a visible price block to the same card region', () => {
+  const card = {
+    cardId: 'kaufland-1-jacobs',
+    name: 'JACOBS Krönung oder Origins oder CAFÉ HAG Kaffee',
+    pdfPageNumber: 1,
+    bounds: { left: 51.0373, top: 25.5667, width: 15.7676, height: 11.8388 }
+  };
+  const page = {
+    pageNumber: 1,
+    width: 481.89,
+    height: 793.701,
+    items: [
+      { text: 'JACOBS Krönung', x: 248.315, y: 571.3323, width: 64, height: 8 },
+      { text: 'je 450 - 500-g-Packg.', x: 248.315, y: 516.1323, width: 61, height: 6 },
+      { text: 'XTRA -50%', x: 272.7459, y: 452.5331, width: 36, height: 14 },
+      { text: '5.99', x: 264.6671, y: 473.7323, width: 21, height: 10 },
+      { text: '9.99', x: 294.1982, y: 490.7921, width: 12, height: 6 },
+      { text: '4.99', x: 254.7373, y: 426.9606, width: 41, height: 20 },
+      { text: 'EHRMANN Almighurt', x: 252.6614, y: 385.4374, width: 40, height: 8 }
+    ]
+  };
+  const [enriched] = enrichKauflandCardsFromPdf([card], [page]);
+  assert.match(enriched.pdfText, /450 - 500-g-Packg/);
+  assert.match(enriched.pdfPriceText, /5,99 €.*statt 9,99 €.*XTRA 4,99 €/);
+  assert.equal(enriched.pdfPriceEvidence.currentPrice, 5.99);
+  assert.equal(enriched.pdfPriceEvidence.previousPrice, 9.99);
+  assert.equal(enriched.pdfPriceEvidence.loyaltyPrice, 4.99);
 });
 
 test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg review-only', async () => {
