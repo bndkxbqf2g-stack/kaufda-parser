@@ -137,6 +137,24 @@ Die visuelle Prüfung ergab sieben Lebensmittel-/Backkarten. Sechs sind im Artef
 
 **Einzelschritt-Ergebnis:** 6/7 Kartenfelder sind technisch vertreten; die klar sichtbare Food-Karte Vanillestange fehlt. Kornschatz bleibt wegen fehlender Packungsgröße prüfpflichtig. Die übrigen 24 ALDI-Seiten bleiben ungeprüft.
 
+### ALDI SÜD – PDF-Seite 10 (unabhängige Einzelprüfung)
+
+Die visuelle Prüfung ergab neun Angebotskarten. Fünf sind im Artefakt vorhanden und stimmen bei Produkt, Packung und Preis überein. Die H-Milch-Karte enthält mehrere Variantenpreise und bleibt ohne belastbare Einzelzuordnung `needs-review`; drei weitere Lebensmittel-/Getränkekarten fehlen.
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich |
+|---:|---|---|---:|---:|---|
+| 1 | Milsani H-Milch, versch. Sorten | 1 l | mehrere sichtbare Preisanker | ab 0,75 € | **fehlend**, Variantenpreis nicht sicher zuordenbar |
+| 2 | Biscotto Jaffa Cake | 300 g | 1,79 € | 1,39 € | **fehlend** |
+| 3 | Rio d’Oro Winterpunsch, alkoholfrei | 1,5 l | 1,69 € | 1,29 € | **fehlend** |
+| 4 | Glühwein, versch. Sorten | 1 l | 1,99 € | 1,29 € | **fehlend** |
+| 5 | Bio-Räucherlachs | 100 g | 3,99 € | 2,69 € | erkannt, `ready` |
+| 6 | Bon-Ri Basmati Reis | 1 kg | 2,49 € | 1,69 € | erkannt, `ready` |
+| 7 | Milsani Back-Camembert | 4 Stück / 350 g | 2,99 € | 2,29 € | erkannt, `ready` |
+| 8 | Lyttos Natives Olivenöl extra | 250 ml | 3,79 € | 2,89 € | erkannt, `ready` |
+| 9 | Almare Seafood Marinierte Garnelen | 100 g | 1,99 € | 1,39 € | erkannt, `ready` |
+
+**Einzelschritt-Ergebnis:** 5/9 Karten sind erkannt; vier sichtbare Karten fehlen beziehungsweise bleiben wegen Variantenpreisen ungeklärt. Die übrigen 23 ALDI-Seiten bleiben ungeprüft.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
