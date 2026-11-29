@@ -620,3 +620,32 @@ Diese Prüfung verwendet ausschließlich öffentlich erreichbare Händlerquellen
 | Kaufland Grombühl | [offizielle Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [DE5103-Viewer](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103), [DE4873-Filiale](https://filiale.kaufland.de/service/filiale/wuerzburg-lengfeld-4873.html) | DE5103/Nürnberger Straße 12 ist bestätigt. DE4873 gehört zu Würzburg-Lengfeld, Rötelstraße 35, und ist damit eine andere Filiale. | Keine DE4873-Produktkarte wird der Ziel-Filiale zugeordnet. Der DE5103-Viewer ist in der Textprüfung nicht zugänglich; vollständiger Kartenabgleich bleibt offen. |
 
 **Abnahmestatus:** Die Quellen- und Standortnachweise sind teilweise bestätigt, aber keine der fünf Märkte besitzt damit bereits eine vollständig unabhängige Seiten-/Karten-Soll-Liste mit geklärten Parserdifferenzen. Keine Freigabe, kein Merge und keine Veröffentlichung.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 12–14
+
+Die Original-PDF-Seiten 12–14 wurden einzeln gerendert und visuell gelesen. Die rechte BioBio-Fläche auf Seite 13 ist eine allgemeine 10%-Aktion ohne einzelne Produktpreise und wird nicht als zusätzliche Karte gezählt. Sichtbare, aber nicht eindeutig lesbare Preisbeziehungen bleiben offen.
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis/Referenz | Aktions-/App-Preis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 12/1 | Delikatess-Wachteleier | 12 Stück | UVP 3,79 € | 2,99 € | **fehlend** |
+| 12/2 | Berchtesgadener Land Rahmjoghurt | 150 g | UVP 0,89 € | 0,69 € | **fehlend** |
+| 12/3 | Alpro Not Milk | 1 l | UVP 2,49 € | 1,69 € | **fehlend** |
+| 12/4 | Starbucks Caffè Latte | 330 ml | UVP 2,89 € | 1,99 € | **fehlend** |
+| 12/5 | Settele Gnocchetti | 400–500 g | UVP 2,49 € | 1,99 € | erkannt, needs-review |
+| 12/6 | Premium Grana Padano | 200 g | nicht sichtbar | 4,49 € | **fehlend** |
+| 13/1 | Le Rustique Raclette Scheiben | 400 g | 3,99 € | 3,69 € Lidl/Netto-App | **fehlend** |
+| 13/2 | Rougette Ofenkäse | 320 g | 3,99 € | 3,79 € App | **fehlend** |
+| 13/3 | Rügenwalder vegane Pfannengerichte | 180–200 g | nicht sichtbar | 3,29 € | **fehlend** |
+| 13/4 | Smarties oder Lion Joghurt | 6 × 120 g | nicht sichtbar | 3,99 € | **fehlend** |
+| 13/5 | Max! Dessert Ei | 160 g | UVP 4,99 € | 3,99 € | **fehlend** |
+| 13/6 | Plätzchenteig | 300 g | UVP 2,79 € | 1,99 € | erkannt, needs-review |
+| 14/1 | Hummer, tiefgekühlt und gekocht | 350 g | UVP 11,99 € | 9,99 € | erkannt, needs-review |
+| 14/2 | Iglo Filegro Ofen-Backfisch | 2 × 240–250 g | UVP 5,79 €; Sparhinweis sichtbar | 2,99 € | **fehlend**, Spar-/Normalpreisrelation gesondert prüfen |
+| 14/3 | Ganzes Kaninchen | ca. 1,5 kg | UVP 9,99 € | 8,99 € | **fehlend** |
+| 14/4 | Mälzer & Fu Eis | 500 ml | 4,49 € | 3,99 € App | erkannt, ready |
+| 14/5 | McCain 1-2-3 Frites Original | 750 g | sichtbare rote und App-Preisfelder widersprechen sich; nicht sicher zugeordnet | offen | **fehlend**, needs-review |
+| 14/6 | Wagner Piccolinis | 270 g | UVP 3,69 € | 1,99 € | **fehlend** |
+| 14/7 | Lotus Biscoff Eis | 270–320 ml | UVP 3,99 € | 2,99 € | **fehlend** |
+
+**Paketbefund:** 19 unabhängige Food-Karten, 4 Parserkarten vorhanden und 15 bestätigt fehlend. Die vorhandenen Karten sind Gnocchetti, Plätzchenteig, Hummer und Mälzer & Fu Eis; die ersten drei bleiben wegen der historischen Kachelquelle bzw. fehlender vollständiger PDF-Kartenbindung prüfpflichtig. Die McCain-Karte wird wegen der widersprüchlich sichtbaren roten/App-Preisfelder nicht normalisiert. Netto bleibt `incomplete`; dieses Paket ist ein unabhängiger Soll-/Differenzbeleg und kein neuer Parserlauf.
