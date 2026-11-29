@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractAldiProspectLinks, isAldiOfficialUrl, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
+import { aldiViewerPageRoute, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
 
 test('selects one ALDI Süd official prospect by target ISO week', () => {
   const html = '<a href="https://prospekt.aldi-sued.de/kw48-26-op">Vorwoche</a>'
@@ -30,6 +30,23 @@ test('accepts only official HTTPS domains and prospect slugs', () => {
   assert.equal(isAldiOfficialUrl('http://prospekt.aldi-sued.de/kw49-26-op'), false);
 });
 
+test('maps physical PDF pages to the viewer spread routes', () => {
+  assert.equal(aldiViewerPageRoute(1, 34), '1');
+  assert.equal(aldiViewerPageRoute(2, 34), '2-3');
+  assert.equal(aldiViewerPageRoute(3, 34), '2-3');
+  assert.equal(aldiViewerPageRoute(5, 34), '4-5');
+  assert.equal(aldiViewerPageRoute(33, 34), '32-33');
+  assert.equal(aldiViewerPageRoute(34, 34), '34');
+});
+
+test('reads the viewer hotspot collection and fails closed on unknown shapes', () => {
+  const hotspots = [{ id: 'a', type: 'product', position: { left: 0.2 }, products: [] }];
+  assert.deepEqual(readAldiHotspotsPayload(hotspots), hotspots);
+  assert.deepEqual(readAldiHotspotsPayload({ data: { page: { hotspots } } }), hotspots);
+  assert.equal(readAldiHotspotsPayload({ products: hotspots }), null);
+  assert.deepEqual(readAldiHotspotsPayload({ hotspots: [] }), []);
+});
+
 test('reads official viewer page count, PDF link and target validity from embedded metadata', () => {
   const html = '<meta name="description" content="Angebote: Montag 30.11.2026 | Donnerstag 03.12.2026">'
     + '<title>ALDI Prospekt</title>'
@@ -43,4 +60,113 @@ test('reads official viewer page count, PDF link and target validity from embedd
   assert.equal(oldIssue.validityStatus, 'target-date-not-listed');
   assert.equal(oldIssue.status, 'target-date-not-listed');
   assert.equal(readAldiViewerMetadata(html, 'https://evil.example/x').status, 'invalid-source');
+});
+
+test('parses printed ALDI page validity with weekday labels and incomplete date years', () => {
+  assert.deepEqual(parseAldiPageValidity(['Mo. 30.11. – Sa. 5.12.'], '2026-11-30'), {
+    status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: 'Mo. 30.11. – Sa. 5.12.'
+  });
+  assert.deepEqual(parseAldiPageValidity(['Gültig von 30.11. – Sa. 5.12.'], '2026-11-30'), {
+    status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: 'Gültig von 30.11. – Sa. 5.12.'
+  });
+  assert.deepEqual(parseAldiPageValidity(['ab Do. 3.12.'], '2026-11-30'), {
+    status: 'partial', validFrom: '2026-12-03', validUntil: null, text: 'ab Do. 3.12.'
+  });
+});
+
+test('maps each official product hotspot to its own price, spread page and source evidence', () => {
+  const records = extractAldiProductRecords([{
+    id: 'card-42',
+    type: 'product',
+    position: { left: 0.72, top: 0.2, width: 0.2, height: 0.3 },
+    products: [{
+      id: 7821,
+      brand: 'Milsani',
+      title: 'Premium-Joghurt',
+      description: 'Versch. Sorten, je 200-g-Becher',
+      price: 1.47,
+      discountedPrice: 1.11,
+      customLabel1: 'Mo. 30.11. – Sa. 5.12.',
+      customLabel9: 'kg-Preis 2.45'
+    }]
+  }], {
+    viewerUrl: 'https://prospekt.aldi-sued.de/kw49-26-op',
+    spreadStartPage: 4,
+    pageCount: 34,
+    targetDate: '2026-11-30',
+    pageValidity: new Map([[5, { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: 'Mo. 30.11. – Sa. 5.12.' }]])
+  });
+
+  assert.equal(records.length, 1);
+  assert.equal(records[0].cardId, '4-5:hotspot-card-42:product-7821');
+  assert.equal(records[0].name, 'Milsani Premium-Joghurt');
+  assert.equal(records[0].price, 1.11);
+  assert.equal(records[0].priceDetails.previousPrice, 1.47);
+  assert.equal(records[0].packSizeText, 'Versch. Sorten, je 200-g-Becher');
+  assert.equal(records[0].unitPriceText, 'kg-Preis 2.45');
+  assert.equal(records[0].validFrom, '2026-11-30');
+  assert.equal(records[0].validUntil, '2026-12-05');
+  assert.equal(records[0].source, 'aldi-official-prospect-viewer');
+  assert.equal(records[0].sourcePage, 'https://prospekt.aldi-sued.de/kw49-26-op/page/4-5');
+  assert.equal(records[0].sourcePageNumber, 5);
+  assert.equal(records[0].sourceUrl, 'https://prospekt.aldi-sued.de/kw49-26-op/product/7821');
+});
+
+test('does not combine the eight distinct products on the ALDI page-4 spread', () => {
+  const fixtureCards = [
+    ['Bio-Wintersteaks', '6.29', '5.29', '600-g-Packung'],
+    ['Bio-Hackfleisch, fettreduziert', '6.49', '4.99', '400-g-Packung'],
+    ['Hähnchen-Ofenschale', '4.99', '3.99', '450-g-Packung'],
+    ['Hähnchen-Unterkeulen', '4.39', null, '1-kg-Packung'],
+    ['Schnitzel', '4.49', '3.33', '500-g-Packung'],
+    ['Puten-Minifilets', '5.59', '4.59', '400-g-Packung'],
+    ['Hüftsteak', '5.56', '4.99', 'verschiedene Gewichte, z. B. 253 g'],
+    ['Minutensteaks', '3.45', '2.79', '400-g-Packung']
+  ];
+  const records = extractAldiProductRecords(fixtureCards.map(([title, price, discountedPrice, description], index) => ({
+    id: index + 1,
+    type: 'product',
+    position: { left: 0.1 + index * 0.03, top: 0.2 },
+    products: [{ id: 100 + index, title, price, discountedPrice, description }]
+  })), {
+    viewerUrl: 'https://prospekt.aldi-sued.de/kw49-26-op-mp',
+    spreadStartPage: 4,
+    pageCount: 34,
+    targetDate: '2026-11-30'
+  });
+  assert.equal(records.length, 8);
+  assert.deepEqual(records.map((item) => item.price), [5.29, 4.99, 3.99, 4.39, 3.33, 4.59, 4.99, 2.79]);
+  assert.deepEqual(records.map((item) => item.priceDetails.previousPrice), [6.29, 6.49, 4.99, null, 4.49, 5.59, 5.56, 3.45]);
+  assert.deepEqual(records.map((item) => item.sourcePageNumber), Array(8).fill(4));
+});
+
+test('keeps all eight ALDI page-4 cards separate and maps the visible sale prices', () => {
+  const cards = [
+    ['Bio-Wintersteaks', '6.29', '5.29', 'Vom Schwein; 600-g-Packung'],
+    ['Bio-Hackfleisch, fettreduziert', '6.49', '4.99', 'Vom Rind; 400-g-Packung'],
+    ['Hähnchen-Ofenschale', '4.99', '3.99', 'Gewürzt; 450-g-Packung'],
+    ['Hähnchen-Unterkeulen', '4.39', null, '1-kg-Packung'],
+    ['Schnitzel', '4.49', '3.33', 'Vom Schwein; 500-g-Packung'],
+    ['Puten-Minifilets', '5.59', '4.59', '400-g-Packung'],
+    ['Hüftsteak', '5.56', '4.99', 'Vom Rind; verschiedene Gewichte, z. B. 253 g'],
+    ['Minutensteaks', '3.45', '2.79', 'Vom Schwein; 400-g-Packung']
+  ];
+  const records = extractAldiProductRecords(cards.map(([title, price, discountedPrice, description], index) => ({
+    id: `page-4-${index + 1}`,
+    type: 'product',
+    position: { left: index < 4 ? 0.1 : 0.3, top: 0.1 + index * 0.1 },
+    products: [{ id: 9000 + index, title, price, discountedPrice, description, customLabel1: '30.11.' }]
+  })), {
+    viewerUrl: 'https://prospekt.aldi-sued.de/kw49-26-op-mp',
+    spreadStartPage: 4,
+    pageCount: 34,
+    targetDate: '2026-11-30',
+    pageValidity: new Map([[4, { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: 'Mo. 30.11. – Sa. 5.12.' }]])
+  });
+
+  assert.equal(records.length, 8);
+  assert.deepEqual(records.map((record) => record.price), [5.29, 4.99, 3.99, 4.39, 3.33, 4.59, 4.99, 2.79]);
+  assert.deepEqual(records.map((record) => record.priceDetails.previousPrice), [6.29, 6.49, 4.99, null, 4.49, 5.59, 5.56, 3.45]);
+  assert.deepEqual(records.map((record) => record.sourcePageNumber), Array(8).fill(4));
+  assert.deepEqual(records.map((record) => record.name), cards.map((card) => card[0]));
 });
