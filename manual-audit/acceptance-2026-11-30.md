@@ -102,6 +102,25 @@ Die visuelle Prüfung des offiziellen Originals ergab acht Lebensmittelkarten:
 
 **Einzelschritt-Ergebnis:** 5/8 unabhängigen Sollkarten sind im Rohartefakt vorhanden; Pesto, Pfirsiche/Birnen und Fruchtaufstrich fehlen. Die beiden Variantenkarten bleiben `needs-review`; die übrigen drei erkannten Karten stimmen bei Preis und Packung überein. Die übrigen 26 ALDI-Seiten bleiben ungeprüft.
 
+### ALDI SÜD – PDF-Seite 8 (unabhängige Einzelprüfung)
+
+Die visuelle Prüfung ergab zehn getrennte Karten: sechs Lebensmittel/Tiefkühlkarten und vier Weinangebote. Die sechs Lebensmittelkarten sind im Artefakt vorhanden und stimmen bei Preis und Packung überein (`ready`). Die vier sichtbaren Wein-Karten sind nicht im ALDI-Food-Angebotsteil enthalten; sie bleiben als Getränke-Kandidaten `needs-review`, nicht als bestätigte Food-Angebote.
+
+| Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich |
+|---:|---|---|---:|---:|---|
+| 1 | Blätterteig-Minis | 300 g | 2,99 € | 1,99 € | erkannt, `ready` |
+| 2 | Eis-Zimtsterne | 5 × 80 ml = 400 ml | 1,99 € | 1,49 € | erkannt, `ready` |
+| 3 | Herzogin-Kartoffeln | 600 g | 1,69 € | 1,15 € | erkannt, `ready` |
+| 4 | Alaska-Wildfisch | 170 g | 2,99 € | 2,29 € | erkannt, `ready` |
+| 5 | Zanderfilets | 450 g | 6,99 € | 4,79 € | erkannt, `ready` |
+| 6 | Schottische Lachsfilets | 3 × 125 g = 375 g | 7,49 € | 5,19 € | erkannt, `ready` |
+| 7 | 2025 Dr. Muth Grauburgunder QbA | 0,75 l | 4,99 € | 2,99 € | nicht im Food-Angebotsteil, Getränke-Review offen |
+| 8 | 2023 Vino Nobile di Montepulciano DOCG | 0,75 l | 5,99 € | 3,99 € | nicht im Food-Angebotsteil, Getränke-Review offen |
+| 9 | 2025 Foglia Primitivo Puglia IGT | 0,75 l | 4,99 € | 2,99 € | nicht im Food-Angebotsteil, Getränke-Review offen |
+| 10 | Foglia Primitivo DOCG | 0,75 l | 5,99 € | 3,99 € | nicht im Food-Angebotsteil, Getränke-Review offen |
+
+**Einzelschritt-Ergebnis:** 6/6 Lebensmittelkarten sind erkannt; 4 sichtbare Wein-Karten fehlen im Food-Angebotsteil und müssen als Getränkestatus separat geklärt werden. Die übrigen 25 ALDI-Seiten bleiben ungeprüft.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
