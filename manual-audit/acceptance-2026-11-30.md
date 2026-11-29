@@ -1066,3 +1066,34 @@ Die Originalseiten 57–59 wurden aus dem offiziellen Netto-PDF gerendert und un
 | 59/7 | Ganzer Steinbutt | ca. 1,5 kg, Preis je 100 g | 2,79 € je 100 g | erkannt, ready im historischen Kachelfeed |
 
 **Paketbefund:** 18 sichtbare Karten insgesamt, 16 Food-/Getränkekarten und 2 Nonfood-Karten. Historischer Parser: 10 Foodzeilen, davon 1 mit falscher Packungszuordnung (Wachteln), 6 bestätigte Food-Fehlkarten und 3 plausible Treffer. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 60–62 (2026-11-29)
+
+Die Originalseiten 60–62 wurden aus dem offiziellen Netto-PDF gerendert und unabhängig geprüft.
+
+**Seite 60 – 8 Lebensmittelkarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 60/1 | Dr. Oetker Protein Pudding | 400 g | 1,99 € / App 1,79 € | **fehlend** |
+| 60/2 | Berchtesgadener Land Frische Bergbauern Milch | 1 l | 1,11 € | erkannt, ready |
+| 60/3 | Lätta | 450 g | 1,29 € / App 1,11 € | **fehlend** |
+| 60/4 | Lava Cake | 2 × 90 g | 2,69 € / App 2,49 € | erkannt, needs-review |
+| 60/5 | Petrella Frischkäse/-zubereitung | 125 g | 1,49 € | **fehlend** |
+| 60/6 | Milram Reibekäse | 150 g | 1,49 € | **fehlend** |
+| 60/7 | President Weichkäse | 200 g | 2,49 € | **fehlend** |
+| 60/8 | Dovgan Torten | 1 kg | 8,99 € | **fehlend** |
+
+**Seite 61 – 3 Lebensmittelkarten, 4 Nonfood-/Feuerwerkskarten**
+
+| PDF-Seite/Karte | Produkt | Packung | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---|
+| 61/1 | funny-frisch Spezialitäten oder Cornados | 75–100 g | 1,11 € | **fehlend** |
+| 61/2 | Doritos | 110 g | 1,29 € | **fehlend** |
+| 61/3 | Chio Ready Made Popcorn | 120 g | 1,29 € | **fehlend** |
+| 61/4–7 | Feuerwerk | verschiedene | 2,99–9,99 € | nonfood, korrekt ausgeschlossen |
+
+**Seite 62:** 4 Feuerwerkskarten, keine Foodkarte; der historische Parser liefert 0 Angebote.
+
+**Paketbefund:** 15 sichtbare Karten, davon 11 Food-/Getränkekarten und 4 Nonfood-Karten. Historischer Parser: 2 Foodzeilen (Milch und Lava Cake), 9 bestätigte Food-Fehlkarten, keine zusätzliche Food-Fehlklassifikation. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
