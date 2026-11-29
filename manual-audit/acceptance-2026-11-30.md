@@ -980,3 +980,14 @@ Die Originalseiten 42–44 wurden gerendert und als Nichtlebensmittel-/Servicefl
 - Seite 44: Hygiene-Einlagen und Hygiene-Pants, Nonfood, keine Food-Karte.
 
 Der historische Parser liefert für keine dieser Seiten ein Angebot. Es werden daher keine Food-Fehlkarten gezählt. Netto bleibt wegen der offenen Karten anderer Seiten incomplete.
+
+
+### Netto – unabhängige Seitenabgrenzung 45–47
+
+Die Originalseiten 45–47 wurden visuell geprüft und enthalten ausschließlich Nonfood:
+
+- Seite 45: Hygiene-/Damenpflegeprodukte.
+- Seite 46: Spülmittel, Körperpflege, Papierwaren und Waschmittel.
+- Seite 47: Heizgerät, Wellnessgeräte, Technik und Pflege-/Maniküre-Sets.
+
+Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar. Der historische Parser liefert für alle drei Seiten keine Angebote. Es werden daher keine Food-Fehlkarten gezählt; Netto bleibt wegen der offenen Food-Karten anderer Seiten incomplete.
