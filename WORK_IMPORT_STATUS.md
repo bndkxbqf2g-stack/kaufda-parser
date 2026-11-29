@@ -28,6 +28,8 @@ Die anschließende Stichprobe der offiziellen ALDI-PDF-Seite 6 ist in der Abnahm
 
 Die nächste Stichprobe der offiziellen ALDI-PDF-Seite 7 ist ebenfalls dokumentiert: 8 sichtbare Karten, 5 im Artefakt, Pesto, Pfirsiche/Birnen und Fruchtaufstrich fehlen; Fleischgericht und Rehmedaillons/Rehgulasch bleiben wegen Variantenpackungen `needs-review`. Die übrigen 26 ALDI-Seiten sind ungeprüft.
 
+Die Stichprobe der offiziellen ALDI-PDF-Seite 8 ist dokumentiert: 10 sichtbare Karten, davon 6 Lebensmittelkarten im Artefakt und 4 Weinangebote außerhalb des Food-Angebotsteils. Die Weinzuordnung bleibt als Getränke-Review offen; 25 ALDI-Seiten sind ungeprüft.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
