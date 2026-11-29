@@ -457,6 +457,31 @@ Die beiden Originalseiten wurden visuell aus dem gesicherten PDF geprüft. Beide
 
 **Paketbefund:** 14 unabhängige Food-Karten, 5 Parserkarten vorhanden und 9 bestätigt fehlend. Die drei ready-Karten auf Seite 5 stimmen bei Produkt, Packung und Preis überein; die beiden Seite-4-Treffer bleiben wegen historischer Kachelquelle/fehlender vollständiger Vergleichsbelege needs-review. Kein Wert wurde aus benachbarten Karten übernommen. Die PDF-Seiten 4–5 sind damit abgelegt; die übrigen Netto-Food-Seiten und Mischseiten benötigen weitere begrenzte Pakete.
 
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 8–9
+
+Die Originalseiten 8–9 wurden visuell geprüft. Es sind jeweils acht getrennte Lebensmittelkarten sichtbar. Die Zuordnung der unten genannten Karten erfolgt nur innerhalb ihrer jeweiligen Prospektkarte; der historische Parservergleich nutzt ausschließlich die dort dokumentierte sourceUrl-Seite.
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 8/1 | Saftbraten vom Jungbullen | 100 g | 1,69 € | 1,29 € | erkannt, ready |
+| 8/2 | Mais-Hähnchen, ganz | ca. 1,4 kg | 5,49 €/kg | 4,29 €/kg | erkannt, ready |
+| 8/3 | Hähnchen-Innenfilet | 800 g | 8,99 € | 6,99 € | **fehlend** |
+| 8/4 | Entrecôte vom Jungbullen | ca. 300 g | 2,84 €/100 g | 2,19 €/100 g | erkannt, needs-review |
+| 8/5 | Hähnchen-Oberkeulensteaks | 400 g | 3,79 € | 2,99 € | erkannt, ready |
+| 8/6 | Rinder-Hackfleisch zum Braten | 1 kg | 10,99 € | 9,49 € | erkannt, needs-review; Parserpackung fehlerhaft |
+| 8/7 | Bayerische Puten-Schnitzel | 500 g | 5,59 € | 4,79 € | erkannt, ready |
+| 8/8 | Schweine-Schnitzel, paniert | 900 g | 7,99 € | 5,99 € | erkannt, ready |
+| 9/1 | Original österreichische Wurstspezialitäten | 80 g | 1,79 € | 1,49 € | **fehlend** |
+| 9/2 | Schwarzwälder Schinken | 2 × 100 g | 2,49 € | 1,99 € | erkannt, ready |
+| 9/3 | Gutfried Geflügelfleischwurst | 400 g | 3,69 € | 2,99 € | **fehlend** |
+| 9/4 | Südtiroler Markenspeck | 400 g | 6,99 € | 5,99 € | **fehlend** |
+| 9/5 | Tulip Frühstücksfleisch | 340 g | 2,49 € | im Render nicht sicher lesbar | **fehlend**, Preis offen |
+| 9/6 | Bockwurst über Buchenholz | 2 × 200 g | 2,79 € | 2,49 € | **fehlend** |
+| 9/7 | Schinkenwürfel | 2 × 125 g / 3 × 50 g | 1,99 € | 1,79 € | **fehlend** |
+| 9/8 | XXL Schweine- oder Hähnchenschnitzel | 250 g | 2,99 € | 2,69 € | erkannt, ready |
+
+**Paketbefund:** 16 unabhängige Food-Karten, 9 Parserkarten vorhanden und 7 bestätigt fehlend. Die fünf erkannten ready-Karten auf Seite 8 sowie die drei erkannten ready-Karten auf Seite 9 stimmen bei sichtbarem Produkt, Packung und Preis überein. Entrecôte und Rinder-Hackfleisch bleiben needs-review; beim Hackfleisch ist die Parserpackung nachweislich falsch. Die vollständige Netto-Abnahme bleibt offen.
+
 ### Kaufland – PDF-Seite 1, Ziel DE5103
 
 Die Fußzeile der Originalseite nennt ausdrücklich Nürnberger Straße 12,
