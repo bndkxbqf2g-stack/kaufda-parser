@@ -277,6 +277,14 @@ Lübecker Edelmarzipan 100 g für 1,99 €, Mini-Lebkuchen-Männchen 200 g für
 für `sourcePageNumber=26` 0 Angebote (0/8); alle acht Karten bleiben als
 bestätigte Fehlkarten offen.
 
+Seite 27 ist ein gemischtes Layout. Zwei Lebensmittelkarten sind eindeutig:
+XMAS Lollies, 60 g, 1,99 €, und Favorina Musikdose mit Plätzchen, 150 g,
+7,99 €. Vier weitere Karten kombinieren Plüschfiguren oder Textilien mit
+Fruchtgummi/Schokolade und bleiben als Mischprodukte `needs-review`; zwei
+weitere Karten sind reine Deko-/Plüschartikel. Das aktuelle Lidl-Artefakt
+enthält für `sourcePageNumber=27` 0 Angebote; die zwei eindeutigen Food-Karten
+sind bestätigte Fehlkarten.
+
 ### EDEKA – offizielle strukturierte Karten (keine Prospektseiten)
 
 Die Quelle liefert Angebotskarten mit stabilen Karten-IDs, aber keine sichtbare
