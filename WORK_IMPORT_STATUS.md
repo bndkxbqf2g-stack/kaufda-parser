@@ -323,3 +323,8 @@ Die drei Originalseiten sind reine Nonfood-Seiten (Hygiene, Haushalt/Reinigung, 
 ## Netto-Abgleichspaket Seiten 48–50 (2026-11-29)
 
 Die drei Originalseiten sind reine Nonfood-/Onlinewerbung (Bekleidung, Accessoires, Elektronik und Spielwaren). Keine Food-Karten und keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
+
+
+## Netto-Abgleichspaket Seiten 51–53 (2026-11-29)
+
+Die drei Originalseiten sind reine Nonfood-Seiten (Garten-/Freizeitgeräte, Bettwäsche, Dekor/Kleidung/Heizkissen). Keine Food-Karten und keine Parserangebote; daher keine Food-Fehlkarten. Details stehen in manual-audit/acceptance-2026-11-30.md. Netto bleibt incomplete.
