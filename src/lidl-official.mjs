@@ -294,7 +294,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     row.xClusters = clusterValues(row.anchors.map((anchor) => anchor.center.x), page.width * 0.10);
   }
   const columnCount = Math.max(...rowGroups.map((row) => row.xClusters.length));
-  if (columnCount < 2 || columnCount > 4 || rowGroups.some((row) => row.xClusters.length < Math.max(2, columnCount - 1))) {
+  if (columnCount < 2 || columnCount > 4 || rowGroups.some((row) => row.xClusters.length !== columnCount)) {
     return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };
   }
   const denseRows = rowGroups.filter((row) => row.xClusters.length === columnCount);
