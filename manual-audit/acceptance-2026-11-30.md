@@ -187,7 +187,16 @@ Die Seiten 22–23 sind vollständig als Kartenmenge abgeglichen; Seite 24 bleib
 
 ### ALDI SÜD – PDF-Seiten 1–3
 
-Seite 2 ist reine Preis-/Imagewerbung ohne Angebotskarten. Seite 3 enthält sieben Obst-/Gemüsekarten (Äpfel, Clementinen, Granatapfel, Spitzpaprika, Salatherzen, Bio-Karotten und Kiwi); alle sieben sind im Artefakt vorhanden, wobei lose Ware ohne Packung `needs-review` bleibt. Seite 1 ist eine gemischte Titel-/Highlightseite mit mehreren ineinander gesetzten Food- und Nonfoodmotiven; ihre Kartenbegrenzung und Preiszuordnung ist noch nicht sicher genug für eine vollständige Soll-Liste. Der Parser hat dort keine Food-Karte ausgegeben.
+Seite 1 wurde zusätzlich direkt aus dem Original-PDF gerendert. Zwei Karten sind
+als Lebensmittel eindeutig abgrenzbar: Gourmet Finest Cuisine Pesto (1,19 €)
+und Raclettekäse (2,19 €); beide fehlen im Parserabgleich dieser Seite. Das
+separate Weinangebot (2,99 €) bleibt wegen Alkohol ein eigenständiger
+`needs-review`-Fall. Fondue-/Raclettegerät, Grillgerät und Spielpass sind
+Nonfood und gehören nicht zur Food-Sollmenge. Seite 2 ist reine Preis-/Image-
+werbung ohne Angebotskarten. Seite 3 enthält sieben Obst-/Gemüsekarten (Äpfel,
+Clementinen, Granatapfel, Spitzpaprika, Salatherzen, Bio-Karotten und Kiwi);
+alle sieben sind im Artefakt vorhanden, wobei lose Ware ohne Packung
+`needs-review` bleibt.
 
 ### ALDI SÜD – PDF-Seiten 25–29 (Lebensmittelblock und Abgrenzung)
 
