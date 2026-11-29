@@ -155,6 +155,10 @@ Die visuelle Prüfung ergab neun Angebotskarten. Fünf sind im Artefakt vorhande
 
 **Einzelschritt-Ergebnis:** 5/9 Karten sind erkannt; vier sichtbare Karten fehlen beziehungsweise bleiben wegen Variantenpreisen ungeklärt. Die übrigen 23 ALDI-Seiten bleiben ungeprüft.
 
+### ALDI SÜD – PDF-Seite 11 (Nichtlebensmittel-Abgrenzung)
+
+Die Seite enthält sieben sichtbare Karten ausschließlich für Spielzeug und Bücher (Magnetbausteine, Sensorik-Farbmatten, drei Bücher, Little Live Pets und Taschenlampen-Buch). Es ist keine Lebensmittel- oder Getränkekarte vorhanden; das ALDI-Artefakt enthält folgerichtig keine Angebote für `sourcePageNumber=11`. Diese Seite ist fachlich abgegrenzt, aber kein Food-Abnahmetest.
+
 ### Lidl – PDF-Seite 19 (Ab Mo. 30.11. bis Sa. 05.12.)
 
 | Karte | Produkt | Packung | Normalpreis/UVP | Aktionspreis | erwarteter Status | Parserabgleich |
