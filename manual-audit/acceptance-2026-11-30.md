@@ -677,3 +677,20 @@ Die Originalseiten 15–17 wurden einzeln gerendert und visuell gelesen. Allgeme
 | 17/6 | Dinkelbrot | 500 g | 1,99 € | 1,79 € | **fehlend** |
 
 **Paketbefund:** 18 unabhängige Food-Karten, 4 historische Parserkarten vorhanden und 14 bestätigt fehlend. Vorhanden sind Schoko-Winterkissen, Buttercroissant, Laugenstange mit Käse und Finntoastbrötchen Roggen. Die erste Karte bleibt needs-review, weil die historische Kachelquelle keinen PDF-Kartenbeleg liefert; die drei übrigen stimmen bei sichtbarem Produkt, Packung und Preis überein. Netto bleibt `incomplete`; kein neuer Parserlauf oder All-check wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 18–20
+
+Seite 18 enthält ausschließlich Pflanzen, Dekoration und Gutscheine; Seite 20 ist ein Netto-plus-Adventskalender ohne Lebensmittelkarten. Seite 19 enthält sieben klar getrennte Food-Karten:
+
+| PDF-Seite/Karte | Produkt | Packung | Normalpreis/Referenz | Aktionspreis | Parserabgleich |
+|---|---|---|---:|---:|---|
+| 19/1 | Walnüsse | 100 g | 0,99 € | 0,88 € je 100 g | **fehlend** |
+| 19/2 | Maronen, Esskastanien | 100 g | 0,99 € | 0,79 € je 100 g | **fehlend** |
+| 19/3 | Erdnüsse | 750 g Beutel | UVP 4,99 € | 3,79 € | **fehlend** |
+| 19/4 | Lieblings-Clementinen | 1 kg Netz | 3,49 € | 2,79 € | erkannt, ready |
+| 19/5 | Nikolaus-Apfel | 3 kg Beutel | nicht sichtbar | 3,99 € | **fehlend** |
+| 19/6 | Clementinen im Jutesack | 1,5 kg Sack | nicht sichtbar | 2,99 € | **fehlend** |
+| 19/7 | Orangen | 1,5 kg Netz | UVP 3,99 € | 2,99 € | erkannt, ready |
+
+**Paketbefund:** 7 unabhängige Food-Karten auf Seite 19, 2 historische Parserkarten vorhanden und 5 bestätigt fehlend. Seiten 18 und 20 sind fachlich als Nonfood-/Service-/Gewinnspielseiten abgegrenzt und erzeugen keine Food-Fehlkarten. Die Netto-Abnahme bleibt `incomplete`; kein neuer Parserlauf, All-check oder Feed wurde gestartet.
