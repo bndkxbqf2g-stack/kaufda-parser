@@ -1,14 +1,22 @@
 # Vorratskompass-Angebotsfeed – Work-Übergabe
 
-GitHub-Prüfstand: **2026-11-29 05:48 UTC**
+GitHub-Prüfstand: **2026-11-29 08:10 UTC**
 
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
-Statusdatei liegt auf Branch `codex/offer-feed-status`.
+Diese Kopie wird mit dem Integrationsstand `codex/offer-feed-unified` synchronisiert. Die ältere Importkopie auf `codex/offer-feed-status` bleibt unverändert, bis dieser Stand von Work übernommen wurde.
 
 ## GitHub-Status
 
 `main`: [`e1640209d68023debd37823e1564784b2b641b62`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62). GitHub lieferte für diesen Commit keine Einzelchecks. Ein vollständiger `all-check` ist nicht belegt.
+
+### Aktueller Integrationslauf
+
+PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) ist weiterhin **Draft**. Der Branch-Head ist [`747a6c762abeebdc89c30905aa3a541b1cfbb83b`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/747a6c762abeebdc89c30905aa3a541b1cfbb83b). Der zugehörige PR-Testlauf [#46241246759](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46241246759) ist erfolgreich (`npm test`). Ein vollständiger `all-check` für den 30.11.2026 ist nicht belegt; über den verfügbaren GitHub-Connector war kein Workflow-Dispatch möglich.
+
+Der geprüfte Ausgangslauf [#46239936377](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46239936377) hatte folgende belegte Ursachen: ALDI HTTP 403 am offiziellen Prospektindex, EDEKA HTTP 403 an der offiziellen Angebotsseite, Lidl `offers[29]` mit ungültiger App-Preisrelation, Kaufland KaufDA-Standortabweichung (nicht Nürnberger Straße 12) und Netto mit `complete` trotz fehlender Prospektseitenabdeckung. Die Lauf-Logs enthielten für die fehlgeschlagenen Märkte vor der Korrektur keine separaten Marktartefakte.
+
+Im Integrationsstand sind deshalb KaufDA-Fallbacks für ALDI/EDEKA ausdrücklich als `kaufda-fallback` mit Primärquellenfehler hinterlegt, Lidl-Plus-Preise werden nur im räumlich selben Preisblock verknüpft, Kaufland ist auf offiziellen Viewer `DE_de_KDZ1_5103_D49`/Filialkennung `5103` gebunden und `prospect-pages` gilt nur bei belegter Seitenzählung als vollständig. Der Workflow sichert bei jedem Parsefehler Log, Exit-Code und Diagnose-JSON als Marktartefakt.
 
 Die folgenden PRs sind offen und **Draft**. Ihre genannten Tests-Läufe waren erfolgreich:
 
