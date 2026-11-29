@@ -1013,3 +1013,14 @@ Die Originalseiten 51–53 wurden visuell geprüft und enthalten ausschließlich
 - Seite 53: Dekoration, Hausschuhe, Kleidung, Teppiche und Heizkissen.
 
 Keine Seite enthält eine Lebensmittel- oder Getränkekarte. Der historische Parser liefert für alle drei Seiten keine Angebote. Es werden keine Food-Fehlkarten gezählt; Netto bleibt wegen anderer offener Food-Seiten incomplete.
+
+
+### Netto – unabhängige Seitenabgrenzung 54–56 (2026-11-29)
+
+Die offiziellen PDF-Seiten 54–56 wurden aus dem gesicherten Netto-PDF gerendert und anhand der sichtbaren Kartenflächen geprüft.
+
+- **Seite 54:** 4 Nonfood-Karten (Nordmanntanne, Baumlichterkette, Weihnachtskugeln, Christbaumständer), keine Lebensmittelkarte. Der historische Parser liefert 0 Angebote.
+- **Seite 55:** 4 Nonfood-Karten (LED-Lamettabaum, LED-Lichterkette, Papieranhänger, Lichterkette mit 1.000 LEDs), keine Lebensmittelkarte. Der historische Parser liefert 0 Angebote.
+- **Seite 56:** 3 Lebensmittel-/Getränkekarten (Zott Sahnejoghurt 140 g, 0,39 €; Lorenz Crunchips/NicNac’s 110–150 g, 1,00 €; Rispentomaten 1 kg, 1,99 €) sowie eine Mehrfachkauf-Alkoholkartenfläche (Three Sixty/Vodka/Havana/Jägermeister, ab 2 bzw. 3 Flaschen 10,99 € bzw. 9,99 €). Der historische Parser liefert nur die generische Zeile „Kräuterlikör oder Winteredition“ zu 9,99 €; Produkt-, Packungs- und Mehrfachpreis-Zuordnung ist deshalb `needs-review`. Die drei übrigen Karten fehlen im historischen Parserabgleich.
+
+**Paketbefund:** 11 sichtbare Karten insgesamt, davon 3 Food/Getränke auf Seite 56. Parser: 1 ambige Karte, 3 bestätigte Food-/Getränke-Fehlkarten, 8 korrekte Nonfood-Abgrenzungen ohne Food-Fehlkarten. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
