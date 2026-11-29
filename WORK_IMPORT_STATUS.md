@@ -6,8 +6,8 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 ## Verifizierter GitHub-Stand
 
 - `main`: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62).
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt. Branch `codex/offer-feed-integration`; Head vor diesem Statusupdate: [deafb45c56bb69cdf4b235c23b50feb04f4573af](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/deafb45c56bb69cdf4b235c23b50feb04f4573af). PR-Basis ist `main` bei `e164020…`.
-- CI-Lauf [46205238349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205238349) auf diesem Head: Workflow „Tests“ erfolgreich. Die Job-Schritte belegen `npm ci --no-audit --no-fund` und `npm test`; sie belegen weder Konfigurationsvalidierung noch Feed-Verify oder Markt-Vollständigkeit.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, nicht gemergt. Branch `codex/offer-feed-integration`; Code-Head vor diesem Dokumentationsupdate: [f1e7413c0ca0f1f4bc82a33c678f4e8e15077091](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/f1e7413c0ca0f1f4bc82a33c678f4e8e15077091); der Statuscommit davor änderte ausschließlich diese Datei. PR-Basis ist `main` bei `e164020…`.
+- CI-Lauf [46205238349](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205238349) auf dem vorherigen Head: Workflow „Tests“ erfolgreich. Die Job-Schritte belegen `npm ci --no-audit --no-fund` und `npm test`; sie belegen weder Konfigurationsvalidierung noch Feed-Verify oder Markt-Vollständigkeit. Lauf [46205914663](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46205914663) für den Statuscommit `f1e7413…` war bei der Prüfung noch in Arbeit; `npm test` war beendet, Cleanup-Schritte liefen.
 - Die vollständige Fünf-Markt-Abnahme fehlt laut PR-Beschreibung weiterhin. PR #12 bleibt Draft, bis sie separat belegt ist.
 - `WORK_IMPORT_STATUS.md` war auf `main` bei `e164020…` nicht vorhanden. Dieses Register liegt auf dem PR-Branch.
 
@@ -40,7 +40,7 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 9. **Kartenbelege und Vollständigkeit.** Es gibt keinen im aktuellen PR-CI belegten Seiten-/Kartenabgleich für die fünf Zielmärkte. Erforderlich sind erwartete/gelesene Seiten, erkannte/verworfene/review-Karten, übersehene Angebote, Fehlergründe, Quelle und Laufzeit sowie manuelle Referenzseiten je Markt.
 
-10. **Payback-Vertrag.** Das v1-Schema bildet einige allgemeine Loyalty-Aktivierungsfelder ab, aber produktspezifische erhaltene Punkte samt Berechnungsgrundlage/Beleg und einkaufsweite Punkteaktionen sind nicht durch einen geprüften Vertrag abgedeckt. Schema-, Verify- und PWA-Kompatibilität stehen aus.
+10. **Payback-Vertrag – abgestimmter späterer Ausbau.** Produktspezifische Payback-Punkte mit Berechnungsbasis/Beleg und einkaufsweite Korbaktionen sind gewünscht. Das v1-Schema deckt diese Details nicht belegt ab. Der Ausbau ist für die Grundfeed-Abnahme nicht erforderlich und blockiert sie nicht. Bei späterer Umsetzung: Schema, Verify und PWA-Kompatibilität gemeinsam prüfen; keine unbelegte Euro-Umrechnung, Punkte nicht vom Angebotspreis abziehen.
 
 ## Offene Abnahme
 
@@ -49,7 +49,7 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 - Ausführen der vorgesehenen Tests, Konfigurationsvalidierung, Feed-Verify und `all-check` ohne Veröffentlichung auf einem aktuellen, sauberen Integrationsstand.
 - Belegen offizieller Quellen, Prospektgültigkeit, Seitenabdeckung, Kartenzuordnung und Laufzeiten pro Filiale; fehlende Live-Quellen ausdrücklich offen lassen.
 - Verifizieren, dass kein Nonfood/uncertain als `ready` freigegeben wird und Verify dieselbe Freigaberegel wie der Erzeuger verwendet.
-- Feed nicht veröffentlichen, solange Quellen- oder Vollständigkeitsprüfungen fehlen.
+- Feed nicht veröffentlichen, solange Quellen- oder Vollständigkeitsprüfungen fehlen. Payback-Punktefelder und Korbaktionen sind ein abgestimmter späterer Ausbau, kein Blocker dieser Grundabnahme.
 
 ## Quellenbelege
 
