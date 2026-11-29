@@ -1,6 +1,11 @@
 import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
 
 const ALDI_HOSTS = new Set(['aldi-sued.de', 'www.aldi-sued.de', 'prospekt.aldi-sued.de']);
+const ALDI_FETCH_HEADERS = {
+  accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+  'accept-language': 'de-DE,de;q=0.9,en;q=0.7',
+  'user-agent': 'Mozilla/5.0 (compatible; Vorratskompass-Angebotsfeed/1.0; +https://github.com/bndkxbqf2g-stack/kaufda-parser)'
+};
 
 export function isAldiOfficialUrl(value) {
   try {
@@ -309,7 +314,7 @@ function buildAldiHotspotsDataUrl(viewerUrl, pageNumber, pageCount, cacheToken) 
 export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchImpl = fetch } = {}) {
   const startedAt = Date.now();
   if (!isAldiOfficialUrl(indexUrl)) throw new Error('Ungültige ALDI-SÜD-Quelle.');
-  const indexResponse = await fetchImpl(indexUrl, { signal: AbortSignal.timeout(60000) });
+  const indexResponse = await fetchImpl(indexUrl, { signal: AbortSignal.timeout(60000), headers: ALDI_FETCH_HEADERS });
   if (!indexResponse.ok || !isAldiOfficialUrl(indexResponse.url || indexUrl)) throw new Error(`ALDI-Prospektindex antwortete mit HTTP ${indexResponse.status}.`);
   const indexHtml = await indexResponse.text();
   const selection = selectAldiProspectForDate(indexHtml, targetDate, indexUrl);
@@ -318,7 +323,7 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
   }
   if (selection.status !== 'selected') throw new Error(`ALDI-Prospekt kann nicht eindeutig gewählt werden (${selection.status}).`);
 
-  const viewerResponse = await fetchImpl(selection.candidate.url, { signal: AbortSignal.timeout(60000) });
+  const viewerResponse = await fetchImpl(selection.candidate.url, { signal: AbortSignal.timeout(60000), headers: ALDI_FETCH_HEADERS });
   if (!viewerResponse.ok || !isAldiOfficialUrl(viewerResponse.url || selection.candidate.url)) throw new Error(`ALDI-Viewer antwortete mit HTTP ${viewerResponse.status}.`);
   const viewerHtml = await viewerResponse.text();
   const metadata = readAldiViewerMetadata(viewerHtml, selection.candidate.url, targetDate);
@@ -355,7 +360,7 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
     try {
       const dataUrl = buildAldiHotspotsDataUrl(metadata.viewerUrl, spreadStartPage, metadata.pageCount, metadata.cacheToken);
       if (!dataUrl) throw new Error('ALDI-Hotspot-URL konnte nicht aus Viewer-Metadaten gebildet werden.');
-      const response = await fetchImpl(dataUrl, { signal: AbortSignal.timeout(30000) });
+      const response = await fetchImpl(dataUrl, { signal: AbortSignal.timeout(30000), headers: ALDI_FETCH_HEADERS });
       if (!response.ok || !isAldiOfficialUrl(response.url || dataUrl)) throw new Error(`Hotspot-Abruf antwortete mit HTTP ${response.status}.`);
       const hotspots = readAldiHotspotsPayload(await response.json());
       if (hotspots == null) throw new Error('Unbekanntes Hotspot-Datenformat.');

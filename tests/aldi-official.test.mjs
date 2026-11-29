@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aldiViewerPageRoute, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
+import { aldiViewerPageRoute, collectAldiOfficialProspect, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
 
 test('selects one ALDI Süd official prospect by target ISO week', () => {
   const html = '<a href="https://prospekt.aldi-sued.de/kw48-26-op">Vorwoche</a>'
@@ -28,6 +28,21 @@ test('accepts only official HTTPS domains and prospect slugs', () => {
   assert.equal(links.length, 1);
   assert.equal(links[0].isoWeek, 49);
   assert.equal(isAldiOfficialUrl('http://prospekt.aldi-sued.de/kw49-26-op'), false);
+});
+
+test('sendet beim offiziellen ALDI-Index browserähnliche Abruf-Header', async () => {
+  let request;
+  await assert.rejects(() => collectAldiOfficialProspect({
+    indexUrl: 'https://www.aldi-sued.de/prospekte',
+    targetDate: '2026-11-30',
+    fetchImpl: async (url, options) => {
+      request = { url, options };
+      return { ok: false, status: 403, url };
+    }
+  }), /HTTP 403/);
+  assert.equal(request.url, 'https://www.aldi-sued.de/prospekte');
+  assert.match(request.options.headers['user-agent'], /Vorratskompass-Angebotsfeed/);
+  assert.equal(request.options.headers.accept.includes('text/html'), true);
 });
 
 test('maps physical PDF pages to the viewer spread routes', () => {
