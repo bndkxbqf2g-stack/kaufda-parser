@@ -1,3 +1,4 @@
+import https from 'node:https';
 import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
 
 const LIDL_HOSTS = new Set(['lidl.de', 'www.lidl.de']);
@@ -563,6 +564,48 @@ async function fetchLimited(fetchImpl, url, limit, as = 'text') {
   return as === 'bytes' ? bytes : new TextDecoder().decode(bytes);
 }
 
+function fetchStoreHtmlWithLargeHeaders(url, limit) {
+  return new Promise((resolve, reject) => {
+    const request = https.get(url, {
+      headers: { 'user-agent': 'Vorratskompass/1.0 (public prospect reader)' },
+      maxHeaderSize: 2 * 1024 * 1024
+    }, (response) => {
+      if (response.statusCode !== 200) {
+        response.resume();
+        reject(new Error(`Lidl-Filialseite antwortete mit HTTP ${response.statusCode}.`));
+        return;
+      }
+      const chunks = [];
+      let size = 0;
+      response.setEncoding('utf8');
+      response.on('data', (chunk) => {
+        size += Buffer.byteLength(chunk);
+        if (size > limit) {
+          request.destroy(new Error('Lidl-Filialseite überschreitet die erlaubte Antwortgröße.'));
+          return;
+        }
+        chunks.push(chunk);
+      });
+      response.on('end', () => resolve(chunks.join('')));
+      response.on('error', reject);
+    });
+    request.on('error', reject);
+  });
+}
+
+async function fetchLidlStoreHtml(fetchImpl, url) {
+  try {
+    return await fetchLimited(fetchImpl, url, MAX_STORE_BYTES);
+  } catch (error) {
+    const code = error?.cause?.code ?? error?.code;
+    if (fetchImpl !== globalThis.fetch || code !== 'UND_ERR_HEADERS_OVERFLOW') throw error;
+    // Lidl's public page currently sends response headers larger than
+    // Node/Undici's default limit.  Retry only this official store page with
+    // the native HTTPS client; no alternate host or guessed address is used.
+    return fetchStoreHtmlWithLargeHeaders(url, MAX_STORE_BYTES);
+  }
+}
+
 export async function collectLidlOfficialProspect({
   indexUrl = LIDL_PROSPECT_INDEX_URL,
   storeUrl = LIDL_STORE_URL,
@@ -597,7 +640,7 @@ export async function collectLidlOfficialProspect({
   // an otherwise valid prospect fetch fail or turn into a guessed match.
   let visibleAddress = null;
   try {
-    const storeHtml = await fetchLimited(fetchImpl, storeUrl, MAX_STORE_BYTES);
+    const storeHtml = await fetchLidlStoreHtml(fetchImpl, storeUrl);
     visibleAddress = readLidlStoreAddress(storeHtml, expectedAddress);
   } catch {
     visibleAddress = null;
