@@ -10,7 +10,8 @@
     "parse": "node ./src/cli.mjs parse",
     "init": "node ./src/cli.mjs init",
     "validate": "node ./src/cli.mjs validate",
-    "test": "node --test"
+    "test": "node --test",
+    "dispatch:github": "node ./scripts/dispatch-github-app.mjs"
   },
   "engines": {
     "node": ">=20"
