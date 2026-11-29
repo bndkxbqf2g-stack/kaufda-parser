@@ -201,7 +201,8 @@
         "city": "Würzburg",
         "zip": "97076",
         "street": "Nürnberger Straße",
-        "streetNumber": "12"
+        "streetNumber": "12",
+        "district": "Grombühl"
       },
       "url": "https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076",
       "productGroups": [
@@ -209,7 +210,7 @@
       ],
       "requirePackForPlanning": true,
       "requireFoodConfidenceForPlanning": true,
-      "sourceNote": "Ziel ist ausschließlich Nürnberger Straße 12, 97076 Würzburg-Grombühl. Andere Würzburger Filialen dürfen nicht als Ersatz übernommen werden."
+      "sourceNote": "Ziel ist ausschließlich Nürnberger Straße 12, 97076 Würzburg-Grombühl. Würzburg-Lengfeld ist ein falsches Ziel und darf nicht als Ersatz übernommen werden."
     }
   ],
   "foodOnly": true,

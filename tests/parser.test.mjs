@@ -2244,11 +2244,14 @@ test('Sichtbarer Standort wird gegen Ort, PLZ und bei Bedarf die genaue Filialad
   assert.equal(matchVisibleLocation(null, { city: 'Würzburg' }), 'unknown');
 });
 
-test('Konfiguration bindet Kaufland ausschließlich an Nürnberger Straße 12', () => {
+test('Kaufland-Zieladresse bindet ausschließlich Nürnberger Straße 12 und lehnt Lengfeld ab', () => {
   const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
   const kaufland = config.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
   assert.equal(kaufland.location.street, 'Nürnberger Straße');
   assert.equal(kaufland.location.streetNumber, '12');
   assert.equal(kaufland.location.zip, '97076');
   assert.match(kaufland.label, /Grombühl/);
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', kaufland.location), 'matched');
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland.location), 'mismatch');
+  assert.equal(matchVisibleLocation('97076 Würzburg', kaufland.location), 'mismatch');
 });
