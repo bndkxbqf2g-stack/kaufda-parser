@@ -1,12 +1,12 @@
 # Work-Import-Status
 
-Stand der Prüfung vor diesem Statusupdate: 2026-11-29 (UTC)  
+GitHub-Prüfsnapshot unmittelbar vor diesem Statuscommit: 2026-11-29 (UTC)  
 Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack/kaufda-parser)
 
 ## Aktueller GitHub-Stand
 
 - main: [e1640209d68023debd37823e1564784b2b641b62](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/e1640209d68023debd37823e1564784b2b641b62), bestätigt als jüngster main-Commit. Der kombinierte Statuscheck lieferte keine Einzelchecks.
-- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head zum Prüfzeitpunkt [fa0b46ad2b3c7ff59634355c510b338f80aaeb46](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/fa0b46ad2b3c7ff59634355c510b338f80aaeb46). CI-Lauf [46207044411](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46207044411) war beim Abruf noch in Bearbeitung. Der vorherige Lauf [46206949099](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206949099) auf dem vorherigen Head bestand. PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
+- [PR #12](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/12): offen, **Draft**, Head zum Prüfzeitpunkt [ca365eb4fc6e0081740e3c6ed0c5acbb46bac5a0](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/ca365eb4fc6e0081740e3c6ed0c5acbb46bac5a0). CI-Lauf [46207124377](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46207124377) war beim Abruf noch in Bearbeitung. Der vorherige Lauf [46206949099](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206949099) auf dem vorherigen Code-Head bestand. PR #12 enthält den Food-Sicherheitsfix, ist noch nicht in main und bleibt Draft bis zur vollständigen Fünf-Markt-Abnahme.
 - [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13): offen, **Draft**, Head [59aed24541f82511c7c8904d30cebb2a64f40bf6](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) erfolgreich.
 
 ## Festgelegte Regeln
