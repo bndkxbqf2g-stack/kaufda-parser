@@ -42,6 +42,12 @@ Repository: [bndkxbqf2g-stack/kaufda-parser](https://github.com/bndkxbqf2g-stack
 
 10. **Payback-Vertrag – abgestimmter späterer Ausbau.** Produktspezifische Payback-Punkte mit Berechnungsbasis/Beleg und einkaufsweite Korbaktionen sind gewünscht. Das v1-Schema deckt diese Details nicht belegt ab. Der Ausbau ist für die Grundfeed-Abnahme nicht erforderlich und blockiert sie nicht. Bei späterer Umsetzung: Schema, Verify und PWA-Kompatibilität gemeinsam prüfen; keine unbelegte Euro-Umrechnung, Punkte nicht vom Angebotspreis abziehen.
 
+## Neue getrennte Umsetzung: Kaufland-Zielbindung
+
+- [PR #13](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/13) ist offen und **Draft**, Basis `main` bei `e164020…`, Branch `codex/kaufland-nuernberger-binding`, Head [`59aed24541f82511c7c8904d30cebb2a64f40bf6`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/59aed24541f82511c7c8904d30cebb2a64f40bf6). Geändert wurden Konfiguration, Standortvergleich und Regressionstests.
+- CI-Lauf [46206376011](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46206376011) auf diesem Head ist erfolgreich; `npm ci` und `npm test` bestanden.
+- Der PR bindet die Konfiguration an Nürnberger Straße 12 und lehnt Lengfeld sowie falsche/fehlende Hausnummern im Adressvergleich ab. Das beweist noch nicht, dass KaufDA im Live-Lauf die richtige Filiale anzeigt oder Angebote liefert. PR #13 bleibt Draft bis zu dieser Live-Prüfung und dem Feed-Abgleich.
+
 ## Offene Abnahme
 
 - Vollständiger Referenzabgleich für alle fünf Märkte, inklusive App-/Kartenpreisen, Varianten/Packungen, Mehrfachkäufen und benachbarten Preisschildern.
