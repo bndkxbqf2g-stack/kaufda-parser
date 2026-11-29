@@ -61,6 +61,10 @@ Lebensmittelkarte; Seite 22 enthält eine Fin-Carré-Karte (100 g, 0,65 € stat
 0,79 €), die im Artefakt vorhanden und `needs-review` ist. Die 52 unbekannten
 Layouts bleiben offen.
 
+Lidl-Seite 23 ist unabhängig als fünf Schokoladenkarten abgegrenzt (0,75–1,69 €,
+eine Karte mit Lidl Plus). Ein aktuelles Marktartefakt für `sourcePageNumber=23`
+lag dabei nicht vor; der Parservergleich bleibt ungeprüft.
+
 Die Seiten 1–3 sind abgegrenzt: Seite 1 enthält zwei klar fehlende Food-Karten (Pesto 1,19 € und Raclettekäse 2,19 €) sowie ein separates Weinangebot als Alkohol-Review; Geräte und Spielpass sind Nonfood. Seite 2 ist reine Werbung ohne Karten, Seite 3 enthält 7/7 Obst-/Gemüsekarten im Artefakt. Die übrigen ALDI-Detailbelege bleiben offen.
 
 ## Regeln und Freigabesperren
