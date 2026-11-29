@@ -16,6 +16,20 @@ Sollwerte verwendet.
 | Netto Marken-Discount Thüngersheim | [Filialseite](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), Filiale 4371 | Filialseite HTTP 200, leerer Angebotsbody; KaufDA-Kartenabruf liefert nur Teilabdeckung | nicht erstellt; keine belastbare Kartensollzahl | all-check #46281092273: 116 Karten geladen, 105 erkannt, 104 food, `incomplete` |
 | Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | all-check #46281092273: 447 Kartenfelder, 184 erkannt, 165 food, `incomplete`; DE4873 bleibt gesperrt |
 
+## Unabhängige Vollständigkeitsmatrix
+
+Die Originale und ihre Hashes stehen in [`original-source-manifest-2026-11-30.json`](./original-source-manifest-2026-11-30.json). Eine vollständige Soll-Liste darf nur dort als abgeschlossen gelten, wo jede Angebotskarte mit Produkt, Packung, Preis und Belegseite unabhängig abgegrenzt ist. Die folgenden Zahlen sind deshalb ausdrücklich ein Abnahmeprotokoll und kein Ersatz für fehlende Belege.
+
+| Markt | unabhängige Seiten | unabhängige Karten | Parserkarten im Lauf #46281092273 | einzeln belegte Differenzen | Status |
+|---|---:|---:|---:|---|---|
+| ALDI SÜD | 1/34 (Seite 4) | 8/8 auf Seite 4 | 198 Felder, 195 erkannt | Seite 4: keine bestätigte Fehlkarte; variable Hüftsteak-Packung bleibt `needs-review`. Seiten 1–3, 5–34: Sollkarten nicht vollständig inventarisiert. | offen |
+| Lidl | 1 Referenzseite (Seite 19) plus bekannte Referenzseiten | 8/8 Lebensmittelkarten auf Seite 19, 3 Nachbarn ausgeschlossen | 181 Felder, 148 erkannt; 52 Layoutseiten unbekannt | Seite 19: keine fehlende Lebensmittelkarte; Bacardi als Alkohol nicht `ready`. Seiten mit unbekanntem Layout: Kartengrenzen und Differenzen ungeklärt. | offen |
+| EDEKA | keine Prospektseiten verfügbar | 4 direkte Kartenanker, 244 weitere Karten ohne unabhängige Seitenliste | 248 erkannt | Keine belastbare fehlende/zusätzliche Karte bestimmbar, weil die Quelle keinen Seiten-/Kartenominator liefert. | blockiert/unvollständig |
+| Netto | 0 | 0 unabhängige Originalkarten | 116 Felder, 105 erkannt | Keine Karte darf als bestätigt gelten; offizielle Angebotsseite liefert aktuell keinen nutzbaren Angebotsbody. | blockiert/unvollständig |
+| Kaufland DE5103 | 1/57 (Seite 1) | 7 Lebensmittelkarten plus 1 Nonfood-Nachbar | 447 Felder, 184 erkannt | Seite 1: Produkt-/Preisfelder sind sichtbar, aber Detail-Links nennen DE4873; keine Karte darf deshalb `ready` werden. Übrige Seiten nicht unabhängig abgeglichen. | offen |
+
+**Fehlende, zusätzliche und falsch zugeordnete Karten:** Für ALDI und Lidl sind auf den unabhängig geprüften Referenzseiten keine bestätigten Fehlkarten dokumentiert. Für EDEKA und Netto fehlt wegen der Quellenstruktur beziehungsweise des Abrufblockers ein unabhängiger Soll-Denom­inator; jede angebliche Differenz wäre geraten. Für Kaufland bleibt die Filialzuordnung der DE4873-Produktlinks die bestätigte Fehl-/Zuordnungsunsicherheit. Diese offenen Fälle werden nicht automatisch heraufgestuft.
+
 ## Unabhängige Sollkarten und Abgleich
 
 ### ALDI SÜD – PDF-Seite 4 (Mo. 30.11.–Sa. 05.12.)
