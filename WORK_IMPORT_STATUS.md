@@ -30,6 +30,8 @@ Als Reaktion auf diesen Befund sperrt `.github/workflows/kaufda-offers.yml` die 
 
 Diese Workflowänderung ist in Commit [`63787bf5307380d88e0dfc3dbae82d0ccc8f9fb7`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/63787bf5307380d88e0dfc3dbae82d0ccc8f9fb7) enthalten. `npm test`, Konfigurationsprüfung und `git diff --check` waren danach erfolgreich; der aktuelle unvollständige Feed wird lokal mit allen fünf Märkten als nicht veröffentlichbar erkannt. Ein anschließender TinyFish-Dispatchversuch für einen neuen `all-check` endete mit einem internen TinyFish-Fehler; für diesen Commit ist deshalb kein neuer Workflowlauf belegt.
 
+Der separate GitHub-Testlauf [#46278785070](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46278785070) auf dem aktuellen Status-Head war erfolgreich. Er ersetzt keinen fachlichen `all-check`; der letzte belegte Fünf-Markt-Lauf bleibt #46277687114.
+
 | Markt | Originalquelle | Aktueller belegter Abgleich | Sperre |
 |---|---|---|---|
 | ALDI SÜD Zellingen | offizielles KW49-PDF, 34/34 Seiten abrufbar | PDF-Seite 4: 8/8 Sollkarten, 0 bestätigte Differenzen; 198 Kartenfelder im Lauf | übrige 33 Seiten nicht unabhängig inventarisiert |
