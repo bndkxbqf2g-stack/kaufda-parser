@@ -39,15 +39,15 @@ export const DEFAULT_EXCLUDE_TERMS = [
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'spare ribs', 'rippchen',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'spare ribs', 'rippchen', 'hirschbraten',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
-  'kartoffel', 'tomate', 'gurke', 'paprika', 'möhre', 'karotte', 'brokkoli',
+  'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
   'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
-  'limonade', 'cola', 'energy', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
+  'limonade', 'cola', 'energy', 'smoothie', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
   'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks'
 ];
 
@@ -1022,6 +1022,11 @@ function marketLabel(market) {
   return market.label ?? market.name ?? market.store ?? market.key ?? 'Unbekannter Markt';
 }
 
+
+function isPlanningReadyClassification(classification) {
+  return classification?.label === 'food' && classification?.confidence === 'high';
+}
+
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
@@ -1390,8 +1395,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
     name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
-    && classification.label !== 'nonfood'
-    && (categoryScopeActive || (classification.label === 'food' && classification.confidence === 'high'))
+    && isPlanningReadyClassification(classification)
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
     && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, kaufdaCalendarDate.format(new Date(fetchedAt)))
   );
@@ -2559,7 +2563,11 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
     if (offer.priceBasis === 'multipack-total' && (!Number.isInteger(offer.packCount) || offer.packCount < 2)) errors.push(`${prefix} kennzeichnet einen Multipack-Gesamtpreis ohne bestätigte Multipack-Menge.`);
     if (offer.priceBasis === 'weight-based-unit-unknown' && offer.planningStatus === 'ready') errors.push(`${prefix} darf ohne bestätigte Gewichtsbezugsmenge nicht planningStatus=ready tragen.`);
     const categoryScoped = offer.marketKey != null && marketByKey.get(offer.marketKey)?.categoryScoped === true;
+    if (offer.classification?.label === 'nonfood') errors.push(`${prefix} ist Nonfood und darf nicht im Lebensmittelfeed enthalten sein.`);
     if (!categoryScoped && offer.classification?.label !== 'food') errors.push(`${prefix} ist nicht als food klassifiziert.`);
+    if (offer.planningStatus === 'ready' && !isPlanningReadyClassification(offer.classification)) {
+      errors.push(`${prefix} darf planningStatus=ready nur mit classification=food und confidence=high tragen.`);
+    }
     if (!['matched', 'unknown'].includes(offer.marketLocationStatus)) errors.push(`${prefix}.marketLocationStatus ist nicht sicher.`);
     if (!isKaufdaSourceUrl(offer.sourceUrl)) errors.push(`${prefix}.sourceUrl muss auf KaufDA zeigen.`);
     if (!isValidTimestamp(offer.capturedAt) || !isValidTimestamp(offer.fetchedAt)) errors.push(`${prefix} benötigt gültige Zeitstempel.`);

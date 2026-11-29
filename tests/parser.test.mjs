@@ -368,10 +368,10 @@ test('Ausgewählte KaufDA-Kategorie schließt unsichere Wortlisten nicht aus', (
   }), '2026-11-22T19:32:52Z');
   assert.equal(result.state, 'accepted');
   assert.equal(result.offer.classification.label, 'uncertain');
-  assert.equal(result.offer.planningStatus, 'ready');
+  assert.equal(result.offer.planningStatus, 'needs-review');
 });
 
-test('Kategorieangebote bleiben trotz OCR-Warnung und fehlender Menge planungsrelevant', () => {
+test('Kategorieangebote mit unsicherem Produkt bleiben trotz OCR-Warnung und fehlender Menge prüfpflichtig', () => {
   const result = assessOffer({
     cardId: 'category-warning-card',
     name: 'Superprodukt Alpha',
@@ -385,8 +385,8 @@ test('Kategorieangebote bleiben trotz OCR-Warnung und fehlender Menge planungsre
   }), '2026-11-22T19:32:52Z');
   assert.equal(result.offer.fieldStatus.packSize, 'missing');
   assert.equal(result.offer.fieldStatus.imageProduct, 'unverified');
-  assert.equal(result.offer.status, 'verified');
-  assert.equal(result.offer.planningStatus, 'ready');
+  assert.equal(result.offer.status, 'needs-review');
+  assert.equal(result.offer.planningStatus, 'needs-review');
 });
 
 test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsbereit frei', () => {
@@ -1112,8 +1112,12 @@ test('Lidl-Kategorieangebote ohne eindeutige Packung bleiben sichtbar, aber revi
   assert.equal(bareHirsch.offer.pack, null);
   assert.equal(bareHirsch.offer.planningStatus, 'needs-review');
   assert.equal(packedHirsch.offer.pack, '600 g');
+  assert.equal(packedHirsch.offer.classification.label, 'food');
+  assert.equal(packedHirsch.offer.classification.confidence, 'high');
   assert.equal(packedHirsch.offer.planningStatus, 'ready');
   assert.equal(cucumber.offer.pack, '1 Stück');
+  assert.equal(cucumber.offer.classification.label, 'food');
+  assert.equal(cucumber.offer.classification.confidence, 'high');
   assert.equal(cucumber.offer.fieldStatus.packSize, 'inferred');
   assert.deepEqual(cucumber.offer.evidence.packaging.inferenceSource, {
     type: 'visible-unit', visibleText: 'Je Stück', unit: 'stück'
@@ -1235,6 +1239,8 @@ test('Lidl übernimmt vertauschte Detailpreise nur bei eindeutig passendem Karte
   assert.equal(confirmed.priceLabel, 'Angebotspreis');
   assert.equal(confirmed.unitPrice, 9.16);
   assert.equal(confirmed.evidence.price.visibleText, raw.cardPriceText);
+  assert.equal(confirmed.classification.label, 'food');
+  assert.equal(confirmed.classification.confidence, 'high');
   assert.equal(confirmed.planningStatus, 'ready');
 
   const unconfirmed = assessOffer({ ...raw, cardPriceText: '0,60 € sparen! 2,29 € 3,89 €' }, market, config, capturedAt).offer;
@@ -1882,6 +1888,67 @@ test('Kategorieumfang lässt unsichere Karten zu, blockiert aber klare Nichtlebe
   assert.equal(document.summary.offerScope, 'selected-category');
   assert.equal(document.summary.categoryOfferCount, 1);
   assert.equal(validateOutputDocument(document).valid, true);
+});
+
+test('Kaufland Verify verwirft uncertain/ready und nonfood/ready aus dem Lebensmittel-Reiter', () => {
+  const kaufland = { ...market, key: 'Kaufland-Wuerzburg', label: 'Kaufland Würzburg-Lengfeld', store: 'Kaufland' };
+  const config = mergeConfig({
+    categoryScopeActive: true,
+    offerCategoryMode: 'include-all',
+    imageOcr: { enabled: false, required: false }
+  });
+  const assessment = assessOffer({
+    cardId: 'kaufland-uncertain-category-ready',
+    name: 'Herzerwärmer',
+    priceText: '4,99 €',
+    packSizeText: '1 Stück',
+    sourceUrl: 'https://www.kaufda.de/contentViewer/static/kaufland-uncertain-category-ready'
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(assessment.state, 'accepted');
+  assert.equal(assessment.offer.classification.label, 'uncertain');
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+
+  const makeDocument = (offer) => buildOffersDocument({
+    config,
+    results: [{
+      market: kaufland.label,
+      marketKey: kaufland.key,
+      store: kaufland.store,
+      locationStatus: 'matched',
+      visibleLocation: 'Industriestraße 3-5, 97076 Würzburg-Lengfeld',
+      categoryScoped: true,
+      completenessStatus: 'complete',
+      errors: [],
+      offers: [offer],
+      reviewItems: []
+    }],
+    offers: [offer],
+    fetchedAt: fixture.capturedAt
+  });
+
+  const uncertainReady = {
+    ...assessment.offer,
+    planningStatus: 'ready',
+    status: 'verified',
+    marketLocationStatus: 'matched'
+  };
+  assert.match(
+    validateOutputDocument(makeDocument(uncertainReady)).errors.join(' '),
+    /classification=food und confidence=high/
+  );
+
+  const nonfoodReady = {
+    ...assessment.offer,
+    classification: { ...assessment.offer.classification, label: 'nonfood', confidence: 'high' },
+    planningStatus: 'ready',
+    status: 'verified',
+    marketLocationStatus: 'matched'
+  };
+  assert.match(
+    validateOutputDocument(makeDocument(nonfoodReady)).errors.join(' '),
+    /Nonfood und darf nicht im Lebensmittelfeed enthalten sein/
+  );
 });
 
 test('Veröffentlichte Angebote enthalten ausschließlich die vereinbarten Felder', () => {
