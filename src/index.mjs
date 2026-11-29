@@ -2749,7 +2749,10 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     packSizeText: card.pdfText ?? '',
     source: 'kaufland-official-prospect-index',
     sourceUrl: card.sourceUrl,
-    sourcePage: card.pageTitle || `Seite ${card.sourcePageNumber}`,
+    // Schema requires a navigable URI here. Keep the printed page number and
+    // card identity in their dedicated evidence fields instead of encoding
+    // human-readable text into sourcePage.
+    sourcePage: card.sourceUrl,
     sourcePageNumber: card.sourcePageNumber,
     marketLocationStatus: collected.locationStatus,
     imageProductStatus: 'not-required',
