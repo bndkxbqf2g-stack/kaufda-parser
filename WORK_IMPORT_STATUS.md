@@ -46,6 +46,8 @@ ALDI-PDF-Seiten 16–21 wurden gemeinsam als Nichtlebensmittelbereich abgegrenzt
 
 ALDI-PDF-Seiten 22–23 sind als Lebensmittelblock vollständig abgeglichen (15/15 Karten im Artefakt, aber `needs-review` wegen fehlender Vergleichspreise). Seite 24 enthält 10 sichtbare Karten, davon nur 4 im Artefakt; sechs Karten bleiben offen. 9 ALDI-Seiten sind noch ungeprüft.
 
+ALDI-PDF-Seiten 30–34 wurden als Drogerie-/Service-/Telekommunikationsseiten abgegrenzt; keine Food-/Getränkekarten. Der offene ALDI-Rest konzentriert sich damit auf die gemischten Lebensmittel-/Getränkeseiten 25–29.
+
 ## Regeln und Freigabesperren
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
