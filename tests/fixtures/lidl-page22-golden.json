@@ -1,0 +1,174 @@
+{
+  "sourceUrl": "https://assets.leaflets.schwarz/leaflets/pdfs/01a216f1-9cd1-7c44-8578-8c3f225ff220/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf",
+  "leaflet": "Lidl Aktionsprospekt 30.11.2026–05.12.2026",
+  "pageNumber": 22,
+  "pageWidth": 467.717,
+  "pageHeight": 793.701,
+  "expectedValidity": {
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05"
+  },
+  "page": {
+    "pageNumber": 22,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "Süßes zum",
+        "x": 14.1732,
+        "y": 688.2601,
+        "width": 225.216,
+        "height": 46
+      },
+      {
+        "text": "Sparen",
+        "x": 14.1732,
+        "y": 640.2821,
+        "width": 147.568,
+        "height": 46
+      },
+      {
+        "text": "lohnt sich.",
+        "x": 14.1732,
+        "y": 600.2601,
+        "width": 136.3725,
+        "height": 28.5
+      },
+      {
+        "text": "Bis zu",
+        "x": 276.5206,
+        "y": 675.3689,
+        "width": 66.32289913897073,
+        "height": 26.700039911018866
+      },
+      {
+        "text": "-17%",
+        "x": 247.0504,
+        "y": 621.5077,
+        "width": 124.63030436357985,
+        "height": 63.19995150282949
+      },
+      {
+        "text": "sparen",
+        "x": 272.8401,
+        "y": 602.2141,
+        "width": 80.0467196532344,
+        "height": 26.700039911018866
+      },
+      {
+        "text": "FIN CARRÉ",
+        "x": 223.9869,
+        "y": 99.3937,
+        "width": 44.05100000000001,
+        "height": 10
+      },
+      {
+        "text": "Tafel",
+        "x": 223.9369,
+        "y": 87.8937,
+        "width": 18.858999999999977,
+        "height": 10
+      },
+      {
+        "text": "schokolade",
+        "x": 223.9369,
+        "y": 76.3937,
+        "width": 44.60000000000001,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 223.937,
+        "y": 65.6929,
+        "width": 44.39920000000002,
+        "height": 8
+      },
+      {
+        "text": "Je 100 g; 1 kg = 6.50",
+        "x": 223.937,
+        "y": 56.692899999999995,
+        "width": 59.935199999999995,
+        "height": 8
+      },
+      {
+        "text": "-17%",
+        "x": 307.2714,
+        "y": 138.2569,
+        "width": 88.60500000000002,
+        "height": 45
+      },
+      {
+        "text": "0.79",
+        "x": 414.8806,
+        "y": 146.9531,
+        "width": 38.049750000000024,
+        "height": 20.25
+      },
+      {
+        "text": "0.65*",
+        "x": 299.5686,
+        "y": 56.6704,
+        "width": 131.76,
+        "height": 90
+      },
+      {
+        "text": "Ab Mo. 30.11. bis Sa. 5.12.",
+        "x": 105.5202,
+        "y": 763.6576,
+        "width": 257.2297000000001,
+        "height": 23
+      },
+      {
+        "text": "DHZ – 49/2026 – DE",
+        "x": 51.0236,
+        "y": 11.3386,
+        "width": 46.00800000000001,
+        "height": 6
+      },
+      {
+        "text": "Artikel mit",
+        "x": 278.0152,
+        "y": 18.3386,
+        "width": 23.31600000000002,
+        "height": 5.7
+      },
+      {
+        "text": "sind ab sofort auch unter lidl.de inkl. MwSt., zzgl.",
+        "x": 344.1977,
+        "y": 18.3386,
+        "width": 109.53420000000015,
+        "height": 5.7
+      },
+      {
+        "text": "Versandkostenpauschale (€5.95), bestellbar, soweit nicht abweichend am Artikel angegeben",
+        "x": 248.67769999999996,
+        "y": 11.338999999999999,
+        "width": 204.92640000000014,
+        "height": 5.7
+      }
+    ]
+  },
+  "expectedFoodCards": [
+    {
+      "cardId": "p22-single-chocolate",
+      "product": "FIN CARRÉ Tafel schokolade",
+      "price": 0.65,
+      "packSizeText": "Je 100 g",
+      "discountText": "-17%",
+      "evidence": [
+        "FIN CARRÉ",
+        "Tafel",
+        "schokolade",
+        "0.65*",
+        "Je 100 g",
+        "-17%"
+      ]
+    }
+  ],
+  "manualNotes": [
+    "Visuell geprüft anhand der offiziellen Lidl-PDF-Seite 22.",
+    "Eine Lebensmittelkarte zeigt verschiedene Fin-Carré-Sorten; der sichtbare Aktionspreis ist 0,65 € für 100 g.",
+    "Der kleine durchgestrichene Referenzwert 0,79 € bleibt im Kartentext, wird ohne explizite Quellenkennzeichnung aber nicht als verifizierter Vorpreis modelliert.",
+    "Die große gelbe „Bis zu -17% sparen“-Fläche oben links ist die Seitenüberschrift und kein zweites Angebotsfeld."
+  ]
+}

@@ -7,6 +7,7 @@ import {
   extractLidlPage18Cards,
   extractLidlPage19Cards,
   extractLidlPage20Cards,
+  extractLidlPage22Cards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
   selectLidlOverviewProspect,
@@ -40,6 +41,7 @@ const page19Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page19-
 const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-golden.json', import.meta.url), 'utf8'));
 const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
 const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
+const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -224,6 +226,21 @@ test('segments all eight Lidl page 20 offers without crossing its irregular card
   assert.equal(cards.get('p20-bottom-c2').price, 13.99, 'the adjacent 17.99 reference price belongs to this bottle only');
   assert.equal(cards.get('p20-top-milka').unitPriceText, null, 'two visible pack/unit variants are not collapsed to one unit price');
   assert.equal(cards.get('p20-row-2-c2').unitPriceText, null, 'four visible pack/unit variants remain unresolved');
+});
+
+test('segments the single Lidl page 22 chocolate card and leaves headline/reference prices out of its price field', () => {
+  const result = extractLidlPage22Cards(page22Golden.page, page22Golden.expectedValidity);
+  assert.equal(result.cards.length, 1);
+  assert.deepEqual(result.unmatchedPrices, []);
+  const [card] = result.cards;
+  const [expected] = page22Golden.expectedFoodCards;
+  assert.equal(card.cardId, expected.cardId);
+  assert.equal(card.product, expected.product);
+  assert.equal(card.price, expected.price);
+  assert.equal(card.packSizeText, expected.packSizeText);
+  assert.ok(card.discountTexts.includes(expected.discountText));
+  for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `missing card evidence: ${evidence}`);
+  assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
 });
 
 test('leaves a price outside any printed offer cell unassigned', () => {
