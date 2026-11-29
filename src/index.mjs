@@ -412,9 +412,11 @@ export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
   const visible = normalizeLocationText(visibleLocation);
   const city = normalizeLocationText(expectedLocation.city);
   const zip = normalizeText(expectedLocation.zip);
-  if (!visible || (!city && !zip)) return 'unknown';
+  const address = normalizeLocationText(expectedLocation.address);
+  if (!visible || (!city && !zip && !address)) return 'unknown';
+  if (address && !visible.includes(address)) return 'mismatch';
   if (city && zip) return visible.includes(city) && visible.includes(zip) ? 'matched' : 'mismatch';
-  return (city && visible.includes(city)) || (zip && visible.includes(zip)) ? 'matched' : 'mismatch';
+  return (city && visible.includes(city)) || (zip && visible.includes(zip)) || (address && visible.includes(address)) ? 'matched' : 'mismatch';
 }
 
 export function slug(value = '') {

@@ -2237,3 +2237,15 @@ test('Sichtbarer Standort wird gegen den konfigurierten Markt geprüft', () => {
   assert.equal(matchVisibleLocation('0,35 km ● Hailerer Straße 17, 63571 Gelnhausen', { city: 'Thüngersheim', zip: '97291' }), 'mismatch');
   assert.equal(matchVisibleLocation(null, { city: 'Würzburg' }), 'unknown');
 });
+
+test('Kaufland-Zieladresse akzeptiert Nürnberger Straße und lehnt Lengfeld ab', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const kaufland = JSON.parse(readFileSync(configPath, 'utf8')).markets
+    .find((market) => market.key === 'Kaufland-Wuerzburg');
+  assert.deepEqual(kaufland.location, {
+    city: 'Würzburg', zip: '97076', address: 'Nürnberger Straße 12', district: 'Grombühl'
+  });
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', kaufland.location), 'matched');
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland.location), 'mismatch');
+  assert.equal(matchVisibleLocation('97076 Würzburg', kaufland.location), 'mismatch');
+});
