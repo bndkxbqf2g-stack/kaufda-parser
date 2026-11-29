@@ -498,6 +498,12 @@ Layouts und 300 ungeordnete Preisanker, ALDI 113 Reviewkarten, EDEKA 111
 prüfpflichtige Angebote ohne Prospekt-Sollzahl, Netto nur Kachelliste ohne
 Angebotssollzahl und Kaufland 62 Karten mit gesperrter DE4873-Zuordnung.
 
+Der nachfolgende Lidl-Fix [`c9b9396e`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c9b9396e487cc56795be80748682f0768fd3ae94)
+rekonstruiert `FUNNY-FRISCH` aus OCR-Text mit eingeschobenen `UVP`-/Rabatt-
+markern und hält `Je 90/120 g` als Packungsbeleg statt als Produktnamen. Die
+Regression und alle lokalen Prüfungen sind grün; ein neuer all-check dafür ist
+noch nicht gelaufen.
+
 ### All-check #123 – Datumsübergabe fehlerhaft
 
 Der all-check [#46309809367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309809367)

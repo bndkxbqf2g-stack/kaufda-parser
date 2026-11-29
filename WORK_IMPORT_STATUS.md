@@ -2,11 +2,13 @@
 
 Stand: 2026-11-29 · Branch: `codex/offer-feed-unified` · PR [#23](https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23) bleibt Draft.
 
-Fachlicher Remote-Code-Head: [`c6c919aebba2a9b64cde02a76dd8d1cb82f2c314`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c6c919aebba2a9b64cde02a76dd8d1cb82f2c314). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
+Fachlicher Remote-Code-Head: [`c9b9396e487cc56795be80748682f0768fd3ae94`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c9b9396e487cc56795be80748682f0768fd3ae94). Der lokale Checkout enthält zusätzlich die lokale Dokumentationsfortschreibung.
 
 Der letzte all-check [#46309809367](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46309809367) lief auf Remote-Head `be02e841d95f9e12c3d70bcee0cbe3c99cbc0755`, endete mit `failure` und ist **kein** Montag-Abnahmelauf: Obwohl TinyFish `target_date=2026-11-30` beabsichtigte, zeigt der `select-markets`-Log `TARGET_DATE:` leer; der Workflow setzte deshalb `planning_date=2026-11-29`. Netto brach ohne gültigen Treffer ab; `verify-feed` und `publish` wurden übersprungen. Ein korrigierter TinyFish-Versuch hängt bei der Navigation und hat noch keine Run-ID; kein dritter Versuch.
 
 Der aktuelle manuelle all-check [#46311227687](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46311227687) lief auf `bb77532a43f7f739684148447070fad27570fc8c` mit `TARGET_DATE=2026-11-30`. Alle fünf Marktjobs und `verify-feed` waren erfolgreich, `publish` wurde übersprungen. Das verifizierte Artefakt [15330231645](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46311227687/artifacts/15330231645) meldet `recognizedOfferCount=818`, `foodOfferCount=403`, `uncertainCount=480`, `planningReadyOfferCount=194`, `planningReviewOfferCount=209`, `targetCardCount=0`, `incompleteMarketCount=5` und `completenessStatus=incomplete`. Technische Verifikation ist bestanden; die unabhängige Fünf-Markt-Abnahme bleibt offen.
+
+Der anschließende Lidl-Fix [`c9b9396e`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c9b9396e487cc56795be80748682f0768fd3ae94) rekonstruiert Produktnamen wie `FUNNY-FRISCH` trotz eingeschobener `UVP`-/Rabattmarker und ignoriert Packungszeilen als Namen. Lokale Tests und Validierung sind grün; dieser Fix ist noch nicht Bestandteil von all-check #125. Kein zweiter Lauf wird automatisch gestartet.
 
 ## Letzter technischer Prüfstand
 
