@@ -376,3 +376,8 @@ aber die Filialbindung der einzelnen Produktbelege nicht eindeutig. Keine der
 
 Keiner der fünf Märkte ist vollständig abgenommen. Kein neuer Feed wurde
 geschrieben oder veröffentlicht; historische Feeds bleiben unverändert.
+
+
+### Actions-Nachweis nach Lidl-Layoutfix
+
+[all-check #46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) lief auf Code-Head `722bdad66faca52fc9b66585757ffb41444f9696`; alle fünf Marktjobs und `verify-feed` waren erfolgreich. Das Feed-Artefakt [15327472105](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327472105) meldet weiterhin `completenessStatus=incomplete` und `incompleteMarketCount=5`. Lidl las 78/78 Seiten; der neue Sicherheitsdetektor lässt das unregelmäßige Seite-28-Raster ohne automatische Karten-Zuordnung. Dies bestätigt die Vermeidung falscher Zuordnungen, ersetzt aber nicht den unabhängigen Seiten-/Kartenabgleich.
