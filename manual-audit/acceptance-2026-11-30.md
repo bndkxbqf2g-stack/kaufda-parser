@@ -3382,3 +3382,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Reise-/Freizeit-/Fotokarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages70-71-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 72–73 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt elf Foodkarten: Seite 72 Mandarinen/Clementinen (1,11 € je 1 kg), Speisekartoffeln (2,29 € je 2,5 kg), Cherrystrauchtomaten (2,99 €, mit Lidl Plus 2,79 €, je 500 g) und Himbeeren (1,79 € je 125 g); Seite 73 sieben Fleisch-/Fischkarten mit sichtbaren Preisen und Packungen. Alle Karten sind erst ab 03.12.2026 gültig. Der Parser liefert 0 Karten; damit fehlen 11 Foodkarten im Abgleich.
+
+- Der Lidl-Plus-Preis der Tomaten wird als bedingter Kartenwert separat vom Normalaktionspreis geführt. Keine Karte wird vor dem Gültigkeitsbeginn planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages72-73-audit.json`.

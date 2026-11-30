@@ -1152,3 +1152,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Reise-, Freizeit- und Fotokarten werden nicht in den Food-Kartendenominator aufgenommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages70-71-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 72–73 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 72 enthält vier Lebensmittelkarten (Mandarinen/Clementinen, Speisekartoffeln, Cherrystrauchtomaten und Himbeeren); Seite 73 sieben Fleisch-/Fischkarten. Alle elf Karten gelten erst ab 03.12.2026. Das Artefakt liefert auf beiden Seiten 0 Zeilen, damit fehlen im Paket 11 Foodkarten. Die Tomatenkarte hat neben 2,99 € einen bedingten Lidl-Plus-Preis von 2,79 €; beide Werte gehören zur selben Karte und dürfen nicht als zwei Produkte zusammengeführt werden.
+
+- Die Datumsgrenze verhindert eine planungsbereite Übernahme am target_date 30.11.2026; die Karten bleiben als unabhängige Sollwerte dokumentiert.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen fehlender Kartenabdeckung unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages72-73-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
