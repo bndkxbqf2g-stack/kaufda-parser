@@ -3218,3 +3218,13 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Die Seiten sind alkohol-/weinlastig. Gebinde, Alkoholbedingungen und bestehende Alkoholregeln bleiben getrennt; keine Karte wird automatisch `ready`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages34-35-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 36–37 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Soll-Liste umfasst 7 Karten: Comte de Senneval Champagner (0,75 l/21,99 €), Felix Solis Viña Albali (0,75 l/4,99 €), François Dubessy Pouilly-Fumé (0,75 l/11,99 €), Barista Pinotage (0,75 l/7,99 €), Cave St. Pierre Fendant (0,75 l/11,99 €), Tokaji Amethyst (0,5 l/5,59 €) und Heineken 5-Liter-Bierfass (5 l/12,99 €).
+
+- Parserabgleich: 0/7 Karten mit belastbarer Seitenbindung; sieben Karten fehlen.
+- Alkohol-, Gebinde- und Gültigkeitsbedingungen bleiben separat; keine Karte wird automatisch `ready`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages36-37-audit.json`.

@@ -1004,3 +1004,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages34-35-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 36–37 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Die unabhängige Prüfung findet sieben Alkohol-/Getränkekarten: Seite 36 drei Karten (Champagner, Weiß-/Rotwein), Seite 37 drei Weine und ein 5-l-Heineken-Bierfass. Das Artefakt bindet 0/7 Karten an diese Seiten; alle bleiben fehlend und wegen der bestehenden Alkohol-/Gebinderegeln nicht automatisch planungsbereit. Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages36-37-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
