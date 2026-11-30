@@ -31,3 +31,8 @@ Die whitespace-normalisierten Textextraktionen der PDF-Seiten 11–15 sind zwisc
 ## Seiten 16–24
 
 Auch die whitespace-normalisierten Textextraktionen der Seiten 16–24 sind vollständig identisch. Die vorhandenen Abgrenzungen und Einzelabgleiche für diese Seiten können auf die offizielle `cc032…`-PDF bezogen werden; die Karten-/Preisvollständigkeit der Foodseiten 22–24 bleibt dennoch nach den dort dokumentierten Differenzen bewertet.
+
+
+## Seiten 30–33
+
+Die whitespace-normalisierten Textextraktionen der Seiten 30–33 sind vollständig identisch. Die dokumentierte Nonfood-/Service-Abgrenzung dieser Seiten ist damit quellenkompatibel zur offiziellen `cc032…`-PDF. Seite 34 bleibt wegen einer Text-/Footerabweichung separat ungeprüft.
