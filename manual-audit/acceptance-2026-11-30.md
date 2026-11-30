@@ -2591,3 +2591,8 @@ Die Pflanzen-/Gartenkarten auf Seite 48 wurden ausdrücklich als Nonfood ausgesc
 ### Präzisierung Kaufland DE5103 – Seiten 50–51 vollständige Felder (2026-11-30)
 
 Die 17 Foodkarten wurden aus dem Original mit Packung, Aktionspreis, Referenzpreis und sichtbaren XTRA-/Mehrfachbedingungen erfasst. Die 12-für-8-€-Milchaktion und die XTRA-Preise sind bedingte Preise und werden nicht als allgemeiner Einzelpreis ausgegeben. Das Artefakt bindet 0/17 Karten belastbar an diese Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
+
+
+### ALDI SÜD Zellingen – Seiten-24-Korrektur und Datumsgrenze (2026-11-30)
+
+Der Originalbeleg (manifestierte ALDI-PDF, SHA-256 `cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef`) bestätigt „ab Fr. 4.12.“ und zehn sichtbare Angebotskarten. Der frühere Abschnitt mit „ab Fr. 27.11.“/neun Karten ist als überholter Befund zu behandeln, nicht als aktueller Sollwert. Abgleich: Soll 10, Artefakt 4, davon 4 auf der Seite wiedererkennbar, 6 fehlend; die Entenkeulen-Menge ist im Artefakt unvollständig. Wegen der Gültigkeit ab 04.12. gehört die Seite nicht in die planungsbereite Zielwoche ab 30.11.; alle Karten bleiben `needs-review`. Keine automatische Freigabe.
