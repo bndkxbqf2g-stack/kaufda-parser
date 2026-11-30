@@ -187,3 +187,8 @@ Unabhängige Seitenabgrenzung: Holiday-on-Ice-Tickets/Veranstaltungsrabatte sowi
 Die ausdrücklich erteilte Entscheidung hebt die pauschale DE4873-Sperre für die Angebotsauswertung auf: Detail-URLs mit DE4873 werden im validierten offiziellen DE5103-Prospekt wie andere Detail-URLs behandelt, sofern Produkt, Preis und Prospektkarte derselben DE5103-Ausgabe eindeutig zugeordnet sind. DE4873 allein bleibt kein Filial- oder Standortnachweis. Das Ziel bleibt Kaufland Nürnberger Straße 12, Würzburg-Grombühl (DE5103); Standortprüfung, Food-Sicherheitsgrenze, historische Feeds und Veröffentlichungssperre bleiben unverändert.
 
 Diese Dokumentation ändert keinen Parsercode, keinen Feed und startet keinen all-check.
+
+
+### Netto Thüngersheim – Seiten 45–46
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 45–46: 0 Foodkarten auf Seite 45 (Hygiene/Drogerie) und 0 Foodkarten auf Seite 46 (Drogerie/Haushalt); historische Parserkarten je Seite 0. Damit 0 fehlende, 0 zusätzliche und 0 falsch zugeordnete Foodkarten für dieses Seitenpaket. Acceptance-Commit: `2975b869e29e0edca888c28b1ae103e2a84e06c5`. Netto bleibt wegen offener Foodkarten-Bindungen auf übrigen Seiten `incomplete`.
