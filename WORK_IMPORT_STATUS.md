@@ -335,3 +335,8 @@ Unabhängiger Originalabgleich: Seite 38 enthält 9 Eiskarten; 1 Parserkarte sti
 ### Lidl Zellingen – Seiten 40–41 geprüft
 
 Unabhängiger Originalabgleich: Seiten 40–41 enthalten ausschließlich Pflanzen-/Nonfoodkarten (4 bzw. 7 Karten), keine Lebensmittelkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 42–43 geprüft
+
+Unabhängiger Originalabgleich: Seiten 42–43 enthalten ausschließlich Fotoprodukte/Gutscheine bzw. Kleidung/Textilien, jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.

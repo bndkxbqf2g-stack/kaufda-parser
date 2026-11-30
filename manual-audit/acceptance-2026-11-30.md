@@ -1710,3 +1710,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 40 enthält vier Pflanzen-/Nonfoodkarten (Amaryllis im Wachfuß 4,99 € bzw. Lidl Plus 3,99 €, Mini-Weihnachtsstern 0,99 €, Schmetterlingsorchidee 6,99 €); Seite 41 enthält sieben Pflanzen-/Nonfoodkarten (Konifere in Weihnachtskeramik 3,99 €, Mini-Weihnachtsbäumchen 2,49 €, Picea-Bäumchen im Zinkeimer 9,99 €, Weihnachtssternbusch 4,99 €, Amaryllis im Glas 7,99 €, Konifere im Dekorindentopf 2,99 €, Mini-Phalaenopsis im Keramikhaus 5,99 €).
 - Keine Lebensmittel- oder Getränkekarte sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Lidl-Plus-Pflanzenpreisbedingung bleibt außerhalb des Lebensmittelfeeds.
+
+
+### Lidl Zellingen – PDF-Seiten 42–43 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 42/43 SHA-256 `ee4851791b518b2fde60e856afc8939ba6416b67bacd7fed987c35bb9106ff5c` bzw. `9defe29c4234a7f34e24e496f40b00c4531bdc1c8fb92a8ab40764d0ae6b5ce1`.
+
+- Seite 42 enthält ausschließlich Lidl-Fotos-Gutscheine und Fotoprodukte (5 € Rabatt ab 20 € Mindestbestellwert); Seite 43 ausschließlich Kleidung und Textilien (Crivit/Lupilu). Beide Seiten enthalten keine Lebensmittel- oder Getränkekarten.
+- Das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Gutschein-/Lidl-Plus-Bedingungen bleiben außerhalb des Lebensmittelfeeds.
