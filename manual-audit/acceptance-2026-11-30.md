@@ -1808,3 +1808,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 63 enthält ausschließlich sechs Sport-/Gesundheitskarten: CRIVIT Mini-Massage-Gun, Kinesiologie-Tapes, ESMARA/ESMARA MEN Nicki-Pyjama, ESMARA Hausschuhe, SENSIPLAST Shiatsu-Nacken-Massagegerät und CIEN Diagnosewaage.
 - Erwarteter Lebensmittelstatus: alle 14 Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=62/63` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 64–65 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 64/65 SHA-256 `c7f10289815e241d14cf72f6610285260ce1e7fb8fddb83b4927a078f68f82f2` bzw. `4a2f510a573a08a3e38eb6e4b0548b9ffaa89a035185b99ffe9bfcb877bdf5e3`; Textauszug SHA-256 `a934441ff89587f98eaba62c78f8a7050bad0c9826ca4d538adfa5eb95411f2c`.
+
+- Seite 64 enthält vier SENSIPLAST-Gesundheitskarten: Oberarm-Blutdruckmessgerät, Wärmflasche (ca. 2 l), Shiatsu-Massagekissen und Infrarot-Thermometer. Erwarteter Status: alle nonfood.
+- Seite 65 enthält ausschließlich zwei bedingte Nichtlebensmittel-/Serviceaktionen: Apple-Geschenkkarten mit Lidl-Plus-Cashback und Lidl-Connect-Starterpaket mit Startguthaben. Diese sind keine Foodkarten.
+- Parserabgleich: Seite 64 liefert eine Zeile „SENSIPLAST Wärmflasche Mit weichem, wasch Infrarot-“ (2,99 €, 2 l), classification=food (high; Match „reis“), planningStatus=needs-review. Das ist eine bestätigte Fehlklassifikation: Die Originalkarte ist ein Nonfood-Gesundheitsartikel.
+- Fehlerregister: Lidl | Seite 64 / SENSIPLAST Wärmflasche | Feld classification | belegter Wert nonfood (Gesundheitsartikel) | Parserwert food (high; Match „reis“), planningStatus needs-review | Beleg: offizielles PDF Seite 64, gerenderte SHA 'c7f10289815e241d14cf72f6610285260ce1e7fb8fddb83b4927a078f68f82f2' | vermutete gemeinsame Ursache: generischer Treffer „reis“ aus OCR-/Textkontext wird nicht auf Produktkontext begrenzt.
