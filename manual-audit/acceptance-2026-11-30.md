@@ -1846,3 +1846,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seiten 70–71 enthalten ausschließlich Lidl-Reisen-/Freizeitangebote und einen Lidl-Fotos-Rabatt, keine Lebensmittel- oder Getränkekarten. Die sichtbaren Reise-/Ticketkarten und der Fotogutschein sind Nonfood-/Serviceangebote.
 - Erwarteter Lebensmittelstatus: alle sichtbaren Karten nonfood bzw. service; keine Foodkarte.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=70/71` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 72–73 (unabhängiger Lebensmittel-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 72/73 SHA-256 `bdf66856928c172d0d777479ca0969d3c9a810ca5ba5dde837680712d399c107` bzw. `ec43bb88a0d75b950029c818c4bb18efb704fb33ff16d328e2b1cf5a3f2a5123`; Textauszug SHA-256 `12e8d5c078e0209e91dc0ac10ed66bc5f94039687f305102d8471bf05f70954f`.
+
+- **Seite 72 (4 Foodkarten, Gültig ab 03.12.–05.12.2026):** Mandarinen/Clementinen, 1 kg, 1,11 €; Deutsche Speisekartoffeln, 2,5 kg, 2,29 €; Cherrystrauchtomaten, 500 g, 2,99 € bzw. Lidl Plus 2,79 € (Normalpreisanker 3,99 €); Himbeeren, 125 g, 1,79 €.
+- **Seite 73 (7 Foodkarten, Gültig ab 03.12.–05.12.2026):** gewürztes Hähnchen-Hackfleisch, 800 g, 4,99 €; MSC-Thunfisch-Filetportionen, 200 g, 4,49 €; Frisches T-Bone-Steak, ca. 445 g, 9,79 € (21,99 €/kg); Cevapcici, 800 g, 6,99 €; Cordon-Bleu-Schnitte, 1 kg, 6,99 €; frisches Schweinegeschnetzeltes, 800 g, 4,99 €; frische Hähnchen-Oberkeulen-Minutensteaks, 360 g, 3,33 €.
+- Im geprüften Lidl-Artefakt sind für `sourcePageNumber=72/73` 0 Karten vorhanden: 11 sichtbare Foodkarten fehlen. Wegen `validFrom=2026-12-03` dürfen sie für den Planungstag 2026-11-30 nicht als `ready` in die Planung gelangen; für spätere Tage innerhalb der Prospektwoche bleiben sie prüfpflichtige Sollkarten.
+- Keine Karte wird aus benachbarten Preisen hergeleitet; App-/Normalpreis der Tomaten bleibt kartenbezogen.

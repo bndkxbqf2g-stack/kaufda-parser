@@ -401,3 +401,6 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 70–71 geprüft: ausschließlich Reise-/Freizeit- und Fotogutscheinangebote, 0 Foodkarten; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
 - Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 72–73 unabhängig geprüft: 11 sichtbare Foodkarten (4 Obst/Gemüse, 7 Fleisch/Fisch), alle erst ab 03.12.–05.12.2026 gültig; Parserartefakt liefert 0, daher 11 fehlende Karten. Für target_date 2026-11-30 nicht planungsbereit; Abdeckung bleibt unvollständig.
