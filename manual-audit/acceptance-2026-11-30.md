@@ -1702,3 +1702,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 38 enthält neun Eiskarten: Bon Gelati Hörnchen (720 ml, 1,59 €), Waffel-Sandwich-Eis (720 ml, 1,59 €), Gelatelli Protein Ice Bar (350 ml, 2,49 €), Bon Gelati Stieleis Mini (600 ml, 2,49 €), Bon Gelati Stieleis (6 × 100 ml, Lidl Plus 2,22 €; Normalpreis 2,99 €), Gelatelli Premium Eisbecher (500 ml, 2,29 €), Gelatelli Dessertgenuss Eis (510 ml, Lidl Plus 1,49 €; Normalpreis 1,79 €), Bon Gelati Eiscreme (1 l, 1,59 €) und Bon Gelati Eis Bourbon Vanille (2,5 l, Lidl Plus 2,49 €; Normalpreis 3,29 €). Der Parser liefert zwei Zeilen: Waffel-Sandwich stimmt; Bourbon Vanille ist mit 1,59 € statt dem sichtbaren Lidl-Plus-Preis 2,49 € falsch zugeordnet. Sieben Karten fehlen.
 - Seite 39 enthält ausschließlich eine Arbeitgeber-/Bewerbungsseite ohne Lebensmittel- oder Getränkekarten; der Parser liefert 0 Karten.
 - Ergebnis: Seite 38 1/9 korrekt, 1 falsche Preiszuordnung, 7 fehlend; Seite 39 0/0. Keine App-Preisabweichung wird automatisch freigegeben.
+
+
+### Lidl Zellingen – PDF-Seiten 40–41 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; Text-/Renderbeleg `lidl-p40-41.txt` SHA-256 `d508595a49be8aea9519bf9a632baa6487451b459cbe616b47f7114e25c322d3`.
+
+- Seite 40 enthält vier Pflanzen-/Nonfoodkarten (Amaryllis im Wachfuß 4,99 € bzw. Lidl Plus 3,99 €, Mini-Weihnachtsstern 0,99 €, Schmetterlingsorchidee 6,99 €); Seite 41 enthält sieben Pflanzen-/Nonfoodkarten (Konifere in Weihnachtskeramik 3,99 €, Mini-Weihnachtsbäumchen 2,49 €, Picea-Bäumchen im Zinkeimer 9,99 €, Weihnachtssternbusch 4,99 €, Amaryllis im Glas 7,99 €, Konifere im Dekorindentopf 2,99 €, Mini-Phalaenopsis im Keramikhaus 5,99 €).
+- Keine Lebensmittel- oder Getränkekarte sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Lidl-Plus-Pflanzenpreisbedingung bleibt außerhalb des Lebensmittelfeeds.
