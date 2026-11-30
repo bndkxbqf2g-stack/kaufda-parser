@@ -422,3 +422,9 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 
 - Verifikation des Fixes: isolierter lokaler Lauf mit identischem Patch erfolgreich (npm test: 7/7 Dateien bestanden). Exakter PR-Head c55d897 hat noch keinen GitHub-CI-Lauf; dieser Nachweis bleibt offen.
+
+
+### Commitkettenprüfung 2026-11-30
+
+- PR-/Branch-Head `08ae76b387d6c9c6becb7d742a6ca39400ff196c`; `c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264` ist ein Vorfahr und enthält den Fix in src/index.mjs sowie den Regressionstest in tests/parser.test.mjs. Zwei nachfolgende Commits betreffen ausschließlich Dokumentation.
+- Der lokale 7/7-Lauf ist dem isolierten Snapshot `37a883e` mit identischem Patch zugeordnet, nicht dem Remote-Head. GitHub-CI für den exakten PR-Head fehlt weiterhin.

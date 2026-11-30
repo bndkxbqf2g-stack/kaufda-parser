@@ -1900,3 +1900,10 @@ Die Tests und ein neuer all-check sind noch nicht ausgeführt: der lokale Checko
 - Isolierter lokaler Checkout mit dem Fix und Regressionstest: npm test erfolgreich, 7 Testdateien / 7 bestanden (ALDI, EDEKA, GitHub-App-Dispatcher, Kaufland, Lidl, Parser, Prospect-PDF).
 - Der Testcheckout basierte auf dem vorhandenen Integrationssnapshot 37a883e und enthielt den identischen Patch; deshalb ersetzt dieser Lauf keinen CI-Nachweis des exakten PR-Heads.
 - Für c55d897 liegt noch kein neuer GitHub-Actions-Lauf vor. Kein All-check und keine Veröffentlichung.
+
+
+### Commitkettenprüfung 2026-11-30
+
+- PR-/Branch-Head: `08ae76b387d6c9c6becb7d742a6ca39400ff196c`; PR #23 bleibt Draft und nicht mergebar.
+- `c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264` ist nach GitHub-Compare der direkte Vorfahr; der Head liegt zwei Commits voraus und ändert nur WORK_IMPORT_STATUS.md sowie diese Abnahmedatei. Der Parserfix und sein Regressionstest sind damit im Remote-PR enthalten, nicht nur lokal oder auf einem anderen Branch.
+- Der dokumentierte 7/7-Testlauf lief in einem isolierten Snapshot `37a883e` mit identischem Patch, nicht auf dem Remote-Head `08ae76b`. Es gibt weiterhin keinen GitHub-CI-Lauf für `c55d897` oder `08ae76b`; deshalb kein CI-Nachweis behauptet.
