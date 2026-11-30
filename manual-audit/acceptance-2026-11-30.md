@@ -1321,3 +1321,10 @@ Die offiziellen DE5103-Seiten 38–39 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 40–41 wurden aus dem gesicherten Prospekt geprüft. Beide Seiten enthalten ausschließlich Spielwaren, Puppen, LEGO, Fahrzeuge, Experimentierkästen, Haushalts-/Servicehinweise und Treueaktionen; keine Lebensmittel- oder Getränkekarte ist sichtbar. Das historische Artefakt liefert auf Seite 40 0 Karten, führt aber unter sourcePageNumber=41 zwei Haushaltskarten (Kaffeebecher und Müslischale), die im Original auf Seite 39 stehen.
 
 **Paketbefund:** 0 sichtbare Foodkarten, 2 zusätzliche/falsch gebundene Artefaktzeilen. Die Nonfood-Abgrenzung ist belegt; Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – Seitenabgrenzung 42–43 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 42–43 wurden aus dem gesicherten Prospekt geprüft. Seite 42 enthält ausschließlich Heimtextilien, Badartikel, Raumduft und Hausschuhe; Seite 43 ausschließlich Wärme-/Haushaltsartikel, Dekoration und Elektrogeräte. Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf beiden Seiten 0 Karten.
+
+**Paketbefund:** 0 sichtbare Foodkarten, 0 Parserkarten, keine Food-Abweichung. Die Seiten sind für das Food-Soll abgeschlossen; Kaufland bleibt wegen anderer offener Seiten/Fehlbindungen incomplete.
