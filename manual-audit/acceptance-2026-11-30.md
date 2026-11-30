@@ -3475,3 +3475,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - Keine Food-Lücke in diesem Paket; Netto bleibt wegen fehlender Kartenbindung `incomplete`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages75-77-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seite 78 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seite 78 enthält nur zwei Nonfoodkarten (Geschenkband sowie Wärmesohlen/Handwärmer) und keine Foodkarten. Der Parserartefakt hat keine physische Seitenbindung; die Seiten 79–83 sind bereits separat abgeglichen.
+
+- Keine Foodkarte fehlt in diesem Paket; Netto bleibt wegen fehlender Kartenbindung `incomplete`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-page78-audit.json`.

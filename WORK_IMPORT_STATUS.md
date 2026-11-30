@@ -1242,3 +1242,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - Online-/Möbel-/Servicekarten werden nicht in den Food-Kartendenominator aufgenommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages75-77-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seite 78 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seite 78 enthält zwei eindeutige Nonfoodkarten: weihnachtliches Verpacken/Geschenkband (0,99 € je) sowie Wärmesohlen oder Handwärmer (1,49 € je). Foodkarten sind nicht sichtbar. Das Parserartefakt enthält 108 Angebote ohne physische Seitenbindung; keine Karte wird Seite 78 zugeordnet. Die bereits dokumentierten Seiten 79–83 bleiben unverändert.
+
+- Kein Food-Fehltreffer in diesem Paket; Nonfood wird ausgeschlossen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-page78-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
