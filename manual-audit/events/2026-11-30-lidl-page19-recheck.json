@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "event": "lidl-page19-recheck",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "market": "Lidl Zellingen",
+    "pdfPage": 19,
+    "printedPage": 9,
+    "independentSoll": "/tmp/lidl-page19-reference.csv",
+    "expectedFoodCards": 8,
+    "expectedOutOfScopeCards": 3
+  },
+  "parserArtifact": "/tmp/lidl-page19-integration.json",
+  "comparison": {
+    "recognizedDistinctFoodCards": 8,
+    "missingCards": [],
+    "additionalFoodCards": [],
+    "names": [
+      "BERGADER Bergbauern Käse",
+      "BABYBEL Mini Original",
+      "BÜRGER Gnocchi XXL",
+      "THOMY Les Sauces Hollandaise",
+      "PFANNER Eistee",
+      "PAULANER Spezi",
+      "RED BULL Energy Drink",
+      "BACARDI Rum"
+    ],
+    "reviewOnly": [
+      "BABYBEL Mini Original",
+      "BÜRGER Gnocchi XXL",
+      "THOMY Les Sauces Hollandaise",
+      "PAULANER Spezi",
+      "RED BULL Energy Drink",
+      "BACARDI Rum"
+    ],
+    "planningReady": 0,
+    "locationStatus": "unknown",
+    "completenessStatus": "incomplete"
+  },
+  "diagnosis": "Bacardi ist im Reviewartefakt vorhanden; der frühere Befund 'fehlt' war eine veraltete/zu enge Auswertung der Top-Level-offers. Die acht Karten sind nicht als vollständig abgenommen, weil Standortnachweis, Bild-/Kartenbindung und Reviewlisten für ready fehlen.",
+  "status": "incomplete",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}
