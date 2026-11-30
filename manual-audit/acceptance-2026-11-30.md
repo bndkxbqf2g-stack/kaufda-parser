@@ -1210,3 +1210,13 @@ Die Nutzerentscheidung hebt die pauschale DE4873-Sperre auf: Ein DE4873-Detail-L
 Die offiziellen DE5103-Seiten 10 und 11 wurden aus dem gesicherten Prospekt geprüft. **Seite 10** enthält zwei bedingte Gratis-Food-Coupons, jeweils gültig bis 24.12.2026 und jeweils mit Mindestkauf von 10 €: PICK UP! Keksriegel, 5 × 28 g, gratis; sowie MIRACEL WHIP Salatcreme, 500 ml, gratis. Das historische Artefakt liefert 0 Karten. **Seite 11** ist eine reine Kaufland-/Online-Marktplatz-Werbeseite ohne Lebensmittelkarte; das Artefakt liefert ebenfalls 0 Karten.
 
 Die beiden Coupons sind keine unbedingten Preisangebote und bleiben als bedingte needs-review-Aktionen getrennt vom normalen Food-Feed. Seite 11 erzeugt keine Food-Fehlkarte. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 12–13 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 12–13 wurden aus dem gesicherten Prospekt geprüft.
+
+- **Seite 12:** 11 Lebensmittelkarten: Der Gusto Damhirschgulasch 500 g/8,99 €; Fuchs Fond 400 ml/1,79 €; K-Classic Langkornreis 1 kg/1,11 €; K-Classic Schlagsahne 200 g/0,75 €; Bürger Maultaschen 300 g/1,69 €; Giovanni Rana Pasta 250 g/2,79 €; Friweika Kartoffelklöße 500 g/1,49 €; K-Classic Schupfnudeln/Spätzle 500 g/1,39 €; Rügenwalder vegane Produkte 180–250 g/2,22 €; K-Bio Bio-Oliven 100 g/1,19 €; K-Classic Schmand 200 g/0,69 €. Das Artefakt enthält 0 Karten; alle 11 fehlen.
+- **Seite 13:** 9 Lebensmittelkarten bzw. eine gruppierte Gutfried-Aktion: Gutfried-Artikel −25 %; K-Classic Pastasauce 420 g/1,19 € bzw. 3 für 3 €; Hafermastgans 7,99 €/kg; Harry Rosenbrötchen 6 Stück/510 g/1,99 €; Erasco Eintopf 400 g/1,49 €; Iglo Gemüsestäbchen 426 g/2,49 €; Hohes C 0,85–1 l/1,59 €; K-Classic Hähnchen-Knusperdinos 400 g/2,79 €; Iglo Rahm-Spinat 750 g/1,99 €. Das Artefakt enthält 0 Karten; alle bleiben bestätigt fehlend.
+
+**Paketbefund:** 20 sichtbare Foodkarten bzw. Aktionsflächen, 0 historische Zuordnungen, 20 bestätigte Fehlkarten. Mehrfach-/Gruppenpreise und XTRA-Bedingungen bleiben kartenbezogen. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
