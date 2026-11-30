@@ -850,3 +850,8 @@ Im offiziellen HTML wurden zehn Karten unabhängig gegen das Marktartefakt gepr�
 ### EDEKA Zellingen – Kartenpaket 41–50 unabhängig abgeglichen (2026-11-30)
 
 Von zehn offiziellen Karten sind neun im Marktartefakt vorhanden. Acht stimmen vollständig bei Produkt, Preis, Packung und Gültigkeit; Castello Käsescheiben bleiben wegen fehlender Packungsgröße `needs-review`. Die Cheestrings-Karte hat im Original keinen belastbaren Preis und fehlt im Artefakt; sie bleibt ungeklärt und wird nicht als Food-Preis veröffentlicht. Keine Preisvertauschung. EDEKA bleibt unvollständig.
+
+
+### EDEKA Zellingen – Kartenpaket 51–60 unabhängig abgeglichen (2026-11-30)
+
+Acht von zehn offiziellen Karten sind im Artefakt vorhanden; Ferrero Artikel und Nescafé Dolce Gusto fehlen. Sechs echte Preisangebote stimmen bei Produkt, Preis, Packung und Gültigkeit; Melitta Kaffee Pads bleiben wegen fehlender Packungsgröße `needs-review`. Landliebe Joghurt (30 PAYBACK-Extra-Punkte) und Yogi Tea (40 PAYBACK-Extra-Punkte) sind im Original ausdrücklich punktbasierte Aktionen ohne Produktpreis. Das Artefakt setzt bei Landliebe dennoch `price=0` und `planningStatus=ready`; dies ist ein bestätigter Parser-/Freigabefehler. Yogi Tea bleibt zwar `needs-review`, darf aber ebenfalls nicht als Preisangebot mit 0 € gelten. Punkteaktionen müssen separat und ohne Preisabzug geführt werden.

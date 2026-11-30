@@ -2711,3 +2711,16 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | cheestrings | Originalkarte ohne belastbaren Preis; im Artefakt nicht als Food-Angebot vorhanden |
 
 Paketbefund: 9/10 Karten vorhanden, 8 vollständig passend, 1 Review, 1 ungeklärte/fehlende Karte; keine Preisvertauschung. Die übrigen 198 Karten bleiben offen.
+
+
+### EDEKA Zellingen – Kartenpaket 51–60 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Switzerland Appenzeller 100 g/1,99 €; Bären Marke Kaffee-Milch 170 g/0,89 €; Grana Padano 200 g/3,33 €; Mövenpick 1 kg 12,99 € App bzw. 13,99 € regulär; Dallmayr prodomo 500 g/6,99 €; Melitta Kaffee Pads 1,99 € | 6 vorhanden; fünf vollständig passend, Melitta wegen fehlender Packung `needs-review` |
+| Landliebe Joghurt 500 g, 30 PAYBACK-Extra-Punkte; Yogi Tea 17er/30,6–37,4 g, 40 PAYBACK-Extra-Punkte | punktbasierte Originalkarten ohne Preis; Landliebe fälschlich als `price=0`, `planningStatus=ready`; Yogi ebenfalls mit `price=0`, aber `needs-review`; beide dürfen nicht als 0-€-Angebot veröffentlicht werden |
+| Ferrero Artikel; Nescafé Dolce Gusto Kapseln 3,99 € | 0/2 vorhanden |
+
+Paketbefund: 8/10 Karten technisch vorhanden, 2 fehlend, ein bestätigter Ready-Freigabefehler für eine reine PAYBACK-Aktion. Erforderlicher Fix: Punkteaktionen ohne Preis separat modellieren und aus `planningStatus=ready` ausschließen. Kein Feed-Publish.
