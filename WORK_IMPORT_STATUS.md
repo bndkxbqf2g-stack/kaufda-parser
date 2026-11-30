@@ -860,3 +860,8 @@ Acht von zehn offiziellen Karten sind im Artefakt vorhanden; Ferrero Artikel und
 ### EDEKA Zellingen – Kartenpaket 61–70 unabhängig abgeglichen (2026-11-30)
 
 Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Thomy Les Sauces, Maggi Terrine, Erasco, Maggi Fix/PAYBACK und der 20-%-Coffee-Balls-Rabatt fehlen als Einzelangebote. Drei Karten stimmen vollständig, Knorr Suppenliebe bleibt mangels Packung `needs-review`. Oryza Basis Reis ist im Original eine reine PAYBACK-30-Punkte-Karte ohne Produktpreis, wird aber im Artefakt mit `price=0` und `planningStatus=ready` ausgegeben: bestätigter gleicher Freigabefehler wie Landliebe. Thomy Öl führt den App-Preis korrekt separat.
+
+
+### EDEKA Zellingen – Kartenpaket 71–80 unabhängig abgeglichen (2026-11-30)
+
+Sechs von zehn offiziellen Karten sind im Artefakt vorhanden; Glück Fruchtaufstrich, Kölln Haferflocken, Heinz Ketchup/Mayonnaise und Jürgen Langbein Fond fehlen. Wasa und Starbucks bleiben mangels Packungsgröße `needs-review`. Suchard Kakao und Rummo Pasta sind im Original reine PAYBACK-Karten ohne Produktpreis, werden aber beide mit `price=0` und `planningStatus=ready` ausgegeben. Damit ist der gleiche bestätigte PAYBACK-Freigabefehler in vier Karten belegt; kein Punkteangebot darf als 0 € erscheinen.

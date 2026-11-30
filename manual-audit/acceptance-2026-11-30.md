@@ -2736,3 +2736,16 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Knorr Suppenliebe 0,69 €; Thomy Öl 0,75 l/2,22 € App bzw. 2,49 € regulär; Oryza Basis Reis/PAYBACK 30 Punkte; Oatly 1 l/1,79 €; alpro Nussdrink 1 l/1,99 € | 5/5 vorhanden; Knorr wegen Packung `needs-review`, Thomy/Oatly/alpro passend, Oryza fälschlich `price=0` und `ready` trotz punktbasierter Karte ohne Preis |
 
 Paketbefund: 5/10 vorhanden, 5 fehlend. Oryza bestätigt den PAYBACK-Preisfehler erneut; Punkteaktionen müssen ohne Produktpreis separat behandelt werden.
+
+
+### EDEKA Zellingen – Kartenpaket 71–80 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Glück Fruchtaufstrich 230 g/2,49 €; Kölln Haferflocken 500 g/0,79 € App bzw. 0,99 € regulär; Heinz Ketchup/Mayonnaise 800 ml/2,99 €; Jürgen Langbein Fond 500 ml/1,99 € | 0/4 vorhanden |
+| Wasa Knäckebrot 1,79 €; Starbucks Nespresso 3,69 €; Dallmayr Gold 200 g/7,49 €; Kühne Feinkostsauce 250 ml/0,99 € | 4/4 vorhanden; Wasa/Starbucks wegen Packung `needs-review`, Dallmayr/Kühne passend |
+| Suchard Kakao 500 g, PAYBACK 60 Punkte; Rummo Pasta 500 g, PAYBACK 25 Punkte | 2/2 vorhanden, aber fälschlich `price=0` und `planningStatus=ready` trotz preisfreier Punktekarte |
+
+Paketbefund: 6/10 vorhanden, 4 fehlend. Vier bestätigte PAYBACK-Preisfehler sind jetzt dokumentiert (Landliebe, Oryza, Suchard, Rummo); Punkteaktionen müssen ohne Preis separat modelliert werden.
