@@ -242,3 +242,8 @@ Unabhängiger Originalabgleich: Seite 61 enthält 3 Foodkarten neben Feuerwerk; 
 ### Netto Thüngersheim – Seiten 63–64
 
 Unabhängiger Originalabgleich: Seite 63 ausschließlich Feuerwerk/Nonfood (0 Foodkarten); Seite 64 6 Kaffee-/Tee-Foodkarten, historische Parserkarten 0. Die Jacobs-Espresso-App-/Normalpreiszuordnung bleibt wegen benachbarter Preisangaben `needs-review`. Acceptance-Korrektur-Commit: `86f5ec0f9e3a2a6e8213897ee577170d1d891776`. Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 65–66
+
+Unabhängiger Originalabgleich: Seite 65 enthält 9 Foodkarten, Seite 66 6 Foodkarten; historische Parserkarten je Seite 0. Extra-Punkte auf Seite 66 bleiben Kartenbedingungen. Acceptance-Commit: `73244aa87fd6d5e3c354234ed75905b942c134a7`. Netto bleibt `incomplete`.
