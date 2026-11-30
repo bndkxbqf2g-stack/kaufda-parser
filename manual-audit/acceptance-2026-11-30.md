@@ -3105,3 +3105,8 @@ Quelle: offizieller Kaufland-Prospekt DE5103/Nürnberger Straße 12, Würzburg-G
 | 56 | K-Classic Toilettenpapier, 5,99 €, Großpackung | nonfood, ausgeschlossen |
 
 Paketbilanz: 8 Foodkarten, 0 belastbare Parserbindungen; 1 Nonfoodkarte ausgeschlossen. Keine Karte wird als planning-ready übernommen.
+
+
+## Kaufland DE5103 – Seiten-Denominator geklärt
+
+Originalquelle: offizielles DE5103-PDF, SHA-256 `705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f`. Der lokale `pdfinfo`-Nachweis meldet **57 physische PDF-Seiten**. Ein Abgleich der Seiten 58–59 ist daher nicht möglich und nicht erforderlich; diese Seiten existieren im Original nicht. Der Workflow meldete zuvor 59 geladene Viewer-Seiten. Diese Zahl wird als technische Viewer-/Indexmetriken getrennt vom fachlichen PDF-Seiten-Denominator dokumentiert. Abnahmekriterium für Kaufland: vollständige Prüfung der 57 physischen PDF-Seiten, nicht 59 Viewer-Einträge. Die bisher dokumentierten Kartenlücken und fehlenden Seitenbindungen bleiben bestehen.
