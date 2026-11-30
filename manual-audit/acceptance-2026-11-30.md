@@ -1628,3 +1628,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 22 enthält eine sichtbare Fin-Carré-Tafelschokolade-Karte (verschiedene Sorten, 100 g, 0,65 €; Normalpreis-/Ersparnisanker sichtbar). Der Parser bindet diese Karte mit 100 g und 0,65 €, bleibt wegen der unvollständigen Gesamtzuordnung `needs-review`.
 - Seite 23 enthält fünf sichtbare Fin-Carré-Karten: Tafelschokolade Nuss (100 g, 0,99 €), Tafelschokolade Nusskracher (100 g, 0,99 € Lidl Plus), Tafelschokolade (100 g, 0,75 €), Edel Tafelschokolade (200 g, 1,69 € Lidl Plus; Normalpreis 1,99 €) und eine weitere Tafelschokolade (100 g, 0,75 €). App-/Normalpreise bleiben jeweils an die Karte gebunden.
 - Im geprüften Lidl-Artefakt: Seite 22 1/1 Karte vorhanden; Seite 23 0/5 Karten. Ergebnis: 5 fehlende Karten auf Seite 23. Keine Karte wird automatisch auf `ready` heraufgestuft.
+
+
+### Lidl Zellingen – PDF-Seiten 24–25 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 24/25 SHA-256 `62de5bf378c7fc5ee164ad64878eb1614fe180cfae0ed31ffdc38f07d6ecd5a3` bzw. `6aefa8287acb2da10fab2da0bfd98c26a42262237e2aafd2d1e4615dae348f7f`.
+
+- Seite 24 enthält neun Käsekarten: Milbona Schmelzkäsescheiben (300 g, 1,49 €), Milbona Frischkäse Der Sahnige (300 g, Lidl Plus 1,39 €; Normalpreis 1,69 €), Milbona Käse-Snack (220 g, Lidl Plus 1,99 €; Normalpreis 2,69 €), Milbona Gouda Holland (450 g, 2,79 €), Milbona Gouda in Scheiben (600 g, 2,89 €), Milbona Käse (150 g, Lidl Plus 0,89 €; Normalpreis 0,99 €), Bioland Käse am Stück (ca. 209 g, 3,09 €) und Bioland Käse versch. Sorten (200 g, Lidl Plus 1,89 €; Normalpreis 2,29 €) sowie Milbona Weißkäse (1,5 kg, 5,99 €). Die App-/Normalpreise bleiben jeweils kartenbezogen.
+- Seite 25 enthält sechs Lebensmittelkarten: Favorina Weihnachtsmann 200 g/1,79 €, Favorina Weihnachtsmann 130 g/1,59 €, Favorina Kleiner Weihnachtsmann 75 g/0,79 €, Smarties Riesenrolle 120 g/1,49 €, Ferrero Küsschen 89 g/4,29 € und Ferrero Raffaello Geschenkpackung 120 g/5,99 €. Eine musikalische Favorina-Plüschfigur mit Süßwaren bleibt als gemischte Nonfood-Karte ausgeschlossen.
+- Im geprüften Lidl-Artefakt sind auf Seite 24 drei Karten vorhanden (Schmelzkäse 300 g/1,49 €, Käse 150 g/0,89 €, Bioland Käse 200 g/3,09 €); sechs Karten fehlen. Die Bioland-Packung ist gegenüber dem sichtbaren ca.-209-g-Hinweis nicht eindeutig und bleibt `needs-review`. Seite 25 liefert 0 Karten; sechs Foodkarten fehlen.

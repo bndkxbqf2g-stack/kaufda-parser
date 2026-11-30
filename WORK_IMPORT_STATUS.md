@@ -290,3 +290,8 @@ Unabhängiger Originalabgleich des offiziellen Lidl-PDF: Seite 20 enthält 8 Foo
 ### Lidl Zellingen – Seiten 22–23 geprüft
 
 Unabhängiger Originalabgleich: Seite 22 enthält 1 Fin-Carré-Karte; der Parser liefert 1 passende Karte (weiterhin `needs-review`). Seite 23 enthält 5 Fin-Carré-Karten mit Lidl-Plus-/Normalpreisen; der Parser liefert 0, somit 5 fehlende Karten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 24–25 geprüft
+
+Unabhängiger Originalabgleich: Seite 24 enthält 9 Käsekarten; 3 Parserkarten sind vorhanden, 6 fehlen. Eine Bioland-Karte ist mengenmäßig nicht eindeutig und bleibt `needs-review`. Seite 25 enthält 6 Foodkarten plus eine gemischte Plüsch-/Süßwarenkarte, die nicht als reine Foodkarte übernommen wird; der Parser liefert 0, somit 6 fehlende Foodkarten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
