@@ -367,3 +367,8 @@ Die Seiten 69–71 sind ausschließlich Newsletter-/Shop-/Netto-plus-/PAYBACK-We
 ## Netto-PAYBACK-/Online-Seiten 72–74
 
 Seite 72 enthält zwei food-bezogene 44-fach-PAYBACK-Coupons (BioBio Kefir, Pringles). Seite 73 enthält vier food-bezogene Coupons (Babygläschen, yFood, Bio-Nudelsaucen/Pestos, Mondo Italiano Pizzen) sowie vier Nichtfood-/Tieraktionen. Alle Couponkarten gelten einmalig ab 2 € Mindestumsatz mit eCoupon-Aktivierung; sie sind getrennt vom Produktpreis als bedingte Aktionen zu modellieren. Der Parser liefert 0 Karten. Seite 74 ist reine Online-Kamerawerbung. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Seitenabgrenzung 75–78
+
+Die Seiten 75–78 sind ausschließlich Online-/Haushalts-/Möbel-/Elektronik- bzw. Nonfood-Angebote (Kopfhörer, Notebook, Küchenmöbel, Betten, Geschenkband, Wärmesohlen/Handwärmer). Keine Foodkarten und 0 Parserangebote; keine Food-Fehlkarten. Netto ist bis Seite 78 unabhängig abgegrenzt, Seiten 79–83 bleiben offen.
