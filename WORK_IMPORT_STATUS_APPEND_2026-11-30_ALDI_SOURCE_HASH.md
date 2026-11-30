@@ -6,3 +6,8 @@
 - Die 107-Karten-Zählung dieser Matrix ist daher als historischer Befund der alten Kopie markiert und nicht als aktuelle ALDI-Soll-Liste freigegeben.
 - Nächster begrenzter Schritt: die bereits abgegrenzten ALDI-Seitenpakete gegen die `cc032…`-PDF neu inventarisieren; erst danach darf eine aktuelle Kartenabdeckung behauptet werden.
 - Keine Parseränderung, kein Feed, kein all-check, kein Merge und kein Publish.
+
+
+## Abweichende Seiten 3 und 6
+
+Die beiden lokalen PDF-Kopien unterscheiden sich auf Seite 3 bei sichtbaren Preisen (offizielle Ausgabe: Clementinen 1,29 €, Spitzpaprika 1,99 €, Salatherzen 0,75 €, Kiwi 0,59 €, Äpfel 2,29 €, Granatapfel 0,99 €, Bio-Karotten 1,11 €) und auf Seite 6 bei der sichtbaren Clementinen-Aktionspreisfläche (offizielle Ausgabe 1,29 €). Produktkarten und Kartenanzahl bleiben jeweils gleich: Seite 3 sieben, Seite 6 acht. Die unabhängigen Akzeptanzabschnitte führen bereits die offiziellen Werte; die alte 107-Karten-Matrix wird für diese Seiten nicht als aktueller Preisbeleg verwendet.
