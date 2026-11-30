@@ -845,3 +845,8 @@ Zehn weitere offizielle promotion_id-Karten wurden unabhängig mit dem Marktarte
 ### EDEKA Zellingen – Kartenpaket 31–40 unabhängig abgeglichen (2026-11-30)
 
 Im offiziellen HTML wurden zehn Karten unabhängig gegen das Marktartefakt geprüft. 8/10 Karten sind vorhanden; Minus L Sortiment und Mini Babybel fehlen im Artefakt. Bei den acht vorhandenen Karten stimmt der Preis: vier sind mit vollständiger Packung `ready`, vier (Arla Skyr/Drink, Grünländer, Andechser Bio-Joghurt, Bauer Joghurt/Kefir) bleiben wegen fehlender Packungsgröße `needs-review`. Müllermilch und Andechser führen den offiziellen niedrigeren Preis getrennt als loyaltyPrice; keine Preisvertauschung. EDEKA bleibt unvollständig.
+
+
+### EDEKA Zellingen – Kartenpaket 41–50 unabhängig abgeglichen (2026-11-30)
+
+Von zehn offiziellen Karten sind neun im Marktartefakt vorhanden. Acht stimmen vollständig bei Produkt, Preis, Packung und Gültigkeit; Castello Käsescheiben bleiben wegen fehlender Packungsgröße `needs-review`. Die Cheestrings-Karte hat im Original keinen belastbaren Preis und fehlt im Artefakt; sie bleibt ungeklärt und wird nicht als Food-Preis veröffentlicht. Keine Preisvertauschung. EDEKA bleibt unvollständig.

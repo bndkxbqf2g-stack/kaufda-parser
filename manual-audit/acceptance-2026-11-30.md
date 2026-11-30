@@ -2698,3 +2698,16 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Minus L Sortiment; Mini Babybel | 0/2 vorhanden; zwei bestätigte fehlende Karten |
 
 Paketbefund: 8/10 vorhanden, 2 fehlend, keine Preisvertauschung. Die fehlenden 2 Karten, der Packungsabgleich der Review-Fälle und die übrigen 208 Karten bleiben offen.
+
+
+### EDEKA Zellingen – Kartenpaket 41–50 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Gut & Günstig Käsescheiben 400 g/1,99 €; Weihenstephan H-Milch 1 l/1,00 €; Dolomiten König 100 g/1,99 €; Goldsteig Emmentaler 100 g/0,99 €; Weihenstephan Sahne/Kochsahne 250 g/1,29 €; Milram Gewürzquark 185 g/0,99 €; Starbucks Milchmischgetränk 220 ml/1,49 €; Bergader Käse 100 g/1,79 € | 8/8 vollständig passend, `ready` |
+| Castello Käsescheiben 1,79 € | vorhanden, Packungsgröße fehlt, `needs-review` |
+| cheestrings | Originalkarte ohne belastbaren Preis; im Artefakt nicht als Food-Angebot vorhanden |
+
+Paketbefund: 9/10 Karten vorhanden, 8 vollständig passend, 1 Review, 1 ungeklärte/fehlende Karte; keine Preisvertauschung. Die übrigen 198 Karten bleiben offen.
