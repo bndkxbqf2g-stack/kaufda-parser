@@ -602,6 +602,10 @@ test('offizielle ALDI-Produktquelle ist nur für ALDI zulässig und vollständig
   const partial = assessOffer({ ...raw, validity: { status: 'partial', validFrom: '2026-11-30', validUntil: null } }, aldi, config, '2026-11-29T12:00:00Z').offer;
   assert.equal(partial.planningStatus, 'needs-review');
 
+  const textFallback = assessOffer({ ...raw, bindingStatus: 'needs-review', source: 'aldi-official-prospect-pdf-text' }, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(textFallback.planningStatus, 'needs-review');
+  assert.match(textFallback.evidence.visibleText, /Bio-Hackfleisch/);
+
   const document = buildOffersDocument({
     config,
     results: [{
