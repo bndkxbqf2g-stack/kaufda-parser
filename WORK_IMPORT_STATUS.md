@@ -788,3 +788,8 @@ Die offizielle Netto-Seite 4 wurde unabhängig gerendert. Sieben Obstkarten sind
 ### Netto Thüngersheim – Seite 5 Gemüseabgleich (2026-11-30)
 
 Die offizielle Netto-Seite 5 wurde unabhängig gerendert. Sieben Gemüse-/Frischekarten sind eindeutig: Gurke Stück/0,69 € statt 0,89 €; Snackradieschen 200 g/0,66 € statt 0,79 €; Eisbergsalat Stück/0,99 € statt 1,29 €; Champignons weiß 400 g/1,69 € statt 1,99 €; Tomaten 500 g/1,39 € statt 1,69 €; Chinakohl 1 kg/0,99 € statt 1,29 €; Speisekürbis Hokkaido 1 kg/0,99 € statt 1,19 €. Das Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 6 Einzelkarte (2026-11-30)
+
+Die offizielle Netto-Seite 6 enthält genau eine Foodkarte: Grapefruit aus Spanien, 3er-Netz, 1,49 € statt 1,99 € (−25 %). Die übrige Seite ist eine Aktions-/Titelgestaltung ohne weitere Karte. Das Artefakt liefert 0/1 belastbare Seitenbindungen; Netto bleibt `incomplete`.

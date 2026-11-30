@@ -2621,3 +2621,8 @@ Soll: 7 Obstkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 offen/fehlend.
 ### Netto Thüngersheim – Seite 5 vollständige Gemüsefelder (2026-11-30)
 
 Soll: 7 Gemüse-/Frischekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 offen/fehlend. Aktions- und Referenzpreise sind getrennt erfasst; keine Karte wird ohne Seitenbindung freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 6 vollständiger Einzelkartenabgleich (2026-11-30)
+
+Soll 1 Foodkarte, Parser mit belastbarem Seitenbeleg 0, fehlend 1. Die Referenzpreis-/Aktionspreiszuordnung ist eindeutig; ohne Parser-Seitenbindung bleibt der Fall `needs-review`. Keine Feedfreigabe.
