@@ -3686,3 +3686,24 @@ Quelle: offizieller DE5103-Prospekt, 57 Seiten, PDF-Hash laut `manual-audit/orig
 Der aktuelle Kaufland-Marktbeleg [Artefakt 15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde gegen die unabhängige Soll-Liste der physischen PDF-Seiten 2–3 gefiltert. Seite 2 enthält 9 Sollkarten; das Artefakt enthält 0 Karten mit `sourcePageNumber=2`: 9 fehlen. Seite 3 enthält 8 Sollkarten; das Artefakt enthält 1 Karte, OATLY Haferdrink Barista. Diese Karte ist nicht korrekt zugeordnet: Das Artefakt führt 1,66 € als aktuellen Preis und 1,79 € als vorherigen Preis, während die Karte sichtbar 2,55 € regulär, 1,79 € Aktionspreis und einen zweiten Rabattanker 1,66 € ohne räumlich eindeutige XTRA-Bedingung zeigt. Damit sind 0/17 Karten korrekt planungsbereit; 16 fehlen und 1 ist ein bestätigter Preis-/Bedingungsfehler.
 
 Der Parser behandelt seit Commit `3359a22bf8c211498ca314736f5e0219b40c4ea4` beziehungsweise der Escape-Korrektur `d557a2b931428579acaa8327e8ae8c67ea5ef1c8` mehrere Rabattpreise ohne eindeutige XTRA-/Bedingungszuordnung fail-closed als `needs-review`, statt einen Preis zu erfinden. Regressionstest und lokale Gesamtprüfungen sind grün; die Remote-Testprüfung folgt über den PR-Head. DE4873 bleibt allein ohne Standortbeleg und wird nicht freigegeben.
+
+
+### Lidl – unabhängiger Seitenblock PDF 72–73
+
+Quelle: offizieller Lidl-KW49/2026-PDF, 78 Seiten. Die Seiten sind im Prospekt mit `Ab Do. 3.12. bis Sa. 5.12.` gekennzeichnet und liegen damit innerhalb der Angebotswoche, aber nicht am Planungstag 30.11. Die unabhängige Soll-Liste umfasst 11 Lebensmittelkarten; der Lidl-Marktbeleg aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701), Artefakt [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618), enthält für `sourcePageNumber=72,73` 0 Parserzeilen.
+
+| PDF-Seite | Produkt | Packung | Aktionspreis | Bedingung |
+|---:|---|---|---:|---|
+| 72 | Mandarinen/Clementinen | 1 kg | 1,11 € | ab 03.12. |
+| 72 | Deutsche Speisekartoffeln | 2,5 kg | 2,29 € | ab 03.12. |
+| 72 | Cherrystrauchtomaten | 500 g | 2,99 € / 2,79 € | Lidl Plus für 2,79 € |
+| 72 | Himbeeren | 125 g | 1,79 € | ab 03.12. |
+| 73 | METZGERFRISCH Hähnchen-Hackfleisch | 800 g | 4,99 € | ab 03.12. |
+| 73 | FISCHERSTOLZ MSC Thunfisch Filetportionen | 200 g | 4,49 € | ab 03.12. |
+| 73 | METZGERFRISCH Frisches T-Bone Steak | ca. 445 g | 9,79 € | kg-Preis 21,99 € |
+| 73 | METZGERFRISCH Cevapcici | 800 g | 6,99 € | ab 03.12. |
+| 73 | METZGERFRISCH Cordon Bleu-Schnitte | 1 kg | 6,99 € | ab 03.12. |
+| 73 | METZGERFRISCH Frisches Schweinegeschnetzeltes | 800 g | 4,99 € | ab 03.12. |
+| 73 | METZGERFRISCH Frische Hähnchen-Oberkeulen-Minutensteaks | 360 g | 3,33 € | ab 03.12. |
+
+Ergebnis: 11 bestätigte fehlende Foodkarten für diesen Seitenblock; keine zusätzliche Parserkarte und keine falsche Zuordnung in diesem Artefaktauszug. Die Lidl-Plus-Tomatenpreise bleiben als getrennte bedingte Preise modelliert. Die 52 unbekannten Layoutseiten und der Filialnachweis für Am Güßgraben 2 bleiben unabhängig davon offen.
