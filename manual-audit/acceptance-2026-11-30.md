@@ -1251,3 +1251,10 @@ Die offiziellen DE5103-Seiten 18–19 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 20–21 wurden aus dem gesicherten Prospekt geprüft. **Seite 20** enthält 6 Foodkarten: Bio-Miniromatomaten 250 g/1,49 €; Bio-Blumenkohl je Stück/1,99 €; Bio-Broccoli 350 g/1,99 €; Bioland-Tafeläpfel 1 kg/2,99 €; Bio-Zitronen 500 g/1,49 €; Bio-Clementinen 750 g/2,49 €. Nordmanntanne und Baumständer sind Nonfood. Das Artefakt liefert 0 Karten. **Seite 21** enthält 8 Backwarenkarten: Bauernbrötchen 0,39 €; Weltmeister-Bauernbrötchen/Chia-Krüstchen 0,33 €; Franzbrötchen 0,69 €; Schinken-Käse-Croissant 0,69 €; Pizza Salami 0,79 €; Käseschnecke 0,79 €; Käseschnecke Jalapeño 0,69 €; Weihnachtsdonut 0,49 €. Das Artefakt liefert 0 Karten.
 
 **Paketbefund:** 14 sichtbare Foodkarten, 0 Parserzuordnungen, 14 bestätigte Fehlkarten. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 22–23 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 22–23 wurden aus dem gesicherten Prospekt geprüft. **Seite 22** enthält 6 Fleischkarten: K-Purland Rinderhackfleisch 500 g/4,59 €; Schweinerücken je kg/3,49 €; Kasseler Nacken/Kamm je kg/5,49 €; Kaiserbraten je kg/5,99 €; BARD Schweinefilet ca. 800 g/11,19 €; Schweinebauch XXL je kg/4,49 €. Das Artefakt führt unter sourcePageNumber=22 nur Bioland-Tafeläpfel 1 kg/19,99 €, die nicht auf dieser Seite stehen. **Seite 23** enthält 9 Fleisch-/Geflügel-/Fischkarten: Rinderfilet 700 g/24,49 €; Hähnchen-Geschnetzeltes 400 g/3,79 €; Putenunterkeule 1 kg/3,99 €; Rinderbraten je kg/11,99 €; Tomahawk Rib-Eye je kg/24,99 €; Nestler Junges Hühnchen 500 g/3,49 €; Crunchy Chicken Patties 500 g/3,69 €; Rindergulasch 500 g/6,49 €; K-Blue Bay Backfisch 280 g/2,69 €. Das Artefakt führt unter sourcePageNumber=23 nur Pizza Salami 0,79 €, die im Original auf Seite 21 steht.
+
+**Paketbefund:** 15 sichtbare Foodkarten, 0 korrekt zugeordnete Karten, 2 zusätzliche/falsch gebundene Artefaktzeilen. Die Seitenverschiebung setzt sich fort; Kaufland DE5103 bleibt incomplete.
