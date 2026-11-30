@@ -2561,3 +2561,8 @@ Das Marktartefakt enthält für Seiten 28–29 keine belastbaren sourcePageNumbe
 ### Präzisierung Kaufland DE5103 – Seiten 30–31 vollständige Felder (2026-11-30)
 
 Ergänzung zur bestehenden 12+12-Soll-Liste: Die 24 Karten wurden aus dem Original mit Produkt, Packung und Preis erfasst. Seite 30 umfasst Brot/Toast, Saucen, Öl, Würzmischung, Gewürze, Cappuccino, Tee und Muffins; Seite 31 Süßwaren/Snacks. Die oben genannten Normal-/Aktionspreise und Packungen sind Originalwerte; der Mars/Snickers/Bounty-XTRA-Preis 1,99 € gilt nur unter der sichtbaren Kaufland-XTRA-Bedingung. Es wurden keine benachbarten Karten zusammengeführt. Das Artefakt bindet weiterhin 0/24 Karten belastbar an diese Seiten; vorhandene Fehlbindungen bleiben als solche dokumentiert. Abnahmekriterium nicht erreicht: Kartenbeleg/Parserbindung und Gesamtmarkt-Vollständigkeit fehlen, daher `needs-review`/ `incomplete`, keine Feedfreigabe.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 32–33 vollständige Felder (2026-11-30)
+
+Ergänzung zur bestehenden Soll-Liste: Alle 19 Karten sind aus dem Original mit Produkt, Packung, Aktionspreis und – soweit sichtbar – Referenz-/Bedingungspreis erfasst. Die 3-für-3-Aktion bei Leibniz Cream sowie Kaufland-XTRA bei Prinzen-Rolle und Manner bleiben bedingte Preise; sie werden nicht als allgemeine Preise verwendet. Das Artefakt bindet weiterhin 0/19 Karten belastbar an diese Seiten und enthält fünf bereits dokumentierte Fehlbindungen aus älteren Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
