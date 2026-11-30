@@ -1259,3 +1259,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen, Prospektumfang 34 Se
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen weiterer ungeprüfter Seiten und vier offenen Karten unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages25-29-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 6–7 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 6 enthält acht Foodkarten; der Parser bindet sechs und übersieht Trolli Fruchtgummi sowie Biscotto Spritzgebäck. Seite 7 enthält acht Foodkarten; der Parser bindet fünf und übersieht Pesto, Pfirsiche/Birnen und Fruchtaufstrich. Damit sind 16 Foodkarten sichtbar, 11 Parserzeilen plausibel gebunden und fünf offen. Variable Varianten (Riesen/Werther’s sowie Fleisch-/Rehvarianten) bleiben needs-review; gültig ist die Ausgabe 30.11.–05.12.2026.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen weiterer ungeprüfter Seiten und fünf offenen Karten unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages6-7-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

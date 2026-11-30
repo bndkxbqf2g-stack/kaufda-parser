@@ -3493,3 +3493,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Die Sollprüfung erg
 - Vier Foodkarten bleiben offen; keine neue Karte wird ready.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/aldi-pages25-29-audit.json`.
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 6–7 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Die Sollprüfung ergibt 16 Foodkarten: Seite 6 acht (Parser 6, zwei fehlend), Seite 7 acht (Parser 5, drei fehlend). Fünf Karten bleiben offen; variable Packungs-/Variantenfelder bleiben needs-review. Der Zeitraum 30.11.–05.12.2026 ist belegt.
+
+- Keine neue Karte wird durch diese Dokumentation ready.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/aldi-pages6-7-audit.json`.
