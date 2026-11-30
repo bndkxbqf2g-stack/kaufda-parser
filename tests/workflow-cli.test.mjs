@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { runStatus, runDoctor, runDocsVerify, runAppendStatus, runAllCheck, runCiDiagnose } from '../src/workflow-cli.mjs';
+import { runStatus, runDoctor, runDocsVerify, runAppendStatus, runAllCheck, runCiDiagnose, runAuditPage } from '../src/workflow-cli.mjs';
 
 const root = path.resolve(new URL('../', import.meta.url).pathname);
 async function cli(fn, options = {}) {
@@ -29,6 +29,18 @@ test('docs verify prüft vollständige lokale Lesbarkeit und Hash', async () => 
   assert.equal(result.valid, true);
   assert.equal(result.files[0].finalNewline, true);
   assert.match(result.files[0].sha256, /^[0-9a-f]{64}$/);
+});
+
+test('audit page filtert gezielt Seitenbelege ohne Parserdaten zu verändern', async () => {
+  const file = path.join(root, '.tmp-audit-page.md');
+  await fs.writeFile(file, 'Seite 18: Nachbar\nSeite 19: acht Karten\nsourcePage: 19\n');
+  try {
+    const result = await cli(runAuditPage, { file, page: '19' });
+    assert.equal(result.matchCount, 2);
+    assert.match(result.matches[0].text, /acht Karten/);
+  } finally {
+    await fs.rm(file, { force: true });
+  }
 });
 
 test('append-status ist standardmäßig dry-run und idempotent', async () => {
