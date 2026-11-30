@@ -1108,3 +1108,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages60-61-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 62–63 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Seiten 62–63 enthalten 14 klar erkennbare Gesundheits-/Sport-/Bekleidungskarten und 0 Foodkarten. Beide Seiten gelten erst ab 03.12. Das Artefakt liefert 0 Karten. Diese Seiten werden nicht in den Food-Kartendenominator aufgenommen; Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages62-63-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
