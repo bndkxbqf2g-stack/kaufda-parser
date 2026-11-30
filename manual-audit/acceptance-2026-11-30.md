@@ -1827,3 +1827,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 66 enthält ausschließlich Online-/Haushaltskarten: zwei Matratzen, LIVARNO Plüsch-Spannbettlaken und LIVARNO Plüsch-Bettwäsche. Seite 67 enthält ausschließlich Möbel-/Sonnenschutzkarten: Thermo-Rollo, Duo-Rollo, Plissee, Drehtürenschrank und Funktionsbett.
 - Erwarteter Lebensmittelstatus: alle neun sichtbaren Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=66/67` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 68–69 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 68/69 SHA-256 `cf3abfbdcf723c730ed517d86308f056bebf0a0061a55eb6bd4d2f44889d8ff1` bzw. `5a0972393be6265323ace3dff21d04f2dae46bbb6f05aeb2c92fed1cb2113884`; Textauszug SHA-256 `b97a9a47d4be04e56bb56e7bacc62abdd7c4ab12a9737d3ca42a7f5d664e68ea`.
+
+- Seite 68 enthält ausschließlich Werkstatt-/Baumarktartikel: PARKSIDE Multifunktionstisch-Set, Abbruchhammer, Smart-Akku, Elektrohobel und Akku-Drehschlagschrauber.
+- Seite 69 enthält ausschließlich sechs BAUFIX-Lack-/Farbkarten: Weisslack, PUR Fenster-/Türenlack, Wetterschutz-Holzgel, Ultra-Deckfarbe, Fassadenfarbe Plus und Maler-Raumweiß.
+- Erwarteter Lebensmittelstatus: alle elf Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=68/69` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.

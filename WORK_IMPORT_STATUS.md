@@ -393,3 +393,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 66–67 geprüft: neun Online-/Haushalts-/Möbelkarten, sämtlich nonfood; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
 - Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 68–69 geprüft: elf Werkstatt-/Baumarkt-/Farbkarten, sämtlich nonfood; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
