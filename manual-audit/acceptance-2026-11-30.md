@@ -1602,3 +1602,10 @@ Unabhängige Originalquelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256
 - Soll: 8 Food-/Getränkekarten (Bergader Bergbauern Käse 250 g/2,99 €, Babybel Mini Original 200 g/3,33 €, Bürger Gnocchi XXL 1 kg/3,49 €, Thomy Les Sauces Hollandaise 300 ml/0,99 €, Pfanner Eistee 2 l/1,29 €, Paulaner Spezi 12×0,33 l/7,99 € bzw. Lidl Plus 7,49 €, Red Bull 6×0,25 l/5,29 € und Bacardi Rum 1,5 l/18,99 €). 3 weitere sichtbare Karten (Softlan, Floralys, Sheba) sind Nonfood/Tierfutter und aus dem Lebensmittelfeed ausgeschlossen.
 - Aktueller Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json`: 7 von 8 Foodkarten erfasst; alle 7 Produktnamen, Packungen und Preise stimmen mit der Soll-Liste überein. Paulaner Pluspreis 7,49 € ist korrekt als `loyaltyPrice` gebunden. Bacardi Rum 1,5 l für 18,99 € fehlt.
 - Laufmetriken: `targetPageCount=78`, `targetCardCount=0`, `completenessStatus=incomplete`, `planningReadyOfferCount=0`, `planningReviewOfferCount=29`; die Seite ist fachlich deutlich verbessert, aber die globale Kartenabdeckung bleibt unvollständig.
+
+
+### EDEKA Zellingen – unabhängiger Soll-Listen-Blocker
+
+Aktueller EDEKA-Artefaktstand (lokale Belege, nicht als unabhängige Soll-Liste): `/tmp/acceptance-edeka.json` meldet 248 erkannte Karten, 121 Foodkarten und `targetPageCount=0`; `/tmp/edeka-official-check.json` meldet ebenfalls 248 Karten, aber 100 Foodkarten, 117 unsichere Karten und `targetPageCount=0`. Die ältere Datei `/tmp/edeka-artifact/Edeka-Zellingen.json` behauptet dagegen 42/42 Seiten und `completenessStatus=complete`, stammt aber aus einem anderen/älteren Lauf und ist kein unabhängiger Originalabgleich.
+
+Damit ist EDEKA technisch extrahiert, aber fachlich nicht abgenommen: Es fehlt eine unveränderte Originalausgabe mit vollständiger Seitenliste und unabhängiger Karten-Soll-Liste. Die widersprüchlichen Food-Zählungen und die fehlende Seitenabdeckung bleiben `needs-review`; keine Vollständigkeit und kein Feed-Publish.
