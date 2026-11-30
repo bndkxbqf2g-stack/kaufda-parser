@@ -355,3 +355,8 @@ Unabhängiger Originalabgleich: Seiten 46–47 enthalten ausschließlich Küchen
 ### Lidl Zellingen – Seiten 48–49 geprüft
 
 Unabhängiger Originalabgleich: Seiten 48–49 enthalten ausschließlich Küchen-/Haushaltswaren und Geräte (5 bzw. 6 Karten), jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 50–51 geprüft
+
+Unabhängiger Originalabgleich: Seiten 50–51 enthalten ausschließlich Elektro-/Haushaltsgeräte und Nonfood, jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.

@@ -1742,3 +1742,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 48 enthält ausschließlich Küchen-/Haushaltswaren: Premium-Gusseisenbräter, Premium-Gusseisentopf, Gusseisengrillpfanne/-pfanne, Gusseisenservierpfanne und Gusseisen-Brotbackform/-Brottopf. Seite 49 enthält ausschließlich Tafelbesteck, Geschirrset, Mikrowelle, OptiGrill, Heißluftfritteuse und Küchenmaschine.
 - Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-/Versandhinweise bleiben außerhalb des Lebensmittelfeeds.
+
+
+### Lidl Zellingen – PDF-Seiten 50–51 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 50/51 SHA-256 `21c2d84136bb29a0bce6849d95b6ade5ff1431bc7d39f8fd3261f27652a5c94f` bzw. `c8160b61b14b3b8618392cb455fa72392ac9fa3d6f1a1cc35b96e08967b40c2c`.
+
+- Seite 50 enthält ausschließlich Elektro-/Haushaltsgeräte (Hemdenbügler, Fleckenreiniger, Akku-Staubsauger und weitere Staubsauger). Seite 51 enthält ausschließlich Geräte und Nonfood (Raclette, Mini-Gefrierschrank, Espresso-/Kaffeevollautomaten, Sous-vide-Stick und Coca-Cola-Kühltonne).
+- Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Kaffeemaschinen und die Kühltonne sind Geräte, keine Lebensmittelkarten.
