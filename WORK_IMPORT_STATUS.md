@@ -778,3 +778,8 @@ Die offizielle Netto-Seite 2 wurde unabhängig gerendert. Fünf Foodkarten sind 
 ### Netto Thüngersheim – Seite 3 Mehrfachkauf-/Getränkeabgleich (2026-11-30)
 
 Die offizielle Netto-Seite 3 wurde unabhängig gerendert. Drei Getränkekarten sind eindeutig: Schloss Biere, 6×0,5 l, Einzelpreis 2,39 €, ab 2 Six-Packs 2,29 €, ab 3 Six-Packs 2,19 €, zzgl. 1,50 € Pfand je Six-Pack; Albi Saft oder Nektar, 1 l, Einzelpreis 2,49 €, ab 2 Packungen 1,69 €, ab 4 Packungen 1,49 €, ab 6 Packungen 1,11 €; Red Bull Energy Drink, 0,355 l, Einzelpreis 1,99 €, ab 2 Dosen 1,59 €, ab 4 Dosen 1,49 €, ab 6 Dosen 1,39 €, zzgl. 0,25 € Pfand je Dose. Die Staffelpreise werden als Mehrfachkaufbedingungen separat vom Einzelpreis geführt. Das Artefakt liefert 0/3 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 4 Obstabgleich (2026-11-30)
+
+Die offizielle Netto-Seite 4 wurde unabhängig gerendert. Sieben Obstkarten sind eindeutig: Chiquita Passionsfrüchte 3er-Schale/1,99 €; Ananas 1 kg/1,49 € statt 1,69 €; Mango Stück/1,11 € statt 1,59 €; Chiquita Bananen 1 kg/1,99 € statt 2,49 €; Erdbeeren 250 g/2,99 € statt 3,79 €; Avocado Stück/1,99 € statt 2,29 €; Himbeeren 125 g/1,99 €. Das Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt `incomplete`.

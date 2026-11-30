@@ -2611,3 +2611,8 @@ Soll: 5 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 5 offen/fehlend.
 ### Netto Thüngersheim – Seite 3 vollständige Mehrfachkauffelder (2026-11-30)
 
 Soll: 3 Getränkekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 3 offen/fehlend. Staffelpreise gelten nur bei der jeweils genannten Menge; Pfand ist nicht Bestandteil des Produktpreises. Keine Karte wird wegen eines Staffelpreises automatisch als allgemeiner Einzelpreis freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 4 vollständige Obstfelder (2026-11-30)
+
+Soll: 7 Obstkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 offen/fehlend. Referenzpreise und Aktionspreise wurden getrennt erfasst; keine Karte wird aus der sichtbaren Highlight-Fläche ohne Seitenbindung freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
