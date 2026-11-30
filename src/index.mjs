@@ -2634,6 +2634,19 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     marketLocationStatus: locationStatus,
     ...(locationStatus === 'matched' ? {} : { status: 'needs-review', reviewStatus: 'needs-review', planningStatus: 'needs-review' })
   }));
+  const cardCountsByPdfPage = assessments.reduce((counts, assessment) => {
+    const pageNumber = assessment.offer?.sourcePageNumber ?? assessment.reviewItem?.sourcePageNumber;
+    if (!Number.isInteger(pageNumber)) return counts;
+    const entry = counts[pageNumber] ?? { cards: 0, food: 0, uncertain: 0, nonfood: 0, ready: 0, review: 0 };
+    entry.cards += 1;
+    if (assessment.classification?.label === 'food') entry.food += 1;
+    if (assessment.classification?.label === 'uncertain') entry.uncertain += 1;
+    if (assessment.classification?.label === 'nonfood') entry.nonfood += 1;
+    if (assessment.offer?.planningStatus === 'ready') entry.ready += 1;
+    else entry.review += 1;
+    counts[pageNumber] = entry;
+    return counts;
+  }, {});
   const reviewItems = assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood');
   for (const assessment of assessments) {
     if (assessment.offer?.planningStatus === 'needs-review') reviewItems.push(assessment.offer);
@@ -2661,6 +2674,7 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     unrecognizedCount,
     reviewItemCount: reviewItems.length,
     reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    cardCountsByPdfPage,
     offers,
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
     warnings: [
