@@ -170,3 +170,8 @@ Unabhängiger PDF-Abgleich: 12 Food-/Getränkekarten, 3 historische Parserkarten
 ### Netto Thüngersheim – Seiten 39–40
 
 Unabhängiger PDF-Abgleich: 6 sichtbare Foodkarten, keine korrekt zugeordnete Parserkarte; vier fehlende Karten plus eine fehlende CoffeeB-Karte, eine falsche Packungszuordnung und eine zusätzliche falsch gebundene Artefaktzeile. Acceptance-Commit: `4b01178593c26cb5953272af5a91da4449629ccf`. Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 41–42
+
+Unabhängige Seitenabgrenzung: ausschließlich Geschenkkarten, Gutscheingold, Prepaid-/Telekommunikations- und sonstige Nonfood-/Finanzangebote; 0 Foodkarten und 0 Food-Parserkarten. Acceptance-Commit: `ed3bb5eb6deb10a76beee20050209e9fa61d1936`.
