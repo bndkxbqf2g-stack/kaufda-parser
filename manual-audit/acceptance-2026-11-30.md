@@ -2353,3 +2353,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **15** |  | **0** | **15 fehlend** |
 
 Die Aktions-, Mehrfachkauf- und Lidl-Plus-Bedingungen wurden je Karte getrennt erfasst. Das vorhandene Artefakt liefert für Seiten 14–15 keinen belastbaren Seiten-/Kartenbeleg; keine Karte wird automatisch auf `ready` gesetzt.
+
+
+### Lidl Zellingen – PDF-Seiten 16–17 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, Prospekt KW 49/2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 16 | 3 | Kerrygold extra XXL 400 g/1,99 €, Freixenet Sekt 0,75 l/3,69 €, Nescafé Classic 200 g/4,99 € mit Lidl Plus (Normalpreis 5,99 €); Lenor Waschmittel ist Nonfood | 0 | 3 fehlend |
+| 17 | 12 | Milka/Daim/Almondy Torte 400/420 g/4,44 €; Ergüllü Antipasti-Creme 125/200 g/1,99 €; Milka Großtafel 250/275/276/300 g/3,29 € mit Lidl Plus; Oreo 154/157 g/1,49 € mit Lidl Plus; Appel Hering 200 g/1,11 €; Chester's Mega Balls/Mega Twisted 100/80 g/1,29 €; Mövenpick Ganze Bohnen 1 kg/13,99 €; Weihenstephan H-Milch 1 l/0,99 €; Sanella 400 g/1,19 € mit Lidl Plus; Bumbu Rum 0,7 l/26,99 €; Ballantine's 0,7 l/10,99 €; Bertolli Olivenöl 500 ml/5,99 € mit Lidl Plus | 0 | 12 fehlend |
+| **Paket** | **15** | Aktions-, Normal- und Lidl-Plus-Bedingungen bleiben an derselben Karte gebunden | **0** | **15 fehlend** |
+
+Die unabhängige Soll-Liste enthält damit beide Seiten vollständig für dieses Paket. Das vorhandene Lidl-Marktartefakt weist für Seiten 16–17 keine belastbaren `sourcePageNumber`-Werte aus; unbekannte Zuordnungen bleiben `needs-review`, und keine Karte wird auf `ready` heraufgestuft.
