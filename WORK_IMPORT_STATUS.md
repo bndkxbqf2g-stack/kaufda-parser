@@ -212,3 +212,8 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 51–52: Seite 5
 ### Netto Thüngersheim – Seiten 53–56
 
 Unabhängiger Originalabgleich: Seiten 53–55 sind Nonfood (je 0 Foodkarten, 0 Parserkarten). Seite 56 beginnt den Lebensmittelblock und enthält 4 sichtbare Foodkarten; der historische Parserabgleich liefert 0, somit 4 fehlend. Die Spirituosenkarte mit Mehrfachkaufstufen bleibt eine Karte mit Bedingungen. Acceptance-Commit: `8caa188bf20082c935acc80c4bdd8026272e18e4`. Netto bleibt `incomplete`.
+
+
+### Korrektur der Zählweise – Netto Seite 56
+
+Visuell präzisiert: Seite 56 enthält 3 einzelne Produktkarten (Zott Sahnejoghurt, Lorenz Crunchips/NicNac’s, Rispentomaten) plus 1 zusammenhängenden Spirituosen-Mehrfachkaufblock. Dieser Block bleibt eine bedingte Sammelkarte und wird nicht in Einzelkarten zerlegt. Die frühere Angabe „4 Foodkarten“ meint 4 sichtbare Angebotsblöcke, nicht 4 unabhängige Produktkarten. Acceptance-Korrektur-Commit: `ca664ff5055a3a3f6a663163fa2649d4e261ad84`.
