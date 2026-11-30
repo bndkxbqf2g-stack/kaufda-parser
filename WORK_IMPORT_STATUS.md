@@ -247,3 +247,8 @@ Unabhängiger Originalabgleich: Seite 63 ausschließlich Feuerwerk/Nonfood (0 Fo
 ### Netto Thüngersheim – Seiten 65–66
 
 Unabhängiger Originalabgleich: Seite 65 enthält 9 Foodkarten, Seite 66 6 Foodkarten; historische Parserkarten je Seite 0. Extra-Punkte auf Seite 66 bleiben Kartenbedingungen. Acceptance-Commit: `73244aa87fd6d5e3c354234ed75905b942c134a7`. Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 67–68
+
+Unabhängiger Originalabgleich: Seite 67 enthält 1 Foodkarte plus eine separate PAYBACK-Korbaktion (6/5/4fach Punkte nach Einkaufswert); Seite 68 enthält 7 Foodkarten. Historische Parserkarten je Seite 0. Acceptance-Commit: `1205902b16c621e35dad652445befba699bf92f7`. Netto bleibt `incomplete`.
