@@ -499,3 +499,16 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Test-Commit `6c3cea4e38e6079ab60bf1c8403a84908c797e5c` ergänzt in `tests/parser.test.mjs`: veröffentlichte Top-Level-Angebote und Food-Kandidaten werden getrennt geprüft (`summary.foodOfferCount=1` gegenüber `markets[0].foodOfferCount=2`).
 - Prüfung im isolierten Checkout: gezielter Test bestanden; `npm test` vollständig bestanden (7 Testdateien, 7 bestanden). Kein Parsercode und kein Feed geändert.
 - Die Metriksemantik ist damit regressionsgeschützt dokumentiert; eine spätere Vertragsumbenennung bleibt optional und erfordert separate PWA-/Schema-Prüfung.
+
+
+### Kompakte Fünf-Markt-Abnahmematrix – 2026-11-30
+
+| Markt | aktueller unabhängiger Paketbeleg | Soll / Artefakt | bestätigte Differenz | verbleibende Sperre |
+|---|---|---:|---|---|
+| ALDI SÜD Zellingen | offizielle PDF, Seite 24, SHA `cc032ef5…`; Artefakt aus Lauf #46285594863 | 10 / 4 | 4 passend, 6 fehlend; Entenkeulen-Menge unvollständig | Ausgabe ab 04.12.; übrige Seiten-/Kartenabnahme offen |
+| Lidl Zellingen | offizielles PDF, Seite 19, SHA `f95c131d…`; Artefakt aus Lauf #46285594863 | 8 / 7 | Bacardi 1,5 l fehlt; 7 passend | 52 Layoutseiten und globale Kartenabdeckung offen |
+| EDEKA Zellingen | offizielle HTML-Kartenquelle SHA `6f1a7359…`; Artefakt 15319188715 | 248 / 248 Kartenanker | Karten-Denomination passt | keine Prospektseiten; unabhängige Food-/Bedingungs-Soll-Liste offen |
+| Netto Thüngersheim | offizielles PDF Seiten 79–83 SHA `0cc05fd3…`; Artefakt 15320052682 | 12 / 0 Seitenbindungen | 12 Foodkarten ohne `sourcePageNumber` | weitere Seitenbindungen offen |
+| Kaufland DE5103 | offizieller Viewer/Artefakt 15319348345, Seiten 2–3 | 17 / 1 | 1 Oatly passend, 16 fehlend | restliche DE5103-Kartenabdeckung offen; DE4873 kein Standortbeleg |
+
+Diese Matrix ist ein aktueller Paketstand, keine vollständige Fünf-Markt-Abnahme. Kein neuer all-check, kein Merge und keine Veröffentlichung.

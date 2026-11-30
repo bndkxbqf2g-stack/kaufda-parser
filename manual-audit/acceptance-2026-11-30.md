@@ -1964,3 +1964,16 @@ Für die unabhängig belegten Seiten 2–3 (17 Foodkarten) liefert das Artefakt 
 ### Regressionstest Lidl-Metriksemantik – 2026-11-30
 
 Commit [`6c3cea4`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6c3cea4e38e6079ab60bf1c8403a84908c797e5c) ergänzt einen gezielten Test: `summary.foodOfferCount` repräsentiert veröffentlichte Top-Level-Angebote, während `markets[0].foodOfferCount` den Food-Kandidatenbestand des Marktlaufs repräsentiert. Der gezielte Test und `npm test` liefen im isolierten Checkout erfolgreich (7/7 Testdateien). Diese Prüfung ändert keine Feedwerte oder Sicherheitsregeln.
+
+
+### Kompakte Fünf-Markt-Abnahmematrix – 2026-11-30
+
+| Markt | unabhängiger Paketabgleich | Ergebnis | Status |
+|---|---|---|---|
+| ALDI SÜD | Seite 24, offizielle PDF gegen Artefakt | 10 Soll, 4 Artefakt, 6 fehlend; 1 Packungsfeld unvollständig | offen |
+| Lidl | Seite 19, offizielles PDF gegen Artefakt | 8 Soll, 7 Artefakt, 1 fehlend (Bacardi) | offen |
+| EDEKA | offizielle HTML-Kartenquelle gegen Artefakt | 248/248 Kartenanker, aber kein Seiten-/Food-Denom­inator | offen |
+| Netto | offizielle PDF Seiten 79–83 gegen Artefakt | 12 Foodkarten, 0 Seitenbindungen; Seiten 82–83 Nonfood | offen |
+| Kaufland DE5103 | offizielle Seiten 2–3 gegen Artefakt | 17 Soll, 1 passend, 16 fehlend; Standort matched | offen |
+
+Die Paketmatrix ersetzt keine vollständige Soll-Liste je Markt. PR #23 bleibt Draft; es wurde kein all-check gestartet und kein Feed veröffentlicht.
