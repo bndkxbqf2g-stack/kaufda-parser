@@ -808,3 +808,8 @@ Die offizielle Netto-Seite 8 wurde unabhängig gerendert. Acht Foodkarten sind e
 ### Netto Thüngersheim – Seite 9 Wurst-/Feinkost- und PAYBACK-Abgleich (2026-11-30)
 
 Die offizielle Netto-Seite 9 wurde unabhängig gerendert. Acht Foodkarten sind eindeutig: Original österreichische Wurstspezialitäten 80 g/1,49 €; Schwarzwälder Schinken 2×100 g/1,99 €; Gutfried Geflügel-Fleischwurst 400 g/2,99 €; Südtiroler Markenspeck 400 g/5,99 € mit 100 Extra-Punkten; Tulip Frühstücksfleisch 340 g/2,19 € mit 20 Extra-Punkten; Bockwurst 2×200 g/2,49 €; Schinkenwürfel 2×125 g oder 3×50 g/1,79 €; XXL Schweine- oder Hähnchenschnitzel 250 g/2,69 €. Die 100-/20-Punkteangaben sind produktspezifische PAYBACK-Vorteile und werden getrennt vom Preis geführt. Das Artefakt liefert 0/8 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 10 Fleisch-/Backabgleich (2026-11-30)
+
+Die offizielle Netto-Seite 10 wurde unabhängig gerendert. Fünf Foodkarten sind eindeutig: Hähnchen-Minutensteaks 400 g/4,99 €; Schweine-Nackensteaks 600 g/4,49 €; Schnittbrötchen Stück/0,19 €; Bratwurst gebrüht 540 g/3,79 €; Geflügelbratwurst 400 g/3,69 €. Alle fünf sind als Dauertief-/Dauersortimentspreise gekennzeichnet. Das Artefakt liefert 0/5 belastbare Seitenbindungen; Netto bleibt `incomplete`.
