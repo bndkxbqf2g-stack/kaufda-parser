@@ -1119,3 +1119,8 @@ Die Originalseiten 66–68 wurden aus dem offiziellen Netto-PDF gerendert und un
 - **Seite 68:** 7 Food-/Getränkekarten: Schweine-Rücken ca. 1,7 kg/3,79 € je kg, Blumenkohl 1 Stück/1,00 €, Merci 210–250 g/2,88 €, H-Vollmilch 12 × 1 l/9,99 €, Baileys 0,5–0,7 l/8,99 €, Melitta Bella Crema 1–1,1 kg/10,99 € bzw. App 9,99 €, Chiemseer Hell 20 × 0,5 l/13,99 € zzgl. Pfand. Historisch erkannt: Schweine-Rücken, Milch, Bella Crema, Likör und Hell; Blumenkohl und Merci fehlen. Mehrere Packungs-/Variantenbedingungen bleiben `needs-review`.
 
 **Paketbefund:** 14 Food-/Getränkekarten plus eine eigenständige Korbaktion und mindestens zwei Nonfood-/Serviceflächen. Historisch 11 Foodzeilen; 3 sichtbare Foodkarten fehlen (MM Extra Sekt, Blumenkohl, Merci), mehrere vorhandene Zeilen sind wegen Packung/Payback/Varianten prüfpflichtig. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängige Seitenabgrenzung 69–71 (2026-11-29)
+
+Die Originalseiten 69–71 wurden visuell geprüft: Seite 69 ist Newsletter-/Shop-/App-Werbung, Seite 70 RTL+-Werbung in der Netto-plus-App und Seite 71 eine allgemeine PAYBACK-Anmeldeseite. Keine Seite enthält eine sichtbare Lebensmittel- oder Getränkekarte; der historische Parser liefert 0 Angebote. Diese Seiten erzeugen keine Food-Fehlkarten. Netto bleibt wegen der offenen Foodkarten anderer Seiten `incomplete`.
