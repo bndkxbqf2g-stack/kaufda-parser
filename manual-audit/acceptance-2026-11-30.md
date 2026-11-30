@@ -1537,3 +1537,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 61–62 (SHA-256
 - Seite 61: drei sichtbare Foodkarten: funny-frisch Spezialitäten/Cornados (75–100 g, 1,11 €), Doritos (110 g, 1,29 €) und Chio Ready Made Popcorn (120 g, 1,29 €). Daneben ausschließlich Feuerwerk/Nonfood. Historische Parserkarten: 0; 3 Foodkarten fehlen.
 - Seite 62: ausschließlich Jugend-/Silvesterfeuerwerk; erwartete Foodkarten 0, historische Parserkarten 0.
 - Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 63–64
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 63–64 (SHA-256: Seite 63 `688869db23a519cc3b54796b2bb2d5becda322dcec395438dc917aba3edf87d8`, Seite 64 `11e7ec13140bed9920d95898efe0ad9692640af0ef1aa04ee67b8fc17ff1072a`).
+
+- Seite 63: ausschließlich Feuerwerk/Nonfood; erwartete Foodkarten 0, historische Parserkarten 0.
+- Seite 64: sechs Foodkarten: Lavazza Qualita Rossa Maxipack Kaffeekapseln (171 g, 7,99 €), Lavazza Crema e gusto Kaffee gemahlen (250 g, 4,49 €), Senseo Kaffee Pads (333 g, 6,79 €), Meßmer Wintertee (43–50 g, 1,49 €; App 1,29 €), Jacobs Weihnachtskaffee (200–225 g, 4,99 €) und Jacobs Espresso Konzentrat (485 ml, 4,49 €; App 4,49?; sichtbarer App-Grundpreis bleibt an der Karte). Historische Parserkarten: 0; 6 fehlen.
+- Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
