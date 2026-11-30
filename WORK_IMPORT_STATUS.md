@@ -1052,3 +1052,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages46-47-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 48–49 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Seiten 48–49 enthalten elf klar erkennbare Kochgeschirr-/Haushaltskarten und 0 Foodkarten. Das Artefakt liefert 0 Karten. Diese Seiten werden nicht in den Food-Kartendenominator aufgenommen; Lidl bleibt wegen anderer offener Foodseiten, unbekannter Layouts und Kartenbindungen unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages48-49-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

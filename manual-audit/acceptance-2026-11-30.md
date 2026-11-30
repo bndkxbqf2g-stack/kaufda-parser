@@ -3274,3 +3274,12 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Eindeutige Haushaltskarten werden ausgeschlossen und nicht als Lebensmittel veröffentlicht. Diese Seiten ersetzen keine Prüfung der offenen Food- und Layoutbereiche.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages46-47-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 48–49 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten und 11 Nonfoodkarten: Gusseisen-/Kochgeschirr, Tafelbesteck, Geschirrset, Mikrowelle, OptiGrill, Heißluftfritteuse und Küchenmaschine. Der Parser liefert 0 Karten; es gibt keine Food-Lücke in diesem Paket.
+
+- Eindeutige Haushalts-/Elektrokarten werden ausgeschlossen und nicht als Lebensmittel veröffentlicht. Diese Seiten ersetzen keine Prüfung der offenen Food- und Layoutbereiche.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages48-49-audit.json`.
