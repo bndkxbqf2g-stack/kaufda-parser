@@ -1528,3 +1528,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 69–73 (Seiten 
 - Seite 72: 2 PAYBACK-eCoupons: 44FACH °P auf BioBio Kefir und 44FACH °P auf Pringles. Jeweils einmalig ab 2 € Mindestumsatz auf die genannte Warengruppe, nicht kombinierbar, gültig 30.11.–05.12.2026, eCoupon-Aktivierung; Prospekt weist jeweils 22 % Rabattäquivalent aus.
 - Seite 73: 8 PAYBACK-eCoupons: 50FACH °P Hörgerätebatterien (25 %), 44FACH °P Schloss Herrenbrunn (22 %), 35FACH °P Babygläschen (17,5 %), 35FACH °P Haarpflege (17,5 %), 35FACH °P Wintervogelfutter (17,5 %), 20 EXTRA °P yFood (10 %), 44FACH °P Bio-Nudelsaucen/Pestos (22 %) und 44FACH °P Mondo Italiano Pizzen (22 %). Für alle: einmalig ab 2 € Mindestumsatz, nicht kombinierbar, eCoupon-Aktivierung, gültig 30.11.–05.12.2026.
 - Diese zehn Coupons sind eigenständige bedingte Korbaktionen/Punkteaktionen, keine Produktkarten. Der ausgewiesene Rabattprozentsatz wird getrennt vom Produktpreis geführt und nicht automatisch vom Preis abgezogen.
+
+
+### Netto Thüngersheim – Seiten 61–62
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 61–62 (SHA-256: Seite 61 `e095980149f58be7e16ab99cb054c49d0652a3b08c0a1ee6b313eeb05fcb9c2f`, Seite 62 `ed26328d09e95b953a1027b3e445ee8cd59a81029b8ffbf7d1f05bd678e5e4`).
+
+- Seite 61: drei sichtbare Foodkarten: funny-frisch Spezialitäten/Cornados (75–100 g, 1,11 €), Doritos (110 g, 1,29 €) und Chio Ready Made Popcorn (120 g, 1,29 €). Daneben ausschließlich Feuerwerk/Nonfood. Historische Parserkarten: 0; 3 Foodkarten fehlen.
+- Seite 62: ausschließlich Jugend-/Silvesterfeuerwerk; erwartete Foodkarten 0, historische Parserkarten 0.
+- Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
