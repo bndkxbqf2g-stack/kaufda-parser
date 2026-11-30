@@ -444,3 +444,12 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Der ältere Abschnitt mit **„ab Fr. 27.11.“** und neun anderen Produkten gehört nicht nachweisbar zu dieser manifestierten PDF-Version. Die dortige Angabe wird deshalb als fremder/nicht zugeordneter Befund behandelt und nicht für die Zielwoche verwendet.
 - Für das passend dokumentierte historische ALDI-Artefakt ist auf `sourcePageNumber=24` weiterhin kein belastbarer Kartenbeleg gesichert; die ältere Tabellenangabe „4 im Artefakt“ ist ohne eindeutige Run-/Quellzuordnung ungeklärt und wird nicht als Differenz verwendet. Seite 24 bleibt wegen fehlender Kartenbindung und Gültigkeit ab 04.12.2026 `needs-review`; kein `ready`.
 - Nächster begrenzter Prüfschritt: genau dieses ALDI-Artefakt gegen die zehn Blöcke der manifestierten Seite 24 binden und die Karten-/Fehlliste rechnerisch auflösen. Bis dahin bleibt die Fünf-Markt-Abnahme offen.
+
+
+### ALDI Seite 24 – belegter Kartenabgleich mit Rohartefakt – 2026-11-30
+
+- Original: manifestierte offizielle PDF `cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef`, Seite 24, sichtbarer Gültigkeitsanker „ab Fr. 4.12.“; unabhängige Sollmenge: 10 Angebotsblöcke.
+- Rohartefakt: Marktartefakt [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065), Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Artefakt-SHA-256 `3535498272b9ae727ef52eb5ce1bb29473e0b8e1aa8e0e150b09eefb1365c6a5`. `sourcePageNumber=24` enthält 4 Karten: LE GUSTO Gewürzmühle (5,99 €, 38/80/160 g), KÄFER Entenkeulen (9,99 €, 2 Stück), LYTTOS Olivenöl (7,49 €, 500 ml) und KÄFER Schweinebraten (5,49 €, 500 g).
+- Diese vier Karten passen zu vier Originalblöcken. Die Packungs-/Mengenbindung der Entenkeulen ist unvollständig (Original: 530 g plus 120 g Sauce = 650-g-Packung; Artefakt: nur „2 Stück“), daher `needs-review`.
+- Sechs Originalblöcke fehlen im Artefakt: LE GUSTO Wintergewürz, PENFOLDS Koonunga Hill, 2025 Côtes du Roussillon, MEINE METZGEREI Spießbraten, Spirituosen-Sammelfeld und Geldermann Les Premiers Rosé. Die frühere Angabe „4 im Artefakt / 7 fehlend“ war rechnerisch falsch; die nicht zugeordnete „ab Fr. 27.11.“-Liste bleibt fremder historischer Befund.
+- Ergebnis: Seite 24 ist jetzt mit Sollzahl 10, Parserzahl 4, Übereinstimmungen 4, Fehlkarten 6 und 1 unvollständiger Packungszuordnung belegt. Wegen Gültigkeit ab 04.12. und offener Karten bleibt ALDI unvollständig; kein `ready` für den Planungstag 30.11.
