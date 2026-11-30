@@ -3447,3 +3447,13 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - Netto bleibt wegen fehlender Seitenbindung `incomplete`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages66-68-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 69–71 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Seiten 69–71 enthalten keine konkreten Angebotskarten: Seite 69 Newsletter-/Gutschein-Hinweise, Seite 70 Netto-plus-App-Vorteile, Seite 71 allgemeine PAYBACK-Informationen. Der Parserartefakt liefert keine seitengebundenen Zeilen; es gibt in diesem Paket keine Food-Lücke.
+
+- Service- und Programminformationen werden nicht als Produktangebote gezählt.
+- Netto bleibt wegen fehlender physischer Seitenbindung `incomplete`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages69-71-audit.json`.

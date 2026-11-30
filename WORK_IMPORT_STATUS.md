@@ -1215,3 +1215,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - PAYBACK-Punkte und Multiplikatoren werden getrennt vom Produktpreis erfasst; sie werden nicht stillschweigend als Rabatt abgezogen.
 - Fehlende physische Seitenbindung bleibt ein eigener Prüfblocker. Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages66-68-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 69–71 (unabhängiger Service-/PAYBACK-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seite 69 enthält nur Newsletter-/Shop-Gutschein- und Angebotsübersichtshinweise, Seite 70 ausschließlich Netto-plus-App-/RTL+-Vorteile, Seite 71 allgemeine PAYBACK-Programminformationen ohne konkrete Produktkarten. Damit sind in diesem Paket 0 Food- und 0 Nonfoodkarten sichtbar. Der Parserartefakt enthält weiterhin 108 Angebote ohne physische Seitenbindung; daraus wird keine Karte diesen Seiten zugeordnet.
+
+- Programm- und Servicehinweise werden nicht als Produktangebote oder Preisnachlässe veröffentlicht.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages69-71-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
