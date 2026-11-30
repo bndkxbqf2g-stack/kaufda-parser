@@ -2661,6 +2661,7 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     unrecognizedCount,
     reviewItemCount: reviewItems.length,
     reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offerCountByPdfPage,
     offers,
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
     warnings: [
@@ -2817,6 +2818,11 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     ...offers,
     ...assessments.map((item) => attachPageProvenance(item.reviewItem)).filter((item) => item && item.classification?.label !== 'nonfood')
   ];
+  const offerCountByPdfPage = offers.reduce((counts, offer) => {
+    const pageNumber = offer?.sourcePageNumber ?? offer?.evidence?.source?.pdfPageNumber;
+    if (Number.isInteger(pageNumber)) counts[pageNumber] = (counts[pageNumber] ?? 0) + 1;
+    return counts;
+  }, {});
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const base = {
     sourceMode: 'kaufland-official-index',
