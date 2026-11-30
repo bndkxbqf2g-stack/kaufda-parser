@@ -1140,3 +1140,16 @@ Die Originalseiten 72–74 wurden visuell geprüft. Die Couponkarten sind keine 
 ### Netto – unabhängige Seitenabgrenzung 75–78 (2026-11-29)
 
 Die Originalseiten 75–78 wurden visuell geprüft. Seiten 75–77 enthalten ausschließlich Online-/Haushalts-/Möbel-/Elektronikangebote (Kopfhörer, Notebook, Küchenmöbel, Betten); Seite 78 enthält Verpackungszubehör, Wärmesohlen und Handwärmer. Keine Seite enthält eine Lebensmittel- oder Getränkekarte; der historische Parser liefert 0 Angebote. Diese Seiten erzeugen keine Food-Fehlkarten. Die Netto-PDF ist damit seitenweise bis Seite 78 geprüft; die Schlussseiten 79–83 werden noch separat abgegrenzt.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 79–83 (2026-11-29)
+
+Die Schlussseiten 79–83 wurden aus dem offiziellen Netto-PDF gerendert und unabhängig geprüft.
+
+- **Seite 79:** 3 Lebensmittelkarten: Dressing 250 ml/0,79 €, Beilagensalat 1 kg/2,29 € und Salatschale 300 g/2,29 €. Der Parser liefert 0; alle drei fehlen.
+- **Seite 80:** 8 Lebensmittelkarten: Quarkiger Genuss 500 g/1,49 €, Brotaufstrich 150 g/1,19 €, Flammkuchenteig 280 g/0,99 €, Hummus 200 g/0,79 €, Frische Tortelloni 400 g/1,69 €, Gnocchi 600 g/1,49 €, Delikatess Fleischsalat 400 g/1,49 € und Doppel Sandwich 185 g/1,79 €. Historisch erkannt: Quarkiger Genuss, Frische Tortelloni und Delikatess Fleischsalat; fünf fehlen.
+- **Seite 81:** 1 Lebensmittelkarte XOX Pommes, 125 g/1,79 €; historisch erkannt, `needs-review`.
+- **Seite 82:** 1 Nonfood-Karte Care Bears Sammelfigur; 0 Parserangebote.
+- **Seite 83:** 1 Nonfood-Karte Geschenktaschen; 0 Parserangebote.
+
+**Paketbefund:** 13 Lebensmittelkarten und 2 Nonfood-Karten; historisch 4 Foodzeilen, 8 Foodkarten fehlen, 1 plausible needs-review-Zuordnung. Damit ist das offizielle Netto-PDF vollständig bis Seite 83 abgegrenzt. Der Markt bleibt `incomplete`, weil der historische Parser keine PDF-Kartenbindung und zahlreiche Fehlkarten besitzt; kein All-check oder Feed wurde gestartet.
