@@ -2486,3 +2486,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **21** | **Obst-, Gemüse- und Grundpreise kartenbezogen** | **0** | **21 fehlend** |
 
 Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für Seiten 18–19 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 20–21 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 20 | 6 | Bio-Miniromatomaten 250 g/1,49 €; Bio-Blumenkohl/1,99 €; Bio-Broccoli 350 g/1,99 €; Bioland-Äpfel 1 kg/2,99 €; Bio-Zitronen 500 g/1,49 €; Bio-Clementinen 750 g/2,49 €; Nordmanntanne/Weihnachtsbaumständer Nonfood | 0 | 6 fehlend |
+| 21 | 8 | Bauernbrötchen/0,39 €; Weltmeister-Bauernbrötchen/0,33 €; Franzbrötchen/0,69 €; Schinken-Käse-Croissant/0,69 €; Pizza Salami/0,79 €; Käseschnecke/0,79 €; Käseschnecke Jalapeño/0,69 €; Weihnachtsdonut/0,49 € | 0 | 8 fehlend |
+| **Paket** | **14** | **Obst-/Gemüse- und Backwarenkarten vollständig abgegrenzt** | **0** | **14 fehlend** |
+
+Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
