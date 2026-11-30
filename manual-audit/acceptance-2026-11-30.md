@@ -1307,3 +1307,10 @@ Die offiziellen DE5103-Seiten 34–35 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 36–37 wurden aus dem gesicherten Prospekt geprüft. **Seite 36** ist überwiegend Drogerie/Haushalt, enthält aber eine klar sichtbare Foodkarte: IronMaxx Proteinriegel, 30–48 g, 1,29 €. Das Artefakt führt unter sourcePageNumber=36 drei Getränkekarten von Seite 34 (Volvic Juicy, K-Classic Apfelsaft und Somersby Cider); die IronMaxx-Karte fehlt. **Seite 37** ist eine Coupon-/Drogerie-/Tierfutterseite. Als Foodkarte ist nur Aptamil Kindermilch ab 1 oder 2 Jahren, 800 g, 12,95 €, sichtbar. Katzenstreu, Katzenfutter, Reinigungsmittel, Waschmittel, Drogerie-Coupons und Wintervogelfutter sind kein Food-Soll. Das Artefakt führt unter sourcePageNumber=37 nur Eckes Edelkirsch/Eierlikör 0,5 l/5,49 €, sichtbar auf Seite 35.
 
 **Paketbefund:** 2 sichtbare Foodkarten, 0 korrekt zugeordnet, 4 zusätzliche/falsch gebundene Artefaktzeilen. Die Nonfood-Abgrenzung ist belegt; Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – Seitenabgrenzung 38–39 und Seitenbindungsfehler (2026-11-30)
+
+Die offiziellen DE5103-Seiten 38–39 wurden aus dem gesicherten Prospekt geprüft. **Seite 38** enthält ausschließlich Textilien, Bettwäsche und Hausschuhe; **Seite 39** ausschließlich Bekleidung, Haushalts-/Spielwaren, Fotostation und Servicehinweise. Auf keiner der beiden Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf Seite 38 0 Karten, führt aber unter sourcePageNumber=39 Aptamil Kindermilch 800 g/12,95 €, die im Original auf Seite 37 steht.
+
+**Paketbefund:** 0 sichtbare Foodkarten, 1 zusätzliche/falsch gebundene Foodzeile. Der Parser überträgt Foodkarten in einen reinen Nonfood-Bereich; Kaufland DE5103 bleibt incomplete.
