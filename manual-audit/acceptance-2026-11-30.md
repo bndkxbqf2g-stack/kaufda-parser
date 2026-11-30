@@ -1581,3 +1581,15 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 74–78 (Seiten 
 - Seite 77: Betten/Möbel und Online-Probierbox-Hinweis; 0 Foodkarten.
 - Seite 78: Geschenkverpackung, Wärmesohlen und Handwärmer; 0 Foodkarten.
 - Historische Parserkarten: auf allen fünf Seiten 0. Ergebnis: 0 fehlende, 0 zusätzliche und 0 falsch zugeordnete Foodkarten. Die Seiten bleiben Nonfood und sind vom Lebensmittelfeed ausgeschlossen.
+
+
+### Netto Thüngersheim – Seiten 79–83
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 79–83.
+
+- Seite 79: drei Foodkarten: Dressing (250 ml, 0,79 €), Beilagensalat (1 kg, 2,29 €) und Salatschale (300 g, 2,29 €). Historische Parserkarten: 0; 3 fehlen.
+- Seite 80: acht Foodkarten: Quarkiger Genuss (500 g, 1,49 €), Brotaufstrich (150 g, 1,19 €), Flammkuchenteig (280 g, 0,99 €), Hummus (200 g, 0,79 €), Delikatess-Fleischsalat (400 g, 1,49 €), Frische Tortelloni (400 g, 1,69 €), Gnocchi (600 g, 1,49 €) und Doppel-Sandwich (185 g, 1,79 €). Historische Parserkarten: 0; 8 fehlen.
+- Seite 81: eine Foodkarte XOX Pommes (125 g, 1,79 €); historische Parserkarten 0; 1 fehlt.
+- Seite 82: Care-Bears-Sammelfigur, Nonfood; 0 Foodkarten und 0 Parserkarten.
+- Seite 83: Geschenktaschen/Tragetaschen, Nonfood; 0 Foodkarten und 0 Parserkarten.
+- Korrektur der früheren Abgrenzung: Der Nonfood-Block beginnt hier erst auf Seite 82; Seiten 79–81 gehören weiterhin zur unabhängigen Lebensmittel-Soll-Liste.
