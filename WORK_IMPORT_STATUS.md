@@ -28,3 +28,8 @@ Seite 16 (Rettertüten-Information) und Seite 17 (Gewinnspiel) enthalten keine F
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 18–19
 
 Seite 18 enthält 11 Obstkarten, Seite 19 zehn Gemüse-/Frischekarten. Das historische DE5103-Artefakt liefert auf beiden Seiten 0 Karten; 21 Foodkarten fehlen. Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 20–21
+
+Seite 20 enthält 6 Foodkarten, Seite 21 acht Backwarenkarten. Das historische DE5103-Artefakt liefert auf beiden Seiten 0 Karten; 14 Foodkarten fehlen. Kaufland bleibt incomplete.
