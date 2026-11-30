@@ -2434,3 +2434,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **2 bedingte Food-Coupons** | **keine unbedingten Produktpreise** | **0** | **2 Coupons Review** |
 
 Die Couponbedingungen bleiben an ihren Karten. Das Marktartefakt weist für diesen Block keine belastbaren sourcePageNumber-Werte aus; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 12–13 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 12 | 11 | Damhirschgulasch 500 g/8,99 €; Fuchs Fond 400 ml/1,79 €; K-Classic Reis 1 kg/1,11 €; Schlagsahne 200 g/0,75 €; Bürger Maultaschen 300 g/1,69 €; Giovanni Rana 250 g/2,79 €; Kartoffelklöße 500 g/1,49 €; Schupfnudeln/Spätzle 500 g/1,39 €; K-Bio Oliven 100 g/1,19 €; Schmand 200 g/0,69 €; Rügenwalder vegan 180–250 g/2,22 € mit XTRA-Bedingung | 0 | 11 fehlend |
+| 13 | 8 klar + 1 Kategorieaktion | Pastasauce 420 g/1,19 € bzw. 3 für 3 €; Hafermastgans/7,99 €/kg; Rosenbrötchen 6 Stück/1,99 €; Erasco 400 g/1,49 €; Iglo Gemüsestäbchen 426 g/2,49 €; Hohes C 0,85–1 l/1,59 € mit XTRA; Hähnchen-Knusperdinos 400 g/2,79 €; Iglo Rahm-Spinat 750 g/1,99 €; zusätzlich Gutfried -25 % als bedingte Kategorieaktion | 0 | 8 Foodkarten fehlend, 1 Aktion Review |
+| **Paket** | **19 konkrete Foodkarten** | **zusätzlich 1 bedingte Kategorieaktion** | **0** | **19 fehlend, 1 Aktion Review** |
+
+Die Bedingungen für Mehrfachkauf und XTRA bleiben kartenbezogen. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
