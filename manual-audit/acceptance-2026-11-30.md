@@ -3616,3 +3616,8 @@ Aus der offiziellen EDEKA-Angebotsseite wurden deterministisch 248 eindeutige `s
 ## Technischer Netto-Nachweis: Detail-URL enthält Prospektseite
 
 Die unabhängige Artefaktprüfung zeigt 108 Netto-Angebote mit detailbezogenen KaufDA-URLs und `productId`; deren `page`-Parameter verteilt sich über die offiziellen Prospektseiten (u. a. 1, 8, 56 und 80), während `sourcePageNumber` bisher null war. Der neue eng begrenzte Parserpfad übernimmt die Seite nur aus einer KaufDA-Detail-URL mit `productId`; generische Suchseiten werden nicht als Kartenbeleg verwendet. Die Original-PDF-Abnahme und die vollständige Kartenprüfung bleiben erforderlich.
+
+
+## CI-Nachweis: Netto-Seitenbindung
+
+Der GitHub-Testlauf [#46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) ist auf `3564f0289282c227d614e29807c907048e1d25a4` erfolgreich. Der Parser-/Regressionsteil ist damit technisch geprüft; die unabhängige 83-Seiten-Kartenabnahme bleibt unverändert erforderlich.

@@ -1377,3 +1377,8 @@ Die gesicherte offizielle HTML-Quelle `/tmp/edeka-official.html` (2.058.438 Byte
 Im Netto-Artefakt sind 108 Angebote vorhanden; `sourcePageNumber` war bisher überall null, obwohl die detailbezogenen `sourceUrl`-Werte ein `productId`- und `page`-Query enthalten (z. B. Seiten 1, 8, 56, 80). Der Parser leitet diese physische KaufDA-Prospektseite nun nur für solche eindeutig produktbezogenen KaufDA-Detail-URLs ab; generische Such-/Quellseiten bleiben unverändert. Eine Regression deckt Seite 56 ab.
 
 - CI/Tests für den neuen Commit stehen noch aus; kein all-check, kein Feed, kein Merge und kein Publish.
+
+
+## CI-Nachweis: Netto-Seitenbindungsfix
+
+GitHub-Tests [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) lief auf dem exakten Code-Head `3564f0289282c227d614e29807c907048e1d25a4` erfolgreich. Die Regression für KaufDA-Detailseiten ist damit technisch geprüft. Die 83-seitige Original-PDF-Abnahme und vollständige Netto-Kartenabdeckung bleiben offen; kein all-check, kein Feed, kein Merge und kein Publish.
