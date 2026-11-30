@@ -1569,3 +1569,15 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 67–68 (SHA-256
 - Seite 67: eine Foodkarte Coca-Cola oder Fanta (2 l, 1,11 € mit PAYBACK; 1,99 € ohne PAYBACK, zzgl. Pfand). Zusätzlich eine separate PAYBACK-Korbaktion: 6fach Punkte ab 50 €, 5fach ab 40 € oder 4fach ab 30 €, gültig am 04.12.2026, einmalig ab 2 € Mindestumsatz, Papier- oder eCoupon, nicht kombinierbar. Die Pokémon Elite Trainer Box ist Nonfood.
 - Seite 68: sieben Foodkarten: Schweine-Rücken (1 kg, 3,79 €), Blumenkohl (Stück, 1,00 €), Merci (210–250 g, 2,88 €), Baileys (0,5–0,7 l, 8,99 €), Melitta Bella Crema (1–1,1 kg, 9,99 € mit App), H-Vollmilch (12 × 1 l, 9,00 €) und Chiemseer Hell (20 × 0,5 l, 13,99 € zzgl. Pfand). Historische Parserkarten: je 0; Seite 67: 1 Foodkarte fehlt, Seite 68: 7 Foodkarten fehlen.
 - Quelle: offizielle Netto-Ausgabe 04.–05.12.2026. PAYBACK-Aktion bleibt getrennt vom Produktpreis.
+
+
+### Netto Thüngersheim – Seiten 74–78
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 74–78 (Seiten 74–78; Online-/Nonfood-Ausgabe).
+
+- Seite 74: Digitalkamera und Online-Kamera-Rabatt; 0 Foodkarten.
+- Seite 75: Kopfhörer und Notebook; 0 Foodkarten.
+- Seite 76: Küchenmöbel; 0 Foodkarten.
+- Seite 77: Betten/Möbel und Online-Probierbox-Hinweis; 0 Foodkarten.
+- Seite 78: Geschenkverpackung, Wärmesohlen und Handwärmer; 0 Foodkarten.
+- Historische Parserkarten: auf allen fünf Seiten 0. Ergebnis: 0 fehlende, 0 zusätzliche und 0 falsch zugeordnete Foodkarten. Die Seiten bleiben Nonfood und sind vom Lebensmittelfeed ausgeschlossen.
