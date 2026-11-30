@@ -68,3 +68,8 @@ Seite 32 enthält 10, Seite 33 neun Süßwaren-/Gebäckkarten. Die Artefakte wei
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 34–35
 
 Seite 34 enthält 11 Getränke-/Bierkarten, Seite 35 zwölf Getränke-/Spirituosenkarten. Das Artefakt weist auf Seite 34 eine Karte von Seite 32 und auf Seite 35 vier Karten von Seite 33 aus. Damit sind 23 Karten nicht korrekt zugeordnet; fünf Artefaktzeilen sind falsch gebunden. Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 36–37
+
+Seite 36 enthält eine Foodkarte (IronMaxx Proteinriegel), Seite 37 eine Foodkarte (Aptamil Kindermilch); übrige Karten sind Drogerie, Tierfutter oder Coupon-/Serviceflächen. Das Artefakt liefert stattdessen drei Getränkekarten von Seite 34 und eine Spirituosenkarte von Seite 35. Zwei Foodkarten fehlen, vier Zeilen sind falsch gebunden.
