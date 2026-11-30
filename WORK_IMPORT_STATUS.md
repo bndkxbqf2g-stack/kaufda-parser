@@ -320,3 +320,8 @@ Unabhängiger Originalabgleich: Seite 32 enthält 8 Karten, Parser 0; 8 fehlen. 
 ### Lidl Zellingen – Seiten 34–35 geprüft
 
 Unabhängiger Originalabgleich: Seite 34 enthält 6 Wein-/Champagnerkarten, Parser 0; 6 fehlen. Seite 35 enthält 8 Spirituosen-/Weinkarten, 1 korrekt erkannt und 7 fehlend. Das Weinpaket bleibt als bedingte Karte gekennzeichnet; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 36–37 geprüft
+
+Unabhängiger Originalabgleich: Seite 36 enthält 3 Wein-/Champagnerkarten, Parser 0; 3 fehlen. Seite 37 enthält 4 Getränkekarten, Parser 0; 4 fehlen. Coupon-/Versandhinweise bleiben außerhalb der Produktkarten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.

@@ -1684,3 +1684,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 34 enthält sechs Wein-/Champagnerkarten: Saint-Aygade Roséwein (0,75 l, 6,99 €), Mezquiriz Tempranillo Reserva (0,75 l, 5,99 €), Dieci Nove Montepulciano (0,75 l, 4,99 €), R de Ruinart Champagner (0,75 l, 55 €), Cuvée Prestige Crémant (0,75 l, 8,99 €) und Cloudy Bay Sauvignon Blanc (0,75 l, 26,90 €). Der Parser liefert 0; 6 Getränkekarten fehlen.
 - Seite 35 enthält acht Spirituosen-/Weinkarten: Citadelle Gin (0,7 l, 19,99 €), Label 5 Whisky (1 l, 12,99 €), Old St. Croix XO Rum (0,7 l, 36,99 €), Glenfarclas Whisky (0,7 l, 59,99 €), Ben Bracken Peated Whisky (0,7 l, 29,99 €), Ben Bracken Speyside Whisky (0,7 l, 69,99 €), Botte del Conti Weinpaket (6 × 0,75 l, 32,94 €; 47,94 € normal, 5,49 €/Stück bei Kauf von 6) und Deluxe Premium Sahnelikör Schokolade (0,7 l, 7,99 €). Nur die Sahnelikörkarte ist im Artefakt vorhanden; die sieben übrigen Karten fehlen. Das Weinpaket bleibt wegen der Mindestmenge eine bedingte Sammelkarte.
 - Ergebnis: Seite 34 0/6; Seite 35 1/8 korrekt, 7 fehlend. Keine Mehrfachkaufkarte wird ohne Bedingung als `ready` veröffentlicht.
+
+
+### Lidl Zellingen – PDF-Seiten 36–37 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seite 36 SHA-256 `7a7257e3e87bdc9665588ce778622d6ac95a5b32b86c4c50bfd3c3269c0f665`, gerenderte Seite 37 SHA-256 `5b8ad86c83686b2220d69b95f2fba14149ead57089786b19a4face7ce6945389`.
+
+- Seite 36 enthält drei Wein-/Champagnerkarten: Comte de Senneval Champagner (0,75 l, 21,99 €), Felix Solis Viña Albali (0,75 l, 4,99 €) und François Dubessy Pouilly-Fumé (0,75 l, 11,99 €). Der Parser liefert 0; 3 Getränkekarten fehlen.
+- Seite 37 enthält vier Getränkekarten: Barista Pinotage (0,75 l, 7,99 €), Cave St. Pierre Fendant (0,75 l, 11,99 €), Tokaji Amethyst Szamorodni (0,5 l, 5,59 €) und Heineken 5-Liter-Bierfass (5 l, 12,99 €). Der Parser liefert 0; 4 Getränkekarten fehlen.
+- Die Lidl-Plus-Versandkostenfrei-Couponhinweise sind keine Produktkarten und werden nicht in den Lebensmittelkartenbestand aufgenommen.
