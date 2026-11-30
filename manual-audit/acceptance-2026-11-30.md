@@ -2301,3 +2301,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **12** |  | **0** | **12 fehlend** |
 
 Die Lidl-Plus-Bedingung beim Dattelcherrytomaten-Preis bleibt an derselben Karte gebunden. Das vorhandene Marktartefakt liefert für Seiten 6–7 keinen belastbaren Seiten-/Kartenbeleg; keine Karte wird automatisch auf `ready` gesetzt.
+
+
+### Lidl Zellingen – PDF-Seiten 8–9 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig ab 30.11. bis 05.12.2026.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 8 | 0 | Happy Hotty Wärmflasche, Rollfix Farbrolle, Bottle Stack und Evoloxx Wandfarbe, vollständig Nonfood | 0 | 0 |
+| 9 | 0 | Verschlussfix Bohrlochfüller, Starbox Frischebox und Kalkbuster Wasserhahn-Entkalker, vollständig Nonfood | 0 | 0 |
+| **Paket** | **0** | **7 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
+
+Die unabhängige Abgrenzung bestätigt, dass dieses Paket keine Lebensmittelkarten enthält. Die fehlende Seitenbindung des Artefakts verhindert keine Food-Abnahme, solange keine Karte als Food veröffentlicht wird.
