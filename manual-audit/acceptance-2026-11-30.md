@@ -2366,3 +2366,19 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **15** | Aktions-, Normal- und Lidl-Plus-Bedingungen bleiben an derselben Karte gebunden | **0** | **15 fehlend** |
 
 Die unabhängige Soll-Liste enthält damit beide Seiten vollständig für dieses Paket. Das vorhandene Lidl-Marktartefakt weist für Seiten 16–17 keine belastbaren `sourcePageNumber`-Werte aus; unbekannte Zuordnungen bleiben `needs-review`, und keine Karte wird auf `ready` heraufgestuft.
+
+
+### ALDI SÜD Zellingen – PDF-Seiten 11–15 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles ALDI-SÜD-PDF, SHA-256 `cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef`, 34 Seiten, Gültigkeit ab 30.11.2026.
+
+| Seite | unabhängiger Foodkarten-Sollwert | sichtbare Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 11 | 0 | TOYLINO-Spielwaren und Bücher | 0 | 0 |
+| 12 | 0 | Sammelfiguren, Plüschfiguren, Spielbahn, AMBIANO-Handwärmer-Powerbank; vollständig Nonfood | 0 | 0 |
+| 13 | 0 | UP2FASHION-Bekleidung und Accessoires | 0 | 0 |
+| 14 | 0 | UP2FASHION-/CRANE-Bekleidung und Guthabenkarten-Rabattaktion | 0 | 0 |
+| 15 | 0 | TOPCRAFT-/CRANE-/UP2FASHION-Bekleidung und Schuhe | 0 | 0 |
+| **Paket** | **0** | **keine Lebensmittelkarten** | **0** | **0 Foodkarten fehlend** |
+
+Dieses Paket liefert keinen neuen Food-Fehltreffer. Eindeutige Nonfood-Karten werden nicht als Lebensmittel veröffentlicht. Der vollständige ALDI-Abgleich bleibt wegen weiterer noch nicht unabhängig belegter Seiten und der offenen Kartenbindungen gesperrt.
