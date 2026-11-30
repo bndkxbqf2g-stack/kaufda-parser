@@ -4,6 +4,7 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parseCliArgs } from './cli-args.mjs';
+import { runWorkflowCommand } from './workflow-cli.mjs';
 import { loadConfig, mergeConfig, mergeMarketDocuments, parseTargetDate, resolvePlanningDate, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
 
 function help() {
@@ -15,6 +16,13 @@ Befehle:
   parse     KaufDA-Seiten öffnen, Angebote laden und JSON schreiben
   merge     Einzelmarktergebnisse zu einem Gesamtfeed zusammenführen
   verify    Angebotsdatei auf sichere Veröffentlichung prüfen
+  status    Repository-, Dokument- und Feedstatus als JSON ausgeben
+  doctor    Lokale Sicherheits- und Dokumentationsprüfungen als JSON ausgeben
+  ci diagnose  Einen lokalen Actions-Run-Snapshot lesend diagnostizieren
+  audit page  Seitenbelege aus einer Abnahmedatei gezielt ausgeben
+  docs verify  Vollständigkeit lesbarer Dokumentdateien prüfen
+  docs append-status  Unveränderliches Statusereignis (standardmäßig dry-run)
+  all-check  Nur über den GitHub-App-Dispatcher (standardmäßig dry-run)
 
 Beispiele:
   node src/cli.mjs init --city Zellingen --zip 97225
@@ -29,6 +37,9 @@ Beispiele:
   node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
   node src/cli.mjs verify --input generated/offers.json
   node src/cli.mjs parse --market Aldi-Sued --headed
+  node src/cli.mjs status --json
+  node src/cli.mjs docs append-status --message "Prüfung abgeschlossen" --dry-run
+  node src/cli.mjs all-check --ref codex/offer-feed-unified --target-date 2026-11-30
 `);
 }
 
@@ -110,6 +121,7 @@ async function main() {
   if (!command || command === 'help' || options.help) return help();
 
   if (command === 'init') return init(options);
+  if (await runWorkflowCommand(command, options)) return;
   const configPath = options.config ?? 'kaufda-parser.config.json';
   const config = await loadConfig(configPath);
   const check = validateConfig(config);
