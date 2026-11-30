@@ -1153,3 +1153,14 @@ Die Schlussseiten 79–83 wurden aus dem offiziellen Netto-PDF gerendert und una
 - **Seite 83:** 1 Nonfood-Karte Geschenktaschen; 0 Parserangebote.
 
 **Paketbefund:** 13 Lebensmittelkarten und 2 Nonfood-Karten; historisch 4 Foodzeilen, 8 Foodkarten fehlen, 1 plausible needs-review-Zuordnung. Damit ist das offizielle Netto-PDF vollständig bis Seite 83 abgegrenzt. Der Markt bleibt `incomplete`, weil der historische Parser keine PDF-Kartenbindung und zahlreiche Fehlkarten besitzt; kein All-check oder Feed wurde gestartet.
+
+
+### ALDI SÜD – unabhängiger Kartenabgleich PDF-Seiten 1 und 24
+
+Die offiziellen ALDI-Seiten wurden aus dem gesicherten 34-seitigen KW49-PDF gerendert und unabhängig von den Parserdaten gelesen.
+
+**PDF-Seite 1 (Titel-/Highlightseite):** Zwei eindeutig bepreiste Foodkarten fehlen im offiziellen ALDI-Artefakt: GOURMET FINEST CUISINE Pesto, 190 g, 1,19 €, sowie Raclettekäse, 500 g, 2,19 €. Eine separate Primitivo-Weinkarte ist sichtbar, wird hier als Getränk-Review geführt. Die Fondue-/Raclette-Geräte und der elektrische Tischgrill sind Nonfood und nicht als Food-Angebote zu zählen.
+
+**PDF-Seite 24:** Fünf Foodkarten sind sichtbar: KÄFER Schweinebraten vom Nacken, 500 g, 5,49 €; KÄFER Entenkeulen, 650-g-Packung, 9,99 €; LE GUSTO Gewürzmühlen, 38/80/160 g, 5,99 €; Lyttos griechisches natives Olivenöl extra, 500 ml, 7,49 €; sowie Spießbraten, variable Gewichte, 6,99 €/kg. Das offizielle ALDI-Artefakt enthält Schweinebraten, Entenkeulen und Gewürzmühle; Olivenöl und Spießbraten fehlen. Zusätzlich sichtbare Wein-/Spirituosenkarten bleiben getrennte Getränke-Reviews.
+
+**Paketbefund:** 7 eindeutig bepreiste Foodkarten auf den beiden Seiten; 3 historische/offizielle Parserzuordnungen, 4 bestätigte Fehlkarten (Pesto, Raclettekäse, Olivenöl, Spießbraten). Variable Packung/Varianten bleiben `needs-review`. ALDI bleibt fachlich unvollständig; kein All-check oder Feed wurde gestartet.
