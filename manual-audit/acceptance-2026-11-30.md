@@ -1593,3 +1593,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 79–83.
 - Seite 82: Care-Bears-Sammelfigur, Nonfood; 0 Foodkarten und 0 Parserkarten.
 - Seite 83: Geschenktaschen/Tragetaschen, Nonfood; 0 Foodkarten und 0 Parserkarten.
 - Korrektur der früheren Abgrenzung: Der Nonfood-Block beginnt hier erst auf Seite 82; Seiten 79–81 gehören weiterhin zur unabhängigen Lebensmittel-Soll-Liste.
+
+
+### Lidl Zellingen – Seite 19 Golden-Fixture-Abgleich
+
+Unabhängige Originalquelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seite 19 SHA-256 `2bccdffca28df5bdb78473a6f1bf1de9151e3f59b5ef3eb78be00cac3e8be43b`; Soll-Liste `lidl-page19-reference.csv`, SHA-256 `8a74e1624dc9952ffaacba8f22ae1e47806efa02b28355ad288c1ada4b2b27a`.
+
+- Soll: 8 Food-/Getränkekarten (Bergader Bergbauern Käse 250 g/2,99 €, Babybel Mini Original 200 g/3,33 €, Bürger Gnocchi XXL 1 kg/3,49 €, Thomy Les Sauces Hollandaise 300 ml/0,99 €, Pfanner Eistee 2 l/1,29 €, Paulaner Spezi 12×0,33 l/7,99 € bzw. Lidl Plus 7,49 €, Red Bull 6×0,25 l/5,29 € und Bacardi Rum 1,5 l/18,99 €). 3 weitere sichtbare Karten (Softlan, Floralys, Sheba) sind Nonfood/Tierfutter und aus dem Lebensmittelfeed ausgeschlossen.
+- Aktueller Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json`: 7 von 8 Foodkarten erfasst; alle 7 Produktnamen, Packungen und Preise stimmen mit der Soll-Liste überein. Paulaner Pluspreis 7,49 € ist korrekt als `loyaltyPrice` gebunden. Bacardi Rum 1,5 l für 18,99 € fehlt.
+- Laufmetriken: `targetPageCount=78`, `targetCardCount=0`, `completenessStatus=incomplete`, `planningReadyOfferCount=0`, `planningReviewOfferCount=29`; die Seite ist fachlich deutlich verbessert, aber die globale Kartenabdeckung bleibt unvollständig.
