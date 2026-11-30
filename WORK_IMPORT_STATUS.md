@@ -362,3 +362,8 @@ Die unabhängige PDF-Prüfung erfasst 14 Food-/Getränkekarten plus eine getrenn
 ## Netto-Seitenabgrenzung 69–71
 
 Die Seiten 69–71 sind ausschließlich Newsletter-/Shop-/Netto-plus-/PAYBACK-Werbung ohne Lebensmittelkarten. Der historische Parser liefert 0 Angebote; es entstehen keine Food-Fehlkarten. Netto bleibt wegen offener Foodkarten auf anderen Seiten `incomplete`.
+
+
+## Netto-PAYBACK-/Online-Seiten 72–74
+
+Seite 72 enthält zwei food-bezogene 44-fach-PAYBACK-Coupons (BioBio Kefir, Pringles). Seite 73 enthält vier food-bezogene Coupons (Babygläschen, yFood, Bio-Nudelsaucen/Pestos, Mondo Italiano Pizzen) sowie vier Nichtfood-/Tieraktionen. Alle Couponkarten gelten einmalig ab 2 € Mindestumsatz mit eCoupon-Aktivierung; sie sind getrennt vom Produktpreis als bedingte Aktionen zu modellieren. Der Parser liefert 0 Karten. Seite 74 ist reine Online-Kamerawerbung. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
