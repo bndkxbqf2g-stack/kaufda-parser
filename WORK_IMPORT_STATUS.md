@@ -1432,3 +1432,9 @@ Der Parser behandelt seit den Remote-Commits `3359a22`, `d557a2b` und `97eb94a` 
 ## Lidl-Seiten 72–73: unabhängiger Food-Abgleich (2026-11-30)
 
 Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmittelkarten aus, gültig ab 03.12.2026. Im Lidl-Marktartefakt [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurden für `sourcePageNumber=72,73` 0 Parserzeilen gefunden. Ergebnis: 11 bestätigte fehlende Karten, keine zusätzliche/falsch zugeordnete Karte in diesem Block. Die Lidl-Plus-Tomatenpreise bleiben bedingt; Filialnachweis und 52 unbekannte Layoutseiten bleiben offen. Kein All-check, Merge oder Publish.
+## 2026-11-30 ALDI PDF-Textfallback
+
+- Remote implementation commits: `dc28f1f3251111deffd0a428e354cef36cfbb2c6` (ALDI PDF-Textkarten), `309ac780172a433e3e3518015be7acbcbfab264f` (review-only safety guard), `c381c72cd894fbb4e2dae9eb26f7e7cc39880229` and `8d663b01c1cd0c23d19a98b8eb2f9e51fe43dcdf` (regression tests). Beleg: [Event](manual-audit/events/2026-11-30-aldi-pdf-text-fallback.json).
+- ALDI Süd Seite 5: die zuvor fehlenden Karten Heinz Tomato Ketchup (400 ml, 1,49 €) und Dr. Oetker Backmischung (380/430 g, 2,00 €) werden aus PDF-Textgeometrie als `needs-review`-Kandidaten gebunden; unklare/non-food Kandidaten werden nicht ready.
+- Prüfung: `npm test` 9/9 Testdateien erfolgreich; `git diff --check` erfolgreich. Kein all-check, kein Merge, kein Feed-Publish.
+- Die vollständige Fünf-Markt-Abnahme bleibt offen: ALDI-Seitenabgleich, Netto-Kartenbindung, Lidl-Layouts, EDEKA-Seitendenominator und Kaufland-DE5103-Kartenbelege.
