@@ -2556,3 +2556,8 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **18** | **Milch-, Käse- und pflanzliche Karten vollständig abgegrenzt** | **0** | **18 fehlend** |
 
 Das Marktartefakt enthält für Seiten 28–29 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 30–31 vollständige Felder (2026-11-30)
+
+Ergänzung zur bestehenden 12+12-Soll-Liste: Die 24 Karten wurden aus dem Original mit Produkt, Packung und Preis erfasst. Seite 30 umfasst Brot/Toast, Saucen, Öl, Würzmischung, Gewürze, Cappuccino, Tee und Muffins; Seite 31 Süßwaren/Snacks. Die oben genannten Normal-/Aktionspreise und Packungen sind Originalwerte; der Mars/Snickers/Bounty-XTRA-Preis 1,99 € gilt nur unter der sichtbaren Kaufland-XTRA-Bedingung. Es wurden keine benachbarten Karten zusammengeführt. Das Artefakt bindet weiterhin 0/24 Karten belastbar an diese Seiten; vorhandene Fehlbindungen bleiben als solche dokumentiert. Abnahmekriterium nicht erreicht: Kartenbeleg/Parserbindung und Gesamtmarkt-Vollständigkeit fehlen, daher `needs-review`/ `incomplete`, keine Feedfreigabe.
