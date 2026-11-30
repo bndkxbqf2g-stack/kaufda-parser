@@ -1300,3 +1300,10 @@ Die offiziellen DE5103-Seiten 32–33 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 34–35 wurden aus dem gesicherten Prospekt geprüft. **Seite 34** enthält 11 Getränke-/Bierkarten: Hohes C Super Shots, Volvic Juicy, Hohes C Vitamin Water, Captain Morgan/Smirnoff/Gordon's/Havana Mixgetränk, K-Classic Apfelsaft, Somersby Cider, Heineken, Krombacher, Bud Lagerbier, Oberbräu Hell und Schöfferhofer Weizen-Mix. Das Artefakt führt unter sourcePageNumber=34 nur Nutella Biscuits, sichtbar auf Seite 32. **Seite 35** enthält 12 Getränke-/Spirituosenkarten: Gönrgy, Emyo Limonade, MM Extra Sekt, Tourelle/Terrebonne, WZG Wein, Käfer Wein, Michel & Schneider, Tanqueray, Gordon's, Ramazzotti, Averna und Eckes. Das Artefakt führt unter sourcePageNumber=35 vier Karten von Seite 33 (Leibniz, Bahlsen ABC, Kuchenmeister Koala und Leibniz Cream).
 
 **Paketbefund:** 23 sichtbare Getränke-/Spirituosenkarten, 0 korrekt zugeordnet, 5 zusätzliche/falsch gebundene Artefaktzeilen. Alkohol-/Pfandbedingungen bleiben kartenbezogen; Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 36–37 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 36–37 wurden aus dem gesicherten Prospekt geprüft. **Seite 36** ist überwiegend Drogerie/Haushalt, enthält aber eine klar sichtbare Foodkarte: IronMaxx Proteinriegel, 30–48 g, 1,29 €. Das Artefakt führt unter sourcePageNumber=36 drei Getränkekarten von Seite 34 (Volvic Juicy, K-Classic Apfelsaft und Somersby Cider); die IronMaxx-Karte fehlt. **Seite 37** ist eine Coupon-/Drogerie-/Tierfutterseite. Als Foodkarte ist nur Aptamil Kindermilch ab 1 oder 2 Jahren, 800 g, 12,95 €, sichtbar. Katzenstreu, Katzenfutter, Reinigungsmittel, Waschmittel, Drogerie-Coupons und Wintervogelfutter sind kein Food-Soll. Das Artefakt führt unter sourcePageNumber=37 nur Eckes Edelkirsch/Eierlikör 0,5 l/5,49 €, sichtbar auf Seite 35.
+
+**Paketbefund:** 2 sichtbare Foodkarten, 0 korrekt zugeordnet, 4 zusätzliche/falsch gebundene Artefaktzeilen. Die Nonfood-Abgrenzung ist belegt; Kaufland DE5103 bleibt incomplete.
