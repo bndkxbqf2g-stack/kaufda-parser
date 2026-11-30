@@ -2447,3 +2447,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **19 konkrete Foodkarten** | **zusätzlich 1 bedingte Kategorieaktion** | **0** | **19 fehlend, 1 Aktion Review** |
 
 Die Bedingungen für Mehrfachkauf und XTRA bleiben kartenbezogen. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 14–15 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 14 | 11 | Président 200 g/2,49 €; Zott Monte 400 g oder 4×100 g/1,49 €; Weizenmischbrot 1 kg/1,49 €; Bergader 130–170 g/1,69 €; Räucherlachs 100 g/3,29 €; Dovgan Kondensmilch 370 g/1,11 €; Montorsi Salami 100 g/2,79 €; Pukka Tee/2,99 €; Krüger Cappuccino 500 g/2,79 €; Nestlé Cerealien 550–675 g/3,99 €; Kaba 400 g/1,99 € | 0 | 11 fehlend |
+| 15 | 11 | Mionetto 0,75 l/6,99 € bzw. 6,49 € ab 4 und 5,99 € ab 6 Flaschen; Dorfkrug 360–375 g/1,99 €; Bonne Maman 335–370 g/2,49 €; Minuto 205–234 g/1,99 €; Nutella 1 kg/5,99 €; Kathi 450–500 g/2,99 €; Ben & Jerry's 427–465 ml/3,79 €; Kuchenmeister 200 g/1,49 €; Dr. Oetker Backmischung 280–462 g/1,99 € mit XTRA; Dr. Oetker Dessert 55–74 g/0,89 €; Lawa Plätzchenteig 300 g/1,79 € mit XTRA | 0 | 11 fehlend |
+| **Paket** | **22** | **Mehrfachkauf- und XTRA-Bedingungen kartenbezogen** | **0** | **22 fehlend** |
+
+Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte. Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
