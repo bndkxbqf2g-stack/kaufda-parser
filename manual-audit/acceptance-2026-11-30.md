@@ -2822,3 +2822,23 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Putenbrust in Mandarinensauce 100 g/1,69 €; Berger Schinken 80 g/1,49 €; Schweineschnitzel/Schlegelbraten/Gulasch 100 g/0,66 € App bzw. 0,69 € regulär; Hausmacher Bratwurst 100 g/0,99 €; Hähnchenoberschenkel 100 g/0,99 € | 5/5 vollständig passend; App-/Regulärpreis korrekt getrennt |
 
 Paketbefund: 5/10 vorhanden, 5 fehlend; keine neue Freigabeabweichung.
+
+
+## EDEKA-Karten 141–150 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; lokaler HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Die Kartenanker liefern Produkt, Preis, Packung und Gültigkeit 30.11.–05.12.2026. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16196642 | Bauernschätze Putengulasch gewürzt, 1,59 €, 100 g | vorhanden, 1,59 €, 100g, ready | passend |
+| 16196713 | Schweineschnitzel/-roulade, 0,79 €, 100 g | vorhanden, 0,79 €, 100 g, ready | passend |
+| 16196712 | Bernard Matthews Puten Steaks, 5,49 €, 330 g | vorhanden, 5,49 €, 330 g, ready | passend |
+| 16196690 | Schweineminutensteaks, 7,49 €, 1 kg | vorhanden, 7,49 €, 1 kg, ready | passend |
+| 16196734 | Rinderhackfleisch, 9,99 €, 800 g | vorhanden, 9,99 €, 800 g, ready | passend |
+| 16195147 | Söhnlein Brillant Sekt/Sparkling, 2,59 € App bzw. 2,79 € regulär, 0,75 l | keine Karte | fehlt; App-/Regulärpreis nicht abgebildet |
+| 16195151 | Rheinberg Kellerei Dornfelder, 2,79 €, 0,75 l | keine Karte | fehlt |
+| 16195248 | Jim Beam Whiskey, 10,99 €, 0,7 l | keine Karte | fehlt |
+| 16195199 | Jameson Irish Whiskey, 14,99 €, 0,7 l | keine Karte | fehlt |
+| 16195250 | Tanqueray Gin, 14,99 €, 0,7 l | keine Karte | fehlt |
+
+Paketbilanz: 5/10 unabhängige Sollkarten im Parserartefakt, 5 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Diese Karten sind Getränke/Lebensmittel und für die Zielwoche gültig. Die EDEKA-Abnahme bleibt offen, weil die offizielle Quelle keine Prospektseitenbindung liefert und weitere Kartenpakete noch nicht abgeglichen sind.
