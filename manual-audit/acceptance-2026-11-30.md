@@ -1482,3 +1482,15 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 51–52 (je eine
 - Seite 52: Heimtextilien/Bettwäsche; erwartete Foodkarten 0, historische Parserkarten 0.
 - Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
 - Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seite 51; Seite 52 gilt 03.–05.12.2026. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
+
+
+### Netto Thüngersheim – Seiten 53–56
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 53–56 (SHA-256: Seite 53 `f3fd8edecd852e9ef61d88831851b1c8d33238fde7c2bb311804643f65db7ea1`, Seite 54 `36e89982436cfd6c98ab2a0b99eaf1074f62ca5271d59870e35aa08062cb5bcf`, Seite 55 `80d5ef3a493afb287d0952a846fdddfbdab0d4b3337ea2641d5392cc5802a77d`, Seite 56 `aae36806be8c0a356d1830dfd9f1ca9c08f4af31dedb9f75020f70515d63f9ed`).
+
+- Seite 53: Heimtextilien, Hausschuhe und Haushaltsartikel; Foodkarten 0, historische Parserkarten 0.
+- Seite 54: Weihnachtsbäume und Weihnachtsdekoration; Foodkarten 0, historische Parserkarten 0.
+- Seite 55: Weihnachts-/LED-Dekoration; Foodkarten 0, historische Parserkarten 0.
+- Seite 56: vier sichtbare Foodkarten: Zott Sahnejoghurt 140 g für 0,39 €; Lorenz Crunchips/NicNac’s 110–150 g für 1,00 €; Rispentomaten 1 kg für 1,99 €; eine gemeinsame Spirituosenkarte (Three Sixty Vodka, Havana Club 3 Anos, Especial, Jägermeister oder Winteredition, 0,7 l, 25–37,5 %) mit Mehrfachkaufstufen ab 2 bzw. ab 3 Flaschen und sichtbar gestaffelten Preisen. Historische Parserkarten: 0; 4 Foodkarten fehlen im Parserabgleich.
+- Ergebnis: Seiten 53–55 haben 0 Foodabweichungen; Seite 56 hat 4 fehlende Foodkarten. Die gestaffelten Spirituosenpreise werden nicht zu einer Einzelkarte aufgespalten.
+- Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`; Seite 56 gilt 03.–05.12.2026.
