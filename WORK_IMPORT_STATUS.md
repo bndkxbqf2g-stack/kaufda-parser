@@ -38,3 +38,8 @@ Seite 20 enthält 6 Foodkarten, Seite 21 acht Backwarenkarten. Das historische D
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 22–23
 
 Seite 22 enthält 6 Fleischkarten, Seite 23 neun Fleisch-/Geflügel-/Fischkarten. Das Artefakt liefert stattdessen je eine falsch gebundene Zeile: Bioland-Tafeläpfel auf Seite 22 (sichtbar Seite 20) und Pizza Salami auf Seite 23 (sichtbar Seite 21). 15 Foodkarten fehlen; die Seitenbindung bleibt blockierend.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 24–25
+
+Seite 24 enthält 10 Fisch-/Käsekarten, Seite 25 14 Fleisch-/Feinkostkarten. Das Artefakt weist auf Seite 24 eine Karte von Seite 22 und auf Seite 25 zwei Karten von Seite 23 aus. Damit sind 24 Foodkarten fehlend und 3 Artefaktzeilen falsch gebunden. Kaufland bleibt incomplete.
