@@ -2675,3 +2675,14 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Fairtrade Rosen „Mono“/„Harlekin“ | keine sichere Lebensmittelklassifikation | bleibt Review-Fall, nicht `ready` |
 
 Paketbefund: 7/7 Foodkarten stimmen; keine zusätzliche Foodkarte und keine Preis-/Packungsabweichung. Dies ist nur ein begrenzter Kartenabgleich ohne Seiten-Denominator; die übrigen 228 Karten bleiben offen.
+
+
+### EDEKA Zellingen – Kartenpaket 21–30 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Karten | Ergebnis |
+|---|---|
+| Chiquita Bananen; Gut & Günstig Champignons braun; Avocado „Hass“; Fränkisches Salat-Trio; Mini-Gurken; Jingold Jumbo Kiwi; Looye Honigtomaten; Mini-Pflaumentomaten; EDEKA Bio Clementinen; Cambozola/Allgäuer Rahmtorten | 10/10 vorhanden; Produktname, Preis, Packung und Gültigkeit 30.11.–05.12.2026 stimmen |
+
+Keine App-/Mehrfachbedingung, keine zusätzliche oder fehlende Foodkarte in diesem Paket. Der Abgleich ist unabhängig vom Seitenlayout, ersetzt aber weder den fehlenden Seiten-Denominator noch die Prüfung der übrigen 218 Karten.

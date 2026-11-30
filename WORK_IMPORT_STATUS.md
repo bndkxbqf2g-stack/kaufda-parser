@@ -835,3 +835,8 @@ Gegen die offizielle HTML-Quelle (SHA-256 6f1a73594a13c294db32b272d8d072e7526c22
 ### EDEKA Zellingen – Kartenpaket 11–20 unabhängig abgeglichen (2026-11-30)
 
 Die Karten 11–20 der offiziellen HTML-Quelle wurden unabhängig gegen das EDEKA-Marktartefakt verglichen. Sechs Foodkarten (Tafeläpfel rot „Sweetheart“, Bio-Zitronen, Gut & Günstig Erdnüsse, Hokkaido-Kürbis, Grünkohl, Spitzpaprika rot und Speisekartoffeln; sieben Lebensmittelkarten insgesamt) stimmen bei Produkt, Preis, Packung und Gültigkeit. Nordmanntanne, Weihnachtsstern und Fairtrade-Rosen sind keine sicheren Foodkarten; sie erscheinen nicht als planning-ready-Angebote. Für Fairtrade-Rosen bleibt der Review-Fall erhalten. In diesem Paket keine zusätzliche Foodkarte und keine Preis-/Packungsabweichung. Die übrigen Karten und der Seitenabgleich bleiben offen.
+
+
+### EDEKA Zellingen – Kartenpaket 21–30 unabhängig abgeglichen (2026-11-30)
+
+Zehn weitere offizielle promotion_id-Karten wurden unabhängig mit dem Marktartefakt verglichen: Chiquita Bananen, Gut & Günstig Champignons, Avocado, Salat-Trio, Mini-Gurken, Jingold Kiwi, Looye Honigtomaten, Mini-Pflaumentomaten, EDEKA Bio Clementinen und Cambozola. Ergebnis: 10/10 Produktnamen, Preise, Packungen und Gültigkeitsdaten stimmen. Keine App-/Mehrfachbedingung und keine zusätzliche oder fehlende Foodkarte in diesem Paket. Die übrigen Karten bleiben offen.
