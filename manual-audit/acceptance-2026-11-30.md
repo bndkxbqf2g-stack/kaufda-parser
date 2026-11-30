@@ -1434,3 +1434,7 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 40:** Die CoffeeB-Maschine für 99 € ist Nonfood und wird ausgeschlossen. Eine sichtbare Foodkarte bleibt: CoffeeB Balls, 4 × 51–54 g, 4 für 10 € (Einzelpreis 2,99–3,99 €). Das Artefakt enthält stattdessen „d'Oro Espresso“ für 10 € mit 51–54 g – falsches Produkt und falsche Kartenbindung.
 
 **Paketbefund:** 6 sichtbare Foodkarten, keine korrekt zugeordnete Parserkarte; 1 falsche Packungszuordnung, 4 fehlende Karten auf Seite 39, 1 fehlende CoffeeB-Karte und 1 zusätzliche/falsch gebundene Artefaktzeile auf Seite 40. Netto bleibt incomplete.
+
+### Netto Marken-Discount Thüngersheim – unabhängige Seitenabgrenzung PDF-Seiten 41–42 (2026-11-30)
+
+Seiten 41–42 enthalten ausschließlich Geschenkkarten, Gutscheingold, Prepaid-/Telekommunikations- und sonstige Nichtlebensmittel-/Finanzangebote. Es ist keine Lebensmittel- oder Getränkekarte sichtbar; das historische Artefakt liefert folgerichtig 0 Foodkarten. Diese Seiten erzeugen keine Food-Differenz, Netto bleibt wegen der offenen Karten anderer Seiten incomplete.
