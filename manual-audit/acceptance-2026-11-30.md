@@ -2247,3 +2247,17 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **11** |  | **0** | **11 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 81–83 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 81 | 1 | XOX Pommes, versch. Sorten, 125 g/1,79 € | 0 | 1 fehlend |
+| 82 | 0 | Care-Bears-Sammelfigur, Nonfood | 0 | 0 |
+| 83 | 0 | Geschenktaschen, Nonfood | 0 | 0 |
+| **Paket** | **1** |  | **0** | **1 fehlend** |
+
+Mit diesem Paket sind die Seiten 1–83 der offiziellen Netto-Ausgabe unabhängig abgegrenzt. Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; die vollständige Seitenabdeckung ersetzt daher nicht den fehlenden Karten-/Parserabgleich. Netto bleibt wegen 0 belastbarer Seitenbindungen und offener Feedzuordnung gesperrt.

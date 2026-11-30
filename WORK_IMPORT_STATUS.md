@@ -603,3 +603,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Netto Seiten 76–80 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 76–80 unabhängig geprüft. Seiten 76–78 enthalten ausschließlich Online-Möbel-/Haushalts- bzw. Verpackungs-/Wärmeartikel und damit 0 Foodkarten. Seite 79 enthält 3 Foodkarten (Dressing, Beilagensalat, Salatschale), Seite 80 enthält 8 Foodkarten (Quarkiger Genuss, Brotaufstrich, Flammkuchenteig, Hummus, Delikatess Fleischsalat, Frische Tortelloni, Gnocchi und Doppel Sandwich); Paket gesamt 11 Foodkarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine Karte eine `sourcePageNumber`-Bindung; 0/11 sind belastbar zugeordnet. Netto bleibt `incomplete`.
+
+
+### Netto Seiten 81–83 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 81–83 unabhängig geprüft. Seite 81 enthält 1 Foodkarte (XOX Pommes, 125 g, 1,79 €); Seiten 82–83 enthalten ausschließlich Nonfood-Kassenartikel (Care-Bears-Sammelfigur und Geschenktaschen). Das Paket schließt die unabhängige Seitenprüfung der offiziellen 83-seitigen Netto-Ausgabe ab. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für die Karte keine `sourcePageNumber`-Bindung; 0/1 sind belastbar zugeordnet. Netto bleibt für die Feedfreigabe `incomplete`.
