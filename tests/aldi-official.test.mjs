@@ -154,6 +154,29 @@ test('extracts missing ALDI PDF text cards conservatively as review-only records
   assert.ok(records.every((record) => record.sourcePageNumber === 5));
 });
 
+test('extracts ALDI cards whose PDF price is a single combined text token', () => {
+  const item = (text, x, y, width = 30, height = 8) => ({ text, x, y, width, height });
+  const page = {
+    pageNumber: 24,
+    pageCount: 34,
+    width: 481.89,
+    height: 850.394,
+    items: [
+      item('MEINE METZGEREI', 17, 105), item('Spießbraten', 17, 93, 54, 11),
+      item('versch. Gewichte,', 17, 59, 56, 10), item('z. B. 1000 g', 17, 48, 38, 10),
+      item('6.99*', 58, 140, 27, 8)
+    ]
+  };
+  const records = extractAldiPdfTextRecords(page, {
+    viewerUrl: 'https://prospekt.aldi-sued.de/kw49-26-op',
+    pageValidity: { status: 'partial', validFrom: '2026-12-04', validUntil: null, text: 'ab Fr. 4.12.' }
+  });
+  assert.equal(records.length, 1);
+  assert.equal(records[0].name, 'MEINE METZGEREI Spießbraten');
+  assert.equal(records[0].price, 6.99);
+  assert.equal(records[0].bindingStatus, 'needs-review');
+});
+
 test('does not combine the eight distinct products on the ALDI page-4 spread', () => {
   const fixtureCards = [
     ['Bio-Wintersteaks', '6.29', '5.29', '600-g-Packung'],
