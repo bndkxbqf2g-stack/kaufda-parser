@@ -1734,3 +1734,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 46 enthält ausschließlich Küchen-/Haushaltswaren: Raclette-Grill, mobile Dunstabzugshaube, Frischhaltedosen-Set, Weinregal und antibakterielles Schneidebrett/-bretter. Seite 47 enthält ausschließlich Toaster, Wasserkessel, Brot-Backform, Universal-Herdbackblech, Küchentuch-Set und Nicer Dicer.
 - Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-/Nonfood-Bedingungen bleiben außerhalb des Lebensmittelfeeds.
+
+
+### Lidl Zellingen – PDF-Seiten 48–49 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 48/49 SHA-256 `558b4a52f9d2cb7d56afa51eb0fb1c25e6d0e17aa3eeb6339ba3ee25d05f8a92` bzw. `5e4bcd8637ab7e08cfd3fc9a7b5510a651572e4c8ce1867bd0672059013e4463`.
+
+- Seite 48 enthält ausschließlich Küchen-/Haushaltswaren: Premium-Gusseisenbräter, Premium-Gusseisentopf, Gusseisengrillpfanne/-pfanne, Gusseisenservierpfanne und Gusseisen-Brotbackform/-Brottopf. Seite 49 enthält ausschließlich Tafelbesteck, Geschirrset, Mikrowelle, OptiGrill, Heißluftfritteuse und Küchenmaschine.
+- Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-/Versandhinweise bleiben außerhalb des Lebensmittelfeeds.
