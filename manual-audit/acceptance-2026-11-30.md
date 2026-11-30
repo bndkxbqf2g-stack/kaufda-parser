@@ -2601,3 +2601,8 @@ Der Originalbeleg (manifestierte ALDI-PDF, SHA-256 `cc032ef5e2a9db6bab2a294ce2df
 ### Netto Thüngersheim – Seite 1 vollständige Felder (2026-11-30)
 
 Der Originalseitenabgleich bestätigt 7 Foodkarten und 1 abgegrenzte Nonfood-Karte (Persil). Die sichtbaren Netto-App-Preise (Milka 0,85 €, Jacobs 4,49 €, Milram 1,11 €) sowie die Hasseröder-Mehrfachkaufaktion (2 Kisten 15,77 €) wurden nicht als allgemeine Einzelpreise übernommen. Das historische Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt wegen fehlender vollständiger Kartenbindung `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 2 vollständige Felder und PAYBACK-Abgrenzung (2026-11-30)
+
+Soll: 5 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 5 offen/fehlend. App-Preis Paprika 1,29 € bleibt bedingt; die drei PAYBACK-/Markenflächen werden nicht vom Produktpreis abgezogen und nicht als Foodkarten gezählt. Die Coupons sind als separate bedingte Aktionen mit Aktivierung, Mindestumsatz/Warengruppe und Gültigkeit 30.11.–05.12.2026 zu behandeln. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.

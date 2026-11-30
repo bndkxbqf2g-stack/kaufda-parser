@@ -768,3 +768,8 @@ Der ältere Befund „ab Fr. 27.11.“ mit neun Karten ist durch den unabhängig
 ### Netto Thüngersheim – Seite 1 unabhängige Originalpräzisierung (2026-11-30)
 
 Die offizielle Netto-Ausgabe für `storeid=4371` (30.11.–05.12.2026) wurde auf Seite 1 erneut visuell/Textlayer-basiert geprüft. Sieben Food-/Getränkekarten sind eindeutig abgegrenzt: Hähnchen-Brustfilet 1 kg/7,99 €; Kiwi grün Stück/0,12 €; Milka Weihnachtsmann 45 g/0,95 €, Netto-App 0,85 €; Jacobs Krönung 500 g/5,49 €, App 4,49 €; Milram Käsescheiben 125–150 g/1,29 €, App 1,11 €; Hasseröder Premium Pils 2×20×0,5 l/35,98 € zzgl. Pfand, Einzelkiste 17,99 €, 2 für 15,77 €; Toffifee 125 g/0,88 €. Persil Waschmittel ist Nonfood und ausgeschlossen. Das Artefakt bleibt für diese Seite ohne belastbare `sourcePageNumber`-Bindung; 7/7 unabhängige Sollkarten, 0/7 bestätigte Parserbindungen. App-, PAYBACK- und Mehrfachkaufbedingungen werden getrennt vom Einzelpreis geführt.
+
+
+### Netto Thüngersheim – Seite 2 Produkt-/PAYBACK-Abgrenzung (2026-11-30)
+
+Die offizielle Netto-Seite 2 wurde unabhängig gerendert. Fünf Foodkarten sind eindeutig: Paprika rot 500 g/1,69 €, Netto-App 1,29 €; Meggle Feine Butter oder Streichzart 250 g/0,99 €; Dr. Oetker Pizza 390–410 g/1,99 €; Knorr Fix 32–100 g/0,44 €; Rotkäppchen Sekt/alkoholfrei 0,2 l/0,99 €. Die 30-%-Kinder-Markenaktion ist eine bedingte Markenaktion, keine einzelne Produktkarte. Die 44fach-PAYBACK-Coupons für Pampers und WC-Steine sind einkaufs-/warengruppenbezogene Aktionen und werden separat geführt; Alcojet ist Nonfood, die 50 Extra-Punkte darauf kein Food-Soll. Das Artefakt liefert 0/5 belastbare Seitenbindungen; Netto bleibt `incomplete`.
