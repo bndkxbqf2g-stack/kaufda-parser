@@ -12,7 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
-import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl } from './kaufland-official.mjs';
+import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl, kauflandDetailLinkStatus } from './kaufland-official.mjs';
 import {
   collectLidlOfficialProspect,
   extractLidlProspectPageCards,
@@ -2818,17 +2818,31 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     validFrom: collected.flyer?.metadataStartDate ?? null,
     validUntil: collected.flyer?.metadataEndDate ?? null
   }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, fetchedAt));
-  // The PDF card text is a defensible product/price observation, but the
-  // structured detail URL still says DE4873. Keep every promoted card
-  // explicitly review-only until that branch mapping is resolved.
-  const offers = assessments.map((item) => attachPageProvenance(item.offer)).filter(Boolean).map((offer) => ({
-    ...offer,
-    marketLocationStatus: collected.locationStatus,
-    status: 'needs-review',
-    reviewStatus: 'needs-review',
-    planningStatus: 'needs-review',
-    evidence: { ...offer.evidence, source: { ...(offer.evidence?.source ?? {}), detailLinkStore: 'DE4873', targetStore: '5103', status: 'needs-review' } }
-  }));
+  // DE4873 links can be emitted by the same official issue that is explicitly
+  // bound to target store 5103. They are accepted only after the independent
+  // target-store page is matched; otherwise every card remains review-only.
+  const detailLinkStatuses = collected.cards.map((card) => kauflandDetailLinkStatus(card.detailUrl, collected.locationStatus));
+  const detailLinksValidated = detailLinkStatuses.length > 0 && detailLinkStatuses.every((status) => status !== 'needs-review');
+  const offers = assessments.map((item) => attachPageProvenance(item.offer)).filter(Boolean).map((offer) => {
+    const evidenceSource = {
+      ...(offer.evidence?.source ?? {}),
+      detailLinkStore: 'DE4873',
+      targetStore: '5103',
+      status: detailLinksValidated ? 'validated-same-official-issue' : 'needs-review'
+    };
+    return detailLinksValidated ? {
+      ...offer,
+      marketLocationStatus: collected.locationStatus,
+      evidence: { ...offer.evidence, source: evidenceSource }
+    } : {
+      ...offer,
+      marketLocationStatus: collected.locationStatus,
+      status: 'needs-review',
+      reviewStatus: 'needs-review',
+      planningStatus: 'needs-review',
+      evidence: { ...offer.evidence, source: evidenceSource }
+    };
+  });
   const reviewItems = [
     ...offers,
     ...assessments.map((item) => attachPageProvenance(item.reviewItem)).filter((item) => item && item.classification?.label !== 'nonfood')
@@ -2870,8 +2884,8 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
     timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, pdfTextMs: collected.pdfExtractionMs ?? null, ocrMs: 0 },
     warnings: collected.status === 'not-available' ? [`Kein offizieller Kaufland-Prospekt für ${planningDate} verfügbar.`] : [
-      'Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; alle Karten bleiben review-only.',
-      ...(collected.pdfTextStatus === 'available' ? [`PDF-Text ordnet ${offers.length} Karten räumlich Produkt, Packung und Preis zu; wegen der widersprüchlichen DE4873-Detailkennung bleiben sie review-only.`] : []),
+      ...(detailLinksValidated ? ['DE4873-Detail-Links stammen aus derselben offiziell auf DE5103 gebundenen Ausgabe; die Filialseite ist bestätigt.'] : ['Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; Karten bleiben review-only.']),
+      ...(collected.pdfTextStatus === 'available' ? [`PDF-Text ordnet ${offers.length} Karten räumlich Produkt, Packung und Preis zu.`] : []),
       ...(collected.pdfTextStatus === 'failed' ? ['Der offizielle Kaufland-PDF-Text konnte nicht gelesen werden; Karten bleiben ohne Preisbeleg review-only.'] : []),
       ...(collected.locationStatus === 'matched' ? [] : ['Die offizielle Filialseite konnte die Nürnberger Straße 12 nicht sichtbar bestätigen; Standortstatus bleibt unknown.']),
       ...(collected.promotionPageCount ? [`${collected.promotionPageCount} Promotionsseiten haben keinen strukturierten Produktkartenindex.`] : [])
