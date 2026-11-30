@@ -1076,3 +1076,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages52-53-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 54–55 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Seiten 54–55 enthalten elf klar erkennbare Kinderbekleidungs-/Schuhkarten und 0 Foodkarten. Das Artefakt liefert 0 Karten. Diese Seiten werden nicht in den Food-Kartendenominator aufgenommen; Lidl bleibt wegen anderer offener Foodseiten, unbekannter Layouts und Kartenbindungen unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages54-55-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
