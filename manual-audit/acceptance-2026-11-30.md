@@ -1546,3 +1546,8 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 63–64 (SHA-256
 - Seite 63: ausschließlich Feuerwerk/Nonfood; erwartete Foodkarten 0, historische Parserkarten 0.
 - Seite 64: sechs Foodkarten: Lavazza Qualita Rossa Maxipack Kaffeekapseln (171 g, 7,99 €), Lavazza Crema e gusto Kaffee gemahlen (250 g, 4,49 €), Senseo Kaffee Pads (333 g, 6,79 €), Meßmer Wintertee (43–50 g, 1,49 €; App 1,29 €), Jacobs Weihnachtskaffee (200–225 g, 4,99 €) und Jacobs Espresso Konzentrat (485 ml, 4,49 €; App 4,49?; sichtbarer App-Grundpreis bleibt an der Karte). Historische Parserkarten: 0; 6 fehlen.
 - Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
+
+
+### Korrektur – Netto Seite 64 Jacobs Espresso
+
+Die sichtbare Jacobs-Espresso-Karte auf Seite 64 enthält ein `+APP`-Label und mehrere benachbarte Preis-/Prozentangaben. Die genaue Normal-/App-Preiszuordnung ist aus der extrahierten Textreihenfolge nicht belastbar; sie bleibt `needs-review`. Produkt, 485 ml und die sichtbare Angebotskarte sind belegt, aber kein Preis darf aus dieser Zeile automatisch übernommen werden.
