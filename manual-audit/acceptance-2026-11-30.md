@@ -1517,3 +1517,14 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 59–60 (SHA-256
 - Seite 59: sieben Foodkarten: Mini Wiener (2 × 160 g, 1,99 €), Pfälzer Edelsalami (650 g, 4,99 €), Leberwurst (200 g, 1,49 €), Spanferkel-Rollbraten (1 kg, 8,99 €), Schweine-Schinkenbraten (ca. 1,2 kg, 5,99 €/kg), Wachteln (4 Stück/ca. 600 g, 9,90 €) und Ganzer Steinbutt (ca. 1,5 kg, 2,79 €/100 g). Historische Parserkarten: 0; 7 fehlen.
 - Seite 60: acht Foodkarten: Dr.-Oetker-Protein-Pudding (400 g, 1,99 €; App 1,79 €), Berchtesgadener Milch (1 l, 1,11 €), Lätta (450 g, 1,29 €; App 1,11 €), Lava Cake (2 × 90 g, 2,69 €; App 2,49 €), Petrella Frischkäse (125 g, 1,49 €), Milram Reibekäse (150 g, 1,49 €), Président Weichkäse (200 g, 2,49 €) und Dovgan Torten (1 kg, 8,99 €). Historische Parserkarten: 0; 8 fehlen.
 - Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. App-Preise bleiben an die jeweilige Karte gebunden; Netto bleibt wegen fehlender Parserbindungen `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 69–73
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 69–73 (Seiten 69–73; PAYBACK-Seiten SHA-256 nicht erneut aus dem Parserartefakt übernommen).
+
+- Seiten 69–70: Newsletter-, App- und Streaming-/Online-Hinweise; 0 Lebensmittelkarten und 0 Produkt-Parserkarten.
+- Seite 71: PAYBACK-Programminformation (Anmeldung, Punkte sammeln, Coupons aktivieren, Einlösung ab 200 Punkten); keine Produktkarte.
+- Seite 72: 2 PAYBACK-eCoupons: 44FACH °P auf BioBio Kefir und 44FACH °P auf Pringles. Jeweils einmalig ab 2 € Mindestumsatz auf die genannte Warengruppe, nicht kombinierbar, gültig 30.11.–05.12.2026, eCoupon-Aktivierung; Prospekt weist jeweils 22 % Rabattäquivalent aus.
+- Seite 73: 8 PAYBACK-eCoupons: 50FACH °P Hörgerätebatterien (25 %), 44FACH °P Schloss Herrenbrunn (22 %), 35FACH °P Babygläschen (17,5 %), 35FACH °P Haarpflege (17,5 %), 35FACH °P Wintervogelfutter (17,5 %), 20 EXTRA °P yFood (10 %), 44FACH °P Bio-Nudelsaucen/Pestos (22 %) und 44FACH °P Mondo Italiano Pizzen (22 %). Für alle: einmalig ab 2 € Mindestumsatz, nicht kombinierbar, eCoupon-Aktivierung, gültig 30.11.–05.12.2026.
+- Diese zehn Coupons sind eigenständige bedingte Korbaktionen/Punkteaktionen, keine Produktkarten. Der ausgewiesene Rabattprozentsatz wird getrennt vom Produktpreis geführt und nicht automatisch vom Preis abgezogen.
