@@ -1356,13 +1356,14 @@ Die offiziellen DE5103-Seiten 50–51 wurden aus dem gesicherten Prospekt geprü
 
 Das historische Artefakt liefert unter sourcePageNumber=50 und =51 **keine Karten**. Damit sind 17 sichtbare Foodkarten unabhängig belegt, aber 0 korrekt zugeordnet; die Seiten bleiben vollständig abweichend und Kaufland DE5103 bleibt incomplete. Die DE4873-Detail-URLs werden für diese belegten DE5103-Karten nicht als eigenständiger Standortnachweis verwendet.
 
+
 ### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 52–57 (2026-11-30)
 
 Die offiziellen DE5103-Seiten 52–57 wurden vollständig als Abschlussblock geprüft.
 
 - **Seite 52:** 4 sichtbare Foodkarten – Ültje Erdnüsse 150–180 g/1,79 € (3+1 gratis bzw. 4er-Bedingung sichtbar); Funny-Frisch Knuspersnack 75–100 g/1,11 € (4 für 3 € sichtbar); Haribo Fruchtgummis/Lakritze XXL 340 g/1,19 €; Elephant Knabbergebäck 125–180 g/1,69 € (XTRA 1,49 €). Odol/Dr. Best, Purina, Dokas, Lenor und WC-Frisch sind Nonfood bzw. Tierbedarf und nicht in der Food-Soll-Liste. Artefakt: 0 Karten.
-- **Seite 53:** 9 sichtbare Food-/Getränkekarten – Oettinger Kasten 20×0,5 l/6,99 €; Erdinger Kasten 20×0,5 l/12,99 €; Sierra Tequila 0,7 l/10,99 €; Storck Nimm2 200–429 g/1,69 €; Merci Together 175 g/2,19 €; Gerstacker Glühwein 1 l/2,79 €; Fuze Tea 1,25 l/0,99 € bzw. XTRA 0,80 €; Rockstar 0,5 l/0,75 € bzw. XTRA 0,?5 € sichtbar; Ouzo 12/Gold 12 0,7 l/8,99 € bzw. XTRA 8,99 € sichtbar. Artefakt: 1 Milchkarte (K-Classic H-Milch, tatsächlich Seite 51) – falsche Seitenbindung, keine korrekte Zuordnung.
-- **Seite 54:** 1 sichtbare Foodkarte – Ritter Sport 100 g/0,88 € XTRA bzw. 0,99 € Aktionspreis. Artefakt: 2 Karten (Ültje und Funny-Frisch, tatsächlich Seite 52) – falsche Seitenbindung.
+- **Seite 53:** 9 sichtbare Food-/Getränkekarten – Oettinger Kasten 20×0,5 l/6,99 €; Erdinger Kasten 20×0,5 l/12,99 €; Sierra Tequila 0,7 l/10,99 €; Storck Nimm2 200–429 g/1,69 €; Merci Together 175 g/2,19 €; Gerstacker Glühwein 1 l/2,79 €; Fuze Tea 1,25 l/1,29 € (XTRA 0,99 €); Rockstar 0,5 l/0,88 € (XTRA 0,75 €); Ouzo 12/Gold 12 0,7 l/9,99 € (XTRA 8,99 €). Artefakt: 1 Milchkarte (K-Classic H-Milch, tatsächlich Seite 51) – falsche Seitenbindung, keine korrekte Zuordnung.
+- **Seite 54:** 1 sichtbare Foodkarte – Ritter Sport 100 g/0,99 € (XTRA 0,88 €). Artefakt: 2 Karten (Ültje und Funny-Frisch, tatsächlich Seite 52) – falsche Seitenbindung.
 - **Seite 55:** 3 sichtbare Foodkarten – Barilla Pesto 190–200 g/1,59 €; Dallmayr Crema d’Oro 1 kg/11,99 €; Jack Daniel’s 0,7 l/14,79 €. Artefakt: 0 Karten.
 - **Seite 56:** 6 sichtbare Foodkarten – Eisbergsalat/0,79 €; K-Purland Hähnchenschenkel XXL 2 kg/6,49 €; Rama Cremefine/vegane Creme 200–250 ml/0,79 €; Bertolli Olivenöl 500 ml/4,99 €; Iglo Fischstäbchen 360–450 g/2,49 €; Lindt Weihnachtsmann 125 g/2,99 €. Toilettenpapier ist Nonfood und ausgeschlossen. Artefakt: 0 Karten.
 - **Seite 57:** 1 sichtbare Foodkarte – Bahlsen Gebäckspezialitäten 100–125 g/2,69 €. Artefakt: 0 Karten.
