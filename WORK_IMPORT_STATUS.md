@@ -23,3 +23,8 @@ Seite 14 enthält 11, Seite 15 weitere 11 Food-/Getränkekarten bzw. Aktionsflä
 ### Kaufland DE5103 – Seiten 16–17
 
 Seite 16 (Rettertüten-Information) und Seite 17 (Gewinnspiel) enthalten keine Food-Angebotskarten. Das Artefakt weist trotzdem 5 Foodzeilen auf Seite 16 und 3 auf Seite 17 aus; sie gehören sichtbar zu den vorherigen Prospektseiten 14–15. Damit sind 8 zusätzliche/falsch gebundene Zeilen bestätigt. Die Seitenbindung bleibt ein Parserblocker; Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 18–19
+
+Seite 18 enthält 11 Obstkarten, Seite 19 zehn Gemüse-/Frischekarten. Das historische DE5103-Artefakt liefert auf beiden Seiten 0 Karten; 21 Foodkarten fehlen. Kaufland bleibt incomplete.
