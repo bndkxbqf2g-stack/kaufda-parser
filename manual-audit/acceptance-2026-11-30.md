@@ -2596,3 +2596,8 @@ Die 17 Foodkarten wurden aus dem Original mit Packung, Aktionspreis, Referenzpre
 ### ALDI SÜD Zellingen – Seiten-24-Korrektur und Datumsgrenze (2026-11-30)
 
 Der Originalbeleg (manifestierte ALDI-PDF, SHA-256 `cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef`) bestätigt „ab Fr. 4.12.“ und zehn sichtbare Angebotskarten. Der frühere Abschnitt mit „ab Fr. 27.11.“/neun Karten ist als überholter Befund zu behandeln, nicht als aktueller Sollwert. Abgleich: Soll 10, Artefakt 4, davon 4 auf der Seite wiedererkennbar, 6 fehlend; die Entenkeulen-Menge ist im Artefakt unvollständig. Wegen der Gültigkeit ab 04.12. gehört die Seite nicht in die planungsbereite Zielwoche ab 30.11.; alle Karten bleiben `needs-review`. Keine automatische Freigabe.
+
+
+### Netto Thüngersheim – Seite 1 vollständige Felder (2026-11-30)
+
+Der Originalseitenabgleich bestätigt 7 Foodkarten und 1 abgegrenzte Nonfood-Karte (Persil). Die sichtbaren Netto-App-Preise (Milka 0,85 €, Jacobs 4,49 €, Milram 1,11 €) sowie die Hasseröder-Mehrfachkaufaktion (2 Kisten 15,77 €) wurden nicht als allgemeine Einzelpreise übernommen. Das historische Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt wegen fehlender vollständiger Kartenbindung `needs-review`/ `incomplete`.
