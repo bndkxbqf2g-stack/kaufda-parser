@@ -1427,3 +1427,8 @@ Aus dem offiziellen DE5103-PDF (57 Seiten) wurden physische PDF-Seiten 2 und 3 u
 Artefakt [15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde gegen die unabhängige Soll-Liste gefiltert: physische PDF-Seite 2 = 9 Sollkarten, 0 Artefaktkarten; Seite 3 = 8 Sollkarten, 1 Artefaktkarte (OATLY), deren 1,66-€/1,79-€-Zuordnung die sichtbare Mehrfachrabattkarte nicht eindeutig abbildet. Ergebnis: 16 fehlende Karten, 1 bestätigter Preis-/Bedingungsfehler, 0 korrekt planungsbereite Karten in diesem Paket.
 
 Der Parser behandelt seit den Remote-Commits `3359a22`, `d557a2b` und `97eb94a` mehrere Rabattpreise ohne eindeutige XTRA-/Bedingungszuordnung fail-closed als `needs-review`; Testlauf [#46473473053](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46473473053) auf dem aktuellen Head war erfolgreich. PR #23 bleibt Draft; kein All-check, Merge oder Publish.
+
+
+## Lidl-Seiten 72–73: unabhängiger Food-Abgleich (2026-11-30)
+
+Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmittelkarten aus, gültig ab 03.12.2026. Im Lidl-Marktartefakt [15326538618](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15326538618) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurden für `sourcePageNumber=72,73` 0 Parserzeilen gefunden. Ergebnis: 11 bestätigte fehlende Karten, keine zusätzliche/falsch zugeordnete Karte in diesem Block. Die Lidl-Plus-Tomatenpreise bleiben bedingt; Filialnachweis und 52 unbekannte Layoutseiten bleiben offen. Kein All-check, Merge oder Publish.
