@@ -1395,3 +1395,23 @@ Das lokale Artefakt `/tmp/acceptance-kaufland.json` stammt vom 2026-11-29 und is
 ## Korrektur Netto-CI-Zuordnung (2026-11-30)
 
 Die frühere Zeile zur Netto-Regression nannte die falsche Actions-Run-ID. Der exakte erfolgreiche Testlauf für Code-Head `3564f0289282c227d614e29807c907048e1d25a4` ist [Run #46457220030](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46457220030). [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) gehört zum vorherigen EDEKA-Dokumentations-Head `cc0a79fa4e5774bc297933a2814cf05c85b340bd`. Die Netto-Regression ist damit technisch auf dem exakten Code-Head geprüft; die unabhängige 83-Seiten-Kartenabnahme bleibt offen. Historische Feeds, Parserregeln und Veröffentlichungsstatus bleiben unverändert.
+
+
+## Kaufland-Seitenbindung korrigiert (2026-11-30)
+
+Für den offiziellen DE5103-Prospekt mit 57 PDF-Seiten wurden die vorhandenen
+Sollbelege der PDF-Seiten 14–17 und das Kaufland-Artefakt
+[15331886132 aus Run #46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616/artifacts/15331886132)
+als Referenz verwendet. Die API-Seitennummer wird bei eingefügten
+`PROMOTION`-Seiten nicht mehr als physische PDF-Seite ausgegeben:
+
+- `viewerPageNumber`: Seitennummer im Viewerindex
+- `viewerPageUrl`/`sourcePage`: navigierbare Viewer-Seite
+- `pdfPageNumber`/`sourcePageNumber`: physische PDF-Seite ohne PROMOTION-Seiten
+
+Die Weitergabe in `src/index.mjs` übernimmt diese Trennung auch in
+`evidence.source`. Ein Regressionstest mit eingefügten PROMOTION-Seiten deckt
+die Bindung bis zur physischen PDF-Seite 14 ab; die DE4873-Produktlinks bleiben
+weiterhin review-only und werden nicht als Standortbeleg für DE5103 verwendet.
+Gezielte Kaufland- und Parser-Tests, Konfigurationsprüfung und `git diff --check`
+sind erfolgreich. Kein all-check, kein Merge und kein Publish.
