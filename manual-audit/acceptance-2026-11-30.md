@@ -1693,3 +1693,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 36 enthält drei Wein-/Champagnerkarten: Comte de Senneval Champagner (0,75 l, 21,99 €), Felix Solis Viña Albali (0,75 l, 4,99 €) und François Dubessy Pouilly-Fumé (0,75 l, 11,99 €). Der Parser liefert 0; 3 Getränkekarten fehlen.
 - Seite 37 enthält vier Getränkekarten: Barista Pinotage (0,75 l, 7,99 €), Cave St. Pierre Fendant (0,75 l, 11,99 €), Tokaji Amethyst Szamorodni (0,5 l, 5,59 €) und Heineken 5-Liter-Bierfass (5 l, 12,99 €). Der Parser liefert 0; 4 Getränkekarten fehlen.
 - Die Lidl-Plus-Versandkostenfrei-Couponhinweise sind keine Produktkarten und werden nicht in den Lebensmittelkartenbestand aufgenommen.
+
+
+### Lidl Zellingen – PDF-Seiten 38–39 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seite 38 SHA-256 `649d5ca1123504306a813c1975c12e45776e3023f1d9eccabcf60886c2a834e6`, Seite 39 SHA-256 `ef1c837c2a19e64e79a4c8ad870f425c9810eac446a8e47217371764feae3587`.
+
+- Seite 38 enthält neun Eiskarten: Bon Gelati Hörnchen (720 ml, 1,59 €), Waffel-Sandwich-Eis (720 ml, 1,59 €), Gelatelli Protein Ice Bar (350 ml, 2,49 €), Bon Gelati Stieleis Mini (600 ml, 2,49 €), Bon Gelati Stieleis (6 × 100 ml, Lidl Plus 2,22 €; Normalpreis 2,99 €), Gelatelli Premium Eisbecher (500 ml, 2,29 €), Gelatelli Dessertgenuss Eis (510 ml, Lidl Plus 1,49 €; Normalpreis 1,79 €), Bon Gelati Eiscreme (1 l, 1,59 €) und Bon Gelati Eis Bourbon Vanille (2,5 l, Lidl Plus 2,49 €; Normalpreis 3,29 €). Der Parser liefert zwei Zeilen: Waffel-Sandwich stimmt; Bourbon Vanille ist mit 1,59 € statt dem sichtbaren Lidl-Plus-Preis 2,49 € falsch zugeordnet. Sieben Karten fehlen.
+- Seite 39 enthält ausschließlich eine Arbeitgeber-/Bewerbungsseite ohne Lebensmittel- oder Getränkekarten; der Parser liefert 0 Karten.
+- Ergebnis: Seite 38 1/9 korrekt, 1 falsche Preiszuordnung, 7 fehlend; Seite 39 0/0. Keine App-Preisabweichung wird automatisch freigegeben.

@@ -325,3 +325,8 @@ Unabhängiger Originalabgleich: Seite 34 enthält 6 Wein-/Champagnerkarten, Pars
 ### Lidl Zellingen – Seiten 36–37 geprüft
 
 Unabhängiger Originalabgleich: Seite 36 enthält 3 Wein-/Champagnerkarten, Parser 0; 3 fehlen. Seite 37 enthält 4 Getränkekarten, Parser 0; 4 fehlen. Coupon-/Versandhinweise bleiben außerhalb der Produktkarten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 38–39 geprüft
+
+Unabhängiger Originalabgleich: Seite 38 enthält 9 Eiskarten; 1 Parserkarte stimmt, eine Lidl-Plus-Preiszuordnung ist falsch (1,59 € statt 2,49 €), 7 Karten fehlen. Seite 39 ist eine reine Bewerbungs-/Serviceseite mit 0 Foodkarten und 0 Parserkarten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
