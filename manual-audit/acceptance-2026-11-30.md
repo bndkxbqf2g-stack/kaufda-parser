@@ -2340,3 +2340,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **0** | **13 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
 
 Die unabhängige Abgrenzung bestätigt, dass Seiten 12–13 keine Foodkarten enthalten. Die fehlende Seitenbindung des Artefakts verhindert hier keine Food-Abnahme.
+
+
+### Lidl Zellingen – PDF-Seiten 14–15 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig ab 30.11. bis 05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 14 | 6 | Bicolor Croissant 0,79 €, Schoko Cronut 0,99 €, Apfeltasche 3 Stück 1,38 € mit 3-für-2/Normalpreis 2,07 €, Berliner 450 g/2,29 €, Buttercroissant 3 Stück 0,98 €, BON GELATI Stieleis Mandel 6×100 ml/2,22 € mit Lidl Plus | 0 | 6 fehlend |
+| 15 | 9 | Hähnchenbrustfilets 600 g/4,99 €, Lammfilets ca. 493 g/14,79 €, junge Ente 5,59 €/kg mit Lidl Plus, Rindersteak 4,49 € mit Lidl Plus, Lachsfilet-Portionen 8×125 g/15,99 €, Rinderhackfleisch 500 g/4,59 €, Schweine-Schälrippe 3,99 €/kg, Putenbrustfilet 1 kg/8,49 €, Hammel Riesling/Weißburgunder 0,75 l/3,99 € mit Lidl Plus | 0 | 9 fehlend |
+| **Paket** | **15** |  | **0** | **15 fehlend** |
+
+Die Aktions-, Mehrfachkauf- und Lidl-Plus-Bedingungen wurden je Karte getrennt erfasst. Das vorhandene Artefakt liefert für Seiten 14–15 keinen belastbaren Seiten-/Kartenbeleg; keine Karte wird automatisch auf `ready` gesetzt.

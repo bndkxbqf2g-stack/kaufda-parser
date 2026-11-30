@@ -638,3 +638,8 @@ Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d309
 ### Lidl Seiten 12–13 – offizieller PDF-Abgleich – 2026-11-30
 
 Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 12–13 unabhängig geprüft. Seite 12 enthält sechs reine Online-Nonfoodkarten aus dem Heiz-/Haushaltsbereich. Seite 13 enthält sieben reine Nonfoodkarten aus Kinderbekleidung, Schuhen und Sport (darunter eine kombinierte Schneejacke/-hose-Karte mit zwei Preisen). Es gibt in diesem Paket keine Lebensmittel- oder Getränkekarte. Das vorhandene Marktartefakt weist keine belastbare Seitenbindung für den Block aus; kein Food-Fehltreffer.
+
+
+### Lidl Seiten 14–15 – offizieller PDF-Abgleich – 2026-11-30
+
+Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 14–15 unabhängig geprüft. Seite 14 enthält 6 Foodkarten (Bicolor Croissant, Schoko Cronut, Apfeltasche, Berliner, Buttercroissant und BON GELATI Stieleis Mandel); die 3-für-2- und Lidl-Plus-Bedingungen bleiben an den jeweiligen Karten. Seite 15 enthält 9 Food-/Getränkekarten (Hähnchenbrustfilets, Lammfilets, junge Ente, Rindersteak, Lachsfilet-Portionen, Rinderhackfleisch, Schweine-Schälrippe, Putenbrustfilet und Lidl-Plus-Wein). Für den Block ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; 15 Foodkarten bleiben im Abgleich offen.
