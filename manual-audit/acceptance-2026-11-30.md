@@ -1392,3 +1392,10 @@ Die gesicherten Netto-Originalseiten 27–28 wurden unabhängig geprüft.
 ## Dokumentationssynchronisierung – 2026-11-30
 
 Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be950f1`. Der aktuelle Statusabgleich steht in `WORK_IMPORT_STATUS.md`, Commit `0a8751ebf533aabf16d401ea3231a60d1be950f1`. Die vorstehenden Lauf- und Prüfstände bleiben historische Belege; sie werden nicht als neuer fachlicher all-check ausgegeben. Die vollständige Fünf-Markt-Abnahme, der Merge und die Veröffentlichung bleiben offen.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 29–30 (2026-11-30)
+
+- **Seite 29:** 8 sichtbare Foodkarten – Premium Olivenöl Extra Virgin 500 ml/6,99 €; Manuka Honig MGO 400+ 250 g/16,99 €; Crème Brûlée 2 × 100 g/1,69 €; Aceto Balsamico di Modena 250 ml/2,99 €; Karamell-Keks-Creme 400 g/2,49 €; Lieblings Steinofen-Baguette 250 g/0,99 €; Tête de Moine Rosetten 100 g/3,99 €; Burrata di bufala 100 g/1,69 €. Das Artefakt enthält nur Premium Olivenöl und Manuka Honig; 6 Karten fehlen.
+- **Seite 30:** 4 sichtbare Foodkarten – Fleischsalat 200 g/0,99 €; Sahnepudding 500 g/1,39 €; Rinderfond oder Gemüsefond 400 ml/2,29 €; Schottischer Räucherlachs 100 g/3,49 €. Das Artefakt enthält nur Schottischen Räucherlachs; 3 Karten fehlen.
+
+**Paketbefund:** 12 unabhängige Foodkarten, 3 historische Parserkarten vorhanden, 9 bestätigt fehlend. Die vorhandenen Karten sind über KaufDA-Seitenlinks belegbar, bleiben jedoch Teil des historischen Vergleichs und ersetzen keinen neuen Originalkartenlauf. Netto bleibt incomplete.
