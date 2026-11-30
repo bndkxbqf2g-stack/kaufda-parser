@@ -175,3 +175,8 @@ Unabhängiger PDF-Abgleich: 6 sichtbare Foodkarten, keine korrekt zugeordnete Pa
 ### Netto Thüngersheim – Seiten 41–42
 
 Unabhängige Seitenabgrenzung: ausschließlich Geschenkkarten, Gutscheingold, Prepaid-/Telekommunikations- und sonstige Nonfood-/Finanzangebote; 0 Foodkarten und 0 Food-Parserkarten. Acceptance-Commit: `ed3bb5eb6deb10a76beee20050209e9fa61d1936`.
+
+
+### Netto Thüngersheim – Seiten 43–44
+
+Unabhängige Seitenabgrenzung: Holiday-on-Ice-Tickets/Veranstaltungsrabatte sowie Hygieneartikel; 0 Foodkarten und 0 Food-Parserkarten. Acceptance-Commit: `c02b2942b341c0e4b51d389a221a4c80b2cf5124`.
