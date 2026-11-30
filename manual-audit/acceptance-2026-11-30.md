@@ -3157,3 +3157,10 @@ Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichb
 - Lidl-Seiten 20–21 wurden gegen das offizielle KW49-PDF geprüft. Seite 20 enthält acht Food-/Getränkekarten; das Artefakt bindet nur Butaris (2,99 €, 250 g, needs-review), sieben Karten fehlen. Seite 21 enthält keine Foodkarte, sondern Lidl-Plus-/Partner- und Streamingvorteile.
 - Der Befund ergänzt die bereits dokumentierten Lidl-Seitenpakete. Unbekannte Layouts, fehlende Karten und der Filialnachweis für Am Güßgraben 2 bleiben offen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 22–23 (Freigabe 2026-11-30)
+
+- Lidl-Seiten 22–23 wurden gegen das offizielle KW49-PDF geprüft. Seite 22 enthält eine Fin-Carré-Tafelschokolade; der Parser bindet diese Karte mit 0,65 €, 100 g und needs-review. Seite 23 enthält fünf benachbarte Tafelschokoladenkarten, darunter eine Lidl-Plus-Bedingung; alle fünf fehlen im Artefakt.
+- Der Markt bleibt wegen fehlender Karten, unbekannter Layouts und offenem Filialnachweis unvollständig.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.

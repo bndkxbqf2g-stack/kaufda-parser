@@ -957,3 +957,8 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyroli
 ## Lidl-Seiten 20–21 (unabhängiger Kartenabgleich)
 
 Quelle: offizielles Lidl-KW49-PDF (lokaler Beleg /tmp/lidl-kw49-official.pdf), Zielausgabe ab 30.11.2026. Seite 20 zeigt acht Food-/Getränkekarten: Milka MMMAX, Tillman's Toasty, Aoste Stickado/Longhetti, Butaris Butterschmalz, Jameson Irish Whiskey, Chivas Regal, Cimarosa Sauvignon Blanc und Ben Bracken Speyside Single Malt. Im Marktartefakt ist nur Butaris mit 2,99 € und 250 g als needs-review vorhanden; sieben Karten fehlen. Seite 21 enthält ausschließlich Lidl-Plus-Tank-, Punkte- und Streamingpartnerbedingungen und keine Foodkarte. Die Prüfung ist kein Filial- oder Vollständigkeitsnachweis; Lidl bleibt unvollständig.
+
+
+## Lidl-Seiten 22–23 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 22: Fin Carré Tafelschokolade, 100 g, 0,65 €, im Artefakt vorhanden und needs-review. Seite 23: Fin Carré Tafelschokolade Nuss, Nusskracher, Edel Tafelschokolade mit Lidl-Plus-Preis sowie zwei weitere Tafelschokoladenkarten; fünf Karten fehlen im Artefakt. Die benachbarten Karten und die Lidl-Plus-Bedingung werden nicht zusammengeführt. Kein Filial- oder Vollständigkeitsnachweis.
