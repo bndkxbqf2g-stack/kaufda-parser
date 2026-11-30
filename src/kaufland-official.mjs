@@ -135,7 +135,8 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       continue;
     }
     const xtraReference = items.find((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text)));
-    const directXtraLabels = items.filter((item) => /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
+    const directXtraLabels = items.filter((item) => /kaufland\\s*card|\\bxtra\\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
+    const allDiscountLabels = items.filter((item) => /^[-–—]?\\d{1,2}%$/.test(cleanPdfText(item.text)));
     const xtraReferenceTop = xtraReference ? pdfItemTop(xtraReference, page) : null;
     const discountLabels = xtraReference && Number.isFinite(xtraReferenceTop)
       ? items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text))
@@ -154,6 +155,36 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       const bDistance = Math.abs(pdfItemTop(b, page) - labelTop);
       return aDistance - bDistance;
     })[0] ?? null;
+    const discountPriceCount = allDiscountLabels.length;
+    const ambiguousDiscountPrices = discountPriceCount > 1
+      && !loyalty
+      && uniquePrices.length >= 2;
+    if (ambiguousDiscountPrices) {
+      const text = items
+        .sort((a, b) => pdfItemTop(a, page) - pdfItemTop(b, page) || Number(a.x ?? 0) - Number(b.x ?? 0))
+        .map((item) => cleanPdfText(item.text))
+        .filter(Boolean)
+        .join('\\n');
+      result.push({
+        ...card,
+        pdfText: text,
+        pdfPriceText: null,
+        pdfPriceEvidence: {
+          pageNumber: card.pdfPageNumber,
+          pdfPageNumber: card.pdfPageNumber,
+          viewerPageNumber: card.viewerPageNumber,
+          viewerPageUrl: card.viewerPageUrl,
+          cardId: card.cardId,
+          currentPrice: null,
+          previousPrice: null,
+          loyaltyPrice: null,
+          ambiguousPrices: uniquePrices.map((price) => price.value),
+          ambiguity: 'Mehrere Rabattpreise ohne eindeutige XTRA-/Bedingungszuordnung',
+          region
+        }
+      });
+      continue;
+    }
     const regular = uniquePrices.filter((price) => price !== loyalty)
       .sort((a, b) => Number(b.height ?? 0) - Number(a.height ?? 0));
     const current = regular[0] ?? null;
