@@ -3621,3 +3621,10 @@ Die unabhängige Artefaktprüfung zeigt 108 Netto-Angebote mit detailbezogenen K
 ## CI-Nachweis: Netto-Seitenbindung
 
 Der GitHub-Testlauf [#46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) ist auf `3564f0289282c227d614e29807c907048e1d25a4` erfolgreich. Der Parser-/Regressionsteil ist damit technisch geprüft; die unabhängige 83-Seiten-Kartenabnahme bleibt unverändert erforderlich.
+
+
+## Kaufland DE5103 – Artefaktblocker (2026-11-30)
+
+Das historische Artefakt bestätigt den Standort Nürnberger Straße 12, 97076 Würzburg-Grombühl (DE5103), ist fachlich aber nicht abnahmefähig: 59 Seiten und 447 Indexkarten wurden geladen, jedoch 0 Offers erkannt; `targetPageCount=0`, `imageOcrAttempted=0`, Preisfelder in den Reviewdaten fehlen, und die Reviewliste ist auf 396 Einträge gekürzt. Hinweise nennen fehlende Produkt-/Preiszuordnung im Viewerindex und unlesbaren PDF-Text. Das beweist weder „keine Angebote“ noch Vollständigkeit.
+
+Erforderlich ist ein frisches Artefakt auf dem aktuellen PR-Head mit sichtbaren Seiten-/Kartenbelegen und vollständiger Rohdiagnostik. Andere Marktprüfungen sind davon unabhängig.

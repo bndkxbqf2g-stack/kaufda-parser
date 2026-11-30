@@ -1382,3 +1382,11 @@ Im Netto-Artefakt sind 108 Angebote vorhanden; `sourcePageNumber` war bisher üb
 ## CI-Nachweis: Netto-Seitenbindungsfix
 
 GitHub-Tests [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) lief auf dem exakten Code-Head `3564f0289282c227d614e29807c907048e1d25a4` erfolgreich. Die Regression für KaufDA-Detailseiten ist damit technisch geprüft. Die 83-seitige Original-PDF-Abnahme und vollständige Netto-Kartenabdeckung bleiben offen; kein all-check, kein Feed, kein Merge und kein Publish.
+
+
+## Kaufland-Artefaktblocker: alte Quelle nicht abnahmefähig
+
+Das lokale Artefakt `/tmp/acceptance-kaufland.json` stammt vom 2026-11-29 und ist kein Nachweis für den aktuellen PR-Head. Es bestätigt zwar Kaufland DE5103/Nürnberger Straße 12 (visible address matched, offizieller Index 5103), enthält aber 59 geladene Seiten, 447 Index-Karten, 0 erkannte Offers, `targetPageCount=0`, `imageOcrAttempted=0`, keine belastbaren Preisbelege und eine gekürzte Reviewliste (396 von 447). Die Aggregatzahlen belegen daher keine Angebotslosigkeit und keine vollständige Abdeckung.
+
+- Nächster Prüfschritt: frisches DE5103-Artefakt auf aktuellem PR-Head mit vollständigem Seitenbestand, sichtbaren Kartenbildern/Koordinaten, OCR-Rohzeilen und ungekürzter Reviewdiagnose.
+- Keine Kaufland-Karte wird übernommen; DE4873 bleibt ohne DE5103-Kontext ungeeignet. Kein all-check, kein Feed, kein Merge und kein Publish.
