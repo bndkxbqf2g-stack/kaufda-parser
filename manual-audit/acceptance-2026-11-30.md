@@ -1124,3 +1124,14 @@ Die Originalseiten 66–68 wurden aus dem offiziellen Netto-PDF gerendert und un
 ### Netto – unabhängige Seitenabgrenzung 69–71 (2026-11-29)
 
 Die Originalseiten 69–71 wurden visuell geprüft: Seite 69 ist Newsletter-/Shop-/App-Werbung, Seite 70 RTL+-Werbung in der Netto-plus-App und Seite 71 eine allgemeine PAYBACK-Anmeldeseite. Keine Seite enthält eine sichtbare Lebensmittel- oder Getränkekarte; der historische Parser liefert 0 Angebote. Diese Seiten erzeugen keine Food-Fehlkarten. Netto bleibt wegen der offenen Foodkarten anderer Seiten `incomplete`.
+
+
+### Netto – PAYBACK-/Online-Seiten 72–74 (2026-11-29)
+
+Die Originalseiten 72–74 wurden visuell geprüft. Die Couponkarten sind keine normalen Aktionspreis-Karten und werden deshalb als bedingte PAYBACK-Aktionen getrennt vom Produktpreis dokumentiert.
+
+- **Seite 72:** 2 food-bezogene Coupons: 44-fach PAYBACK auf BioBio Kefir und 44-fach PAYBACK auf Pringles; jeweils einmalig ab 2 € Mindestumsatz auf die Warengruppe, gültig 30.11.–05.12.2026. Der Parser liefert 0 Karten.
+- **Seite 73:** 8 Coupons, davon 4 food-bezogen (35-fach auf Babygläschen, 20 Extra-Punkte auf yFood, 44-fach auf Bio-Nudelsaucen/Pestos, 44-fach auf Mondo Italiano Pizzen), 3 Nonfood (Hörgerätebatterien, Schloss Herrenbrunn, Haarpflege) und 1 Tier-/Nonfoodaktion (Wintervogelfutter). Alle gelten ab 2 € Mindestumsatz, einmalig, mit eCoupon-Aktivierung, 30.11.–05.12.2026. Der Parser liefert 0 Karten.
+- **Seite 74:** Online-Kameraangebot, ausschließlich Nonfood; 0 Parserangebote.
+
+**Paketbefund:** 6 food-bezogene bedingte PAYBACK-Couponkarten, 4 sonstige Coupon-/Nonfoodkarten und 1 Online-Nonfoodkarte; keine normale Produktpreis-Karte. Die 6 food-bezogenen Coupons fehlen im historischen Parserartefakt, sind aber als separate Korb-/Bedingungsaktionen zu behandeln. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
