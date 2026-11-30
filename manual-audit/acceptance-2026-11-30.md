@@ -1867,3 +1867,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Der Parser liefert drei Zeilen auf Seite 75: HÄAGEN-DAZS und DANONE stimmen; die dritte Zeile enthält als Produkt nur „Je 90/120 g“ bei 1,19 € und ist der FUNNY-FRISCH-Karte falsch zugeordnet. Damit fehlen Seite 75 sechs weitere Foodkarten; App-/Normalpreise und Varianten bleiben kartenbezogen.
 - Fehlerregister: **Lidl | Seite 75 / FUNNY-FRISCH Spezialitäten | Feld product | belegter Wert FUNNY-FRISCH Spezialitäten | Parserwert „Je 90/120 g“ | Beleg: offizielles PDF Seite 75, Text SHA oben | vermutete Ursache: Produktname wird bei verschachteltem Textblock von Packungszeile/Preisanker verdrängt.**
 - Für target_date 2026-11-30 bleiben alle Karten mit validFrom 2026-12-03 außerhalb der Planung; sie sind dennoch als unabhängige Sollkarten erfasst.
+
+
+### Lidl Zellingen – PDF-Seiten 76–77 (unabhängiger Mischkarten-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 76/77 SHA-256 `6b8a8c1f4467c2add553340a71aa4cb67756a44daa80e01637371d1607300126` bzw. `aa2e3383bb93088b37e93303aa3b9209b86016168c250f86c1536f38520cd5cc`; Textauszug SHA-256 `918bd1996d82b2dbe60f437887af3b6201d4f2ad6ca2623a8393d0b07cf86ab2`.
+
+- **Seite 76 (Gültig ab 03.12.–05.12.2026):** 8 Foodkarten: IGLO Filegro (240/250 g, 2,99 €), PATROS Weißkäse XXL (200/240 g, 2,22 €), BRESSO Frischkäse (150 g, 1,29 €), WIESBAUER Fleischwurst-/Brühwurstaufschnitt (80/100 g, 1,49 €), KINDER Schoko-Bons XXL (500 g, 6,99 €), KINDER Riegel +1 gratis (231 g, 3,29 €), MÖVENPICK Der Himmlische Kaffee (500 g, 6,49 €) und GEROLSTEINER Mineralwasser (1,5 l, 0,89 € zzgl. Pfand); 2 Nonfoodkarten: TOPPITS Frischhaltefolie und FAIRY Spülmittel.
+- **Seite 77:** Spenden-/Hinweisseite ohne Angebotskarten; erwarteter Foodkartenwert 0.
+- Im geprüften Lidl-Artefakt sind für `sourcePageNumber=76/77` 0 Karten vorhanden: 8 sichtbare Foodkarten fehlen; die beiden Nonfoodkarten und die spendenbezogene Seite sind korrekt nicht als Foodangebote erfasst.
+- Für target_date 2026-11-30 bleiben die Karten wegen validFrom 2026-12-03 außerhalb der Planung; für spätere Tage sind sie unabhängige Sollkarten.
