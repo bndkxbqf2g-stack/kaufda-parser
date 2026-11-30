@@ -1194,3 +1194,12 @@ Die offiziellen DE5103-Seiten 4 und 5 wurden aus dem gesicherten 57-seitigen Pro
 - **Seite 5:** 4 Getränkekarten (Mönchshof Bier 12,99 €; Veltins 10,99 € bzw. XTRA 9,99 €; Freixenet 3,88 €; Lillet 9,99 €) sowie Lenor/Ariel als Nonfood. Das Artefakt enthält 0 Karten; alle vier Getränkekarten fehlen.
 
 **Paketbefund:** 9 sichtbare Food-/Getränkekarten, 0 historische Zuordnungen, 5 korrekt abgegrenzte Nonfoodkarten. Kaufland DE5103 bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – Couponabgleich PDF-Seiten 6–7 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 6 und 7 wurden aus dem gesicherten 57-seitigen Prospekt geprüft. **Seite 6** enthält ausschließlich eine 15-%-Rabattaktion auf Drogerieartikel; es ist keine Lebensmittelkarte sichtbar und im historischen DE5103-Artefakt sind 0 Karten belegt. **Seite 7** enthält zwei bedingte Lebensmittel-Coupons: K-CLASSIC Käse für den Ofen, 180 g, gratis bei mindestens 10 € Einkaufswert, sowie NESTLÉ Cerealien, 330–400 g, gratis bei mindestens 10 € Einkaufswert; beide gelten laut Karte bis 24.12.2026. Zusätzlich sind ein Duschgel-Coupon (Nonfood) und ein separater 5-€-Sofortrabatt ab 75 € Einkaufswert für 03.–05.12.2026 sichtbar. Das Artefakt liefert für beide Seiten 0 Karten.
+
+Die beiden Gratis-Coupons und die Korbaktion sind keine unbedingten Produktpreise. Sie bleiben als bedingte Aktionen/needs-review außerhalb normaler planningStatus=ready-Preisangebote, bis ein entsprechendes Datenmodell und eine unabhängige Standort-/Bedingungsprüfung vorliegen. Seite 6 erzeugt keine Food-Fehlkarte; Seite 7 erzeugt zwei fehlende bedingte Food-Aktionen.
+
+Die Nutzerentscheidung hebt die pauschale DE4873-Sperre auf: Ein DE4873-Detail-Link darf innerhalb eines unabhängig validierten DE5103-Prospekts als Produktbeleg verarbeitet werden. Er ersetzt jedoch weiterhin nicht den DE5103-Standortbeleg und darf allein keine Ziel-Filialzuordnung begründen.
