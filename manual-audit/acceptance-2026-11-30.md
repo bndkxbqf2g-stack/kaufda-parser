@@ -2512,3 +2512,8 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **15** | **Packungs- und Kilopreise kartenbezogen** | **0** | **15 fehlend** |
 
 Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für Seiten 22–23 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Erratum Seiten 22–23 – 2026-11-30
+
+Korrektur: Für den unmittelbar vorherigen Seiten-22–23-Eintrag gilt ausschließlich die vollständige PDF-SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f. Die unabhängige Soll-Liste und die 15 Kartenbefunde bleiben unverändert.

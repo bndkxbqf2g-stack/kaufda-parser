@@ -703,3 +703,8 @@ Die offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Gr
 ### Kaufland Würzburg-Grombühl DE5103 – Seiten 22–23 unabhängiger Fleisch-/Fischabgleich – 2026-11-30
 
 Die offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl (Prospekt 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f) wurde für Seiten 22–23 unabhängig geprüft. Seite 22 enthält sechs Foodkarten: K-Purland Rinderhackfleisch 500 g/4,59 €, Schweinerücken 3,49 €/kg, Kasseler Nacken/Kamm 5,49 €/kg, Kaiserbraten 5,99 €/kg, Bard Schweinefilet mit Steinpilzfüllung ca. 800 g/11,19 € und K-Purland Schweinebauch XXL 4,49 €/kg. Seite 23 enthält neun Foodkarten: K-Purland Rinderfilet ca. 700 g/24,49 €, Hähnchen-Geschnetzeltes 400 g/3,79 €, Rinderbraten XXL 11,99 €/kg, Putenunterkeule 1 kg/3,99 €, K-Gold Edition Tomahawk Rib-Eye 24,99 €/kg, Nestler junges Hühnchen 500 g/3,49 €, Crunchy Chicken Patties XXL 500 g/3,69 €, K-Purland Rindergulasch 500 g/6,49 € und K-Blue Bay Knusper-Backfisch 280 g/2,69 €. Das Marktartefakt weist für Seiten 22–23 keine belastbare Seitenbindung aus; alle 15 Foodkarten bleiben im Parserabgleich offen.
+
+
+### Korrektur zum Seiten-22–23-Eintrag – 2026-11-30
+
+Die im unmittelbar vorherigen Seiten-22–23-Abschnitt verkürzt/fehlerhaft wiedergegebene PDF-SHA ist zu ignorieren. Korrekte SHA-256 der unveränderten DE5103-PDF ist: 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f. Die Karten- und Mengenbefunde bleiben unverändert.
