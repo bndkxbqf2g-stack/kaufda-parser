@@ -43,3 +43,8 @@ Seite 22 enthält 6 Fleischkarten, Seite 23 neun Fleisch-/Geflügel-/Fischkarten
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 24–25
 
 Seite 24 enthält 10 Fisch-/Käsekarten, Seite 25 14 Fleisch-/Feinkostkarten. Das Artefakt weist auf Seite 24 eine Karte von Seite 22 und auf Seite 25 zwei Karten von Seite 23 aus. Damit sind 24 Foodkarten fehlend und 3 Artefaktzeilen falsch gebunden. Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 26–27
+
+Seite 26 enthält 12 Foodkarten, Seite 27 zwölf Kartenbereiche; ein 0,99-€-Feld auf Seite 27 hat keinen sicher lesbaren Produktnamen und bleibt needs-review. Das Artefakt liefert keine korrekte Seite-26-Zuordnung und auf Seite 27 nur einen Oliven-Mix von Seite 25. 24 Kartenbereiche bleiben ungeklärt oder fehlen; Kaufland bleibt incomplete.
