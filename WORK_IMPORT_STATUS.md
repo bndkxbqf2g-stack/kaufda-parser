@@ -207,3 +207,8 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 49–50: Seite 4
 ### Netto Thüngersheim – Seiten 51–52
 
 Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 51–52: Seite 51 enthält ausschließlich Online-/Freizeit-/Haushaltsangebote, Seite 52 ausschließlich Heimtextilien. Erwartete Foodkarten je Seite 0, historische Parserkarten je Seite 0. Keine Foodabweichung. Acceptance-Commit: `d3a563d2bc9f42aed3bb687755dfb034f63f75fe`. Netto bleibt wegen offener Foodkarten-Bindungen auf anderen Seiten `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 53–56
+
+Unabhängiger Originalabgleich: Seiten 53–55 sind Nonfood (je 0 Foodkarten, 0 Parserkarten). Seite 56 beginnt den Lebensmittelblock und enthält 4 sichtbare Foodkarten; der historische Parserabgleich liefert 0, somit 4 fehlend. Die Spirituosenkarte mit Mehrfachkaufstufen bleibt eine Karte mit Bedingungen. Acceptance-Commit: `8caa188bf20082c935acc80c4bdd8026272e18e4`. Netto bleibt `incomplete`.
