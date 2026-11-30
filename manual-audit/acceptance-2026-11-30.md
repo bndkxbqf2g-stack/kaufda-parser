@@ -2662,3 +2662,16 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Salatgurke; Müllermilch; Storck Toffifee; Mövenpick Caffè Crema; Clementinen; Gut & Günstig Salatgurke; EDEKA Herzstücke Apeel Riesenorangen; SanLucar Orangen; SanLucar Clementinen; Granatapfel | Produktname, Packung und Gültigkeit 30.11.–05.12.2026 | 10/10 vorhanden | 10/10 Name/Packung/Gültigkeit gleich; 7 reguläre Preise gleich; 3 App-Preise separat als loyaltyPrice korrekt geführt |
 
 Bei Müllermilch, Mövenpick Caffè Crema und Clementinen entsprechen die offiziellen Kartenpreise den App-Preisen 0,59 €, 12,99 € und 2,99 €. Das Artefakt bewahrt daneben die regulären Preise 0,69 €, 13,99 € und 3,49 €; diese Zuordnung ist kein Fehler. Keine fehlende oder zusätzliche Karte in diesem Paket. Der Seiten-/Gesamtabgleich und die übrigen 238 Karten bleiben offen; EDEKA bleibt unvollständig.
+
+
+### EDEKA Zellingen – Kartenpaket 11–20 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Karten | unabhängiger Sollwert | Artefaktbefund |
+|---|---|---|
+| Tafeläpfel rot „Sweetheart“; Bio-Zitronen; Gut & Günstig Erdnüsse; Hokkaido-Kürbis; Grünkohl; Spitzpaprika rot; EDEKA Herzstücke Speisekartoffeln | Produkt, Packung, Preis, Gültigkeit 30.11.–05.12.2026 | 7/7 Foodkarten passend vorhanden |
+| Nordmanntanne; Weihnachtsstern Busch rot | Nonfood/Garten | nicht als Food-Planungsangebot ausgegeben |
+| Fairtrade Rosen „Mono“/„Harlekin“ | keine sichere Lebensmittelklassifikation | bleibt Review-Fall, nicht `ready` |
+
+Paketbefund: 7/7 Foodkarten stimmen; keine zusätzliche Foodkarte und keine Preis-/Packungsabweichung. Dies ist nur ein begrenzter Kartenabgleich ohne Seiten-Denominator; die übrigen 228 Karten bleiben offen.

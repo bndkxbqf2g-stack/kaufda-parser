@@ -830,3 +830,8 @@ Die offizielle EDEKA-Trabold-Angebotsquelle [Würzburger Straße 100](https://ww
 ### EDEKA Zellingen – Kartenpaket 1–10 unabhängig abgeglichen (2026-11-30)
 
 Gegen die offizielle HTML-Quelle (SHA-256 6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed) wurden die ersten zehn eindeutigen promotion_id-Karten unabhängig mit dem gespeicherten EDEKA-Marktartefakt verglichen. Ergebnis: 10/10 Produktnamen, Packungen und Gültigkeitsdaten stimmen. Sieben Karten haben denselben regulären Angebotspreis. Bei Müllermilch, Mövenpick Caffè Crema und Clementinen ist der offizielle Kartenpreis der App-Preis; das Artefakt führt ihn korrekt separat als loyaltyPrice (0,59 €, 12,99 €, 2,99 €) und bewahrt den regulären Preis (0,69 €, 13,99 €, 3,49 €) getrennt. Keine zusätzliche oder fehlende Karte in diesem Paket. Das Paket ist ein begrenzter Kartenabgleich und kein Seiten- oder Gesamtvollständigkeitsnachweis.
+
+
+### EDEKA Zellingen – Kartenpaket 11–20 unabhängig abgeglichen (2026-11-30)
+
+Die Karten 11–20 der offiziellen HTML-Quelle wurden unabhängig gegen das EDEKA-Marktartefakt verglichen. Sechs Foodkarten (Tafeläpfel rot „Sweetheart“, Bio-Zitronen, Gut & Günstig Erdnüsse, Hokkaido-Kürbis, Grünkohl, Spitzpaprika rot und Speisekartoffeln; sieben Lebensmittelkarten insgesamt) stimmen bei Produkt, Preis, Packung und Gültigkeit. Nordmanntanne, Weihnachtsstern und Fairtrade-Rosen sind keine sicheren Foodkarten; sie erscheinen nicht als planning-ready-Angebote. Für Fairtrade-Rosen bleibt der Review-Fall erhalten. In diesem Paket keine zusätzliche Foodkarte und keine Preis-/Packungsabweichung. Die übrigen Karten und der Seitenabgleich bleiben offen.
