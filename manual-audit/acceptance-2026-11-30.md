@@ -1886,3 +1886,10 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - **Foodkarten (gültig 04.12.–05.12.2026):** FOL EPI Käsescheiben, 210/235 g, 2,49 €; 3 GLOCKEN Genuss Pur, 1 kg, 1,88 €; TUC Cracker, 100 g, 0,79 €.
 - **Nonfoodkarten:** W5 Bad-Reiniger, LIVARNO Weihnachtsbaumdecke, LIVARNO Weihnachtsbaumständer und Nordmanntanne.
 - Im geprüften Lidl-Artefakt sind für `sourcePageNumber=78` 0 Karten vorhanden: 3 sichtbare Foodkarten fehlen; Nonfoodkarten werden nicht als Foodangebote ausgegeben. Für target_date 2026-11-30 liegen die Foodkarten außerhalb ihrer Gültigkeit.
+
+
+### Parserfix nach Lidl-Seiten 60/64 (Code-Head c55d897)
+
+Die bestätigten Fehlklassifikationen „CRIVIT Ski-Handschuhe“ (Match aus „wasserdicht“) und „SENSIPLAST Wärmflasche“ (Match aus „Tiefpreis“) wurden gezielt adressiert: Die gemeinsame Tokenprüfung ignoriert die Nonfood-Eigenschaftskomposita `wasserdicht/wasserabweisend/…` sowie Preislabels wie `Tiefpreis`, ohne den exakten Lebensmittelbegriff „Wasser“ zu sperren. Regressionstest: `Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter` mit Mineralwasser-Gegenprobe. Code-Commit: [c55d897](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264).
+
+Die Tests und ein neuer all-check sind noch nicht ausgeführt: der lokale Checkout ist nicht der Integrationsbranch und der GitHub-Abruf war aus der Umgebung nicht erreichbar. Dieser Punkt bleibt offen; kein All-check und keine Veröffentlichung.

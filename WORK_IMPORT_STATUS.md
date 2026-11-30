@@ -415,3 +415,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seite 78 geprüft: 3 Food-/4 Nonfoodkarten; Parser liefert 0, daher 3 fehlende Foodkarten. Foodgültigkeit beginnt erst am 04.12.; target_date 30.11. bleibt ohne ready-Freigabe.
 - Lidl-Seiten 54–78 sind jetzt unabhängig abgegrenzt; Foodkarten fehlen weiterhin auf mehreren Layoutseiten, daher bleibt der Markt incomplete.
+
+
+- Parserfix auf Code-Head c55d897: generische Matches aus „Tiefpreis“ und Nonfood-Eigenschaften wie „wasserdicht“ werden in der Tokenklassifikation ignoriert; exaktes Mineralwasser bleibt Food. Regressionstest ergänzt.
+- Verifikation offen: lokaler Checkout ist veraltet, GitHub-Netzwerk für eine frische Testausführung blockiert; keine CI-/All-check-Behauptung. Kein All-check, kein Merge, keine Veröffentlichung.
