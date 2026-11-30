@@ -528,3 +528,8 @@ Die direkte PDF-Verknüpfung der offiziellen Publikation `storeid=4371` (Netto T
 Unabhängige Sollzählung der Lebensmittel-/Getränkekarten: Seite 1 = 7, Seite 2 = 5, Seite 3 = 3, Seite 4 = 7, Seite 5 = 7; Paket gesamt 29. Die Packungs-/Preisanker wurden je Seite aus dem PDF-Text lokal erfasst; Persil und Alcojet sind Nonfood und nicht in der Food-Sollzahl enthalten. Der PAYBACK-Block auf Seite 2 ist eine bedingte Coupon-/Korbaktion, keine zusätzliche Produktkarte.
 
 Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682), SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`, enthält 117 geladene Karten und 105 Food-Angebote, aber `loadedPageCount=0` und keine `sourcePageNumber`-Bindung. Für Seiten 1–5 sind daher 0 Karten belastbar zugeordnet; 29 Sollkarten bleiben offen. Netto bleibt `incomplete`; keine Freigabe oder Veröffentlichung.
+
+
+### Netto Seiten 6–10 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 6–10 unabhängig textuell geprüft. Sollzählung: Seite 6 = 1, Seite 7 = 1, Seite 8 = 8, Seite 9 = 8, Seite 10 = 5; Paket gesamt 23 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine dieser Karten eine `sourcePageNumber`-Bindung; 0/23 sind belastbar zugeordnet. Netto bleibt `incomplete`.

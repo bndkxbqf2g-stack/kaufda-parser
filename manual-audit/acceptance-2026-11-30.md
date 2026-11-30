@@ -2010,3 +2010,19 @@ Quelle: offizielle Netto-PDF für `storeid=4371`, Marktseite [Netto Thüngershei
 | **Paket** | **29** |  | **0** | **29 fehlend** |
 
 Das zugehörige Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) (SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`) weist `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Der PAYBACK-Block auf Seite 2 wird separat als bedingte Korbaktion behandelt; Persil und Alcojet bleiben als Nonfood ausgeschlossen. Der Standort ist durch `storeid=4371` und die Netto-Filialseite belegt; der Markt bleibt wegen fehlender Kartenbindung unvollständig.
+
+
+### Netto Thüngersheim – Seiten 6–10 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: dieselbe offizielle 83-seitige Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 6 | 1 | Grapefruit, 3er-Netz/1,49 € | 0 | 1 fehlend |
+| 7 | 1 | Clementinen, 2,3-kg-Steige/3,49 € | 0 | 1 fehlend |
+| 8 | 8 | Saftbraten 100 g/1,29 €, Mais-Hähnchen 1 kg/4,29 €, Innenfilet 800 g/6,99 €, Entrecôte 100 g/2,19 €, Oberkeulensteaks 400 g/2,99 €, Rinderhack 1 kg/9,49 €, Putenschnitzel 500 g/4,79 €, Schweineschnitzel 900 g/5,99 € | 0 | 8 fehlend |
+| 9 | 8 | Österreichische Wurstspezialitäten 80 g/1,49 €, Schwarzwälder Schinken 2×100 g/1,99 €, Gutfried Geflügelfleischwurst 400 g/2,99 €, Südtiroler Markenspeck 400 g/5,99 €, Tulip Frühstücksfleisch 340 g/2,19 €, Bockwurst 2×200 g/2,49 €, Schinkenwürfel 2×125 g oder 3×50 g/1,79 €, XXL-Schnitzel 250 g/2,69 € | 0 | 8 fehlend |
+| 10 | 5 | Hähnchen-Minutensteaks 400 g/4,99 €, Schweine-Nackensteaks 600 g/4,49 €, Bratwurst 540 g/3,79 €, Geflügelbratwurst 400 g/3,69 €, Schnittbrötchen Stück/0,19 € | 0 | 5 fehlend |
+| **Paket** | **23** |  | **0** | **23 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Soll-Liste ist unabhängig aus dem Original-PDF abgelesen; Netto bleibt wegen fehlender Kartenbindung und unvollständiger Gesamtabdeckung gesperrt.
