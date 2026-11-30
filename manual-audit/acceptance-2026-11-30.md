@@ -1959,3 +1959,8 @@ Die HTML-Quelle besitzt keinen Prospektseiten-Denomination. Die 123 als Food kla
 Das Marktartefakt [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345) aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), SHA-256 `dcbccc3fcd98d9c3da04a73841c319a71ea5e6fc7614ebc72d54e69dfc5996da`, weist `visibleLocation=Nürnberger Straße 12, 97076 Würzburg` und `locationStatus=matched` gegenüber dem erwarteten DE5103-Standort Nürnberger Straße 12, 97076 Würzburg-Grombühl aus. Die offizielle Quelle ist der Viewer `DE5103/ar/5103`; DE4873-Detailkennungen werden nicht als Filialnachweis verwendet.
 
 Für die unabhängig belegten Seiten 2–3 (17 Foodkarten) liefert das Artefakt 0 Karten auf Seite 2 und genau eine Karte auf Seite 3: OATLY Haferdrink Barista, 1 l, XTRA 1,66 €. Damit 1 Übereinstimmung, 16 fehlende und 0 zusätzliche Karten. Kaufland bleibt wegen der übrigen offenen Seiten-/Kartenabdeckung unvollständig.
+
+
+### Regressionstest Lidl-Metriksemantik – 2026-11-30
+
+Commit [`6c3cea4`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6c3cea4e38e6079ab60bf1c8403a84908c797e5c) ergänzt einen gezielten Test: `summary.foodOfferCount` repräsentiert veröffentlichte Top-Level-Angebote, während `markets[0].foodOfferCount` den Food-Kandidatenbestand des Marktlaufs repräsentiert. Der gezielte Test und `npm test` liefen im isolierten Checkout erfolgreich (7/7 Testdateien). Diese Prüfung ändert keine Feedwerte oder Sicherheitsregeln.

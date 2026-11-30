@@ -492,3 +492,10 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Standortnachweis im Artefakt: `visibleLocation=Nürnberger Straße 12, 97076 Würzburg`, `expectedLocation=Nürnberger Straße 12, 97076 Würzburg-Grombühl`, `locationStatus=matched`; Quelle ist der offizielle Viewer `DE5103/ar/5103`. DE4873 erscheint nur in eingebetteten Detailkennungen und wird nicht als eigenständiger Standortbeleg verwendet.
 - Unabhängige Soll für PDF-Seiten 2–3: 17 Foodkarten. Artefaktbindung: Seite 2 = 0 Karten; Seite 3 = 1 Karte (OATLY Haferdrink Barista, 1 l, 1,66 € XTRA). Ergebnis: 1 Übereinstimmung, 16 fehlende Karten, 0 zusätzliche Karten; alle bleiben wegen unvollständiger DE5103-Abdeckung `needs-review`.
 - Der Markt bleibt trotz bestätigtem Standort `incomplete`; keine Freigabe aus einem einzelnen Seitenpaket.
+
+
+### Regressionstest Lidl-Metriksemantik – 2026-11-30
+
+- Test-Commit `6c3cea4e38e6079ab60bf1c8403a84908c797e5c` ergänzt in `tests/parser.test.mjs`: veröffentlichte Top-Level-Angebote und Food-Kandidaten werden getrennt geprüft (`summary.foodOfferCount=1` gegenüber `markets[0].foodOfferCount=2`).
+- Prüfung im isolierten Checkout: gezielter Test bestanden; `npm test` vollständig bestanden (7 Testdateien, 7 bestanden). Kein Parsercode und kein Feed geändert.
+- Die Metriksemantik ist damit regressionsgeschützt dokumentiert; eine spätere Vertragsumbenennung bleibt optional und erfordert separate PWA-/Schema-Prüfung.
