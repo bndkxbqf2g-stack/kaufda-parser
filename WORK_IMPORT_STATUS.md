@@ -373,3 +373,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 56–57 geprüft: sieben Deko-/Haushaltskarten und vier Modekarten, sämtlich `nonfood`; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
 - Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 58–59 geprüft: 14 Bekleidungs-/Schuhkarten, sämtlich `nonfood`; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.

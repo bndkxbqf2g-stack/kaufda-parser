@@ -1778,3 +1778,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 57 enthält ausschließlich vier Modekarten: STRENESSE BLUE Strickpullover, Strickschal/-mütze, Jeans und Nickianzug.
 - Erwarteter Lebensmittelstatus: alle 11 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Lidl-Plus-/Aktionspreise bleiben außerhalb des Foodfeeds.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=56/57` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 58–59 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 58/59 SHA-256 `d655600c51d3463550162f3a3b46a5c0bb9ae9b8518897b17ce310c5ac13abee` bzw. `126a8c3e66555cff6da4d7bfb33159bff27baaba48dd484ead8f1eb44338ab3c`; Textauszug SHA-256 `ae9e79a942fe682c181757aa1a4b61ae96cda42cbcd9f0cec27d1e11b97d51fa`.
+
+- Seite 58 enthält ausschließlich sieben ESMARA-Bekleidungs-/Schuhkarten: Feinstrickpullover, Feinstrick-Rollkragenshirt, Grobstrick-Cardigan, Steppmantel, Feinstrickhose, Highcut-Sneaker und Boots.
+- Seite 59 enthält ausschließlich sieben ESMARA-MEN-Bekleidungs-/Schuhkarten: Rollkragenpullover, Sweatjacke, Fleece-Freizeithemd, Cordhose, Sweathose, Schnürstiefel und Thermo-Sneakersocken.
+- Erwarteter Lebensmittelstatus: alle 14 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Lidl-Plus-/Aktionspreise bleiben außerhalb des Foodfeeds.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=58/59` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
