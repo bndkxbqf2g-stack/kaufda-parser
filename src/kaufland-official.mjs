@@ -87,6 +87,27 @@ function cardPdfRegion(card, page, pageCards) {
   const x0 = Number(card.bounds.left);
   const x1 = x0 + Number(card.bounds.width);
   const top = Number(card.bounds.top);
+  const bottom = top + Number(card.bounds.height);
+  const sameRow = (candidate) => {
+    const candidateTop = Number(candidate.bounds.top);
+    const candidateBottom = candidateTop + Number(candidate.bounds.height);
+    return candidateTop < bottom && candidateBottom > top;
+  };
+  const leftNeighbors = pageCards
+    .filter((candidate) => candidate !== card && sameRow(candidate)
+      && candidate.bounds.left + candidate.bounds.width <= x0 + 0.1)
+    .sort((a, b) => (b.bounds.left + b.bounds.width) - (a.bounds.left + a.bounds.width));
+  const rightNeighbors = pageCards
+    .filter((candidate) => candidate !== card && sameRow(candidate)
+      && candidate.bounds.left >= x1 - 0.1)
+    .sort((a, b) => a.bounds.left - b.bounds.left);
+  // Official links often cover only the product image. Use the midpoint to a
+  // same-row neighbour (or the page edge) so its adjacent price label remains
+  // in the card region without swallowing a neighbouring card.
+  const previousRight = leftNeighbors[0]
+    ? Number(leftNeighbors[0].bounds.left) + Number(leftNeighbors[0].bounds.width)
+    : null;
+  const nextLeft = rightNeighbors[0] ? Number(rightNeighbors[0].bounds.left) : null;
   const peersBelow = pageCards
     .filter((candidate) => candidate !== card
       && candidate.bounds.left < x1 && candidate.bounds.left + candidate.bounds.width > x0
@@ -95,8 +116,8 @@ function cardPdfRegion(card, page, pageCards) {
     .sort((a, b) => a - b);
   const nextTop = peersBelow[0] ?? 100;
   return {
-    x0: Math.max(0, x0 - 2),
-    x1: Math.min(100, x1 + 2),
+    x0: Math.max(0, previousRight == null ? 0 : (previousRight + x0) / 2),
+    x1: Math.min(100, nextLeft == null ? 100 : (x1 + nextLeft) / 2),
     y0: Math.max(0, top - 1),
     y1: Math.min(100, Math.max(top + Number(card.bounds.height) + 1, nextTop - 0.75))
   };

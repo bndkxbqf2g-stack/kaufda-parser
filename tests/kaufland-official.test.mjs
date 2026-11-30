@@ -94,6 +94,48 @@ test('Kaufland trennt Viewer-Seite, Viewer-URL und physische PDF-Seite bei PROMO
   assert.equal(enriched.pdfPriceEvidence.viewerPageUrl, `${viewerUrl}/view/flyer/page/17`);
 });
 
+test('Kaufland bindet seitlich neben dem Produktbild liegende Preise an Seiten-2/3-Karten', () => {
+  const card = parseKauflandFlyerPayload(payload({ pages: [
+    page(1),
+    page(2, { links: [productLink('page-2', { title: 'K-CLASSIC Hirtenkäse', left: 2, top: 28, width: 14, height: 10 })] }),
+    page(3, { links: [productLink('page-3', { title: 'OATLY Haferdrink Barista', left: 55, top: 75, width: 10, height: 10 })] })
+  ] }), { viewerUrl, targetDate: '2026-11-30' }).cards;
+  const [page2Card] = enrichKauflandCardsFromPdf([card.find((item) => item.pdfPageNumber === 2)], [{
+    pageNumber: 2, width: 481.89, height: 793.701,
+    items: [{ text: '1.79', x: 99, y: 51, width: 38, height: 20 }]
+  }]);
+  assert.equal(page2Card.pdfPriceText, '1,79 €');
+  assert.equal(page2Card.pdfPriceEvidence.pdfPageNumber, 2);
+
+  const [page3Card] = enrichKauflandCardsFromPdf([card.find((item) => item.pdfPageNumber === 3)], [{
+    pageNumber: 3, width: 481.89, height: 793.701,
+    items: [
+      { text: '-34%', x: 275, y: 97, width: 30, height: 14 },
+      { text: '-29%', x: 246, y: 100, width: 30, height: 12 },
+      { text: '1.79', x: 268, y: 98, width: 19, height: 10 },
+      { text: '2.55', x: 297, y: 114, width: 12, height: 6 },
+      { text: '1.66', x: 259, y: 51, width: 38, height: 20 }
+    ]
+  }]);
+  assert.equal(page3Card.pdfPriceText, null);
+  assert.match(page3Card.pdfPriceEvidence.ambiguity, /Mehrere Rabattpreise/);
+});
+
+test('Kaufland verwendet die reale PROMOTION-Positionierung 12/13 für die physische PDF-Seite', () => {
+  const pages = Array.from({ length: 17 }, (_, index) => {
+    const number = index + 1;
+    return page(number, {
+      type: number === 12 || number === 13 ? 'PROMOTION' : 'STANDARD',
+      links: number === 17 ? [productLink('real-promotion-offset')] : []
+    });
+  });
+  const result = parseKauflandFlyerPayload(payload({ pages }), { viewerUrl, targetDate: '2026-11-30' });
+  const [card] = result.cards;
+  assert.equal(card.viewerPageNumber, 17);
+  assert.equal(card.pdfPageNumber, 15);
+  assert.equal(card.sourcePageNumber, 15);
+});
+
 test('Kaufland official metadata fails closed for wrong store, page gaps and invalid links', () => {
   assert.equal(isKauflandOfficialViewerUrl('https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4873_D49/ar/4873'), false);
   assert.throws(() => parseKauflandFlyerPayload(payload({ regions: ['4873'] }), { viewerUrl, targetDate: '2026-11-30' }), /Filialkennung 5103/);
