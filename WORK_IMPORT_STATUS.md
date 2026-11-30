@@ -222,3 +222,8 @@ Visuell präzisiert: Seite 56 enthält 3 einzelne Produktkarten (Zott Sahnejoghu
 ### Netto Thüngersheim – Seiten 57–58
 
 Unabhängiger Originalabgleich: Seite 57 enthält 5 Food-Angebotsblöcke (inklusive einer allgemeinen Weihnachtssüßwarenaktion als `needs-review`), Seite 58 enthält 6 Foodkarten; Blumen/Weichspüler bleiben Nonfood. Historische Parserkarten: je 0. Acceptance-Commit: `ff21134609ea3c3862059e7b19d0133eed6b94d9`. Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 59–60
+
+Unabhängiger Originalabgleich: Seite 59 enthält 7 Foodkarten, Seite 60 8 Foodkarten; historische Parserkarten je Seite 0. App-Preise auf Seite 60 bleiben kartenbezogen. Acceptance-Commit: `a5a4e559be32dfb60bc194e561d104f57144390c`. Netto bleibt `incomplete`.
