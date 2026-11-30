@@ -300,3 +300,8 @@ Unabhängiger Originalabgleich: Seite 24 enthält 9 Käsekarten; 3 Parserkarten 
 ### Lidl Zellingen – Seiten 26–27 geprüft
 
 Unabhängiger Originalabgleich: Seite 26 enthält 8 eindeutige Süßwarenkarten, der Parser liefert 0; 8 fehlen. Seite 27 enthält 1 eindeutige Foodkarte (XMAS Lollies), 1 gemischte Musikdosenkarte und 4 weitere gemischte Plüsch-/Süßwarenkarten, die prüfpflichtig bleiben, sowie 2 Nonfoodkarten. Der Parser liefert 0 Karten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 28–29 geprüft
+
+Unabhängiger Originalabgleich: Seite 28 enthält 5 Foodkarten; 2 Parserkarten stimmen, eine Ziegenfrischkäse-Karte ist mit 5,00 € statt 3,99 € falsch zugeordnet, eine Datumszeile ist keine Karte, 2 Karten fehlen. Seite 29 enthält 8 Foodkarten, Parser 0; 8 fehlen. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
