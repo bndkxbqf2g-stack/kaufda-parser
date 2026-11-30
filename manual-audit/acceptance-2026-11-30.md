@@ -1438,3 +1438,7 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 ### Netto Marken-Discount Thüngersheim – unabhängige Seitenabgrenzung PDF-Seiten 41–42 (2026-11-30)
 
 Seiten 41–42 enthalten ausschließlich Geschenkkarten, Gutscheingold, Prepaid-/Telekommunikations- und sonstige Nichtlebensmittel-/Finanzangebote. Es ist keine Lebensmittel- oder Getränkekarte sichtbar; das historische Artefakt liefert folgerichtig 0 Foodkarten. Diese Seiten erzeugen keine Food-Differenz, Netto bleibt wegen der offenen Karten anderer Seiten incomplete.
+
+### Netto Marken-Discount Thüngersheim – unabhängige Seitenabgrenzung PDF-Seiten 43–44 (2026-11-30)
+
+Seite 43 enthält ausschließlich Holiday-on-Ice-Tickets und Veranstaltungsrabatte. Seite 44 enthält ausschließlich Hygieneartikel (Hygieneeinlagen und Hygiene Pants). Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar; das historische Artefakt liefert folgerichtig 0 Foodkarten. Keine Food-Differenz; Netto bleibt wegen anderer Seiten incomplete.
