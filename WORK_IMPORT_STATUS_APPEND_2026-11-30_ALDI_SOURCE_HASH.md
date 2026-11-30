@@ -16,3 +16,8 @@ Die beiden lokalen PDF-Kopien unterscheiden sich auf Seite 3 bei sichtbaren Prei
 ## Seiten 8–10
 
 Für PDF-Seiten 8–10 stimmt die layout-normalisierte Textextraktion der alten lokalen Kopie vollständig mit der manifestierten offiziellen `cc032…`-PDF überein (je Seite identischer SHA der whitespace-normalisierten Extraktion). Die vorhandenen unabhängigen Karten-/Differenzzählungen dieses Pakets können daher auf die offizielle Ausgabe übertragen werden; eine vollständige ALDI-Abnahme wird daraus weiterhin nicht abgeleitet.
+
+
+## Seiten 4–5 und 7
+
+Auch für PDF-Seiten 4, 5 und 7 sind die whitespace-normalisierten Textextraktionen beider Kopien identisch. Die vorhandenen Einzelabgleiche dieser Seiten sind damit quellenkompatibel zur offiziellen `cc032…`-PDF. Seiten 3 und 6 bleiben die einzigen geprüften ALDI-Seiten mit sichtbaren Preisabweichungen zwischen den Kopien.
