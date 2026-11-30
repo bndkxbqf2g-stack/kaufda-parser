@@ -2314,3 +2314,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **0** | **7 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
 
 Die unabhängige Abgrenzung bestätigt, dass dieses Paket keine Lebensmittelkarten enthält. Die fehlende Seitenbindung des Artefakts verhindert keine Food-Abnahme, solange keine Karte als Food veröffentlicht wird.
+
+
+### Lidl Zellingen – PDF-Seiten 10–11 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig im Prospekt KW 49/2026.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 10 | 0 | Royal Kopfkissen, Royal Bettdecke (Warm/Extrawarm) und Premium Kopfkissen, Online-Nonfood | 0 | 0 |
+| 11 | 0 | HN8 Matratzentopper, Emma Visco-Topper, Emma Matratze, Badenia Matratze und Livarno Matratze, Online-Nonfood | 0 | 0 |
+| **Paket** | **0** | **8 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
+
+Die unabhängige Abgrenzung bestätigt, dass Seiten 10–11 keine Foodkarten enthalten. Die fehlende Seitenbindung des Artefakts verhindert hier keine Food-Abnahme.

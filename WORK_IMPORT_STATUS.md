@@ -628,3 +628,8 @@ Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d309
 ### Lidl Seiten 8–9 – offizieller PDF-Abgleich – 2026-11-30
 
 Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 8–9 unabhängig geprüft. Seite 8 enthält vier reine Nonfoodkarten (Wärmflasche, Farbrolle, Flaschen-Organizer, Wandfarbe); Seite 9 enthält drei reine Nonfoodkarten (Bohrlochfüller, Frischebox und Wasserhahn-Entkalker). Es gibt in diesem Paket keine Lebensmittel- oder Getränkekarte. Das vorhandene Marktartefakt weist für den Block keine belastbare Seitenbindung aus; es entsteht kein Food-Fehltreffer.
+
+
+### Lidl Seiten 10–11 – offizieller PDF-Abgleich – 2026-11-30
+
+Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 10–11 unabhängig geprüft. Seite 10 enthält drei reine Online-Nonfoodkarten (Royal Kopfkissen, Royal Bettdecke mit Warm-/Extrawarm-Varianten und Premium Kopfkissen). Seite 11 enthält fünf reine Online-Nonfoodkarten (Matratzentopper, Visco-Topper, Emma-Matratze, Badenia-Taschenfederkernmatratze und Livarno-Komfortschaummatratze). Es gibt in diesem Paket keine Lebensmittel- oder Getränkekarte. Das vorhandene Marktartefakt weist keine belastbare Seitenbindung für den Block aus; kein Food-Fehltreffer.
