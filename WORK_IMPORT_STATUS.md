@@ -83,3 +83,8 @@ Seiten 38 und 39 enthalten keine Foodkarten. Das Artefakt weist auf Seite 39 tro
 ### Kaufland DE5103 – Seiten 40–41
 
 Seiten 40 und 41 enthalten keine Foodkarten. Das Artefakt weist auf Seite 41 zwei Haushaltskarten von Seite 39 aus. Die Seitenbindung bleibt fehlerhaft; Food-Soll bleibt 0.
+
+
+### Kaufland DE5103 – Seiten 42–43
+
+Seiten 42 und 43 enthalten ausschließlich Nonfood-/Haushaltsangebote. Keine Foodkarten und keine Parserkarten; keine Food-Abweichung.
