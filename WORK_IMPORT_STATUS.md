@@ -943,3 +943,12 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyroli
 
 
 - Aktuelle unabhängige Abdeckungsmatrix: ALDI SÜD 34/34 physische PDF-Seiten inventarisiert; Lidl 78/78 PDF-Seiten inventarisiert; Netto 83/83 PDF-Seiten inventarisiert; Kaufland DE5103 57/57 physische PDF-Seiten inventarisiert; EDEKA 248/248 offizielle Kartenanker inventarisiert, aber ohne physischen Prospektseiten-Denominator. Diese Zahlen belegen nur die unabhängige Quellinventur, nicht die korrekte Parserkartenbindung. Offene Sperren bleiben: fehlende/falsch gebundene Parserkarten, unbekannte Lidl-Layouts, Netto-/Kaufland-Seitenbindungen, EDEKA-Seitenbezug und PAYBACK-Zero-Price-Fälle. Kein Markt ist vollständig freigegeben. Dokumentations-Head: 1a0860fd32af4c7cbbd94addb7f1f40cb2e365c4.
+
+
+## Neuer unabhängiger Abnahmebeleg (Freigabe 2026-11-30)
+
+- Branch-Head vor diesem Nachtrag: `ebb06640d74c3a5778cbe0cdd4a94d4ff7fdc1db`. Diese Änderung ist ausschließlich dokumentarisch; PR #23 bleibt Draft.
+- ALDI SÜD Zellingen, offizielles KW49-PDF: Seiten 26–27 mit 14/14 Foodkarten und Seite 28 mit 6/6 Foodkarten produkt-/preisgleich im Marktartefakt. Seite 29 enthält keine Foodkarten. Seiten 30–31 enthalten nur Nahrungsergänzung/Medizinprodukte; auf Seite 31 wird „MULTINORM Meerwasser-Nasenspray“ wegen des Teilworts „wasser“ als food/high erkannt, bleibt aber needs-review. Seiten 32–34 enthalten Reise-, Telekom- bzw. künftige Nonfood-/Teaserinhalte. Der Markt bleibt unvollständig.
+- Netto Marken-Discount Thüngersheim, offizielles storeid=4371-PDF: Die folgenden Pakete wurden unabhängig gegen das 83-Seiten-Original geprüft: 27–29: 17 Karten, 6 Produktmatches, 11 ungebunden; 30–32: 16/2/14; 33–35: 22/8/14; 36–38: 16/4/12, zwei gleich benannte Rumvarianten bleiben needs-review; 39–41: 11/1/10; 42–44: 0 Foodkarten, 3 Service-/Nonfoodbereiche; 45–47: 0/19 Nonfood; 48–50: 0/18 Nonfood; 51–53: 0/24 Nonfood, Seiten 52–53 erst ab 03.12.; 54–56: 0 Foodkarten am target_date, 6 Foodkarten erst ab 03.12. sowie 14 Nonfood; 57–59: 19 Food-/Frischekarten erst ab 03.12., 11 Produktmatches ohne physische Seitenbindung. Netto bleibt unvollständig.
+- Diese Nachweise sind unabhängige Seiten-/Karteninventuren und kein Freigabenachweis. Fehlende physische Seitenbindungen, abweichende Gültigkeiten und Mehrfach-/PAYBACK-Bedingungen bleiben prüfpflichtig.
+- Kein Parser geändert, kein neuer all-check gestartet, kein Feed erzeugt oder veröffentlicht.

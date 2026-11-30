@@ -3123,3 +3123,30 @@ Originalquelle: offizielles DE5103-PDF, SHA-256 `705620daaba7e1c5c4bb83be81c6b91
 | Kaufland DE5103 | offizielles 57-Seiten-PDF | 57/57 Seiten | zahlreiche Seiten-/Kartenfehlbindungen, nur DE5103 zulässig | unvollständig |
 
 Die Matrix trennt unabhängige Sollquellen von Parserausgaben. Sie ist kein technischer Verify- oder Vollständigkeitsnachweis und hebt keine Veröffentlichungssperre auf.
+
+
+## Paketabgleich ALDI und Netto (append-only, 2026-11-30)
+
+### ALDI SÜD Zellingen
+
+Quelle: offizielles KW49-PDF unter https://prospekt.aldi-sued.de/kw49-26-op-mp (34 physische Seiten). Für die Seiten 26–27 wurden 14 Foodkarten unabhängig aus dem PDF abgelesen und alle 14 im Artefakt mit Produkt, Preis und Packung wiedergefunden. Seite 28 enthält 6 Foodkarten; alle 6 sind im Artefakt wiedergefunden. Seite 29 enthält keine Foodkarte. Auf Seite 31 ist „MULTINORM Meerwasser-Nasenspray“ als food/high klassifiziert, weil „wasser“ als Lebensmittelmerkmal matcht; planningStatus bleibt needs-review. Seiten 30–34 liefern ansonsten keine für den Zieltag freigabefähigen Foodkarten (Nahrungsergänzung/Medizin, Reise, Telekom, Nonfood- bzw. künftige Teaserinhalte). Der Filialnachweis und die vollständige Kartenabnahme bleiben offen.
+
+### Netto Marken-Discount Thüngersheim
+
+Quelle: offizielles storeid=4371-PDF, Publikation 30.11.–05.12.2026, 83 physische Seiten. Das Artefakt verwendet KaufDA-Seiten ohne physische PDF-Seitenbindung; daher sind Produktmatches nur Vorabbelege.
+
+| Seiten | unabhängige Sollkarten | Produktmatches | offen/ungebunden | Zusatzbefund |
+|---|---:|---:|---:|---|
+| 27–29 | 17 | 6 | 11 | Wein-, Fleisch- und Vorratskarten |
+| 30–32 | 16 | 2 | 14 | Vorrat/Frühstück/Saucen |
+| 33–35 | 22 | 8 | 14 | Getränke/Vorrat; keine Seitenbindung |
+| 36–38 | 16 | 4 | 12 | zwei Rumvarianten nur needs-review |
+| 39–41 | 11 | 1 | 10 | Gutschein-/Punkteaktionen separat |
+| 42–44 | 0 Food | 0 | – | Service/Gutscheine/Hygiene |
+| 45–47 | 0 Food | 0 | – | Drogerie/TV/Haushalt |
+| 48–50 | 0 Food | 0 | – | Kleidung/Elektronik |
+| 51–53 | 0 Food | 0 | – | Nonfood; Seiten 52–53 ab 03.12. |
+| 54–56 | 0 am 30.11. | 1 ungebunden | – | 6 Foodkarten erst ab 03.12. |
+| 57–59 | 19, erst ab 03.12. | 11 | 8 | zukünftige Super-Wochenend-Ausgabe |
+
+Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichbar und vollständig abgegrenzt, aber die Parserkarten sind überwiegend nicht an konkrete PDF-Seiten gebunden. Historischer Feed und Veröffentlichungsblockade bleiben unverändert.
