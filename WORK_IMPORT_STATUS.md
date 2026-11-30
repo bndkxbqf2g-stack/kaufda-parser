@@ -1161,3 +1161,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Die Datumsgrenze verhindert eine planungsbereite Übernahme am target_date 30.11.2026; die Karten bleiben als unabhängige Sollwerte dokumentiert.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen fehlender Kartenabdeckung unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages72-73-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 74–75 (unabhängiger Food-/Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 74 enthält eine Foodkarte (FROSTA Fertiggericht XXL) und drei Nonfoodkarten (VARTA-Batterien, WC FRISCH, JAWHARA-Parfum). Seite 75 enthält neun Foodkarten (Häagen-Dazs, Actimel, Mr. Tom, Funny-Frisch, Jacobs, Maille, Rauch, Coca-Cola/Fanta/Sprite/Mezzo Mix und Three Sixty Vodka) sowie drei Nonfoodkarten (Bruno Banani, Dove/Axe, Finish). Alle Karten gelten erst ab 03.12.2026. Das Artefakt liefert fünf Zeilen: Häagen-Dazs und Actimel sind plausibel, die Funny-Frisch-Karte ist nur über Preis/Packung ohne Produktname gebunden, und zwei Nonfoodkarten (VARTA, JAWHARA) werden fälschlich als Food markiert. Damit fehlen sieben Foodkarten; die zwei Fehlklassifikationen bleiben needs-review.
+
+- Bedingte oder mehrdeutige Zuordnungen werden nicht planungsbereit; die Datumsgrenze gilt zusätzlich.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten, falscher Zuordnungen und Layouts unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages74-75-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

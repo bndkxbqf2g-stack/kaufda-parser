@@ -3391,3 +3391,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Der Lidl-Plus-Preis der Tomaten wird als bedingter Kartenwert separat vom Normalaktionspreis geführt. Keine Karte wird vor dem Gültigkeitsbeginn planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages72-73-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 74–75 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt zehn Foodkarten und drei Nonfoodkarten auf Seite 74/75. Der Parser bindet Häagen-Dazs und Actimel plausibel, liefert eine Funny-Frisch-Zeile ohne Produktnamen und übersieht sieben Foodkarten. Zusätzlich werden VARTA-Batterien und JAWHARA-Parfum wegen des falschen Matches 'reis' als Food/needs-review ausgegeben. Alle Karten sind erst ab 03.12.2026 gültig.
+
+- Die sieben fehlenden Karten, die unvollständige Funny-Frisch-Bindung und beide Nonfood-Fehlklassifikationen bleiben offen; keine davon wird ready.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages74-75-audit.json`.
