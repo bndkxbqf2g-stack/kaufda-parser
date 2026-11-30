@@ -1380,3 +1380,10 @@ Die gesicherten Netto-Originalseiten 27–28 wurden unabhängig geprüft.
 - **Seite 28:** 6 sichtbare Foodkarten – Knusprige Ente 320 g/4,99 €; Serrano-Schinken 100 g/1,69 €; Neuseeländische Lammlachse ca. 200 g/3,29 € je 100 g; Obst tiefgekühlt 300 g/1,79 €; Lachsrückenfilet 125 g/3,99 €; Carpaccio di Bresaola 75 g/3,79 €. Das Artefakt enthält Knusprige Ente, Neuseeländische Lammlachse und Obst über KaufDA-Seitenlinks; diese bleiben wegen fehlender vollständiger PDF-Kartenbindung needs-review. Serrano-Schinken, Lachsrückenfilet und Carpaccio fehlen.
   
 **Paketbefund:** 10 unabhängige Food-/Getränkekarten, 4 historische Parserkarten vorhanden, 6 bestätigt fehlend. Keine Karte wurde aus einer Nachbarkarte ergänzt. Netto bleibt incomplete; dies ist ein unabhängiger Soll-/Differenzbeleg, kein neuer Parserlauf.
+
+### ALDI SÜD Zellingen – unabhängiger Kartenabgleich PDF-Seiten 1 und 24 (2026-11-30)
+
+- **Seite 1:** Cover-/Image-Seite ohne sichtbare Angebotskarten. Parserartefakt: 0 Karten. Keine Food-Abweichung.
+- **Seite 24:** Die Originalseite trägt sichtbar nur den Datumsanker „ab Fr. 27.11.“ und enthält 9 sichtbare Lebensmittelkarten: Müller Froop 150 g/0,39 €; Ferrero Milch-Schnitte 5 × 28 g/1,39 €; Président Camembert L’Aromatique 250 g/2,59 €; Dr. Oetker Löffelglück 500 g/1,99 €; Landreude Advents-Eier 6 Stück/1,99 €; Steinhaus Braten-Aufschnitt 120 g/1,79 €; Weihenstephan Joghurt 500 g/0,89 €; Cheestrings 4 × 20 g/1,79 €; Jacobs Ganze Bohnen 1 kg/12,99 €. Ein Enddatum für diese „ab Fr. 27.11.“-Seite ist im sichtbaren Beleg nicht angegeben; deshalb wird sie für die Zielwoche 30.11.–05.12. nicht als planungsbereite Sollkarte freigegeben und bleibt zeitlich needs-review. Das ALDI-Artefakt liefert auf sourcePageNumber=24 0 Karten.
+
+**Paketbefund:** Seite 1 ist fachlich leer; Seite 24 enthält 9 sichtbare, aber für die Zielwoche zeitlich nicht eindeutig freigegebene Karten. Keine Karte wird automatisch heraufgestuft.
