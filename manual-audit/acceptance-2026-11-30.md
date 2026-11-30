@@ -1551,3 +1551,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 63–64 (SHA-256
 ### Korrektur – Netto Seite 64 Jacobs Espresso
 
 Die sichtbare Jacobs-Espresso-Karte auf Seite 64 enthält ein `+APP`-Label und mehrere benachbarte Preis-/Prozentangaben. Die genaue Normal-/App-Preiszuordnung ist aus der extrahierten Textreihenfolge nicht belastbar; sie bleibt `needs-review`. Produkt, 485 ml und die sichtbare Angebotskarte sind belegt, aber kein Preis darf aus dieser Zeile automatisch übernommen werden.
+
+
+### Netto Thüngersheim – Seiten 65–66
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 65–66 (SHA-256: Seite 65 `2fd2ec66db5dd7973960ce047ce82a5c573f52291da1a413991f016e9b4c6998`, Seite 66 `189b58e5d05a8aa5c06d4fae8fce352fe5076dc04d35829611448f80c2ef61e3`).
+
+- Seite 65: neun Foodkarten aus Süßwaren/Backen: Griesson Unsere Kekszeit, Leibniz Choco Kekse, Mulino Bianco Baiocchi, Manner Schnitten, Ekos Kuchenmix, Wasa Wholegrain Biscuits, Bahlsen Comtess Kuchen, Dr.-Oetker-Backmischung und St. Michel Madeleines. Historische Parserkarten: 0; 9 fehlen.
+- Seite 66: sechs Foodkarten: Zucchini (1 kg, 1,29 €), Entenbrustfilet (100 g, 0,99 €), Dovgan Taschki Pelmeni (1 kg, 3,69 €), Nescafé Classic (200 g, 4,99 €), Maggi Ravioli (800 g, 1,79 €) und MM Extra Sekt (0,75 l, 2,66 €). Mehrere Karten tragen sichtbare Extra-Punkte; diese bleiben Kartenbedingungen. Historische Parserkarten: 0; 6 fehlen.
+- Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
