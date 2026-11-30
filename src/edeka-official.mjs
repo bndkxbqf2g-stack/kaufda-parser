@@ -99,8 +99,9 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
     const id = String(event.promotion_id);
     const text = plainText(cardHtml);
     const name = String(event.promotion_item_name ?? '').trim();
-    const amount = Number(event.promotion_item_price);
-    if (!name || !Number.isFinite(amount) || amount < 0) {
+    const rawAmount = event.promotion_item_price;
+    const amount = rawAmount == null || rawAmount === '' ? null : Number(rawAmount);
+    if (!name) {
       byPromotion.set(id, { invalid: true, name: name || null });
       continue;
     }
@@ -115,10 +116,10 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       sourcePageNumber: null,
       name,
       text,
-      priceText: `${amount.toFixed(2)} €`,
-      cardPriceText: `${amount.toFixed(2)} €`,
+      priceText: Number.isFinite(amount) && amount >= 0 ? `${amount.toFixed(2)} €` : null,
+      cardPriceText: Number.isFinite(amount) && amount >= 0 ? `${amount.toFixed(2)} €` : null,
       priceBlocks,
-      price: amount,
+      price: Number.isFinite(amount) && amount >= 0 ? amount : null,
       productDescription: text.split('\n').filter((line) => line && !line.includes(name)).slice(-1)[0] ?? null,
       validity: { status: 'complete', validFrom, validUntil, text: `${validFrom}–${validUntil}` },
       promotionId: id,
