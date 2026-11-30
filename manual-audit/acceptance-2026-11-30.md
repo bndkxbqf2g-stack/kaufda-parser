@@ -2646,3 +2646,8 @@ Soll: 8 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 8 offen/fehlend.
 ### Netto Thüngersheim – Seite 10 vollständige Fleisch-/Backfelder (2026-11-30)
 
 Soll: 5 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 5 offen/fehlend. Dauersortimentspreise wurden nicht mit Aktionspreisen vermischt. Ohne Parser-Seitenbindung bleiben die Karten `needs-review`; keine Feedfreigabe.
+
+
+### EDEKA Zellingen – unabhängiger HTML-Kartendenominator bestätigt (2026-11-30)
+
+Quelle: offizielle [EDEKA-Trabold-Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/), SHA-256 6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed. Eine deterministische Auswertung der eindeutigen promotion_id-Einträge (unabhängig von der Parserausgabe) ergibt 248 Karten mit Gültigkeitsende 05.12.2026. Die Kategorien ergeben 219 sichere Foodkarten (Obst & Gemüse 25, Molkerei & Käse 26, Grundnahrung 40, Tiefkühl 15, Fisch & Meeresfrüchte 4, Fleisch & Wurst 31, Getränke 39, Knabbern & Naschen 39), 21 Nonfood-/Tierbedarfskarten (Drogerie 17, Tiernahrung 4) und 8 Sonstiges-Karten, die nicht automatisch klassifiziert werden. Dies ist ein unabhängiger Kartendenominator, aber kein Seiten-Denominator. Für die vollständige Abnahme fehlen weiterhin der kartenweise Abgleich von Packung, Normal-/Aktionspreis und Bedingungen sowie die Entscheidung zu den 8 Sonstiges-Karten; keine EDEKA-Karte wird dadurch automatisch ready.
