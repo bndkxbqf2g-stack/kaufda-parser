@@ -1494,3 +1494,8 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 53–56 (SHA-256
 - Seite 56: vier sichtbare Foodkarten: Zott Sahnejoghurt 140 g für 0,39 €; Lorenz Crunchips/NicNac’s 110–150 g für 1,00 €; Rispentomaten 1 kg für 1,99 €; eine gemeinsame Spirituosenkarte (Three Sixty Vodka, Havana Club 3 Anos, Especial, Jägermeister oder Winteredition, 0,7 l, 25–37,5 %) mit Mehrfachkaufstufen ab 2 bzw. ab 3 Flaschen und sichtbar gestaffelten Preisen. Historische Parserkarten: 0; 4 Foodkarten fehlen im Parserabgleich.
 - Ergebnis: Seiten 53–55 haben 0 Foodabweichungen; Seite 56 hat 4 fehlende Foodkarten. Die gestaffelten Spirituosenpreise werden nicht zu einer Einzelkarte aufgespalten.
 - Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`; Seite 56 gilt 03.–05.12.2026.
+
+
+### Korrektur der Zählweise – Netto Seite 56
+
+Die visuelle Prüfung präzisiert die vorherige Zählung: Seite 56 zeigt **drei einzelne Produktkarten** (Zott Sahnejoghurt, Lorenz Crunchips/NicNac’s, Rispentomaten) sowie **einen zusammenhängenden Spirituosen-Mehrfachkaufblock** mit mehreren Varianten und Preisstufen. Der Block wird nicht in Einzelkarten aufgespalten. Damit: 3 Einzelkarten + 1 kombinierter Bedingungsblock; historische Parserkarten 0. Die vorherige Kurzformulierung „4 Foodkarten“ ist als 4 sichtbare Angebotsblöcke zu lesen, nicht als vier unabhängige Produktkarten.
