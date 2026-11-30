@@ -1656,3 +1656,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Der Parser liefert vier Zeilen. Salami Trio und französische Salami stimmen; die Ziegenfrischkäse-Karte ist mit 5,00 € statt 3,99 € falsch bepreist; eine weitere Zeile enthält nur den Datumsanker „Ab Mo. 30.11.“ mit 1,99 € und ist keine belastbare Produktkarte. Gourmet-Salami und Paleta Serrana fehlen.
 - Seite 29 enthält acht Foodkarten: Deluxe Pizza (430/470 g, Lidl Plus 3,29 €; Normalpreis 3,99 €), frische gefüllte Eierteigware (250 g, 1,99 €), Pesto (190 g, 1,99 €), Stracciatella di Burrata (140 g, 1,99 €), Parmigiano Reggiano (100 g, 2,69 €), Tête de Moine AOP (400 g, 12,99 €), Vita d’Or Nussöl (250 ml, 3,49 €) und Carpaccio vom Rind (120 g, 3,99 €). Der Parser liefert 0; 8 Foodkarten fehlen.
 - Ergebnis: Seite 28 2/5 korrekt, 1 falsche Preiszuordnung und 1 unbrauchbare Datumszeile; Seite 29 0/8. Keine fehlerhafte Karte wird auf `ready` heraufgestuft.
+
+
+### Lidl Zellingen – PDF-Seiten 30–31 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 30/31 SHA-256 `b1a268e5b422255bc5c63f69ba2d33c87946b2213af9dbb76cafec9925a9aa0c` bzw. `515126c1bc1a8c6cf212c1ff678201d916ad6bcb918c71bdee55d8cafa65b851`.
+
+- Seite 30 enthält sieben Fleisch-/Tiefkühlkarten: Chef Select Schweinefilet im Speckmantel (ca. 750 g, 9,00 €), Deluxe MSC ganzer Hummer (325 g, Lidl Plus 8,99 €; Normalpreis 9,99 €), Chef Select Gänsebrust (1 kg, 19,99 €), Chef Select Knusperente (550 g, 8,99 €), Chef Select Kartoffelgratin (400 g, 2,99 €), Deluxe Hirschkeule (ca. 800 g–1,8 kg, kg-Preis 19,99 €, variable Beispielsumme sichtbar) und Deluxe Australische Lammfilets (400 g, 12,99 €). Die variable Hirschkeule bleibt mengenbezogen `needs-review`.
+- Seite 31 enthält neun Wein-/Spirituosenkarten: Casato Chianti Classico (0,75 l, 5,99 €), Monasterio de las Viñas (0,75 l, 4,99 €), Casato Morellino (0,75 l, 5,99 €), Armilar Portwein (0,75 l, 9,99 €), Château d’Arsac (0,75 l, 19,99 €), Deluxe Rheinhessen Wine Lovers (0,75 l, 5,99 €), Corte alle Mura Chianti (1,5 l, 7,99 €), Dornfelder/Weißburgunder/Sauvignon (0,75 l, 3,49 €) und Bordeaux-Weinkiste (3 × 0,75 l, 12,99 €). Der Parser liefert auf beiden Seiten 0 Karten; Seite 30 fehlen 7 Foodkarten, Seite 31 fehlen 9 Getränkekarten.
+- Ergebnis: keine Parserkarte auf den geprüften Seiten; alle sichtbaren Karten bleiben als unabhängige Soll-Liste belegt, die Hirschkeule zusätzlich prüfpflichtig wegen variabler Menge.

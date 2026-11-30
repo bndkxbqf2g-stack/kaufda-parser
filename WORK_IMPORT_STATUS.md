@@ -305,3 +305,8 @@ Unabhängiger Originalabgleich: Seite 26 enthält 8 eindeutige Süßwarenkarten,
 ### Lidl Zellingen – Seiten 28–29 geprüft
 
 Unabhängiger Originalabgleich: Seite 28 enthält 5 Foodkarten; 2 Parserkarten stimmen, eine Ziegenfrischkäse-Karte ist mit 5,00 € statt 3,99 € falsch zugeordnet, eine Datumszeile ist keine Karte, 2 Karten fehlen. Seite 29 enthält 8 Foodkarten, Parser 0; 8 fehlen. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 30–31 geprüft
+
+Unabhängiger Originalabgleich: Seite 30 enthält 7 Fleisch-/Tiefkühlkarten, Parser 0; 7 fehlen. Seite 31 enthält 9 Wein-/Spirituosenkarten, Parser 0; 9 fehlen. Die variable Hirschkeule bleibt `needs-review`; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
