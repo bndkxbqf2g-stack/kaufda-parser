@@ -2626,3 +2626,8 @@ Soll: 7 Gemüse-/Frischekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 of
 ### Netto Thüngersheim – Seite 6 vollständiger Einzelkartenabgleich (2026-11-30)
 
 Soll 1 Foodkarte, Parser mit belastbarem Seitenbeleg 0, fehlend 1. Die Referenzpreis-/Aktionspreiszuordnung ist eindeutig; ohne Parser-Seitenbindung bleibt der Fall `needs-review`. Keine Feedfreigabe.
+
+
+### Netto Thüngersheim – Seite 7 vollständiger Einzelkartenabgleich (2026-11-30)
+
+Soll 1 Foodkarte, Parser mit belastbarem Seitenbeleg 0, fehlend 1. Packungsgröße und Referenzpreis sind eindeutig; ohne Parser-Seitenbindung bleibt die Karte `needs-review`. Keine Feedfreigabe.

@@ -793,3 +793,8 @@ Die offizielle Netto-Seite 5 wurde unabhängig gerendert. Sieben Gemüse-/Frisch
 ### Netto Thüngersheim – Seite 6 Einzelkarte (2026-11-30)
 
 Die offizielle Netto-Seite 6 enthält genau eine Foodkarte: Grapefruit aus Spanien, 3er-Netz, 1,49 € statt 1,99 € (−25 %). Die übrige Seite ist eine Aktions-/Titelgestaltung ohne weitere Karte. Das Artefakt liefert 0/1 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 7 Einzelkarte (2026-11-30)
+
+Die offizielle Netto-Seite 7 enthält genau eine Foodkarte: Clementinen aus Griechenland/Spanien, 2,3-kg-Steige, 3,49 € statt 4,99 € (−30 %). Die übrige Seite ist Aktionsgestaltung ohne weitere Karte. Das Artefakt liefert 0/1 belastbare Seitenbindungen; Netto bleibt `incomplete`.
