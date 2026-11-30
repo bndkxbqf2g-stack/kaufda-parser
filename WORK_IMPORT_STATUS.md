@@ -180,3 +180,10 @@ Unabhängige Seitenabgrenzung: ausschließlich Geschenkkarten, Gutscheingold, Pr
 ### Netto Thüngersheim – Seiten 43–44
 
 Unabhängige Seitenabgrenzung: Holiday-on-Ice-Tickets/Veranstaltungsrabatte sowie Hygieneartikel; 0 Foodkarten und 0 Food-Parserkarten. Acceptance-Commit: `c02b2942b341c0e4b51d389a221a4c80b2cf5124`.
+
+
+### Kaufland-Gleichbehandlung bestätigt – 2026-11-30
+
+Die ausdrücklich erteilte Entscheidung hebt die pauschale DE4873-Sperre für die Angebotsauswertung auf: Detail-URLs mit DE4873 werden im validierten offiziellen DE5103-Prospekt wie andere Detail-URLs behandelt, sofern Produkt, Preis und Prospektkarte derselben DE5103-Ausgabe eindeutig zugeordnet sind. DE4873 allein bleibt kein Filial- oder Standortnachweis. Das Ziel bleibt Kaufland Nürnberger Straße 12, Würzburg-Grombühl (DE5103); Standortprüfung, Food-Sicherheitsgrenze, historische Feeds und Veröffentlichungssperre bleiben unverändert.
+
+Diese Dokumentation ändert keinen Parsercode, keinen Feed und startet keinen all-check.
