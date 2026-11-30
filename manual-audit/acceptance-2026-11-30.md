@@ -1472,3 +1472,13 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 49–50 (je eine
 - Seite 50: Online-Elektronik und Spielwaren; erwartete Foodkarten 0, historische Parserkarten 0.
 - Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
 - Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 49–50. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
+
+
+### Netto Thüngersheim – Seiten 51–52
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 51–52 (je eine Seite; SHA-256: Seite 51 `ae97721d4216479e4983be5c28da925570dbd72816ec372fdfe05dcfd161149e`, Seite 52 `b840b1c0dcf7f39bcc055ec102cb24deb2899933d3e17310a6153c70b5a8822b`).
+
+- Seite 51: Online-Garten-, Freizeit- und Haushaltsartikel; erwartete Foodkarten 0, historische Parserkarten 0.
+- Seite 52: Heimtextilien/Bettwäsche; erwartete Foodkarten 0, historische Parserkarten 0.
+- Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
+- Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seite 51; Seite 52 gilt 03.–05.12.2026. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
