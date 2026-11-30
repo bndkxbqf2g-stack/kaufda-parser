@@ -3484,3 +3484,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - Keine Foodkarte fehlt in diesem Paket; Netto bleibt wegen fehlender Kartenbindung `incomplete`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-page78-audit.json`.
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 25–29 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Die Sollprüfung ergibt 28 Foodkarten: Seite 25 sieben (Parser 4, drei fehlend), Seite 26 sechs (Parser 6), Seite 27 acht (Parser 8), Seite 28 sieben (Parser 6, Riesengarnelen fehlend), Seite 29 keine Foodkarte. Benachbarte Nonfoodkarten wurden nicht in den Fooddenominator aufgenommen. Alle Parserkarten bleiben needs-review; sichtbare Gültigkeitsgrenzen ab 04.12. bzw. Zukunftsseiten werden beachtet.
+
+- Vier Foodkarten bleiben offen; keine neue Karte wird ready.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/aldi-pages25-29-audit.json`.

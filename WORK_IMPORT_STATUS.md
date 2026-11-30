@@ -1251,3 +1251,11 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - Kein Food-Fehltreffer in diesem Paket; Nonfood wird ausgeschlossen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-page78-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 25–29 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen, Prospektumfang 34 Seiten. Seite 25 enthält sieben Foodkarten; der Parser bindet vier und übersieht Milka Pralinen, Manner Winterglück und Maretti Bruschette. Seite 26 enthält sechs Foodkarten, die alle gebunden werden; benachbarte Haushalts-/Beauty-Karten bleiben außerhalb des Fooddenominators. Seite 27 enthält acht Foodkarten, alle acht sind gebunden. Seite 28 enthält sieben Foodkarten; sechs sind gebunden, Golden Seafood Riesengarnelen fehlen. Seite 29 enthält keine Foodkarten und nur zukünftige Haushalts-/Tischwaren. Damit sind 28 Foodkarten sichtbar, 24 Parserzeilen plausibel gebunden und vier Foodkarten offen. Alle Zeilen bleiben needs-review; auf Seiten 25–26 beginnt die Ausgabe erst am 04.12., Seite 29 ist Zukunftswerbung.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen weiterer ungeprüfter Seiten und vier offenen Karten unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages25-29-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
