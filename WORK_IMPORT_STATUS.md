@@ -88,3 +88,8 @@ Seiten 40 und 41 enthalten keine Foodkarten. Das Artefakt weist auf Seite 41 zwe
 ### Kaufland DE5103 – Seiten 42–43
 
 Seiten 42 und 43 enthalten ausschließlich Nonfood-/Haushaltsangebote. Keine Foodkarten und keine Parserkarten; keine Food-Abweichung.
+
+
+### Kaufland DE5103 – Seiten 44–45
+
+Seiten 44 und 45 enthalten ausschließlich Gesundheitselektronik, Batterien, Farben, Werkzeuge und Akkuzubehör. Keine Foodkarten und keine Parserkarten; keine Food-Abweichung.
