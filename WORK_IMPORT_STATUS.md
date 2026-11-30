@@ -1233,3 +1233,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - PAYBACK-Coupons werden als bedingte Kategorie-/Korbaktionen getrennt von Produktpreisen erfasst; ein Euro-Gegenwert wird nicht stillschweigend abgezogen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages72-74-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 75–77 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seite 75 enthält zwei Online-Elektronikkarten (Kopfhörer, Notebook), Seite 76 drei Online-Möbelkarten (Küche, Buffetschrank, Kücheninsel), Seite 77 drei Bettkarten sowie eine separate Probierbox-Rabattaktion. Es gibt in diesem Paket 0 Foodkarten, acht Nonfoodkarten und eine Serviceaktion. Der Parserartefakt enthält 108 Angebote ohne physische Seitenbindung; keine Zuordnung wird vorgenommen.
+
+- Online-/Möbel-/Servicekarten werden nicht in den Food-Kartendenominator aufgenommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages75-77-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

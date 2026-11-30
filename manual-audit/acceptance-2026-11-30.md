@@ -3466,3 +3466,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - PAYBACK-Aktionen bleiben eigenständige, bedingte Vorteile und werden nicht als Produktpreis veröffentlicht.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages72-74-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 75–77 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Seiten 75–77 enthalten acht eindeutige Nonfoodkarten (Elektronik, Küche, Möbel, Betten) und eine separate Probierbox-Rabattaktion; Foodkarten sind nicht sichtbar. Der Parserartefakt hat keine physische Seitenbindung (`sourcePageNumber=null`), daher wird keine Karte zugeordnet.
+
+- Keine Food-Lücke in diesem Paket; Netto bleibt wegen fehlender Kartenbindung `incomplete`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages75-77-audit.json`.
