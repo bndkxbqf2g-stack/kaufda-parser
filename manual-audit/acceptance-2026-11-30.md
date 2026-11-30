@@ -1818,3 +1818,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 65 enthält ausschließlich zwei bedingte Nichtlebensmittel-/Serviceaktionen: Apple-Geschenkkarten mit Lidl-Plus-Cashback und Lidl-Connect-Starterpaket mit Startguthaben. Diese sind keine Foodkarten.
 - Parserabgleich: Seite 64 liefert eine Zeile „SENSIPLAST Wärmflasche Mit weichem, wasch Infrarot-“ (2,99 €, 2 l), classification=food (high; Match „reis“), planningStatus=needs-review. Das ist eine bestätigte Fehlklassifikation: Die Originalkarte ist ein Nonfood-Gesundheitsartikel.
 - Fehlerregister: Lidl | Seite 64 / SENSIPLAST Wärmflasche | Feld classification | belegter Wert nonfood (Gesundheitsartikel) | Parserwert food (high; Match „reis“), planningStatus needs-review | Beleg: offizielles PDF Seite 64, gerenderte SHA 'c7f10289815e241d14cf72f6610285260ce1e7fb8fddb83b4927a078f68f82f2' | vermutete gemeinsame Ursache: generischer Treffer „reis“ aus OCR-/Textkontext wird nicht auf Produktkontext begrenzt.
+
+
+### Lidl Zellingen – PDF-Seiten 66–67 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 66/67 SHA-256 `cad7853f6070df604464f01dc335e23ea35e479d697c68ed2efff94bfe8c25e9` bzw. `b7e5725942791e3db172264e45704f03c2faa90646c99e9402a47f910318f973`; Textauszug SHA-256 `721b16cfa5b1914b50682c638c4e33e2447ca6db56f67f1580f57c51248bcd2b`.
+
+- Seite 66 enthält ausschließlich Online-/Haushaltskarten: zwei Matratzen, LIVARNO Plüsch-Spannbettlaken und LIVARNO Plüsch-Bettwäsche. Seite 67 enthält ausschließlich Möbel-/Sonnenschutzkarten: Thermo-Rollo, Duo-Rollo, Plissee, Drehtürenschrank und Funktionsbett.
+- Erwarteter Lebensmittelstatus: alle neun sichtbaren Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=66/67` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.

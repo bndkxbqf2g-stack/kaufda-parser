@@ -389,3 +389,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 64–65 geprüft: Seite 64 vier Gesundheits-/Nonfoodkarten, Seite 65 zwei bedingte Geschenkkarten-/Serviceaktionen; keine Foodkarte sichtbar. Parserartefakt liefert auf Seite 64 eine zusätzliche Food-Zeile für „SENSIPLAST Wärmflasche“ (food-Match „reis“), die als bestätigte Nonfood-Fehlklassifikation needs-review bleibt.
 - Der Fehler ähnelt der Seite-61-Abweichung („wasser“ in „wasserdicht“): Klassifikationsbegriffe müssen im Produktkontext statt in beliebigen Beschreibungstexten bewertet werden. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 66–67 geprüft: neun Online-/Haushalts-/Möbelkarten, sämtlich nonfood; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
