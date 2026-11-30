@@ -2517,3 +2517,16 @@ Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktart
 ### Erratum Seiten 22–23 – 2026-11-30
 
 Korrektur: Für den unmittelbar vorherigen Seiten-22–23-Eintrag gilt ausschließlich die vollständige PDF-SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f. Die unabhängige Soll-Liste und die 15 Kartenbefunde bleiben unverändert.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 24–25 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 24 | 10 | Kabeljau 100 g/2,79 €; Lachs 100 g/2,29 €; Seelachs 100 g/1,69 €; Räuchergarnelen 100 g/3,59 €; Frico Gouda 100 g/0,99 €; Saint Albray/Chaumes 100 g/1,79 €; Ammerländer Butterkäse 100 g/0,77 €; Kerrygold Cheddar 100 g/0,99 €; Stilfser 100 g/1,79 €; Alma Bergkäse 100 g/1,49 €; Vorbestellflyer nicht als Karten gezählt | 0 | 10 fehlend |
+| 25 | 14 | Getrocknete Tomaten/0,89 €; Oliven-Mix/0,89 €; Pick Salami/1,49 €; Wacholderschinken/0,99 €; Leberwurst/0,79 €; Sülze/1,29 €; Adventsschinken/0,99 €; Butterschinken/1,39 €; Krakauer/0,99 €; Rinderrouladen/1,59 €; Rinderhüfte/2,19 €; Rinderbäckchen/1,69 €; Wildschwein/1,99 €; Salsiccia/1,19 € | 0 | 14 fehlend |
+| **Paket** | **24** | **Frischethekenkarten, alle Preise je 100 g** | **0** | **24 fehlend** |
+
+Die visuelle Kontrolle von Seite 24 bestätigt die Kartenzählung. Das Marktartefakt enthält für Seiten 24–25 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
