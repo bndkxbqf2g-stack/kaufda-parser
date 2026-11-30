@@ -352,3 +352,8 @@ Die unabhängige PDF-Prüfung erfasst 15 Karten: Seite 60 acht Foodkarten, Seite
 ## Netto-Abgleichspaket Seiten 63–65
 
 Die unabhängige PDF-Prüfung bestätigt Seite 63 als reine Feuerwerks-/Nonfoodseite (8 Karten, 0 Food). Seite 64 enthält 6 Food-/Getränkekarten; der historische Parser erfasst 3, drei fehlen (Meßmer Wintertee, Lavazza Rossa, Jacobs Espresso). Seite 65 enthält 9 Foodkarten; der historische Parser erfasst 4, fünf fehlen (Manner, Griesson, Leibniz, Mulino Bianco, Dr. Oetker). Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Abgleichspaket Seiten 66–68
+
+Die unabhängige PDF-Prüfung erfasst 14 Food-/Getränkekarten plus eine getrennte PAYBACK-Kor­bak­tion. Seite 66: 6 Karten, davon 5 historisch vorhanden; MM Extra Sekt fehlt. Seite 67: Coca-Cola/Fanta mit 1,99 € regulär bzw. 1,11 € mit PAYBACK sowie eigenständige 4-/5-/6-fach-Korbaktion; der Parser hat nur den bedingten Preis ohne Packungsbeleg. Seite 68: 7 Karten, davon 5 historisch vorhanden; Blumenkohl und Merci fehlen, mehrere Varianten-/Packungsfelder bleiben `needs-review`. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
