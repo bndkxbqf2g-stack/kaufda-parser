@@ -2762,3 +2762,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Maggi Terrine; Mutti zweimal; Dr. Oetker Paradies Creme 0,79 €; Schwartau The Jam; 30 % Dr. Schär; Alpro Meal To Go PAYBACK 50 Punkte; Ferrero Gesamtsortiment | 0/8 vorhanden; preisfreie Aktions-/Punkteflächen werden nicht als Produktpreis gewertet |
 
 Paketbefund: 2/10 technisch vorhanden, 8 fehlend; ein bestätigter 0-€-Freigabefehler bei einer preisfreien Aktion. Kein Feed-Publish.
+
+
+### EDEKA Zellingen – Kartenpaket 91–100 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Giovanni Rana 250 g/2,79 €; Popp Salat 400 g/1,99 €; Eduscho Kaffee 500 g/4,99 €; Wagner Pizza 1,79 € App bzw. 1,99 € regulär; Coppenrath & Wiese 3,49 €; Häagen-Dazs 460 ml/3,49 € App bzw. 3,99 € regulär; 10 frische Eier 2,49 € | 7/7 vorhanden; Eier/Wagner/Coppenrath wegen fehlender Packungsfelder `needs-review`, übrige Preis-/Packungsfelder passend |
+| Meggle Baguette 1,11 €; McCain Frites 1,99 €; Tillman’s Toasty/PAYBACK 50 Punkte | 0/3 vorhanden; Tillman’s ist preisfreie Punktekarte |
+
+Paketbefund: 7/10 vorhanden, 3 fehlend; App-/Regulärpreise korrekt getrennt, kein neuer 0‑€‑Fehler.

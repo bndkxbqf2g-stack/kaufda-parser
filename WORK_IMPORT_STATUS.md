@@ -870,3 +870,8 @@ Sechs von zehn offiziellen Karten sind im Artefakt vorhanden; Glück Fruchtaufst
 ### EDEKA Zellingen – Kartenpaket 81–90 unabhängig abgeglichen (2026-11-30)
 
 Nur zwei von zehn offiziellen Karten sind im Artefakt vorhanden. Nutella 450 g/2,69 € stimmt vollständig. Ponti Essigspezialitäten/Zero Olio ist im Original eine preisfreie Aktionskarte, wird aber als `price=0` und `planningStatus=ready` ausgegeben: bestätigter Freigabefehler außerhalb der PAYBACK-Karten. Die übrigen acht Karten sind preisfreie Aktions-, Marken- oder Punkteflächen und werden nicht als Food-Preisangebote übernommen. Der Markt bleibt unvollständig.
+
+
+### EDEKA Zellingen – Kartenpaket 91–100 unabhängig abgeglichen (2026-11-30)
+
+Sieben von zehn offiziellen Karten sind im Artefakt vorhanden; Meggle Baguette, McCain Frites und Tillman’s Toasty fehlen. Tillman’s ist im Original eine PAYBACK-50-Punkte-Karte ohne Preis. Bei den sieben vorhandenen Karten stimmen Produkt und Preis; Eier, Wagner Pizza und Coppenrath bleiben wegen fehlender Packungsfelder `needs-review`. Wagner und Häagen-Dazs führen App-/Regulärpreise getrennt korrekt. Kein neuer 0‑€‑Fehler in diesem Paket.
