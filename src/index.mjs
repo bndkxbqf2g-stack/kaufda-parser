@@ -246,6 +246,18 @@ function stableHash(value) {
   return createHash('sha256').update(String(value)).digest('hex').slice(0, 20);
 }
 
+function inferKaufdaSourcePageNumber(sourceUrl) {
+  if (!sourceUrl) return null;
+  try {
+    const url = new URL(sourceUrl);
+    if (!url.hostname.toLocaleLowerCase('de-DE').endsWith('kaufda.de') || !url.searchParams.has('productId')) return null;
+    const page = Number(url.searchParams.get('page'));
+    return Number.isInteger(page) && page > 0 ? page : null;
+  } catch {
+    return null;
+  }
+}
+
 function termsFound(text, terms = [], inflections = {}) {
   const lowered = normalizeText(text).toLocaleLowerCase('de-DE');
   const tokens = lowered.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
@@ -1539,7 +1551,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         validUntil,
         sourceUrl,
         sourcePage: raw.sourcePage ?? null,
-        sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+        sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : inferKaufdaSourcePageNumber(raw.sourceUrl),
         source: raw.source ?? 'kaufda-visible-public-page',
         sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
         classification,
@@ -1606,7 +1618,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     unitPriceText: unit.text,
     sourceUrl,
     sourcePage: raw.sourcePage ?? null,
-    sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : null,
+    sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : inferKaufdaSourcePageNumber(raw.sourceUrl),
     source: raw.source ?? 'kaufda-visible-public-page',
     sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
     capturedAt: fetchedAt,

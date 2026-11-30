@@ -1370,3 +1370,10 @@ Die gesicherte offizielle HTML-Quelle `/tmp/edeka-official.html` (2.058.438 Byte
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; EDEKA bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/edeka-independent-summary.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seitenbindung aus KaufDA-Detail-URLs
+
+Im Netto-Artefakt sind 108 Angebote vorhanden; `sourcePageNumber` war bisher überall null, obwohl die detailbezogenen `sourceUrl`-Werte ein `productId`- und `page`-Query enthalten (z. B. Seiten 1, 8, 56, 80). Der Parser leitet diese physische KaufDA-Prospektseite nun nur für solche eindeutig produktbezogenen KaufDA-Detail-URLs ab; generische Such-/Quellseiten bleiben unverändert. Eine Regression deckt Seite 56 ab.
+
+- CI/Tests für den neuen Commit stehen noch aus; kein all-check, kein Feed, kein Merge und kein Publish.

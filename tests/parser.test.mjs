@@ -2397,3 +2397,17 @@ test('Metriken trennen veröffentlichte Angebote von Food-Kandidaten', () => {
   assert.equal(document.summary.foodOfferCount, 1);
   assert.equal(document.markets[0].foodOfferCount, 2);
 });
+
+
+test('KaufDA-Detail-URL übernimmt die physische Prospektseite', () => {
+  const detailUrl = 'https://www.kaufda.de/contentViewer/static/netto-card?productId=abc&page=56';
+  const offer = normalizeOffer({
+    cardId: 'netto-card-56',
+    name: 'Räucherlachs',
+    priceText: '2,99 €',
+    packSizeText: '150 g',
+    sourceUrl: detailUrl,
+    sourcePage: 'https://www.kaufda.de/contentViewer/static/netto-card?page=1'
+  }, market, mergeConfig());
+  assert.equal(offer.sourcePageNumber, 56);
+});

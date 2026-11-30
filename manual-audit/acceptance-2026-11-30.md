@@ -3611,3 +3611,8 @@ Aus der offiziellen EDEKA-Angebotsseite wurden deterministisch 248 eindeutige `s
 - Keine Karte wird allein aus dem HTML-Denom­inator ready gesetzt.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/edeka-independent-summary.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Technischer Netto-Nachweis: Detail-URL enthält Prospektseite
+
+Die unabhängige Artefaktprüfung zeigt 108 Netto-Angebote mit detailbezogenen KaufDA-URLs und `productId`; deren `page`-Parameter verteilt sich über die offiziellen Prospektseiten (u. a. 1, 8, 56 und 80), während `sourcePageNumber` bisher null war. Der neue eng begrenzte Parserpfad übernimmt die Seite nur aus einer KaufDA-Detail-URL mit `productId`; generische Suchseiten werden nicht als Kartenbeleg verwendet. Die Original-PDF-Abnahme und die vollständige Kartenprüfung bleiben erforderlich.
