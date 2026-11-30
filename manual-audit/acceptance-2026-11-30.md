@@ -1406,3 +1406,10 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 32:** 6 sichtbare Vorratskarten – Mondamin Soßenbinder 250 g/1,29 €; Knorr Feinschmecker Suppe 0,5–0,75 l/1,00 €; Knorr Feinkost-Sauce 250 ml/1,00 €; Pfanni Kartoffel Püree 1,5 Liter/1,49 €; Knorr Pasta Pot 59–82 g/1,00 €; Knorr Salat Krönung 5 × 90 ml/0,79 €. Das Artefakt liefert für Seite 32 keine Karten; 6 fehlen.
 
 **Paketbefund:** 11 unabhängige Foodkarten, 0 historische Parserkarten, 11 bestätigt fehlend. Netto bleibt incomplete; kein neuer Parserlauf.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 33–34 (2026-11-30)
+
+- **Seite 33:** 8 sichtbare Foodkarten – gefriergetrocknete Früchte 70–150 g/6,99 €; Kölln Haferflocken 500 g/0,79 € mit App (regulär 0,99 €); Italienische Teigwaren 500 g/0,79 €; Maille Dijon-Senf 200 ml/1,99 €; Barilla Pesto/Pastasauce 190–400 g/1,49 € mit App (regulär 1,79 €); Coppenrath & Wiese Weizenbrötchen XXL 0,7–1 kg/3,33 €; Erasco Heiße Tasse 4 × 150 ml/1,11 €; Costa Tintenfischringe/Garnelenpfanne 225–300 g/4,99 €. Das Artefakt enthält Spaghetti, Pesto, Haferflocken und Tintenfischringe; vier Karten fehlen.
+- **Seite 34:** 8 sichtbare Getränkekarten – Arizona Fruchtsaftgetränk 1,75 l/1,49 €; Volvic Juicy 1 l/1,29 €; Black Cat Energy Drink 0,25 l/0,25 €; Becks Pils 0,5 l/0,79 €; Active O2 0,75 l/1,00 €; Multi Fruchtsaftgetränk 1,5 l/0,99 €; Coca-Cola/Fanta 6 × 0,33 l/3,99 €; Gerolsteiner Mineralwasser 1,5 l/0,89 €. Das Artefakt enthält nur Coca-Cola; sieben Karten fehlen.
+
+**Paketbefund:** 16 unabhängige Food-/Getränkekarten, 5 historische Parserkarten vorhanden, 11 bestätigt fehlend. App-/Pfandbedingungen sind aus dem Original übernommen; Netto bleibt incomplete.
