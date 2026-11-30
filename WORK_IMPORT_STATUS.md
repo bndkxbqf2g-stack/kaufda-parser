@@ -798,3 +798,8 @@ Die offizielle Netto-Seite 6 enthält genau eine Foodkarte: Grapefruit aus Spani
 ### Netto Thüngersheim – Seite 7 Einzelkarte (2026-11-30)
 
 Die offizielle Netto-Seite 7 enthält genau eine Foodkarte: Clementinen aus Griechenland/Spanien, 2,3-kg-Steige, 3,49 € statt 4,99 € (−30 %). Die übrige Seite ist Aktionsgestaltung ohne weitere Karte. Das Artefakt liefert 0/1 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 8 Fleisch-/Geflügelabgleich (2026-11-30)
+
+Die offizielle Netto-Seite 8 wurde unabhängig gerendert. Acht Foodkarten sind eindeutig: Saftbraten vom Jungbullen ca. 1 kg/1,29 € pro 100 g; Mais-Hähnchen ganz ca. 1,4 kg/4,29 € pro kg; Hähnchen-Innenfilet 800 g/6,99 €; Entrecôte vom Jungbullen ca. 300 g/2,19 € pro 100 g; Hähnchen-Oberkeulensteaks 400 g/2,99 €; Rinder-Hackfleisch 1 kg/9,49 €; Bayerische Putenschnitzel 500 g/4,79 €; Schweine-Schnitzel paniert 900 g/5,99 €. Das Artefakt liefert 0/8 belastbare Seitenbindungen; Netto bleibt `incomplete`.
