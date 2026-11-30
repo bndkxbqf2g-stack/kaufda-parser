@@ -53,3 +53,8 @@ Seite 26 enthält 12 Foodkarten, Seite 27 zwölf Kartenbereiche; ein 0,99-€-Fe
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 28–29
 
 Seite 28 und Seite 29 enthalten jeweils 9 Dauersortiments-Foodkarten. Seite 28 hat 0 Parserkarten; Seite 29 weist drei Karten von Seite 27 aus (Kinder Maxi King, Nesquik Snack, Innocent Smoothie). Damit sind 18 Karten nicht korrekt zugeordnet; Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 30–31
+
+Seite 30 und Seite 31 enthalten jeweils 12 Foodkarten. Auf Seite 30 stehen zwei falsch gebundene Karten von Seite 28; Seite 31 liefert 0 Parserkarten. Damit sind 24 Karten nicht korrekt zugeordnet; Kaufland bleibt incomplete.
