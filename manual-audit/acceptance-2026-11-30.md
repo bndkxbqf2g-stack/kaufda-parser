@@ -2862,3 +2862,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195249 | Maybach Wein, 7,99 €, 3 l | keine Karte | fehlt |
 
 Paketbilanz: 5/10 unabhängige Sollkarten vorhanden, 5/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Die vorhandenen App-/Regulärpreise sind getrennt und Pfandangaben stehen im sichtbaren Beschreibungstext. EDEKA bleibt wegen fehlender Prospektseitenbindung und weiterer Kartenpakete unvollständig.
+
+
+## EDEKA-Karten 161–170 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16195161 | Hendrick's Gin, 24,99 €, 0,7 l | keine Karte | fehlt |
+| 16195168 | Underberg Kräuter-Bitter, 7,99 € regulär bzw. 7,49 € App, 12×20 ml | keine Karte | fehlt |
+| 16195198 | Hennessy Very Special Cognac, 29,99 €, 0,7 l | keine Karte | fehlt |
+| 16195172 | Fernet-Branca Kräuterlikör, 11,99 €, 0,7 l | keine Karte | fehlt |
+| 16195207 | Castell Silvaner/Bacchus/Rotling, 5,99 €, 1 l | keine Karte | fehlt |
+| 16195245 | 9 Mile Vodka, 9,99 €, 0,7 l | keine Karte | fehlt |
+| 16195222 | Bacardi Rum, 10,99 €, 0,7 l | keine Karte | fehlt |
+| 16195253 | Fürst von Metternich Sekt, 4,79 €, 0,75 l | keine Karte | fehlt |
+| 16195230 | Alkoholisches Mischgetränk Captain Morgan/Gordon's/Smirnoff/Pitu/Asbach, 1,99 € | keine Karte | fehlt |
+| 16196404 | hohes C ALL-IN-ONE Fruchtsaftgetränk, 1,99 €, 0,85 l + 0,25 € Pfand | keine Karte | fehlt |
+
+Paketbilanz: 0/10 vorhanden, 10/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Die Sollkarten sind eindeutig bepreiste Getränkeangebote und für die Zielwoche gültig. EDEKA bleibt unvollständig.
