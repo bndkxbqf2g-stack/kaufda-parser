@@ -773,3 +773,8 @@ Die offizielle Netto-Ausgabe für `storeid=4371` (30.11.–05.12.2026) wurde auf
 ### Netto Thüngersheim – Seite 2 Produkt-/PAYBACK-Abgrenzung (2026-11-30)
 
 Die offizielle Netto-Seite 2 wurde unabhängig gerendert. Fünf Foodkarten sind eindeutig: Paprika rot 500 g/1,69 €, Netto-App 1,29 €; Meggle Feine Butter oder Streichzart 250 g/0,99 €; Dr. Oetker Pizza 390–410 g/1,99 €; Knorr Fix 32–100 g/0,44 €; Rotkäppchen Sekt/alkoholfrei 0,2 l/0,99 €. Die 30-%-Kinder-Markenaktion ist eine bedingte Markenaktion, keine einzelne Produktkarte. Die 44fach-PAYBACK-Coupons für Pampers und WC-Steine sind einkaufs-/warengruppenbezogene Aktionen und werden separat geführt; Alcojet ist Nonfood, die 50 Extra-Punkte darauf kein Food-Soll. Das Artefakt liefert 0/5 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 3 Mehrfachkauf-/Getränkeabgleich (2026-11-30)
+
+Die offizielle Netto-Seite 3 wurde unabhängig gerendert. Drei Getränkekarten sind eindeutig: Schloss Biere, 6×0,5 l, Einzelpreis 2,39 €, ab 2 Six-Packs 2,29 €, ab 3 Six-Packs 2,19 €, zzgl. 1,50 € Pfand je Six-Pack; Albi Saft oder Nektar, 1 l, Einzelpreis 2,49 €, ab 2 Packungen 1,69 €, ab 4 Packungen 1,49 €, ab 6 Packungen 1,11 €; Red Bull Energy Drink, 0,355 l, Einzelpreis 1,99 €, ab 2 Dosen 1,59 €, ab 4 Dosen 1,49 €, ab 6 Dosen 1,39 €, zzgl. 0,25 € Pfand je Dose. Die Staffelpreise werden als Mehrfachkaufbedingungen separat vom Einzelpreis geführt. Das Artefakt liefert 0/3 belastbare Seitenbindungen; Netto bleibt `incomplete`.

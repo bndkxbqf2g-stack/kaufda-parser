@@ -2606,3 +2606,8 @@ Der Originalseitenabgleich bestätigt 7 Foodkarten und 1 abgegrenzte Nonfood-Kar
 ### Netto Thüngersheim – Seite 2 vollständige Felder und PAYBACK-Abgrenzung (2026-11-30)
 
 Soll: 5 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 5 offen/fehlend. App-Preis Paprika 1,29 € bleibt bedingt; die drei PAYBACK-/Markenflächen werden nicht vom Produktpreis abgezogen und nicht als Foodkarten gezählt. Die Coupons sind als separate bedingte Aktionen mit Aktivierung, Mindestumsatz/Warengruppe und Gültigkeit 30.11.–05.12.2026 zu behandeln. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 3 vollständige Mehrfachkauffelder (2026-11-30)
+
+Soll: 3 Getränkekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 3 offen/fehlend. Staffelpreise gelten nur bei der jeweils genannten Menge; Pfand ist nicht Bestandteil des Produktpreises. Keine Karte wird wegen eines Staffelpreises automatisch als allgemeiner Einzelpreis freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
