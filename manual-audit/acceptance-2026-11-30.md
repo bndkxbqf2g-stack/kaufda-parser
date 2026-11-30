@@ -1420,3 +1420,10 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 36:** 4 sichtbare Spirituosenkarten – Straight Bourbon Whiskey 0,7 l/8,99 €; No 1 Blended Scotch Whisky 0,7 l/8,29 €; Echter Übersee-Rum 0,7 l/6,99 €; Echter Übersee-Rum 0,7 l/8,49 €. Das Artefakt enthält nur die beiden Rumzeilen; beide Whiskykarten fehlen.
 
 **Paketbefund:** 10 unabhängige Getränkekarten, 7 historische Parserkarten vorhanden, 3 bestätigt fehlend. Netto bleibt incomplete; Bedingungen und mögliche Preisarten werden nicht automatisch heraufgestuft.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 37–38 (2026-11-30)
+
+- **Seite 37:** 6 sichtbare Getränkekarten – Bianco Aperitiv 0,75 l/2,99 €; Arktis Premium Vodka 0,5 l/6,49 €; Itarol Aperitivo 0,7 l/4,49 €; Gin 0,7 l/6,49 €; Original Cream Liqueur 0,7 l/5,49 €; Advocaat Eierlikör 0,7 l/5,79 €. Das Artefakt enthält Original Cream Liqueur und Advocaat; vier Karten fehlen.
+- **Seite 38:** 6 sichtbare Süßwaren-/Snackkarten – Cherry Kiss 165 g/2,19 €; Weinbrandbohnen 200 g/2,29 €; Pfefferminzblätter 300 g/2,99 €; Meeresfrüchte 250 g/2,99 €; Rafiore 150 g/1,99 €; Crunchy Flakes 250 g/2,29 €. Das Artefakt enthält nur Crunchy Flakes; fünf Karten fehlen.
+
+**Paketbefund:** 12 unabhängige Food-/Getränkekarten, 3 historische Parserkarten vorhanden, 9 bestätigt fehlend. Netto bleibt incomplete.
