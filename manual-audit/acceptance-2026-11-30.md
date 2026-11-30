@@ -1788,3 +1788,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 59 enthält ausschließlich sieben ESMARA-MEN-Bekleidungs-/Schuhkarten: Rollkragenpullover, Sweatjacke, Fleece-Freizeithemd, Cordhose, Sweathose, Schnürstiefel und Thermo-Sneakersocken.
 - Erwarteter Lebensmittelstatus: alle 14 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Lidl-Plus-/Aktionspreise bleiben außerhalb des Foodfeeds.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=58/59` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 60–61 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF 'lidl-2026-11-30.pdf', SHA-256 'f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5'; gerenderte Seiten 60/61 SHA-256 'b116e3fc89e0f94d9e1f51b39b08e9dfb7b2582021fc2565a31210224f4f40d1' bzw. '4f35ef4d285d6541dcdb7cc5b7941ecdea41e40b135d1afe2e177112a077cca8'; Textauszug SHA-256 '6d978ea753ac11942371468af82edc5ad44e74dbddd595d5eae59244efc05856'.
+
+- Seite 60 enthält drei CRIVIT-Sportkarten: Winter-Funktionsstrümpfe, Funktionsunterhemd/-hose und Outdoor-Handwärmer. Seite 61 enthält vier CRIVIT-Ski-/Sportkarten: Ski-/Snowboardhelm, Ski-/Snowboardbrille, Ski-Handschuhe und Kinder-Winterhandschuhe.
+- Erwarteter Lebensmittelstatus: alle sieben Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
+- Parserabgleich: Seiten 60/61 enthalten zusammen eine Parserzeile. Sie lautet „CRIVIT Ski-Handschuhe CRIVIT F“, Preis 14,99 €, ohne Packung, classification=food (high; Treffer „wasser“), planningStatus=needs-review. Das ist eine bestätigte Fehlklassifikation: Die Originalkarte ist ein Sportartikel und muss nonfood bleiben; needs-review verhindert aktuell eine Veröffentlichung, aber die Klassifikationsabweichung bleibt ein Parserfehler.
+- Fehlerregister: Lidl | Seite 61 / CRIVIT Ski-Handschuhe | Feld classification | belegter Wert nonfood (Sportartikel) | Parserwert food (high; Match „wasser“), planningStatus needs-review | Beleg: offizielles PDF Seite 61, gerenderte SHA '4f35ef4d285d6541dcdb7cc5b7941ecdea41e40b135d1afe2e177112a077cca8' | vermutete Ursache: generischer Lebensmittelbegriff „wasser“ matcht den Kontext „wasserdicht“.
