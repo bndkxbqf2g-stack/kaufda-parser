@@ -8,3 +8,8 @@ Die Originalseiten 8–9 enthalten zusammen 11 Lebensmittel-/Getränkekarten. Se
 ### Kaufland DE5103 – Seiten 10–11
 
 Seite 10 enthält zwei bedingte Gratis-Food-Coupons (PICK UP! Keksriegel, 5 × 28 g, gratis ab 10 €; MIRACEL WHIP Salatcreme, 500 ml, gratis ab 10 €), gültig bis 24.12.2026. Seite 11 enthält keine Foodkarte. Das historische Artefakt liefert auf beiden Seiten 0 Karten. Coupons bleiben getrennt vom normalen Preisfeed und needs-review.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 12–13
+
+Seite 12 enthält 11 Foodkarten (u. a. Damhirschgulasch, Fond, Reis, Sahne, Maultaschen, Pasta, Kartoffelklöße, Schupfnudeln/Spätzle, vegane Produkte, Oliven und Schmand). Seite 13 enthält 9 Foodkarten/Aktionsflächen (Gutfried −25 %, Pastasauce, Hafermastgans, Rosenbrötchen, Erasco, Iglo Gemüsestäbchen, Hohes C, Hähnchen-Knusperdinos und Rahm-Spinat). Das historische DE5103-Artefakt liefert auf beiden Seiten 0 Karten; 20 Karten fehlen. Kaufland bleibt incomplete.
