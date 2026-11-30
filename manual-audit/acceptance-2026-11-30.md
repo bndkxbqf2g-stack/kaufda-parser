@@ -3110,3 +3110,16 @@ Paketbilanz: 8 Foodkarten, 0 belastbare Parserbindungen; 1 Nonfoodkarte ausgesch
 ## Kaufland DE5103 – Seiten-Denominator geklärt
 
 Originalquelle: offizielles DE5103-PDF, SHA-256 `705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f`. Der lokale `pdfinfo`-Nachweis meldet **57 physische PDF-Seiten**. Ein Abgleich der Seiten 58–59 ist daher nicht möglich und nicht erforderlich; diese Seiten existieren im Original nicht. Der Workflow meldete zuvor 59 geladene Viewer-Seiten. Diese Zahl wird als technische Viewer-/Indexmetriken getrennt vom fachlichen PDF-Seiten-Denominator dokumentiert. Abnahmekriterium für Kaufland: vollständige Prüfung der 57 physischen PDF-Seiten, nicht 59 Viewer-Einträge. Die bisher dokumentierten Kartenlücken und fehlenden Seitenbindungen bleiben bestehen.
+
+
+## Aktuelle unabhängige Abdeckungsmatrix (kein Freigabenachweis)
+
+| Markt | unabhängige Quelle | physische Seiten/Kartenanker | Parserbindung | Status |
+|---|---|---:|---:|---|
+| ALDI SÜD Zellingen | offizielles KW49-PDF | 34/34 Seiten | einzelne Karten-/Preisfälle offen | unvollständig |
+| Lidl Zellingen | offizielles KW49-PDF | 78/78 Seiten | 52 unbekannte Layoutseiten und weitere Kartenlücken | unvollständig |
+| EDEKA Zellingen | offizielle HTML-Angebotsquelle | 248/248 Kartenanker | kein physischer Seitendenominator; Kartenlücken/PAYBACK-Fälle offen | unvollständig |
+| Netto Thüngersheim | offizielles 83-Seiten-PDF | 83/83 Seiten | Seitenbindungen fehlen im Artefakt | unvollständig |
+| Kaufland DE5103 | offizielles 57-Seiten-PDF | 57/57 Seiten | zahlreiche Seiten-/Kartenfehlbindungen, nur DE5103 zulässig | unvollständig |
+
+Die Matrix trennt unabhängige Sollquellen von Parserausgaben. Sie ist kein technischer Verify- oder Vollständigkeitsnachweis und hebt keine Veröffentlichungssperre auf.
