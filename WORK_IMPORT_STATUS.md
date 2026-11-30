@@ -967,3 +967,8 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 22: Fin Carr
 ## Lidl-Seiten 24–25 (unabhängiger Kartenabgleich)
 
 Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 24: neun Milbona-/Bioland-Foodkarten, davon drei im Artefakt als needs-review vorhanden; zwölf Einzelkarten bzw. Bedingungen bleiben offen. Seite 25: sechs Favorina-/Smarties-/Ferrero-Foodkarten fehlen im Artefakt; eine musikalische Favorina-Plüschfigur wird als Nonfood abgegrenzt. Lidl-Plus-Preise werden nicht mit regulären Preisen verschmolzen. Kein Filial- oder Vollständigkeitsnachweis.
+
+
+## Lidl-Seiten 26–27 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 26: acht Favorina-Foodkarten, keine Parserbindung. Seite 27: XMAS-Lollies und Musikdose mit Plätzchen als Foodkarten; drei Plüsch-/Süßwaren-Mischkarten bleiben needs-review. Weihnachtsbaumkugel und Jute-Nikolaus-Sack sind Nonfood und ausgeschlossen. Keine Karte wird ohne sichere Produkt-/Kartenabgrenzung freigegeben.

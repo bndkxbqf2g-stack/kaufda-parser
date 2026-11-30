@@ -3171,3 +3171,10 @@ Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichb
 - Lidl-Seite 24 enthält neun Foodkarten; das Artefakt bindet drei (Bioland Käse, Milbona Weißkäse, Milbona Schmelzkäse-Aktion), zwölf Foodkarten fehlen. Benachbarte Lidl-Plus- und reguläre Preise bleiben getrennt.
 - Lidl-Seite 25 enthält sechs Foodkarten und eine Nonfood-Plüschfigur; im Artefakt fehlen alle sechs Foodkarten.
 - Der Markt bleibt wegen Kartenlücken, unbekannter Layouts und offenem Filialnachweis unvollständig. Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 26–27 (Freigabe 2026-11-30)
+
+- Seite 26 enthält acht klare Favorina-Foodkarten; Seite 27 enthält zwei klare Foodkarten und drei Mischkarten mit Plüsch-/Nonfoodanteil, die needs-review bleiben. Der Parser bindet keine Karte dieser Seiten.
+- Zwei reine Nonfoodkarten (Weihnachtsbaumkugel, Jute-Nikolaus-Sack) wurden ausgeschlossen. Lidl bleibt wegen fehlender Karten, Mischkarten und offenem Filialnachweis unvollständig.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
