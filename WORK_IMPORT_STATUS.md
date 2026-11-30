@@ -202,3 +202,8 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 47–48: Seite 4
 ### Netto Thüngersheim – Seiten 49–50
 
 Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 49–50: Seite 49 enthält ausschließlich Bekleidung/Accessoires, Seite 50 ausschließlich Online-Elektronik/Spielwaren. Erwartete Foodkarten je Seite 0, historische Parserkarten je Seite 0. Keine Foodabweichung. Acceptance-Commit: `4fc72215ec3b7f9cfdde746734e68f9812c391be`. Netto bleibt wegen offener Foodkarten-Bindungen auf anderen Seiten `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 51–52
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 51–52: Seite 51 enthält ausschließlich Online-/Freizeit-/Haushaltsangebote, Seite 52 ausschließlich Heimtextilien. Erwartete Foodkarten je Seite 0, historische Parserkarten je Seite 0. Keine Foodabweichung. Acceptance-Commit: `d3a563d2bc9f42aed3bb687755dfb034f63f75fe`. Netto bleibt wegen offener Foodkarten-Bindungen auf anderen Seiten `incomplete`.
