@@ -484,3 +484,11 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Offizielle Quelle: [EDEKA Trabold Angebote](https://www.edeka.de/maerkte/023738/angebote/), abgerufen mit unverändertem HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`, 2.064.559 Bytes. Die Seite bestätigt `EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen`.
 - Das unveränderte HTML enthält 248 eindeutige `angebot-…`-Kartenanker. Das offizielle Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715) aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Artefakt-SHA-256 `ded70901d682ad3c477ad02f90e22abf8f59f012a7a771750bdd325e93b7acaf`, enthält ebenfalls 248 geladene/erkannte Karten und dieselbe offizielle Quelle.
 - Ergebnis: Karten-Denomination 248/248 technisch belegt; die Quelle hat keine Prospektseiten, daher bleibt `targetPageCount=0` korrekt. Unabhängige Food-/Nonfood-Klassifikation, Preis-/Packungsbedingungen und eine vollständige Soll-Liste je Karte sind damit noch nicht bewiesen; EDEKA bleibt fachlich `incomplete`.
+
+
+### Kaufland DE5103 Seiten 2–3 – Artefaktbindung – 2026-11-30
+
+- Marktartefakt [15319348345](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319348345), Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), SHA-256 `dcbccc3fcd98d9c3da04a73841c319a71ea5e6fc7614ebc72d54e69dfc5996da`.
+- Standortnachweis im Artefakt: `visibleLocation=Nürnberger Straße 12, 97076 Würzburg`, `expectedLocation=Nürnberger Straße 12, 97076 Würzburg-Grombühl`, `locationStatus=matched`; Quelle ist der offizielle Viewer `DE5103/ar/5103`. DE4873 erscheint nur in eingebetteten Detailkennungen und wird nicht als eigenständiger Standortbeleg verwendet.
+- Unabhängige Soll für PDF-Seiten 2–3: 17 Foodkarten. Artefaktbindung: Seite 2 = 0 Karten; Seite 3 = 1 Karte (OATLY Haferdrink Barista, 1 l, 1,66 € XTRA). Ergebnis: 1 Übereinstimmung, 16 fehlende Karten, 0 zusätzliche Karten; alle bleiben wegen unvollständiger DE5103-Abdeckung `needs-review`.
+- Der Markt bleibt trotz bestätigtem Standort `incomplete`; keine Freigabe aus einem einzelnen Seitenpaket.
