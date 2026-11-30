@@ -5,6 +5,7 @@ import {
   enrichKauflandCardsFromPdf,
   isKauflandOfficialViewerUrl,
   isKauflandOfficialStoreUrl,
+  kauflandDetailLinkStatus,
   parseKauflandFlyerPayload
 } from '../src/kaufland-official.mjs';
 import { runParser } from '../src/index.mjs';
@@ -207,6 +208,13 @@ test('Kaufland accepts only the exact official Grombühl store address as a loca
   });
   assert.equal(result.locationStatus, 'matched');
   assert.equal(result.visibleAddress, 'Nürnberger Straße 12, 97076 Würzburg');
+});
+
+test('Kaufland behandelt DE4873-Links bei bestätigtem DE5103-Prospekt als dieselbe Ausgabe', () => {
+  const detail = 'https://filiale.kaufland.de/angebote/detail.storeName=DE4873.articleId=01364646.advertisingWeek=48.iframe.html';
+  assert.equal(kauflandDetailLinkStatus(detail, 'matched'), 'validated-same-official-issue');
+  assert.equal(kauflandDetailLinkStatus(detail, 'unknown'), 'needs-review');
+  assert.equal(kauflandDetailLinkStatus(detail, 'mismatch'), 'needs-review');
 });
 
 test('Kaufland PDF text assigns a visible price block to the same card region', () => {
