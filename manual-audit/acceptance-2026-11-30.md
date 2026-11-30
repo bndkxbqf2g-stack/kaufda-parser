@@ -3409,3 +3409,13 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Nonfood- und Spendenflächen werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages76-77-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seite 78 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt drei Foodkarten (FOL EPI Käsescheiben 2,49 € je 210/235 g, 3 GLOCKEN Genuss Pur 1,88 € je 1 kg und TUC Cracker 0,79 € je 100 g) sowie vier Nonfoodkarten. Der Parser liefert 0 Karten; drei Foodkarten fehlen. Die Foodkarten gelten erst ab 04.12.2026 und sind am Zieltag nicht planungsbereit.
+
+- Nonfoodkarten und die spätere Gültigkeit werden nicht als Lebensmittelangebote veröffentlicht.
+- Mit Seite 78 ist die 78-seitige Lidl-PDF unabhängig seitenweise abgegrenzt; die Angebotskartenabdeckung ist weiterhin nicht vollständig.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/lidl-page78-audit.json`.

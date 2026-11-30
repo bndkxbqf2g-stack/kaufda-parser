@@ -1179,3 +1179,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Nonfood-/Serviceflächen werden nicht in den Food-Kartendenominator aufgenommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages76-77-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seite 78 (unabhängiger Food-/Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 78 enthält drei Foodkarten (FOL EPI Käsescheiben, 3 GLOCKEN Genuss Pur und TUC Cracker) sowie vier Nonfoodkarten (W5 Bad-Reiniger, Weihnachtsbaumdecke, Weihnachtsbaumständer und Nordmanntanne). Das Artefakt liefert 0 Zeilen; damit fehlen drei Foodkarten. Die Foodkarten gelten erst ab 04.12.2026 und sind am target_date 30.11.2026 nicht planungsbereit.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen; die Datumsgrenze wird getrennt ausgewiesen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht. Mit Seite 78 ist der offizielle Lidl-Prospekt seitenweise vollständig abgegrenzt; der Markt bleibt wegen fehlender bzw. falsch gebundener Foodkarten und unbekannter Layouts unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-page78-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
