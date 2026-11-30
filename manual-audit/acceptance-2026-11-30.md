@@ -2408,3 +2408,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **2 bedingte Food-Coupons** | **keine unbedingten Produktpreise; Korbaktion separat** | **0** | **2 Coupons Review** |
 
 Die Couponbedingungen bleiben an ihren jeweiligen Karten. Das Marktartefakt weist keine belastbaren sourcePageNumber-Werte für diesen Block aus; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 8–9 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 8 | 7 | FOL EPI Käse 100–150 g/1,39 €; DOVGAN Taschki 400–500 g/1,99 €; Teekanne Tee/1,39 €; Reinert Schinken-Nuggetz 3×50 g/1,79 €; Wagner Piccolinis 270 g/1,66 €; Kiwi/Stück/0,29 €; Bitburger 20×0,5 l bzw. 24×0,33 l/10,99 € | 0 | 7 fehlend |
+| 9 | 4 | Toblerone 100 g/1,29 €; Saupiquet Thunfischsalat 160 g/1,99 €; Katjes 210 g/0,66 €; K-Classic Pistazien 250 g/2,79 €; Waschmittel, Haarpflege, Taschentücher und Bekleidung Nonfood | 0 | 4 fehlend |
+| **Paket** | **11** | **Normalpreise, Aktionspreise und Grundpreise kartenbezogen** | **0** | **11 fehlend** |
+
+Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte. Die Soll-Liste ist unabhängig aus dem DE5103-Originalprospekt abgelesen; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig.
