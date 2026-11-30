@@ -3072,3 +3072,17 @@ Purina Gourmet, Dokas, Lenor, WC-Frisch und Odol/Dr. Best sind Nonfood/Tiernahru
 | Ouzo 12/Gold 12, 9,99 €, XTRA 8,99 €, 0,7 l | PDF-Text und XTRA-Feld | fehlt |
 
 Paketbilanz: Seite 52 vier Foodkarten, davon eine needs-review; Seite 53 neun Food-/Getränkekarten, alle ohne belastbare Parser-Seitenbindung. Zusätzlich besteht eine Seiten-53-Fehlzuordnung zur sachfremden K-Classic-H-Milch-Karte. Keine Karte wird als planning-ready übernommen.
+
+
+## Kaufland DE5103 – Seiten 54–55 unabhängiger Kartenabgleich
+
+Quelle: offizieller Kaufland-Prospekt DE5103/Nürnberger Straße 12, Würzburg-Grombühl, PDF SHA-256 `705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f`. Lokale Textbelege `/tmp/kaufland_p54.txt` und `/tmp/kaufland_p55.txt`; Vergleichsartefakt `/tmp/kaufland-result3.json`.
+
+| Seite | unabhängige Sollkarte | Parserabgleich |
+|---|---|---|
+| 54 | Ritter Sport Bunte Vielfalt, 100 g, 1,99 € regulär, 0,99 € Aktion, 0,88 € Kaufland-XTRA | fehlt; stattdessen Ültje und Funny-Frisch von Seite 52 an Seite 54 gebunden |
+| 55 | Barilla Pesto, 1,59 € statt 3,49 €, 190–200 g | fehlt |
+| 55 | Dallmayr Crema d'Oro, 1-kg-Packung, sichtbare 12,99-/11,99-€-Felder, Kaufland-Card-Limit max. 4 | fehlt; Preis-/Card-Zuordnung needs-review |
+| 55 | Jack Daniel's Tennessee Whiskey, 14,79 € statt 19,99 €, 0,7 l, max. 3 Flaschen zum Aktionspreis | fehlt |
+
+Paketbilanz: 4 unabhängige Food-/Getränkekarten, 0 belastbare Parserbindungen, 1 bestätigte Seitenfehlzuordnung auf Seite 54. Keine Karte wird freigegeben.
