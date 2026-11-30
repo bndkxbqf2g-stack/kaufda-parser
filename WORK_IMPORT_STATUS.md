@@ -63,3 +63,8 @@ Seite 30 und Seite 31 enthalten jeweils 12 Foodkarten. Auf Seite 30 stehen zwei 
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 32–33
 
 Seite 32 enthält 10, Seite 33 neun Süßwaren-/Gebäckkarten. Die Artefakte weisen auf Seite 32 drei Karten von Seite 30 und auf Seite 33 zwei Karten von Seite 31 aus. 19 Karten fehlen korrekt; fünf Zeilen sind falsch gebunden. Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 34–35
+
+Seite 34 enthält 11 Getränke-/Bierkarten, Seite 35 zwölf Getränke-/Spirituosenkarten. Das Artefakt weist auf Seite 34 eine Karte von Seite 32 und auf Seite 35 vier Karten von Seite 33 aus. Damit sind 23 Karten nicht korrekt zugeordnet; fünf Artefaktzeilen sind falsch gebunden. Kaufland bleibt incomplete.
