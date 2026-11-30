@@ -618,3 +618,8 @@ Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d309
 ### Lidl Seiten 4–5 – offizieller PDF-Abgleich – 2026-11-30
 
 Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 4–5 unabhängig geprüft. Seite 4 ist ein Gewinnspiel-/Werbeabschnitt ohne Lebensmittelkarten. Seite 5 enthält zwei Foodkarten: Alesto Walnusskerne 200 g/1,49 € (gültig ab 30.11.) und Milka Weihnachtsmann 45 g/0,99 € (gültig ab 30.11.); Starbox, Raclette-Grill und Boots sind Nonfood. Für diesen Block ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; beide Foodkarten bleiben im Abgleich offen.
+
+
+### Lidl Seiten 6–7 – offizieller PDF-Abgleich – 2026-11-30
+
+Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 6–7 unabhängig geprüft. Seite 6 enthält 5 Foodkarten: Paprika Mix 1 kg/2,99 €, Galia-Melone 1 kg/1,99 €, Dattelcherrytomaten 500 g/1,99 € mit Lidl Plus, Mini Romana Salat 2 Stück/0,75 € und Lauchzwiebeln je Bund/0,45 €. Seite 7 enthält 7 Foodkarten: Milka Weihnachtsmann 45 g/0,99 €, Mandarinen/Clementinen 1,5 kg/3,49 €, Rote Äpfel „Nikolaus“ 1 kg/1,69 €, Grenoble Walnüsse 100 g/0,79 €, Alesto Erdnüsse XXL 1 kg/4,49 €, Ferrero Die Besten Geschenk 159 g/5,49 € und Orangen 2 kg/1,99 €. Geschenk-/Gutscheinwerbung ist Nonfood. Für den Block ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; 12 Foodkarten bleiben im Abgleich offen.

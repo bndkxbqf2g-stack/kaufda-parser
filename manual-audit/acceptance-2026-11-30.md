@@ -2288,3 +2288,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **2** |  | **0** | **2 fehlend** |
 
 Der Preis-/Gültigkeitsbeleg stammt aus derselben Originalkarte. Die vorhandene Parserausgabe liefert für Seiten 4–5 keinen belastbaren Seiten-/Kartenbeleg; unbekannte Zuordnungen bleiben `needs-review`.
+
+
+### Lidl Zellingen – PDF-Seiten 6–7 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig ab 30.11. bis 05.12.2026.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 6 | 5 | Paprika Mix 1 kg/2,99 €, Galia-Melone 1 kg/1,99 €, Dattelcherrytomaten 500 g/1,99 € mit Lidl Plus, Mini Romana Salat 2 Stück/0,75 €, Lauchzwiebeln/Bund/0,45 € | 0 | 5 fehlend |
+| 7 | 7 | Milka Weihnachtsmann 45 g/0,99 €, Mandarinen/Clementinen 1,5 kg/3,49 €, Rote Äpfel 1 kg/1,69 €, Walnüsse 100 g/0,79 €, Alesto Erdnüsse 1 kg/4,49 €, Ferrero Die Besten 159 g/5,49 €, Orangen 2 kg/1,99 € | 0 | 7 fehlend |
+| **Paket** | **12** |  | **0** | **12 fehlend** |
+
+Die Lidl-Plus-Bedingung beim Dattelcherrytomaten-Preis bleibt an derselben Karte gebunden. Das vorhandene Marktartefakt liefert für Seiten 6–7 keinen belastbaren Seiten-/Kartenbeleg; keine Karte wird automatisch auf `ready` gesetzt.
