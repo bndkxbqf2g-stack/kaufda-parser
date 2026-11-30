@@ -922,3 +922,6 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyroli
 
 
 - EDEKA-Karten 221–230 unabhängig geprüft: 1 bepreiste Lebensmittelkarte fehlt, 2 weitere Karten sind preisfreie Lebensmittel-/Süßwarenaktionen, 7 Karten sind eindeutig Nonfood. Fehlend: Ferrero Hanuta 2,49 €/220 g (16195526). Preisfreie Lebensmittelaktionen: Ferrero/kinder Gesamtsortiment (16195534) und 33 % App-Rabatt auf Mondelez-Adventskalender (16195557), jeweils ohne Einzelpreis. Nonfood: Persil, Somat, Regina, Schwarzkopf taft, Tena, Pampers und Curafit; diese werden nicht als Lebensmittel-Fehltreffer gezählt. Keine neue Fehlzuordnung; EDEKA bleibt unvollständig. Dokumentations-Head: f9d479d1bc925e951c5d2bb95b30653011523185.
+
+
+- EDEKA-Karten 231–240 unabhängig geprüft: 1 bepreiste Lebensmittelkarte fehlt, 9 Karten sind eindeutig Nonfood/Drogerie oder preisfreie Markenaktionen. Fehlend: Freche Freunde Bio-Früchte-Quetschmus 0,79 €/100 g (16195784). Nonfood bzw. preisfreie Aktionen: Coral, Nivea, Odol-med, Tena, Dove, elmex, dusch das, Garnier und L'Oréal. Keine neue Fehlzuordnung; EDEKA bleibt unvollständig. Dokumentations-Head: 9bed60e5d5921cfeeeccaf60b31322cb89db39d3.

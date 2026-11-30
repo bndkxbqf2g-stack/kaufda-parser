@@ -3002,3 +3002,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195781 | Curafit plus Brausetabletten, PAYBACK-Punkte, kein Preis | nonfood/Apotheke | ausgeschlossen |
 
 Paketbilanz: 1 bepreiste Lebensmittelkarte fehlend, 2 preisfreie Lebensmittelaktionen separat, 7 Nonfoodkarten ausgeschlossen. Keine falsche Lebensmittelzuordnung.
+
+
+## EDEKA-Karten 231–240 (Lebensmittel-/Nonfood-Abgrenzung)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | erwarteter Status | Parserabgleich |
+|---|---|---|---|
+| 16195816 | Coral Waschmittel, 3,99 € | nonfood | ausgeschlossen |
+| 16195732 | Nivea Deo Roll-on, 2,49 €, 50 ml | nonfood | ausgeschlossen |
+| 16195773 | Odol-med 3 Zahncreme, 1,99 €, 75 ml | nonfood | ausgeschlossen |
+| 16195784 | Freche Freunde Bio-Früchte-Quetschmus, 0,79 €, 100 g | food, bepreist | keine Karte; fehlt |
+| 16195840 | Tena discreet Hygiene-Einlagen, preisfreie Aktion | nonfood | ausgeschlossen |
+| 16195830 | 20 % Rabatt auf Dove/Dove Men+Care | nonfood, preisfreie Aktion | ausgeschlossen |
+| 16195835 | Rabatt auf elmex-Artikel | nonfood, preisfreie Aktion | ausgeschlossen |
+| 16195857 | dusch das Duschgel | nonfood, preisfreie Aktion | ausgeschlossen |
+| 16195841 | Garnier Wahre Schätze Shampoo/Spülung | nonfood, preisfreie Aktion | ausgeschlossen |
+| 16195886 | L'Oréal Paris men expert Deospray/Roll-on | nonfood, preisfreie Aktion | ausgeschlossen |
+
+Paketbilanz: 1 bepreiste Lebensmittelkarte fehlt, 9 Karten korrekt als Nonfood oder preisfreie Nonfood-Aktionen abgegrenzt. Keine falsche Lebensmittelzuordnung.
