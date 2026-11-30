@@ -3457,3 +3457,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - Netto bleibt wegen fehlender physischer Seitenbindung `incomplete`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages69-71-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 72–74 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Seiten 72–73 enthalten zehn bedingte PAYBACK-Kategoriecoupons ohne konkrete Produktkarte; Seite 74 enthält eine Online-Digitalkamera und einen separaten Online-Rabattcode als Nonfood/Service. Der Parserartefakt hat keine physische Seitenbindung (`sourcePageNumber=null`); es werden keine Karten zugeordnet.
+
+- PAYBACK-Aktionen bleiben eigenständige, bedingte Vorteile und werden nicht als Produktpreis veröffentlicht.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages72-74-audit.json`.

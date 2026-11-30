@@ -1224,3 +1224,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - Programm- und Servicehinweise werden nicht als Produktangebote oder Preisnachlässe veröffentlicht.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt wegen fehlender Seitenbindung unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages69-71-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 72–74 (unabhängiger PAYBACK-/Online-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seiten 72–73 enthalten keine eigenständigen Preis-/Packungskarten, sondern zehn bedingte PAYBACK-Kategoriecoupons (u. a. BioBio Kefir, Pringles, yFood, Bio-Saucen/Pestos und Mondo Italiano Pizzen), jeweils gültig 30.11.–05.12.2026 mit mindestens 2 € Warengruppenumsatz. Seite 74 enthält eine Online-Digitalkamera als Nonfoodkarte und einen separaten 10-%-Onlinecode. Der Parserartefakt enthält 108 Angebote ohne Seitenbindung; keine Zuordnung wird vorgenommen.
+
+- PAYBACK-Coupons werden als bedingte Kategorie-/Korbaktionen getrennt von Produktpreisen erfasst; ein Euro-Gegenwert wird nicht stillschweigend abgezogen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages72-74-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
