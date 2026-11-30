@@ -381,3 +381,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 60–61 geprüft: sieben sichtbare CRIVIT-Sportkarten, alle nonfood; Parserartefakt liefert eine zusätzliche Zeile auf Seite 61 („CRIVIT Ski-Handschuhe CRIVIT F“) und klassifiziert sie fälschlich als food wegen Match „wasser“ in „wasserdicht“. Sie bleibt needs-review, ist aber als Klassifikationsfehler bestätigt.
 - Offene nächste Implementierungsaufgabe: Klassifikationswörter nur in belastbarem Produkt-/Lebensmittelkontext werten und „wasser-“ in Nonfood-Eigenschaften nicht als Foodtreffer verwenden; anschließend gezielter Regressionstest für diese Karte. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 62–63 geprüft: 14 Heiz-, Sport- und Gesundheitskarten, sämtlich nonfood; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.

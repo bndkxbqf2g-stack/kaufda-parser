@@ -1798,3 +1798,13 @@ Quelle: offizielles Lidl-PDF 'lidl-2026-11-30.pdf', SHA-256 'f95c131db1bbeaea148
 - Erwarteter Lebensmittelstatus: alle sieben Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
 - Parserabgleich: Seiten 60/61 enthalten zusammen eine Parserzeile. Sie lautet „CRIVIT Ski-Handschuhe CRIVIT F“, Preis 14,99 €, ohne Packung, classification=food (high; Treffer „wasser“), planningStatus=needs-review. Das ist eine bestätigte Fehlklassifikation: Die Originalkarte ist ein Sportartikel und muss nonfood bleiben; needs-review verhindert aktuell eine Veröffentlichung, aber die Klassifikationsabweichung bleibt ein Parserfehler.
 - Fehlerregister: Lidl | Seite 61 / CRIVIT Ski-Handschuhe | Feld classification | belegter Wert nonfood (Sportartikel) | Parserwert food (high; Match „wasser“), planningStatus needs-review | Beleg: offizielles PDF Seite 61, gerenderte SHA '4f35ef4d285d6541dcdb7cc5b7941ecdea41e40b135d1afe2e177112a077cca8' | vermutete Ursache: generischer Lebensmittelbegriff „wasser“ matcht den Kontext „wasserdicht“.
+
+
+### Lidl Zellingen – PDF-Seiten 62–63 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 62/63 SHA-256 `021c8e3d32b074049e4c5b0f2c7380ffd9d51296164d71f4e705ac5d2a23a6a5` bzw. `8e4c9bc79830eb37f6126a843486611c1a0748d43f729169f5abc46e4f88c59c`; Textauszug SHA-256 `408921a0bf6fd373105c0d05aa9e0f007fb77cedafb99bcef8239ac297602325`.
+
+- Seite 62 enthält ausschließlich acht SANITAS-Heiz-/Wärmeartikel: Bauch-Rücken-/Schulter-Heizkissen, Wärmeunterbett, Rücken-Nacken-Heizkissen, Fußwärmer, Heizkissen (SHK 22), Bauch-Rücken-Heizkissen (SHK 24), Schulter-Heizkissen und Wärmezudecke.
+- Seite 63 enthält ausschließlich sechs Sport-/Gesundheitskarten: CRIVIT Mini-Massage-Gun, Kinesiologie-Tapes, ESMARA/ESMARA MEN Nicki-Pyjama, ESMARA Hausschuhe, SENSIPLAST Shiatsu-Nacken-Massagegerät und CIEN Diagnosewaage.
+- Erwarteter Lebensmittelstatus: alle 14 Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=62/63` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
