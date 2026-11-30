@@ -2586,3 +2586,8 @@ Die 19 sichtbaren Foodkarten wurden mit Produkt, Packung, Aktions-/Bedingungspre
 ### Präzisierung Kaufland DE5103 – Seiten 48–49 vollständige Felder (2026-11-30)
 
 Die Pflanzen-/Gartenkarten auf Seite 48 wurden ausdrücklich als Nonfood ausgeschlossen. Die sieben Fleisch-/Fischkarten auf Seite 49 sind mit Menge, Preis, Referenzpreis und Aktionskennzeichnung erfasst; Grundpreise je kg bleiben vom Packungspreis getrennt. Das Artefakt bindet 0/7 Karten belastbar an Seite 49. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 50–51 vollständige Felder (2026-11-30)
+
+Die 17 Foodkarten wurden aus dem Original mit Packung, Aktionspreis, Referenzpreis und sichtbaren XTRA-/Mehrfachbedingungen erfasst. Die 12-für-8-€-Milchaktion und die XTRA-Preise sind bedingte Preise und werden nicht als allgemeiner Einzelpreis ausgegeben. Das Artefakt bindet 0/17 Karten belastbar an diese Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
