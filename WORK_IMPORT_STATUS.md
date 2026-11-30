@@ -160,3 +160,8 @@ Unabhängiger PDF-Abgleich: 16 Food-/Getränkekarten, 5 historische Parserkarten
 ### Netto Thüngersheim – Seiten 35–36
 
 Unabhängiger PDF-Abgleich: 10 Getränkekarten, 7 historische Parserkarten, 3 fehlend. Acceptance-Commit: `20d5ae4b4c40e6bbac52e8c5d088efc75d04b3d5`. Bedingungen bleiben needs-review; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 37–38
+
+Unabhängiger PDF-Abgleich: 12 Food-/Getränkekarten, 3 historische Parserkarten, 9 fehlend. Acceptance-Commit: `8e48fc18e3554ca83b287b6618f8e977a5567c87`. Netto bleibt `incomplete`.
