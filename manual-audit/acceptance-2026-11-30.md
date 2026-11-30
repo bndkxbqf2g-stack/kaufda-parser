@@ -2167,3 +2167,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | 55 | 0 | LED-Lichterketten, Lamettabaum und Dekoration | 0 | keine Foodkarte |
 
 Das Paket liefert keinen neuen Food-Fehltreffer. Die offenen Seitenbindungen der Netto-Food-Pakete 1–40 bleiben bestehen; der Markt bleibt insgesamt unvollständig.
+
+
+### Netto Thüngersheim – Seiten 56–60 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 56 | 4 | Zott Sahnejoghurt 140 g/0,39 €, Lorenz Crunchips/NicNac’s 110–150 g/1,00 €, Rispentomaten 1 kg/1,99 €, Mehrfachpreis-Karte Three Sixty/Havana/Jägermeister 0,7 l/11,99 € ab 1 | 0 | 4 fehlend |
+| 57 | 4 | Tafelspitz 100 g/1,29 €, Haribo Fruchtgummi 160–175 g/0,69 €, Heidelbeeren 300 g/3,99 €, Frankenbrunnen 12×0,75 l/4,99 €; Kuschelweich ist Nonfood | 0 | 4 fehlend |
+| 58 | 6 | Möhren 2 kg/1,29 €, Zitronen 1 kg/2,22 €, Birnen 1,5 kg/2,22 €, Rosenkohl 1 kg/1,49 €, Speisekartoffeln 7,5 kg/4,99 €, Zwiebeln 3 kg/2,69 €; Edelrosen sind Nonfood | 0 | 6 fehlend |
+| 59 | 7 | Mini Wiener 2×160 g/1,99 €, Edelsalami 650 g/4,99 €, Pfälzer Leberwurst 200 g/1,49 €, Spanferkel-Rollbraten 1 kg/8,99 €, Schweine-Schinkenbraten 1 kg/5,99 €, Wachteln ca. 600 g/9,90 €, Ganzer Steinbutt 100 g/2,79 € | 0 | 7 fehlend |
+| 60 | 8 | Dr. Oetker Protein-Pudding 400 g/1,99 € bzw. App 1,79 €, Berchtesgadener Milch 1 l/1,11 €, Lätta 450 g/1,29 € bzw. App 1,11 €, Lava Cake 2×90 g/2,69 € bzw. App 2,49 €, Petrella 125 g/1,49 €, Milram Reibekäse 150 g/1,49 €, President Weichkäse 200 g/2,49 €, Dovgan Torten 1 kg/8,99 € | 0 | 8 fehlend |
+| **Paket** | **29** |  | **0** | **29 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Mehrfachpreis- und App-Preise bleiben an ihre jeweilige Karte gebunden; Netto bleibt wegen fehlender Kartenbindung gesperrt.
