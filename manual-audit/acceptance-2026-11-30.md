@@ -1413,3 +1413,10 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 34:** 8 sichtbare Getränkekarten – Arizona Fruchtsaftgetränk 1,75 l/1,49 €; Volvic Juicy 1 l/1,29 €; Black Cat Energy Drink 0,25 l/0,25 €; Becks Pils 0,5 l/0,79 €; Active O2 0,75 l/1,00 €; Multi Fruchtsaftgetränk 1,5 l/0,99 €; Coca-Cola/Fanta 6 × 0,33 l/3,99 €; Gerolsteiner Mineralwasser 1,5 l/0,89 €. Das Artefakt enthält nur Coca-Cola; sieben Karten fehlen.
 
 **Paketbefund:** 16 unabhängige Food-/Getränkekarten, 5 historische Parserkarten vorhanden, 11 bestätigt fehlend. App-/Pfandbedingungen sind aus dem Original übernommen; Netto bleibt incomplete.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 35–36 (2026-11-30)
+
+- **Seite 35:** 6 sichtbare Getränkekarten – Warsteiner Premium Pilsener/Alkoholfrei 20 × 0,5 l/10,99 € bzw. App 9,99 €; Alb-Perle Mineralwasser 12 × 1 l/3,29 €; Beck’s Pils 6 × 0,33 l/3,99 €; Bionade 12 × 0,33 l/8,49 € mit 30 Extra-Punkten; Apfelschorle 1,5 l/0,89 €; Wasser mit Geschmack 1,5 l/0,49 €. Das Artefakt enthält Alb-Perle, Bionade, Wasser mit Geschmack (als „Apfel“), Warsteiner und Apfelschorle; Beck’s fehlt. App-/Punktebedingungen bleiben needs-review.
+- **Seite 36:** 4 sichtbare Spirituosenkarten – Straight Bourbon Whiskey 0,7 l/8,99 €; No 1 Blended Scotch Whisky 0,7 l/8,29 €; Echter Übersee-Rum 0,7 l/6,99 €; Echter Übersee-Rum 0,7 l/8,49 €. Das Artefakt enthält nur die beiden Rumzeilen; beide Whiskykarten fehlen.
+
+**Paketbefund:** 10 unabhängige Getränkekarten, 7 historische Parserkarten vorhanden, 3 bestätigt fehlend. Netto bleibt incomplete; Bedingungen und mögliche Preisarten werden nicht automatisch heraufgestuft.
