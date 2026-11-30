@@ -2768,6 +2768,23 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     targetDate: planningDate
   });
   const fetchedAt = new Date().toISOString();
+  const cardsById = new Map(collected.cards.map((card) => [card.cardId, card]));
+  const attachPageProvenance = (entry) => {
+    const card = cardsById.get(entry?.sourceId);
+    if (!entry || !card) return entry;
+    return {
+      ...entry,
+      evidence: {
+        ...(entry.evidence ?? {}),
+        source: {
+          ...(entry.evidence?.source ?? {}),
+          viewerPageNumber: card.viewerPageNumber,
+          viewerPageUrl: card.viewerPageUrl,
+          pdfPageNumber: card.pdfPageNumber
+        }
+      }
+    };
+  };
   const assessments = collected.cards.map((card) => assessOffer({
     cardId: card.cardId,
     name: card.name,
@@ -2776,11 +2793,10 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     packSizeText: card.pdfText ?? '',
     source: 'kaufland-official-prospect-index',
     sourceUrl: card.sourceUrl,
-    // Schema requires a navigable URI here. Keep the printed page number and
-    // card identity in their dedicated evidence fields instead of encoding
-    // human-readable text into sourcePage.
-    sourcePage: card.sourceUrl,
-    sourcePageNumber: card.sourcePageNumber,
+    // sourcePage is the navigable viewer URL. sourcePageNumber is the
+    // physical PDF page; the viewer page number is retained in evidence.source.
+    sourcePage: card.viewerPageUrl,
+    sourcePageNumber: card.pdfPageNumber,
     marketLocationStatus: collected.locationStatus,
     imageProductStatus: 'not-required',
     validFrom: collected.flyer?.metadataStartDate ?? null,
@@ -2789,7 +2805,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
   // The PDF card text is a defensible product/price observation, but the
   // structured detail URL still says DE4873. Keep every promoted card
   // explicitly review-only until that branch mapping is resolved.
-  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({
+  const offers = assessments.map((item) => attachPageProvenance(item.offer)).filter(Boolean).map((offer) => ({
     ...offer,
     marketLocationStatus: collected.locationStatus,
     status: 'needs-review',
@@ -2799,7 +2815,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
   }));
   const reviewItems = [
     ...offers,
-    ...assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood')
+    ...assessments.map((item) => attachPageProvenance(item.reviewItem)).filter((item) => item && item.classification?.label !== 'nonfood')
   ];
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const base = {
