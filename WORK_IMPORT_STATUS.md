@@ -78,3 +78,8 @@ Seite 36 enthält eine Foodkarte (IronMaxx Proteinriegel), Seite 37 eine Foodkar
 ### Kaufland DE5103 – Seiten 38–39
 
 Seiten 38 und 39 enthalten keine Foodkarten. Das Artefakt weist auf Seite 39 trotzdem Aptamil Kindermilch von Seite 37 aus. Die Nonfood-Abgrenzung ist bestätigt; die Seitenbindung bleibt fehlerhaft.
+
+
+### Kaufland DE5103 – Seiten 40–41
+
+Seiten 40 und 41 enthalten keine Foodkarten. Das Artefakt weist auf Seite 41 zwei Haushaltskarten von Seite 39 aus. Die Seitenbindung bleibt fehlerhaft; Food-Soll bleibt 0.
