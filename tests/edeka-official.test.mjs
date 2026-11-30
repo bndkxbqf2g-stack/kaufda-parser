@@ -73,6 +73,34 @@ test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume
   assert.equal(unavailable.cards.length, 0);
 });
 
+
+test('behält offizielle EDEKA-Karten ohne Preis als prüfpflichtige Anker', () => {
+  const encoded = JSON.stringify(['show_promotion', {
+    promotion_id: 'unpriced-1',
+    promotion_item_name: 'Oryza Basis Reis',
+    promotion_item_price: null,
+    promotion_item_expiration_date: '2026-12-05T00:00:00Z',
+    promotion_item_included_products: [],
+    promotion_item_category: 'Grundnahrung'
+  }]).replaceAll('"', '&quot;');
+  const html = page().replace(/<article[\s\S]*?<\/article>/, `<article data-tracking-event="${encoded}"><a href="#angebot-unpriced-1">Oryza Basis Reis</a><p>verschiedene Sorten</p></article>`);
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(result.loadedCardCount, 1);
+  assert.equal(result.invalidCardCount, 0);
+  assert.equal(result.cards[0].promotionId, 'unpriced-1');
+  assert.equal(result.cards[0].price, null);
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: false });
+  const assessment = assessOffer(result.cards[0], market, config, '2026-11-29T12:00:00.000Z');
+  assert.equal(assessment.offer, undefined);
+  assert.equal(assessment.state, 'unrecognized');
+  assert.match(assessment.reviewItem.evidence.visibleText, /Oryza Basis Reis/);
+});
+
 test('sendet beim offiziellen EDEKA-Abruf einen browserähnlichen User-Agent', async () => {
   const originalFetch = globalThis.fetch;
   let request;
