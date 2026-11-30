@@ -1230,3 +1230,10 @@ Die offiziellen DE5103-Seiten 14–15 wurden aus dem gesicherten Prospekt geprü
 - **Seite 15:** 11 Lebensmittel-/Getränkekarten bzw. Aktionsflächen: Mionetto Prosecco/Orange Spritz, Dorfkrug Fruchtgrütze, Bonne Maman Konfitüre, Minuto Pfannkuchen-/Pancake-Mix, Nutella, Kathi Kuchen, Ben & Jerry's Eis, Kuchenmeister Zimtstollen, Dr. Oetker Backmischung, Dr. Oetker Paradiescreme und Lawa Plätzchenteig. Das Artefakt führt unter sourcePageNumber=15 vier Karten (Hafermastgans, Iglo Gemüsestäbchen, Hohes C und K-Classic Hähnchen-Knusperdinos), die im Original auf Seite 13 stehen. Auch dies ist eine bestätigte falsche Seiten-/Karten-Zuordnung; keine Seite-15-Karte ist belastbar erkannt.
 
 **Paketbefund:** 22 sichtbare Food-/Getränkekarten/Aktionsflächen, 0 korrekt zugeordnete Karten, 8 Artefaktzeilen mit falscher Seitenbindung. Die Seiten-/Kartenreferenz muss vor einer ready-Freigabe korrigiert werden. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – Seitenabgrenzung 16–17 und Seitenbindungsfehler (2026-11-30)
+
+Die offiziellen DE5103-Seiten 16–17 wurden aus dem gesicherten Prospekt geprüft. **Seite 16** ist eine reine Rettertüten-/Lebensmittelverschwendungs-Informationsseite ohne sichtbare Angebotskarte. **Seite 17** ist eine Kaufland-Card-Adventskalender-/Gewinnspielseite mit Sachpreisen, Gutscheinen und Technik, ebenfalls ohne Lebensmittelkarte. Das historische Artefakt führt dennoch unter sourcePageNumber=16 fünf Foodzeilen (Président, Zott Monte, Bergader, Pukka und einen generischen 400-g-Artikel), die laut Original auf Seite 14 gehören, sowie unter sourcePageNumber=17 drei Foodzeilen (Nutella, Ben & Jerry's und Lawa), die laut Original auf Seite 15 gehören.
+
+**Paketbefund:** 0 sichtbare Foodkarten, 8 zusätzliche/falsch gebundene Artefaktzeilen, 0 korrekt zugeordnete Karten. Die systematische Seitenverschiebung verhindert jede belastbare Seiten-/Kartenabnahme; Kaufland DE5103 bleibt incomplete.
