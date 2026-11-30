@@ -3652,3 +3652,30 @@ PDF-Seite 14. DE4873 bleibt ohne unabhängigen DE5103-Beleg review-only.
 Gezielte Kaufland- und Parser-Tests, Konfigurationsprüfung und
 `git diff --check` bestanden. Die vollständige 57-Seiten-/Kartenabnahme bleibt
 offen; kein all-check, kein Merge und kein Publish.
+
+
+### Kaufland – unabhängige Soll-Liste PDF-Seiten 2–3 (2026-11-30)
+
+Quelle: offizieller DE5103-Prospekt, 57 Seiten, PDF-Hash laut `manual-audit/original-source-manifest-2026-11-30.json`; physische PDF-Seiten 2 und 3. Die folgenden Karten wurden unabhängig aus dem PDF-Text und der räumlichen Spaltenanordnung abgelesen. Mengenpreise und XTRA-Bedingungen bleiben getrennte Preisfelder.
+
+| PDF-Seite | Karte | Produkt | Packung | Normalpreis | Aktionspreis/Bedingung |
+|---:|---:|---|---|---:|---|
+| 2 | 1 | Tafeläpfel, Kl. I | 2-kg-Beutel | 3,79 € | 1,99 € |
+| 2 | 2 | Spitzpaprika rot, Kl. I | 500-g-Packung | 2,49 € | 1,79 € |
+| 2 | 3 | Kerrygold Butter/Extra | 200-g-Becher oder 250-g-Packung/Becher | – | 1,49 € |
+| 2 | 4 | Müller Milchreis/Kokosmilch-Reis/Grießpudding | 160–200-g-Becher | – | 0,44 € |
+| 2 | 5 | K-Classic Mini-Mozzarella | 245-g-Packung, 125 g Abtropfgewicht | 1,29 € | 0,99 € |
+| 2 | 6 | K-Classic Hirtenkäse | 250-g-Packung | 1,59 € | 1,19 € |
+| 2 | 7 | CORNY Riegel | 96–150-g-Packung | 2,39 € | 1,79 € |
+| 2 | 8 | Müllermilch | 400-ml-Flasche, zzgl. Pfand | – | 0,69 € |
+| 2 | 9 | FERDI FUCHS Mini-Würstchen | 48–130-g-Packung | – | 1,11 € |
+| 3 | 1 | RAMA pflanzliches Streichfett | 400–450-g-Becher | – | 1,29 € |
+| 3 | 2 | BIRKEL Nudeln | 400–500-g-Packung | – | 1,29 € / 0,99 € ab 4 / 0,89 € ab 6 |
+| 3 | 3 | CHIO Chips | 150-g-Packung | 1,99 € | 0,99 € |
+| 3 | 4 | FROSTA Fertiggericht | 450–500-g-Beutel | 2,59 € | 2,29 €; XTRA-Bedingung separat, Preis im Text nicht eindeutig |
+| 3 | 5 | PHILADELPHIA Frischkäsezubereitung | 100–195-g-Packung | 1,11 € | 0,99 €; XTRA-Bedingung separat |
+| 3 | 6 | ROUGETTE Grill-/Ofenkäse | 180-g-Packung | – | 2,49 € |
+| 3 | 7 | OATLY Haferdrink Barista | 1-l-Packung | 2,55 € | 1,79 € |
+| 3 | 8 | ORO DI PARMA Tomaten/Pizzasauce/Tomatenmark | 200-g-Tube oder 400-g-Dose | – | 1,29 €; XTRA 1,11 € separat |
+
+**Abgleichstatus:** 17 unabhängige Sollkarten erfasst (9 auf Seite 2, 8 auf Seite 3). Ein gleichzeitiger aktueller Marktartefakt-Auszug für diese physischen Seiten liegt im öffentlichen Checkout nicht vor; deshalb werden keine Parserkarten als bestätigt, fehlend oder falsch zugeordnet behauptet. Nächster Prüfschritt: den Kaufland-DE5103-Marktartefaktlauf gezielt auf `pdfPageNumber=2,3` filtern und jede Karte gegen diese Liste abgleichen. Bis dahin bleiben die 17 Karten fachlich offen; DE4873-Links sind kein Standortbeleg.
