@@ -1184,3 +1184,13 @@ Tafeläpfel 2-kg-Beutel 1,99 €; rote Spitzpaprika 1 kg 1,79 €; Kerrygold But
 Rama 500 g 1,29 €; Birkel Trulli 500 g mit Mehrfachpreis 1,29 € je 1, 0,99 € je 4 bzw. 0,89 € je 6 Packungen; Chio Chips 150 g 0,99 €; Frosta Fertiggericht 450–500 g 2,59 € bzw. XTRA 2,29 €; Philadelphia 175 g 1,11 € bzw. XTRA 0,99 €; Rougette Ofenkäse 180 g 2,49 €; Oatly Haferdrink 1 l 1,79 € bzw. XTRA 1,66 €; Oro di Parma Tomatenmark 200 g 1,29 € bzw. XTRA 1,11 €. Das historische Artefakt enthält nur Oatly mit 1,66 €; sieben Karten fehlen, Mehrfach- und XTRA-Bedingungen bleiben kartenbezogen.
 
 **Paketbefund:** 17 unabhängige Foodkarten, 1 historische Zuordnung, 16 bestätigte Fehlkarten. Der Karten-/Preisabgleich bleibt für DE5103 unvollständig; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 4–5
+
+Die offiziellen DE5103-Seiten 4 und 5 wurden aus dem gesicherten 57-seitigen Prospekt gerendert.
+
+- **Seite 4:** 5 Food-/Getränkekarten (Trolli Fruchtgummis mit Mehrfachpreis 0,99/0,79/0,66 €; Knoppers 1,99 €; Ferrero Küsschen 2,79 €; Ferrero Collection 4,44 €; Gerolsteiner 0,79 €) sowie 3 Nonfoodkarten (Finish, Fairy, Schauma). Das historische DE5103-Artefakt enthält 0 Karten; alle fünf Foodkarten fehlen.
+- **Seite 5:** 4 Getränkekarten (Mönchshof Bier 12,99 €; Veltins 10,99 € bzw. XTRA 9,99 €; Freixenet 3,88 €; Lillet 9,99 €) sowie Lenor/Ariel als Nonfood. Das Artefakt enthält 0 Karten; alle vier Getränkekarten fehlen.
+
+**Paketbefund:** 9 sichtbare Food-/Getränkekarten, 0 historische Zuordnungen, 5 korrekt abgegrenzte Nonfoodkarten. Kaufland DE5103 bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
