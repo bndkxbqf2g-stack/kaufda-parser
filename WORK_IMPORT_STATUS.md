@@ -18,3 +18,8 @@ Seite 12 enthält 11 Foodkarten (u. a. Damhirschgulasch, Fond, Reis, Sahne, Maul
 ### Kaufland DE5103 – Seiten 14–15 und Seitenbindungsfehler
 
 Seite 14 enthält 11, Seite 15 weitere 11 Food-/Getränkekarten bzw. Aktionsflächen. Das Artefakt weist auf Seite 14 nur Friweika Kartoffelklöße (sichtbar auf Seite 12) und auf Seite 15 vier Karten (Hafermastgans, Iglo Gemüsestäbchen, Hohes C, Hähnchen-Knusperdinos; sichtbar auf Seite 13) aus. Damit sind 0 Karten korrekt zugeordnet und 8 Einträge falsch an diese Seiten gebunden. Die Seitenreferenz bleibt ein eigener Parserblocker; Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Seiten 16–17
+
+Seite 16 (Rettertüten-Information) und Seite 17 (Gewinnspiel) enthalten keine Food-Angebotskarten. Das Artefakt weist trotzdem 5 Foodzeilen auf Seite 16 und 3 auf Seite 17 aus; sie gehören sichtbar zu den vorherigen Prospektseiten 14–15. Damit sind 8 zusätzliche/falsch gebundene Zeilen bestätigt. Die Seitenbindung bleibt ein Parserblocker; Kaufland bleibt incomplete.
