@@ -3587,3 +3587,8 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 4: acht Foodka
 ## ALDI-Abdeckungsstand nach Seitenpaketen
 
 Die unabhängigen Pakete decken den offiziellen ALDI-Prospekt Seite 1 bis Seite 34 ab. Die Seitenabdeckung ist damit dokumentiert; die Kartenabnahme ist weiterhin nicht vollständig, weil konkrete Foodkarten fehlen oder Preis-/Produktbindungen nur needs-review sind. Diese Korrektur ersetzt keine Einzelbefunde und ändert keine Parserdaten.
+
+
+## Diagnose: ALDI-Seite 16, „Butterdose“-Food-Match
+
+Die unabhängige Karte ist eine CROFTON-Keramik-/Küchenutensilienkarte, nicht Lebensmittel. Die aktuelle Food-Suche matcht den Präfix „butter“ innerhalb „Butterdose“; deshalb entsteht eine prüfpflichtige Foodzeile. Das ist als Parserursache belegt, aber noch nicht behoben. Eine spätere Korrektur muss die Haushaltskomposita abgrenzen und per Regression testen; bis dahin bleibt die Zeile needs-review.

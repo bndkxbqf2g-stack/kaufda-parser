@@ -1345,3 +1345,8 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 4 enthält ach
 ## Korrektur der ALDI-Abdeckungszusammenfassung
 
 Die frühere Kurzzeile, nach der nur Seite 4 manuell vollständig abgeglichen sei, ist veraltet. Die Abnahmepakete dokumentieren inzwischen die offiziellen ALDI-Seiten 1–34 seitenweise. Das ist ein Seitenabgleich, keine vollständige Kartenfreigabe: offene bzw. nicht preis-/produktbelegbare Karten bleiben needs-review, insbesondere Seite 3 („TAGES-FRISCHER PREIS“ ohne Zahl), Seite 5 (zwei fehlende Karten), Seiten 6–10 und 22–23.
+
+
+## ALDI-Klassifikationsursache, Codeprüfung
+
+Im aktuellen Code-Blob `592905e95835cd11605e30dfa50da54fe6748d71` akzeptiert `termsFound` bei Food-Terms auch Präfixe. Dadurch kann das Token „butterdose“ den Food-Term „butter“ auslösen. Der unabhängige Seitenabgleich bestätigt genau diesen Fehltyp auf ALDI-Seite 16: Haushaltskarte, unbenannte 4,99-€-Zeile, food/needs-review. Es wurde noch kein Parserfix übernommen; ein sicherer Fix braucht eine Regression für Lebensmittelkomposita versus Haushaltskomposita und einen Testlauf.
