@@ -2074,3 +2074,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **14** |  | **0** | **14 fehlend** |
 
 Die Milka-Mischkarte wird als eine Angebotskarte mit acht bepreisten Varianten geführt, nicht als acht unabhängige Karten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 26–30 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 26 | 7 | Jim Beam 0,7 l/16,99 €, Jack Daniel’s & Cola 6×0,33 l/9,99 €, Le Filou 1 l/3,33 €, Rosemount 0,75 l/4,79 €, Berentzen Winter Creamers 0,7 l/6,99 €, Grauburgunder/Spätburgunder 0,75 l/3,99 €, Jules Mumm 0,75 l/3,99 € | 0 | 7 fehlend |
+| 27 | 3 | Finca Galana/Aljibes Monastrell 0,75 l/4,99 €, Piccini Barrelaia 0,75 l/4,99 €, Torre Santa 6×0,75 l/22,00 € | 0 | 3 fehlend |
+| 28 | 6 | Knusprige Ente 320 g/4,99 €, Serrano-Schinken 100 g/1,69 €, Lammlachse 100 g/3,29 €, Obst tiefgekühlt 300 g/1,79 €, Lachsrückenfilet 125 g/3,99 €, Carpaccio di Bresaola 75 g/3,79 € | 0 | 6 fehlend |
+| 29 | 8 | Premium Olivenöl 500 ml/6,99 €, Creme Brulee 2×100 g/1,69 €, Manuka Honig 250 g/16,99 €, Aceto Balsamico 250 ml/2,99 €, Karamell-Keks-Creme 400 g/2,49 €, Steinofenbaguette 250 g/0,99 €, Tête de Moine Rosetten 100 g/3,99 €, Burrata di bufala 100 g/1,69 € | 0 | 8 fehlend |
+| 30 | 4 | Schottischer Räucherlachs 100 g/3,49 €, Fleischsalat 200 g/0,99 €, Rinder-/Gemüsefond 400 ml/2,29 €, Sahnepudding 500 g/1,39 € | 0 | 4 fehlend |
+| **Paket** | **28** |  | **0** | **28 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Die Soll-Liste stammt unabhängig aus dem Original-PDF; Netto bleibt wegen fehlender Kartenbindung gesperrt.

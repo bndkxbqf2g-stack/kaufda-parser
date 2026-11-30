@@ -548,3 +548,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Netto Seiten 21–25 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 21–25 unabhängig geprüft. Seiten 21–23 enthalten ausschließlich Spenden-/Spielwaren-/Serviceinhalte. Seite 24 enthält 7 Food-/Süßwarenkarten, Seite 25 enthält 7 Karten (darunter eine Milka-Mischkarte mit 8 separat bepreisten Varianten). Paket gesamt: 14 Foodkarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine Karte eine `sourcePageNumber`-Bindung; 0/14 sind belastbar zugeordnet. Netto bleibt `incomplete`.
+
+
+### Netto Seiten 26–30 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 26–30 unabhängig geprüft. Sollzählung: Seite 26 = 7, Seite 27 = 3, Seite 28 = 6, Seite 29 = 8, Seite 30 = 4; Paket gesamt 28 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine Karte eine `sourcePageNumber`-Bindung; 0/28 sind belastbar zugeordnet. Netto bleibt `incomplete`.
