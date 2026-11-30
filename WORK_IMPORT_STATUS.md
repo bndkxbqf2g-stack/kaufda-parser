@@ -369,3 +369,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Lidl-Seiten 54–55 geprüft: PDF/Text und gerenderte Seiten zeigen ausschließlich Kinderbekleidung, Schuhe und Thermowäsche (6 Karten auf Seite 54, 5 auf Seite 55). Erwarteter Status für alle 11 Karten: `nonfood`; Parserartefakt liefert 0 Foodkarten, daher kein Food-Fehltreffer.
 - Lidl-Foodabdeckung bleibt trotzdem unvollständig: die offenen Food-Layouts der Seiten 20–38 sowie die globale `targetCardCount=0`-/Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
+
+
+- Lidl-Seiten 56–57 geprüft: sieben Deko-/Haushaltskarten und vier Modekarten, sämtlich `nonfood`; Parserartefakt liefert 0 Foodkarten. Kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt unvollständig; unbekannte Layouts und die globale Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.

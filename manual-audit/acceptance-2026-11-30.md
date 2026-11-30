@@ -1768,3 +1768,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 55 enthält ausschließlich fünf Kinderbekleidungs-/Schuhkarten: Lupilu Langarmkleid, Thermo-Jeggings, ESMARA KIDS Nicki-Anzug, ESMARA KIDS Thermoleggings und ESMARA KIDS/Lupilu Thermo-Socken.
 - Erwarteter Lebensmittelstatus: alle 11 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Preise und Größen werden deshalb nicht als Food-Sollwerte geführt.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=54/55` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; diese Seiten liefern keinen Food-Fehlbestand.
+
+
+### Lidl Zellingen – PDF-Seiten 56–57 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 56/57 SHA-256 `b49fcdd6a18259b14626c11647c2ecc5ca988c95bc404a2f3354cb77514501c2` bzw. `9b19ee4bfecef8fef4826db9e69bad08d2b0c4b79b5d2193b58b25a15045d96d`; Textauszug SHA-256 `990159a185b34450345b99cf476c68e7cad69f9a66584774e568d3d561580772`.
+
+- Seite 56 enthält ausschließlich sieben Deko-/Haushaltskarten: Wabenpapier-Weihnachtsbaum, Deko-Clips/-Haken, LED-Lichterkette, Deko-Schleife, Glas-Weihnachtskugeln, Kunststoff-Weihnachtskugeln und künstlicher Weihnachtsbaum.
+- Seite 57 enthält ausschließlich vier Modekarten: STRENESSE BLUE Strickpullover, Strickschal/-mütze, Jeans und Nickianzug.
+- Erwarteter Lebensmittelstatus: alle 11 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Lidl-Plus-/Aktionspreise bleiben außerhalb des Foodfeeds.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=56/57` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
