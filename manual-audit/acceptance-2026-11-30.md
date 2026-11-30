@@ -2137,3 +2137,18 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | 45 | 0 | Slipeinlagen, Tampons und Damenbinden | 0 | keine Foodkarte |
 
 Das Paket liefert keinen neuen Food-Fehltreffer. Die fehlende Seitenbindung des Netto-Artefakts bleibt für die Food-Pakete 1–40 offen; der Markt bleibt insgesamt unvollständig.
+
+
+### Netto Thüngersheim – Seiten 46–50 unabhängiger Nicht-Food-Abgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängiger Foodkarten-Sollwert | sichtbarer Inhalt | Parserkarten mit Seitenbeleg | Ergebnis |
+|---:|---:|---|---:|---|
+| 46 | 0 | Drogerie: Spülmittel, Duschgel, Hygiene- und Waschmittel | 0 | keine Foodkarte |
+| 47 | 0 | TV-/Wellness- und Haushaltsartikel | 0 | keine Foodkarte |
+| 48 | 0 | Bekleidung und Zubehör | 0 | keine Foodkarte |
+| 49 | 0 | Bekleidung, Socken, Gürtel und Handschuhe | 0 | keine Foodkarte |
+| 50 | 0 | Online-Elektronik und digitale Angebote | 0 | keine Foodkarte |
+
+Das Paket liefert keinen neuen Food-Fehltreffer. Die offenen Seitenbindungen der Netto-Food-Pakete 1–40 bleiben bestehen; der Markt bleibt insgesamt unvollständig.
