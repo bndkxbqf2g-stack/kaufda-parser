@@ -1390,3 +1390,8 @@ Das lokale Artefakt `/tmp/acceptance-kaufland.json` stammt vom 2026-11-29 und is
 
 - Nächster Prüfschritt: frisches DE5103-Artefakt auf aktuellem PR-Head mit vollständigem Seitenbestand, sichtbaren Kartenbildern/Koordinaten, OCR-Rohzeilen und ungekürzter Reviewdiagnose.
 - Keine Kaufland-Karte wird übernommen; DE4873 bleibt ohne DE5103-Kontext ungeeignet. Kein all-check, kein Feed, kein Merge und kein Publish.
+
+
+## Korrektur Netto-CI-Zuordnung (2026-11-30)
+
+Die frühere Zeile zur Netto-Regression nannte die falsche Actions-Run-ID. Der exakte erfolgreiche Testlauf für Code-Head `3564f0289282c227d614e29807c907048e1d25a4` ist [Run #46457220030](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46457220030). [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) gehört zum vorherigen EDEKA-Dokumentations-Head `cc0a79fa4e5774bc297933a2814cf05c85b340bd`. Die Netto-Regression ist damit technisch auf dem exakten Code-Head geprüft; die unabhängige 83-Seiten-Kartenabnahme bleibt offen. Historische Feeds, Parserregeln und Veröffentlichungsstatus bleiben unverändert.
