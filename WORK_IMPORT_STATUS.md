@@ -980,3 +980,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages28-29-audit.json` (lokaler Prüfpfad; nicht Teil des öffentlichen Repositories).
+
+
+## Lidl-Seiten 30–31 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Die unabhängige PDF-Prüfung findet auf Seite 30 sieben Food-/Getränkekarten (Schweinefilet, Hummer, Gänsebrust, Knusperente, Kartoffelgratin, Hirschkeule, Lammfilets) und auf Seite 31 neun Weinkarten, insgesamt 16 Karten. Das Lidl-Artefakt bindet keine Karte an diese Seiten; 16/16 fehlen. App-/Couponpreis beim Hummer (8,99 € statt 9,99 €) und variable Hirschkeulenmenge bleiben in der Soll-Liste getrennt. Alkohol-/Weinkarten werden nicht automatisch planungsbereit. Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages30-31-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

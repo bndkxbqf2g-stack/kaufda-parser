@@ -3188,3 +3188,13 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Offene Abweichungen: Paleta Serrana und alle acht Seite-29-Karten fehlen; die beiden uneindeutigen Seite-28-Zeilen bleiben needs-review. Die Originalquelle liefert die Sollwerte, nicht die Parserausgabe.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; die Lidl-Vollabnahme bleibt offen.
 - Detailbeleg lokal: `/tmp/lidl-pages28-29-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 30–31 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die unabhängige Soll-Liste umfasst 16 Karten: Seite 30 sieben Fleisch-/Tiefkühlkarten (Schweinefilet 750 g/9,00 €, MSC-Hummer 325 g/Lidl Plus 8,99 € statt 9,99 €, Gänsebrust 1 kg/19,99 €, Knusperente 550 g/8,99 €, Kartoffelgratin 400 g/2,99 €, Hirschkeule 800 g–1,8 kg/16,00 €, australische Lammfilets 400 g/12,99 €); Seite 31 neun Wein-/Spirituosenkarten (0,75-l- bzw. 1,5-l-Gebinde und Bordeaux-Weinkiste 3 × 0,75 l mit den im Original sichtbaren Preisen 3,49–19,99 €).
+
+- Parserabgleich: 0/16 Karten mit belastbarer Seitenbindung; alle 16 Karten fehlen im Artefakt.
+- App-/Couponbedingungen, variable Gewichte und Alkoholregeln bleiben getrennt; keine Karte wird automatisch `ready`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages30-31-audit.json`.
