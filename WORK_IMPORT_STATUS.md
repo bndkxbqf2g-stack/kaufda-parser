@@ -267,3 +267,9 @@ Korrektur der Seitenabgrenzung: Seite 79 enthält 3 Foodkarten, Seite 80 8 Foodk
 ### Lidl Zellingen – Seite 19 Golden-Fixture-Abgleich
 
 Unabhängiger Soll-/Parserabgleich: 8 Foodkarten erwartet, aktueller Lauf `run125-lidl` erfasst 7 korrekt; Bacardi Rum 1,5 l/18,99 € fehlt. Die 7 vorhandenen Produkt-, Packungs- und Preiswerte stimmen; Paulaner Spezi führt Lidl-Plus 7,49 €. Drei sichtbare Karten (Softlan, Floralys, Sheba) sind ausgeschlossen. `targetCardCount=0` und `completenessStatus=incomplete` bleiben korrekt. Acceptance-Commit: `a5c39c9d21e9c5235b7311faab0bfd5039361476`.
+
+
+### EDEKA Zellingen – unabhängiger Soll-Listen-Blocker
+
+EDEKA ist technisch extrahiert, aber nicht fachlich abgenommen: aktuelle lokale Artefakte melden 248 Karten bei `targetPageCount=0`, mit widersprüchlichen Food-Zählungen (121 bzw. 100). Eine ältere 42-Seiten-Datei behauptet `complete`, ist aber kein unabhängiger Originalabgleich. Vollständige Seiten-/Karten-Soll-Liste und Belegbindung fehlen; Markt bleibt `incomplete`.
+Acceptance-Commit: `60704bd10cf74a4863a05300aa551cbb1fff9dd0`.
