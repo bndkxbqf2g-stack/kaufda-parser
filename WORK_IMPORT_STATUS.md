@@ -428,3 +428,10 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - PR-/Branch-Head `08ae76b387d6c9c6becb7d742a6ca39400ff196c`; `c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264` ist ein Vorfahr und enthält den Fix in src/index.mjs sowie den Regressionstest in tests/parser.test.mjs. Zwei nachfolgende Commits betreffen ausschließlich Dokumentation.
 - Der lokale 7/7-Lauf ist dem isolierten Snapshot `37a883e` mit identischem Patch zugeordnet, nicht dem Remote-Head. GitHub-CI für den exakten PR-Head fehlt weiterhin.
+
+
+### CI-Nachweis des Parserfixes c55d897 – 2026-11-30
+
+- Der frühere Hinweis „für c55d897 liegt noch kein GitHub-CI-Lauf vor“ ist überholt. GitHub-Tests-Lauf [#46365164234](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46365164234) lief auf Branch `codex/offer-feed-unified` mit dem exakten Head `c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264` und endete am 2026-11-30 erfolgreich (`completed/success`).
+- Damit ist der Klassifikationsfix samt Regressionstest remote-CI-geprüft. Der getrennte lokale 7/7-Lauf auf Snapshot `37a883e` bleibt als lokaler Zusatznachweis gekennzeichnet und wird nicht als CI-Lauf umgedeutet.
+- Kein neuer all-check wurde gestartet. PR #23 bleibt Draft; die unabhängige vollständige Fünf-Markt-Abnahme fehlt weiterhin. Kein Merge und keine Veröffentlichung.
