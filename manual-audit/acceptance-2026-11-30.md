@@ -3538,3 +3538,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 16 enthält se
 - Eindeutige Nonfoodkarten werden ausgeschlossen; die false-positive Foodzeile wird nicht ready.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages16-17-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 18–19 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 18 enthält fünf Nonfoodkarten (Heißluftfritteuse, Handrührgerät/Stabmixer, Fritteusenzubehör, Backpapier und Zimmerpflanzen); Seite 19 sieben Nonfoodkarten (Christbaumkerzen, Baumspitze, Weihnachtskugeln, Kokosmatte, Baumständer, Lichterkette und Aufbewahrungstasche/-box). Insgesamt 12 Nonfoodkarten, 0 Foodkarten; der Parser liefert auf beiden Seiten 0 Zeilen.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages18-19-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

@@ -1299,3 +1299,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 16 enthält se
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen anderer ungeprüfter Foodseiten unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages16-17-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 18–19 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 18 enthält fünf Haushalts-/Pflanzenkarten, Seite 19 sieben Weihnachts-/Haushaltskarten. Insgesamt sind 12 Nonfoodkarten und 0 Foodkarten sichtbar; das Artefakt liefert auf den Seiten 18–19 0 Parserzeilen.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen anderer ungeprüfter Foodseiten unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages18-19-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
