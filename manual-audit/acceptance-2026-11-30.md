@@ -1314,3 +1314,10 @@ Die offiziellen DE5103-Seiten 36–37 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 38–39 wurden aus dem gesicherten Prospekt geprüft. **Seite 38** enthält ausschließlich Textilien, Bettwäsche und Hausschuhe; **Seite 39** ausschließlich Bekleidung, Haushalts-/Spielwaren, Fotostation und Servicehinweise. Auf keiner der beiden Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf Seite 38 0 Karten, führt aber unter sourcePageNumber=39 Aptamil Kindermilch 800 g/12,95 €, die im Original auf Seite 37 steht.
 
 **Paketbefund:** 0 sichtbare Foodkarten, 1 zusätzliche/falsch gebundene Foodzeile. Der Parser überträgt Foodkarten in einen reinen Nonfood-Bereich; Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – Seitenabgrenzung 40–41 und Seitenbindungsfehler (2026-11-30)
+
+Die offiziellen DE5103-Seiten 40–41 wurden aus dem gesicherten Prospekt geprüft. Beide Seiten enthalten ausschließlich Spielwaren, Puppen, LEGO, Fahrzeuge, Experimentierkästen, Haushalts-/Servicehinweise und Treueaktionen; keine Lebensmittel- oder Getränkekarte ist sichtbar. Das historische Artefakt liefert auf Seite 40 0 Karten, führt aber unter sourcePageNumber=41 zwei Haushaltskarten (Kaffeebecher und Müslischale), die im Original auf Seite 39 stehen.
+
+**Paketbefund:** 0 sichtbare Foodkarten, 2 zusätzliche/falsch gebundene Artefaktzeilen. Die Nonfood-Abgrenzung ist belegt; Kaufland DE5103 bleibt incomplete.
