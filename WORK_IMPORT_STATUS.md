@@ -232,3 +232,8 @@ Unabhängiger Originalabgleich: Seite 59 enthält 7 Foodkarten, Seite 60 8 Foodk
 ### Netto Thüngersheim – Seiten 69–73
 
 Seiten 69–71: keine Foodkarten; PAYBACK-Programminfo. Seiten 72–73: 10 eigenständige PAYBACK-eCoupons/Korbaktionen (2 auf Seite 72, 8 auf Seite 73), jeweils eCoupon-Aktivierung, einmalig ab 2 € Mindestumsatz, nicht kombinierbar, gültig 30.11.–05.12.2026; sichtbare Punkte-/Rabattäquivalente werden separat geführt und nicht vom Produktpreis abgezogen. Keine Produktkarten. Acceptance-Commit: `7e52f25aac7c41ed8d44819c48bb31eb77a027c3`.
+
+
+### Netto Thüngersheim – Seiten 61–62
+
+Unabhängiger Originalabgleich: Seite 61 enthält 3 Foodkarten neben Feuerwerk; Seite 62 ausschließlich Feuerwerk/Nonfood. Historische Parserkarten: je 0. Acceptance-Commit: `7796262582c661cea2451a864847bf4013f02ac4`. Netto bleibt `incomplete`.
