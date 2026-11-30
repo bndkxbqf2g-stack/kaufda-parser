@@ -1856,3 +1856,14 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - **Seite 73 (7 Foodkarten, Gültig ab 03.12.–05.12.2026):** gewürztes Hähnchen-Hackfleisch, 800 g, 4,99 €; MSC-Thunfisch-Filetportionen, 200 g, 4,49 €; Frisches T-Bone-Steak, ca. 445 g, 9,79 € (21,99 €/kg); Cevapcici, 800 g, 6,99 €; Cordon-Bleu-Schnitte, 1 kg, 6,99 €; frisches Schweinegeschnetzeltes, 800 g, 4,99 €; frische Hähnchen-Oberkeulen-Minutensteaks, 360 g, 3,33 €.
 - Im geprüften Lidl-Artefakt sind für `sourcePageNumber=72/73` 0 Karten vorhanden: 11 sichtbare Foodkarten fehlen. Wegen `validFrom=2026-12-03` dürfen sie für den Planungstag 2026-11-30 nicht als `ready` in die Planung gelangen; für spätere Tage innerhalb der Prospektwoche bleiben sie prüfpflichtige Sollkarten.
 - Keine Karte wird aus benachbarten Preisen hergeleitet; App-/Normalpreis der Tomaten bleibt kartenbezogen.
+
+
+### Lidl Zellingen – PDF-Seiten 74–75 (unabhängiger Mischkarten-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 74/75 SHA-256 `q-74.jpg: nicht separat gehasht (Datei vorhanden)` bzw. `q-75.jpg: nicht separat gehasht (Datei vorhanden)`; Textauszug SHA-256 `7e41be060d12f9e63ca463a87a44d3c4ba8eb2d7805c48ddecf2f11913133170`.
+
+- **Seite 74 (Gültig ab 03.12.–05.12.2026):** 1 Foodkarte FROSTA Fertiggericht XXL, 800 g, 3,99 €; 3 Nonfoodkarten VARTA Longlife Batterien, WC Frisch Selbst Aktiv und JAWHARA Eau de Parfum. Der Parser liefert 0 Karten: die FROSTA-Foodkarte fehlt, die drei Nonfoodkarten sind korrekt nicht im Foodfeed.
+- **Seite 75 (Gültig ab 03.12.–05.12.2026):** 9 Foodkarten: HÄAGEN-DAZS Eis (4x 95/460 ml, 3,99 €), DANONE Actimel Drink XXXL (14x100 g, 3,49 €), MR. TOM Riegel (160 g, 1,29 €), FUNNY-FRISCH Spezialitäten (90/120 g, 1,19 €), JACOBS Tassimo (132,8–268 g Varianten, 4,29 €), MAILLE Dijon-Senf (200 ml, 1,79 €), RAUCH Happy Day (1 l, 1,99 €), Coca-Cola/Fanta/Sprite/Mezzo Mix (2 l, 1,49 € zzgl. Pfand) und THREE SIXTY Vodka (0,7 l, 9,99 €); 3 Nonfoodkarten: BRUNO BANANI Eau de Toilette, DOVE/AXE Geschenkset und FINISH Spülmaschinen-Tabs.
+- Der Parser liefert drei Zeilen auf Seite 75: HÄAGEN-DAZS und DANONE stimmen; die dritte Zeile enthält als Produkt nur „Je 90/120 g“ bei 1,19 € und ist der FUNNY-FRISCH-Karte falsch zugeordnet. Damit fehlen Seite 75 sechs weitere Foodkarten; App-/Normalpreise und Varianten bleiben kartenbezogen.
+- Fehlerregister: **Lidl | Seite 75 / FUNNY-FRISCH Spezialitäten | Feld product | belegter Wert FUNNY-FRISCH Spezialitäten | Parserwert „Je 90/120 g“ | Beleg: offizielles PDF Seite 75, Text SHA oben | vermutete Ursache: Produktname wird bei verschachteltem Textblock von Packungszeile/Preisanker verdrängt.**
+- Für target_date 2026-11-30 bleiben alle Karten mit validFrom 2026-12-03 außerhalb der Planung; sie sind dennoch als unabhängige Sollkarten erfasst.

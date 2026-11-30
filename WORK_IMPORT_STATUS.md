@@ -404,3 +404,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 
 - Lidl-Seiten 72–73 unabhängig geprüft: 11 sichtbare Foodkarten (4 Obst/Gemüse, 7 Fleisch/Fisch), alle erst ab 03.12.–05.12.2026 gültig; Parserartefakt liefert 0, daher 11 fehlende Karten. Für target_date 2026-11-30 nicht planungsbereit; Abdeckung bleibt unvollständig.
+
+
+- Lidl-Seiten 74–75 geprüft: Mischseiten mit 10 Foodkarten (1 + 9) und 6 Nonfoodkarten. Parser erkennt 2 Karten korrekt, eine Funny-Frisch-Karte falsch als „Je 90/120 g“ und übersieht 7 Foodkarten (FROSTA sowie sechs auf Seite 75). Alle Angebote gelten erst ab 03.12.; target_date 30.11. bleibt dadurch ohne ready-Freigabe.
+- Gemeinsamer Fehler mit früheren Layouts: Produktname/Packungszeile wird bei dicht benachbarten Preisankern vertauscht. Kein All-check und keine Veröffentlichung ausgelöst.
