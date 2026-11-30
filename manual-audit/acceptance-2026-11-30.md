@@ -1442,3 +1442,13 @@ Seiten 41–42 enthalten ausschließlich Geschenkkarten, Gutscheingold, Prepaid-
 ### Netto Marken-Discount Thüngersheim – unabhängige Seitenabgrenzung PDF-Seiten 43–44 (2026-11-30)
 
 Seite 43 enthält ausschließlich Holiday-on-Ice-Tickets und Veranstaltungsrabatte. Seite 44 enthält ausschließlich Hygieneartikel (Hygieneeinlagen und Hygiene Pants). Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar; das historische Artefakt liefert folgerichtig 0 Foodkarten. Keine Food-Differenz; Netto bleibt wegen anderer Seiten incomplete.
+
+
+### Netto Thüngersheim – Seiten 45–46
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 45–46 (je eine Seite; SHA-256: Seite 45 `d213fd48aa48ede3dfcb6c697548158e210491a7e7c7180c0ce5b9b974ec32ee`, Seite 46 `d7e837cf81f23ca770db184486db798a94da405032509725a2d1f1ac10d6b550`).
+
+- Seite 45: sechs sichtbare Hygiene-/Drogeriekarten (Slipeinlagen, Tampons, Ultra-Binden, Damenbinden, Hygieneeinlagen); erwartete Foodkarten 0, historische Parserkarten 0.
+- Seite 46: sechs sichtbare Drogerie-/Haushaltskarten (Zahncreme, Spülmittel, Duschgel/Flüssigseife, Küchentücher, Toilettenpapier, Waschmittel); erwartete Foodkarten 0, historische Parserkarten 0.
+- Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesen Seiten. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
+- Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 45–46. Diese Seitenprüfung erweitert die Abdeckung, behebt aber nicht die offenen Foodkarten-Bindungen der übrigen Seiten.
