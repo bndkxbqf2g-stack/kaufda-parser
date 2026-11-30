@@ -962,3 +962,8 @@ Quelle: offizielles Lidl-KW49-PDF (lokaler Beleg /tmp/lidl-kw49-official.pdf), Z
 ## Lidl-Seiten 22–23 (unabhängiger Kartenabgleich)
 
 Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 22: Fin Carré Tafelschokolade, 100 g, 0,65 €, im Artefakt vorhanden und needs-review. Seite 23: Fin Carré Tafelschokolade Nuss, Nusskracher, Edel Tafelschokolade mit Lidl-Plus-Preis sowie zwei weitere Tafelschokoladenkarten; fünf Karten fehlen im Artefakt. Die benachbarten Karten und die Lidl-Plus-Bedingung werden nicht zusammengeführt. Kein Filial- oder Vollständigkeitsnachweis.
+
+
+## Lidl-Seiten 24–25 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 24: neun Milbona-/Bioland-Foodkarten, davon drei im Artefakt als needs-review vorhanden; zwölf Einzelkarten bzw. Bedingungen bleiben offen. Seite 25: sechs Favorina-/Smarties-/Ferrero-Foodkarten fehlen im Artefakt; eine musikalische Favorina-Plüschfigur wird als Nonfood abgegrenzt. Lidl-Plus-Preise werden nicht mit regulären Preisen verschmolzen. Kein Filial- oder Vollständigkeitsnachweis.

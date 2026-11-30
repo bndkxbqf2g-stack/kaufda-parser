@@ -3164,3 +3164,10 @@ Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichb
 - Lidl-Seiten 22–23 wurden gegen das offizielle KW49-PDF geprüft. Seite 22 enthält eine Fin-Carré-Tafelschokolade; der Parser bindet diese Karte mit 0,65 €, 100 g und needs-review. Seite 23 enthält fünf benachbarte Tafelschokoladenkarten, darunter eine Lidl-Plus-Bedingung; alle fünf fehlen im Artefakt.
 - Der Markt bleibt wegen fehlender Karten, unbekannter Layouts und offenem Filialnachweis unvollständig.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 24–25 (Freigabe 2026-11-30)
+
+- Lidl-Seite 24 enthält neun Foodkarten; das Artefakt bindet drei (Bioland Käse, Milbona Weißkäse, Milbona Schmelzkäse-Aktion), zwölf Foodkarten fehlen. Benachbarte Lidl-Plus- und reguläre Preise bleiben getrennt.
+- Lidl-Seite 25 enthält sechs Foodkarten und eine Nonfood-Plüschfigur; im Artefakt fehlen alle sechs Foodkarten.
+- Der Markt bleibt wegen Kartenlücken, unbekannter Layouts und offenem Filialnachweis unvollständig. Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
