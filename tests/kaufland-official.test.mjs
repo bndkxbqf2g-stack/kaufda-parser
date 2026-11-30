@@ -205,6 +205,7 @@ test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg revie
     assert.equal(document.markets[0].locationStatus, 'unknown');
     assert.equal(document.markets[0].completenessStatus, 'incomplete');
     assert.equal(document.markets[0].loadedCardCount, 1);
+    assert.deepEqual(document.markets[0].offerCountByPdfPage, {});
     assert.equal(document.reviewItems.length, 1);
     assert.equal(document.reviewItems[0].sourcePageNumber, 1);
     assert.equal(document.reviewItems[0].evidence.source.viewerPageNumber, 1);
