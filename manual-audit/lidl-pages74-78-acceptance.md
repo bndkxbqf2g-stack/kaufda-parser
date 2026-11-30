@@ -28,7 +28,11 @@ Keine Angebotskarten: Spenden-/Hinweisseite.
 
 ### PDF-Seite 78
 
-Die unabhängige Vorprüfung weist 3 Lebensmittel- und 4 Nonfood-Karten aus; die Seite ist bildbasiert und benötigt noch einen separaten visuellen/OCR-Abgleich. Produkt-, Packungs- und Preiswerte werden hier nicht erfunden.
+Die Bild-/OCR-Prüfung bestätigt 3 Lebensmittelkarten: FOLEPI Käsescheiben, 210/235 g, 2,49 €; 3 GLOCKEN Genuss Pur Pasta, 1 kg, 1,88 €; TUC Cracker, 100 g, 0,79 €.
+
+Bestätigte Nonfoodkarten (4): W5 Bad-Reiniger Kraft & Glanz, 1 l, 0,75 €; LIVARNO Weihnachtsbaumdecke, ca. Ø 100 cm, 5,99 €; LIVARNO Weihnachtsbaumständer, ca. Ø 37 × H 11 cm, 17,99 €; Nordmanntanne, ca. 150–175 cm, 16,99 €.
+
+Die Seite ist damit unabhängig vollständig abgegrenzt. Alle Karten gelten ab 04.12.2026 und sind für `target_date=2026-11-30` nicht planungsbereit.
 
 ## Parserabgleich
 
