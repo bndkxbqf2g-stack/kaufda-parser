@@ -1994,3 +1994,19 @@ Quelle: offizielle ALDI-SÜD-PDF, Marktartefakt [15320097065](https://github.com
 | **Paket** | **44** | **32** | **12** |
 
 Vier Wein-/Getränkekarten auf Seite 8 bleiben wegen nicht eindeutig gebundener Preis-/Gebindefelder `needs-review`. Die zwölf fehlenden Karten sind einzeln weiter zu prüfen; dieses Paket liefert keinen Vollständigkeitsnachweis für ALDI. Marktstatus bleibt `incomplete`, Gesamtfeed gesperrt.
+
+
+### Netto Thüngersheim – Seiten 1–5 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF für `storeid=4371`, Marktseite [Netto Thüngersheim](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371), PDF-SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, 83 Seiten, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 1 | 7 | Hähnchen-Brustfilet 1 kg/7,99 €, Kiwi Stück/0,12 €, Milka Weihnachtsmann 45 g/0,95 €, Jacobs Kaffee 500 g/5,49 €, Milram Käsescheiben 125–150 g/1,29 €, Hasseröder 2×20×0,5 l/35,98 €, Toffifee 125 g/0,88 € | 0 | 7 fehlend |
+| 2 | 5 | Paprika 500 g/1,29 €, Meggle Butter 250 g/0,99 €, Dr. Oetker Pizza 390–410 g/1,99 €, Knorr Fix 32–100 g/0,44 €, Rotkäppchen Sekt 0,2 l/0,99 € | 0 | 5 fehlend |
+| 3 | 3 | Biere 6×0,5 l/2,39 € ab 1, Albi Saft 1 l/1,69 € ab 2, Red Bull 0,355 l/1,59 € ab 2 | 0 | 3 fehlend |
+| 4 | 7 | Passionsfrüchte 3er/1,99 €, Ananas 1 kg/1,49 €, Mango Stück/1,11 €, Bananen 1 kg/1,99 €, Erdbeeren 250 g/2,99 €, Avocado Stück/1,99 €, Himbeeren 125 g/1,99 € | 0 | 7 fehlend |
+| 5 | 7 | Gurke Stück/0,69 €, Snackradieschen 200 g/0,66 €, Eisbergsalat Stück/0,99 €, Champignons 400 g/1,69 €, Tomaten 500 g/1,39 €, Chinakohl 1 kg/0,99 €, Hokkaido 1 kg/0,99 € | 0 | 7 fehlend |
+| **Paket** | **29** |  | **0** | **29 fehlend** |
+
+Das zugehörige Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) (SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`) weist `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Der PAYBACK-Block auf Seite 2 wird separat als bedingte Korbaktion behandelt; Persil und Alcojet bleiben als Nonfood ausgeschlossen. Der Standort ist durch `storeid=4371` und die Netto-Filialseite belegt; der Markt bleibt wegen fehlender Kartenbindung unvollständig.

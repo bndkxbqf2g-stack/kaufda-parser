@@ -519,3 +519,12 @@ Diese Matrix ist ein aktueller Paketstand, keine vollständige Fünf-Markt-Abnah
 Quelle: offizielle ALDI-SÜD-PDF, manifestierter Lauf #46285594863; Marktartefakt [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065), Artefakt-SHA-256 `3535498272b9ae727ef52eb5ce1bb29473e0b8e1aa8e0e150b09eefb1365c6a5`.
 
 Unabhängiger Seitenabgleich des Food-/Getränkeumfangs: Seite 5 Soll 6 / Artefakt 4, Seite 6 Soll 8 / Artefakt 6, Seite 7 Soll 8 / Artefakt 5, Seite 8 Soll 6 / Artefakt 6, Seite 9 Soll 7 / Artefakt 6, Seite 10 Soll 9 / Artefakt 5. Paket gesamt: 44 sichtbare Food-/Getränkekarten, 32 kartenbezogene Artefakt-Treffer, 12 fehlende Karten. Auf Seite 8 bleiben vier Wein-/Getränkekarten wegen der Preis-/Gebindezuordnung als Review-Fälle markiert. Kein fehlender Treffer wird automatisch als `ready` freigegeben; ALDI bleibt unvollständig.
+
+
+### Netto Seiten 1–5 – offizieller PDF-Abgleich – 2026-11-30
+
+Die direkte PDF-Verknüpfung der offiziellen Publikation `storeid=4371` (Netto Thüngersheim, Am Straßacker 1) ist erreichbar: `https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf`. SHA-256: `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`; Umfang 83 Seiten; Gültigkeit 30.11.–05.12.2026.
+
+Unabhängige Sollzählung der Lebensmittel-/Getränkekarten: Seite 1 = 7, Seite 2 = 5, Seite 3 = 3, Seite 4 = 7, Seite 5 = 7; Paket gesamt 29. Die Packungs-/Preisanker wurden je Seite aus dem PDF-Text lokal erfasst; Persil und Alcojet sind Nonfood und nicht in der Food-Sollzahl enthalten. Der PAYBACK-Block auf Seite 2 ist eine bedingte Coupon-/Korbaktion, keine zusätzliche Produktkarte.
+
+Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682), SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`, enthält 117 geladene Karten und 105 Food-Angebote, aber `loadedPageCount=0` und keine `sourcePageNumber`-Bindung. Für Seiten 1–5 sind daher 0 Karten belastbar zugeordnet; 29 Sollkarten bleiben offen. Netto bleibt `incomplete`; keine Freigabe oder Veröffentlichung.
