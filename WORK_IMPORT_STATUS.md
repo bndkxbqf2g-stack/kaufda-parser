@@ -1357,3 +1357,8 @@ Im aktuellen Code-Blob `592905e95835cd11605e30dfa50da54fe6748d71` akzeptiert `te
 Auf Code-Head `f70f542a1d4010de61a1cbcea42001e8ef8bfa4e` wurde die belegte Fehlklassifikation aus ALDI Seite 16 gezielt abgesichert: `butter` darf in Haushaltskomposita wie `Butterdose` nicht als Food-Präfix matchen. Dazu wurden `src/index.mjs` und eine Regression in `tests/parser.test.mjs` ergänzt. Der Fix ist bewusst eng begrenzt; weitere Komposita bleiben unverändert.
 
 - CI/Tests für den neuen Commit stehen noch aus; kein all-check, kein Feed, kein Merge und kein Publish.
+
+
+## CI-Nachweis für Butterdose-Fix
+
+GitHub-Tests [Run #46455474178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46455474178) lief auf dem exakten Code-Head `a8b5a52e14d30b381c450f77d5c0f677beea6a64` erfolgreich. Damit ist die Regression technisch geprüft. Der fachliche Fünf-Markt-Abgleich bleibt unabhängig offen; kein all-check, kein Feed, kein Merge und kein Publish.

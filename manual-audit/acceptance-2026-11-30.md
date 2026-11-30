@@ -3597,3 +3597,8 @@ Die unabhängige Karte ist eine CROFTON-Keramik-/Küchenutensilienkarte, nicht L
 ## Technischer Fix für ALDI-Seite 16
 
 Die bestätigte Ursache „Butterdose“ → Food-Match `butter` wurde eng begrenzt behoben: Haushaltskomposita `Butterdose`, `Butterform`, `Butterschale`, `Butterglocke` und `Butterbehälter` werden nicht mehr als Butter-Foodterm gewertet. Eine Regression prüft, dass `CROFTON Butterdose, Keramik` nicht als food klassifiziert wird. Die vollständige Markt-/Kartenabnahme bleibt unabhängig davon offen.
+
+
+## CI-Nachweis: technischer Butterdose-Fix
+
+Der GitHub-Testlauf [#46455474178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46455474178) ist auf `a8b5a52e14d30b381c450f77d5c0f677beea6a64` erfolgreich. Der Fix und die Regression sind damit technisch geprüft. Diese Prüfung ersetzt weder die unabhängige Kartenabnahme noch die vollständige Fünf-Markt-Freigabe.
