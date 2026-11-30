@@ -1837,3 +1837,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 69 enthält ausschließlich sechs BAUFIX-Lack-/Farbkarten: Weisslack, PUR Fenster-/Türenlack, Wetterschutz-Holzgel, Ultra-Deckfarbe, Fassadenfarbe Plus und Maler-Raumweiß.
 - Erwarteter Lebensmittelstatus: alle elf Karten nonfood; keine Lebensmittel- oder Getränkekarte sichtbar.
 - Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=68/69` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
+
+
+### Lidl Zellingen – PDF-Seiten 70–71 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 70/71 SHA-256 `3f49284cfcff00ece54b439ad6b878ca7c1cfbc07bbf239ec2e6ee76995f8a8e` bzw. `288d740e5f289d31dd8abd35b590a546efc04ce302c108e0e6493fc14cfd7b3c`; Textauszug SHA-256 `a1a167577ee399f51347ef2610f71a10757211e0ba20e465006d45ea793f70b7`.
+
+- Seiten 70–71 enthalten ausschließlich Lidl-Reisen-/Freizeitangebote und einen Lidl-Fotos-Rabatt, keine Lebensmittel- oder Getränkekarten. Die sichtbaren Reise-/Ticketkarten und der Fotogutschein sind Nonfood-/Serviceangebote.
+- Erwarteter Lebensmittelstatus: alle sichtbaren Karten nonfood bzw. service; keine Foodkarte.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=70/71` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; kein Food-Fehltreffer.
