@@ -1286,3 +1286,10 @@ Die offiziellen DE5103-Seiten 28–29 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 30–31 wurden aus dem gesicherten Prospekt geprüft. **Seite 30** enthält 12 Vorrats-/Back-/Getränkekarten: Harry Anno 1688 Brot, Bull's-Eye BBQ-Sauce, Larco Brühe, K-Classic Toastbrot, Mazola Keimöl, Hela Curry-Ketchup, Ovomaltine Crunchy Cream, Podravka Vegeta, Ostmann Gewürze, Nescafé Gold Cappuccino, Bad Heilbrunner Heilkräutertee und K-Classic Muffins. Das Artefakt führt unter sourcePageNumber=30 nur K-Classic Ziegenweichkäserolle und einen generischen 200-g-Artikel, beide sichtbar auf Seite 28. **Seite 31** enthält 12 Süßwaren-/Snackkarten: Mars/Snickers/Bounty, Lindt Pralinés, Storck, Nestlé Choco Crossies, Kinder Crispy, Maoam, Duplo, Milka Tender, Ricola, K-Classic Flips, Lay's Bugles und Frigeo Knusper-Puffreis. Das Artefakt liefert 0 Karten.
 
 **Paketbefund:** 24 sichtbare Foodkarten, 0 korrekt zugeordnet, 2 zusätzliche/falsch gebundene Artefaktzeilen. Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 32–33 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 32–33 wurden aus dem gesicherten Prospekt geprüft. **Seite 32** enthält 10 Süßwaren-/Keks-Karten: Prinzen-Rolle, Lotus Biscoff, K-Classic Mr. Creamy, K-Classic Schoko-Waffelröllchen, K-Classic Schwedische Haferkekse, K-Classic italienische Löffelbiskuits, Cookies, Nutella Biscuits, Nutella B-Ready und Brandt Gebäckspezialitäten. Das Artefakt führt unter sourcePageNumber=32 drei Karten von Seite 30 (Bull's-Eye, K-Classic Toastbrot, Hela Curry-Ketchup). **Seite 33** enthält 9 Süßwaren-/Gebäckkarten: Leibniz Kekse, Bahlsen ABC, Griesson Soft Cake, Kuchenmeister Koala, Maxies Mini-Cookies, Leibniz Cream, Lambertz Composition, Manner Mignon/Herzen und Delisana Lil' Cookies. Das Artefakt führt unter sourcePageNumber=33 zwei Karten von Seite 31 (K-Classic Flips und Lay's Bugles).
+
+**Paketbefund:** 19 sichtbare Foodkarten, 0 korrekt zugeordnet, 5 zusätzliche/falsch gebundene Artefaktzeilen. Kaufland DE5103 bleibt incomplete.
