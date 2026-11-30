@@ -58,3 +58,8 @@ Seite 28 und Seite 29 enthalten jeweils 9 Dauersortiments-Foodkarten. Seite 28 h
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 30–31
 
 Seite 30 und Seite 31 enthalten jeweils 12 Foodkarten. Auf Seite 30 stehen zwei falsch gebundene Karten von Seite 28; Seite 31 liefert 0 Parserkarten. Damit sind 24 Karten nicht korrekt zugeordnet; Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 32–33
+
+Seite 32 enthält 10, Seite 33 neun Süßwaren-/Gebäckkarten. Die Artefakte weisen auf Seite 32 drei Karten von Seite 30 und auf Seite 33 zwei Karten von Seite 31 aus. 19 Karten fehlen korrekt; fünf Zeilen sind falsch gebunden. Kaufland bleibt incomplete.
