@@ -130,3 +130,13 @@ Die unabhängige Soll-Liste für Seiten 52–57 ist in der Abnahmedatei ergänzt
 - Kein Parsercode, kein Feed, kein All-check, kein Merge und keine Veröffentlichung.
 
 - Acceptance-Dokumentation wurde mit der aktuellen DE4873-Gleichbehandlung präzisiert: Commit `de80f1991a2517cee36d99ab481587bd13ce85a1`. Historische Sperrformulierungen sind als historische Befunde markiert; die aktuelle Regel steht oben in der Abnahmedatei.
+
+
+## Dokumentationssynchronisierung – 2026-11-30
+
+Der vorherige Statusinhalt wurde vollständig über den Git-Tree/Blob-Weg gelesen und unverändert als Präfix beibehalten. Geprüfter Branch-Head vor diesem Commit: `d28ceeb48a348a696f5f8af607b8cb67eb031078`. Geprüfte Datei: Blob `549a513e3cb9e5bbfc1fd23b15ad685594a40370`, Git-Größe 10.130 Bytes.
+
+- Acceptance-Belege: ALDI-Seiten 1/24 in `d28ceeb48a348a696f5f8af607b8cb67eb031078`; Netto-Seiten 27/28 in `1ba041941e2b688ed75f8dc79ed3bc7cf65980a3`.
+- Kaufland-DE4873-Links werden im validierten DE5103-Kontext gleich behandelt; DE4873 allein bleibt kein Standortnachweis.
+- Der Status bleibt fachlich unvollständig: keine vollständige Fünf-Markt-Abnahme, kein Merge und keine Veröffentlichung. Kein neuer all-check wurde gestartet.
+- Diese Änderung ist append-only; bestehende Belege, Links, Konflikte und historische Einträge wurden nicht ersetzt oder entfernt.
