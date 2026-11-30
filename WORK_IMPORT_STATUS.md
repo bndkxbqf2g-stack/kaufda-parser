@@ -988,3 +988,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages30-31-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 32–33 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Die unabhängige Prüfung findet auf Seite 32 acht Käse-/Feinkostkarten und auf Seite 33 acht Süßwaren-/Dessert-/Getränkekarten, insgesamt 16. Das Artefakt bindet keine Karte an Seite 32. Auf Seite 33 sind vier Zeilen vorhanden: eine plausible Schokoladenküchlein-Zuordnung (1,99 € / 2×90 g), eine Dessertzeile mit falscher Packung (350 g statt 500 g), eine 2,79-€-Zeile ohne Produktname und eine J.D.-Gross-Zeile mit falschem Produkt/Packungsfeld. 12 Sollkarten fehlen; alle vier Zeilen bleiben needs-review. Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages32-33-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

@@ -3198,3 +3198,13 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - App-/Couponbedingungen, variable Gewichte und Alkoholregeln bleiben getrennt; keine Karte wird automatisch `ready`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages30-31-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 32–33 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Soll-Liste umfasst 16 Karten: Seite 32 acht Käse-/Feinkostkarten (Französische Käseplatte, Cheddar, Steirische Käsespezialitäten, weitere Käsespezialität, Camembert Creme, DULANO Entenbrust/Schweinefilet, Kochschinken, Gourmet Salami); Seite 33 acht Dessert-/Süßwaren-/Getränkekarten (MILBONA Dessert, Mousse au Chocolat, Schokoladenküchlein, Torrone, ANDALÖ Sanddornlikör, gefriergetrocknete Früchte, J.D. GROSS Schokolierte Früchte, Mini Sahne Dessert).
+
+- Parserabgleich: Seite 32 0/8; Seite 33 4/8. Nur Schokoladenküchlein ist bei Produkt, Packung und Preis plausibel. Drei weitere Zeilen bleiben wegen falscher Packung, fehlendem Produktnamen oder falscher Produktbindung needs-review; zwölf Karten fehlen.
+- Die Andalö-Karte ist als Alkoholkarte belegt und wird nicht ohne bestehende Alkoholregeln planungsbereit. Kein Karte wird automatisch `ready`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages32-33-audit.json`.
