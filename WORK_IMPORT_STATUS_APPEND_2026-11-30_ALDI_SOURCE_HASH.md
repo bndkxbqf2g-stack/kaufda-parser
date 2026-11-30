@@ -21,3 +21,8 @@ Für PDF-Seiten 8–10 stimmt die layout-normalisierte Textextraktion der alten 
 ## Seiten 4–5 und 7
 
 Auch für PDF-Seiten 4, 5 und 7 sind die whitespace-normalisierten Textextraktionen beider Kopien identisch. Die vorhandenen Einzelabgleiche dieser Seiten sind damit quellenkompatibel zur offiziellen `cc032…`-PDF. Seiten 3 und 6 bleiben die einzigen geprüften ALDI-Seiten mit sichtbaren Preisabweichungen zwischen den Kopien.
+
+
+## Seiten 11–15
+
+Die whitespace-normalisierten Textextraktionen der PDF-Seiten 11–15 sind zwischen beiden lokalen Kopien identisch. Die vorhandene unabhängige Nonfood-Abgrenzung (0 Foodkarten) ist damit quellenkompatibel zur offiziellen `cc032…`-PDF.
