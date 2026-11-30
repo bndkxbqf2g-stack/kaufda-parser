@@ -101,7 +101,7 @@ export function readAldiHotspotsPayload(payload) {
 }
 
 /** Read visible PDF text with page coordinates and retain only printed page-header validity. */
-export async function readAldiPdfPageValidity(pdfBytes, targetDate) {
+export async function readAldiPdfPageValidity(pdfBytes, targetDate, { includeTextPages = false } = {}) {
   const pdfPages = await readProspectPdfTextPages(pdfBytes);
   const pages = [];
   for (const pdfPage of pdfPages) {
@@ -121,7 +121,120 @@ export async function readAldiPdfPageValidity(pdfBytes, targetDate) {
     const validityLines = headerLines.filter((line) => /\b(?:gültig|ab)\b|\d{1,2}\.\d{1,2}.*(?:-|–|bis).*\d{1,2}\.\d{1,2}/i.test(line));
     pages.push({ pageNumber, headerLines: validityLines, validity: parseAldiPageValidity(validityLines, targetDate) });
   }
-  return { pageCount: pages.length, pages };
+  return { pageCount: pages.length, pages, ...(includeTextPages ? { textPages: pdfPages } : {}) };
+}
+
+function aldiTextPriceAnchors(page) {
+  const anchors = [];
+  const items = Array.isArray(page?.items) ? page.items : [];
+  for (const integer of items) {
+    if (!/^\d{1,2}$/.test(String(integer.text ?? '').trim()) || Number(integer.height ?? 0) < 40) continue;
+    const integerCenterY = Number(integer.y ?? 0) + Number(integer.height ?? 0) / 2;
+    const dot = items.find((item) => String(item.text ?? '').trim() === '.'
+      && Math.abs((Number(item.y ?? 0) + Number(item.height ?? 0) / 2) - integerCenterY) <= 3
+      && Number(item.x ?? 0) >= Number(integer.x ?? 0));
+    if (!dot) continue;
+    const decimalCandidates = items.filter((item) => /^\d{1,2}$/.test(String(item.text ?? '').trim())
+      && Math.abs((Number(item.y ?? 0) + Number(item.height ?? 0) / 2) - integerCenterY) <= 8
+      && Number(item.x ?? 0) > Number(dot.x ?? 0)
+      && Number(item.x ?? 0) <= Number(dot.x ?? 0) + Number(page.width ?? 0) * 0.12
+      && Number(item.height ?? 0) < Number(integer.height ?? 0));
+    const decimal = decimalCandidates.sort((a, b) => Number(a.x ?? 0) - Number(b.x ?? 0));
+    if (!decimal.length) continue;
+    const decimalText = decimal.slice(0, 2).map((item) => String(item.text).trim()).join('');
+    if (!/^\d{2}$/.test(decimalText)) continue;
+    const value = Number(`${String(integer.text).trim()}.${decimalText}`);
+    if (!Number.isFinite(value)) continue;
+    anchors.push({ value, x: (Number(integer.x) + Number(decimal.at(-1).x) + Number(decimal.at(-1).width ?? 0)) / 2, y: integerCenterY });
+  }
+  return anchors;
+}
+
+function aldiTextProductLines(items) {
+  const sorted = [...items].sort((a, b) => Number(b.y ?? 0) - Number(a.y ?? 0) || Number(a.x ?? 0) - Number(b.x ?? 0));
+  const ignored = /^(?:aktion|angebot|bis zu|sparen|tiefkühlung|gültig|mo\.|di\.|mi\.|do\.|fr\.|sa\.|so\.)[.!]?$/iu;
+  const candidates = sorted.filter((item) => {
+    const text = String(item.text ?? '').trim();
+    return /\p{L}/u.test(text) && !ignored.test(text) && !/[€%]/.test(text);
+  });
+  const brandIndex = candidates.findIndex((item) => {
+    const text = String(item.text ?? '').trim();
+    const letters = text.replace(/[^\p{L}]/gu, '');
+    return letters.length >= 3 && text === text.toLocaleUpperCase('de-DE');
+  });
+  if (brandIndex < 0) return { name: null, description: null };
+  const brand = String(candidates[brandIndex].text).trim();
+  if (/^(?:bis(?:\s+z(?:\s+u)?)?|z|u|sparen|aktion|angebot)$/iu.test(brand)) return { name: null, description: null };
+  const following = [];
+  for (const item of candidates.slice(brandIndex + 1)) {
+    const text = String(item.text ?? '').trim();
+    const letters = text.replace(/[^\p{L}]/gu, '');
+    if (letters.length >= 3 && text === text.toLocaleUpperCase('de-DE')) break;
+    if (/^versch(?:\.|iedene)?\s+sorten/iu.test(text)) break;
+    if (/^\d/.test(text) || /\b(?:kg|g|ml|l|cl)\b/i.test(text)) break;
+    following.push(text);
+    if (following.length >= 2) break;
+  }
+  return { name: [brand, ...following].join(' ').replace(/\s+/g, ' ').trim(), description: following.join(' ') || null };
+}
+
+/** Extract conservative review-only cards from PDF text geometry when official hotspots omit a card. */
+export function extractAldiPdfTextRecords(page, { viewerUrl, targetDate, pageValidity = null } = {}) {
+  if (!page || !isAldiOfficialUrl(viewerUrl) || !Number.isInteger(page.pageNumber)) return [];
+  const anchors = aldiTextPriceAnchors(page);
+  if (!anchors.length) return [];
+  const columns = [];
+  for (const anchor of [...anchors].sort((a, b) => a.x - b.x)) {
+    const column = columns.find((candidate) => Math.abs(candidate.center - anchor.x) <= page.width * 0.18);
+    if (column) { column.anchors.push(anchor); column.center = column.anchors.reduce((sum, item) => sum + item.x, 0) / column.anchors.length; }
+    else columns.push({ center: anchor.x, anchors: [anchor] });
+  }
+  columns.sort((a, b) => a.center - b.center);
+  const columnBounds = columns.map((column, index) => ({
+    ...column,
+    x0: index === 0 ? 0 : (columns[index - 1].center + column.center) / 2,
+    x1: index === columns.length - 1 ? page.width : (column.center + columns[index + 1].center) / 2
+  }));
+  const records = [];
+  for (const column of columnBounds) {
+    const sortedAnchors = [...column.anchors].sort((a, b) => a.y - b.y);
+    for (let index = 0; index < sortedAnchors.length; index += 1) {
+      const anchor = sortedAnchors[index];
+      const y0 = index === 0 ? 0 : (sortedAnchors[index - 1].y + anchor.y) / 2;
+      const y1 = index === sortedAnchors.length - 1 ? page.height : sortedAnchors[index + 1].y;
+      const regionItems = page.items.filter((item) => {
+        const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
+        const y = Number(item.y ?? 0) + Number(item.height ?? 0) / 2;
+        return x >= column.x0 && x < column.x1 && y >= y0 && y <= y1;
+      });
+      const product = aldiTextProductLines(regionItems);
+      const pack = regionItems.map((item) => String(item.text ?? '').trim()).find((text) => /\b\d+(?:[,.]\d+)?\s*[-–]?\s*(?:kg|g|ml|l|cl)\b/i.test(text)) ?? null;
+      const validity = pageValidity ?? { status: 'unknown', validFrom: null, validUntil: null, text: null };
+      const sourcePage = buildAldiViewerPageUrl(viewerUrl, page.pageNumber, page.pageCount ?? page.pageNumber);
+      records.push({
+        cardId: `pdf-text:${page.pageNumber}:${index + 1}`,
+        name: product.name,
+        productDescription: product.description,
+        text: regionItems.map((item) => String(item.text ?? '').trim()).filter(Boolean).join('\n'),
+        price: anchor.value,
+        priceText: `${anchor.value.toFixed(2)} €`,
+        cardPriceText: `${anchor.value.toFixed(2)} €`,
+        packSizeText: pack,
+        validFrom: validity.validFrom,
+        validUntil: validity.validUntil,
+        validityText: validity.text,
+        validityStatus: validity.status,
+        validity,
+        sourceUrl: `${sourcePage}#pdf-page=${page.pageNumber}`,
+        sourcePage,
+        sourcePageNumber: page.pageNumber,
+        source: 'aldi-official-prospect-pdf-text',
+        sourceId: `pdf-page-${page.pageNumber}-card-${index + 1}`,
+        bindingStatus: 'needs-review'
+      });
+    }
+  }
+  return records;
 }
 
 /** Convert one viewer-loaded ALDI product hotspot into a price/pack source record. */
@@ -340,7 +453,7 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
   const pdfBuffer = pdfDownload.bytes;
   const retrievalMs = Date.now() - startedAt;
   const pdfExtractionStartedAt = Date.now();
-  const pdfValidity = await readAldiPdfPageValidity(pdfBuffer, targetDate);
+  const pdfValidity = await readAldiPdfPageValidity(pdfBuffer, targetDate, { includeTextPages: true });
   const pdfExtractionMs = Date.now() - pdfExtractionStartedAt;
   if (pdfValidity.pageCount !== metadata.pageCount) throw new Error(`ALDI-Seitenzahl widerspricht sich: Viewer ${metadata.pageCount}, PDF ${pdfValidity.pageCount}.`);
 
@@ -384,11 +497,28 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
       spreadErrors.push(`Seite ${spreadStartPage}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
+  const textFallbackCards = (pdfValidity.textPages ?? [])
+    .map((page) => ({ ...page, pageCount: metadata.pageCount }))
+    .flatMap((page) => extractAldiPdfTextRecords(page, {
+      viewerUrl: metadata.viewerUrl,
+      targetDate,
+      pageValidity: pdfValidity.pages.find((entry) => entry.pageNumber === page.pageNumber)?.validity
+    }))
+    .filter((card) => card.name && card.packSizeText);
+  const normalizeName = (value) => String(value ?? '').toLocaleLowerCase('de-DE').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  for (const candidate of textFallbackCards) {
+    const candidateTokens = normalizeName(candidate.name).split(/\s+/).filter((token) => token.length >= 3);
+    const duplicate = cards.some((existing) => existing.sourcePageNumber === candidate.sourcePageNumber
+      && candidateTokens.length > 0
+      && candidateTokens.filter((token) => normalizeName(existing.name).includes(token)).length / candidateTokens.length >= 0.5);
+    if (!duplicate) cards.push(candidate);
+  }
+  const pdfValiditySummary = { pageCount: pdfValidity.pageCount, pages: pdfValidity.pages };
   return {
     status: spreadErrors.length ? 'failed' : 'incomplete',
     selection,
     metadata,
-    pdfValidity,
+    pdfValidity: pdfValiditySummary,
     pagesExpected: metadata.pageCount,
     pagesRead: pagesRead.size,
     hotspotCount,
