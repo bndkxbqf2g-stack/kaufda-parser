@@ -2183,3 +2183,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **29** |  | **0** | **29 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Mehrfachpreis- und App-Preise bleiben an ihre jeweilige Karte gebunden; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 61–65 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 61 | 3 | funny-frisch Spezialitäten/Cornados 75–100 g/1,11 €, Doritos 110 g/1,29 €, Chio Ready Made Popcorn 120 g/1,29 €; Feuerwerk ist Nonfood | 0 | 3 fehlend |
+| 62 | 0 | Jugend-/Feuerwerkspakete, vollständig Nonfood | 0 | 0 |
+| 63 | 0 | Feuerwerk, Wunderkerzen und Wachsgießen, vollständig Nonfood | 0 | 0 |
+| 64 | 6 | Senseo Pads 333 g/6,79 €, Lavazza Crema e Gusto 250 g/4,49 €, Meßmer Wintertee 43–50 g/1,49 € bzw. App 1,29 €, Lavazza Qualità Rossa Kapseln 171 g/7,99 €, Jacobs Weihnachtskaffee 200–225 g/4,99 €, Jacobs Espresso-Konzentrat 485 ml/4,49 € bzw. App 4,49 € | 0 | 6 fehlend |
+| 65 | 9 | Manner Schnitten 300–440 g/2,99 € bzw. App 2,79 €, Ekos Kuchenmix 820 g/7,99 €, Griesson Kekszeit 397 g/1,99 €, Leibniz Choco Kekse 125 g/1,99 €, Wasa Biscuits 230–250 g/1,49 €, Bahlsen Comtess 350 g/1,79 €, Mulino Bianco Baiocchi 240–260 g/2,49 €, Dr. Oetker Backmischung 380–462 g/2,49 €, St. Michel Madeleines 175 g/1,49 € | 0 | 9 fehlend |
+| **Paket** | **18** |  | **0** | **18 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Feuerwerk wird korrekt als Nonfood getrennt; App-/Normalpreise bleiben an die jeweilige Foodkarte gebunden.
