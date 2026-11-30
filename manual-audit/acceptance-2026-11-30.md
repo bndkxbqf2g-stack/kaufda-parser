@@ -2530,3 +2530,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **24** | **Frischethekenkarten, alle Preise je 100 g** | **0** | **24 fehlend** |
 
 Die visuelle Kontrolle von Seite 24 bestätigt die Kartenzählung. Das Marktartefakt enthält für Seiten 24–25 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 26–27 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 26 | 12 | Tulip Corned Beef 340 g/4,44 €; Bacon 125 g/1,49 €; Milram Gewürzquark 185 g/0,99 €; Prosciutto Cotto 120 g/1,99 €; Jagdwurst 400 g/2,49 €; Weißwürste 300 g/2,49 €; Kabanos 150 g/1,89 €; Serrano 80 g/1,69 €; Minisalami 250 g/3,99 €; Raclette 200 g/2,49 €; Sandwichscheiben 200 g/1,99 €; Twaróg 230 g/1,49 € | 0 | 12 fehlend |
+| 27 | 11 | Kinder Maxi King 105 g/1,59 €; Nesquik Snack 208 g/2,22 €; Poppies 184–324 g/2,22 €; Pizzateig 550 g/0,99 €; Köttbullar/Falafel 1 kg/7,99 €; Innocent 250 ml/1,49 € mit XTRA; Curry King 3×220 g/4,99 €; Dorade 1,035 kg/11,99 €; NOA 175 g/1,69 € mit XTRA; Tortelloni 500 g/2,99 €; Garnelen 240–340 g/5,99 € | 0 | 11 fehlend |
+| **Paket** | **23** | **Kühl-, Tiefkühl- und Feinkostkarten kartenbezogen** | **0** | **23 fehlend** |
+
+Das Marktartefakt enthält für Seiten 26–27 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
