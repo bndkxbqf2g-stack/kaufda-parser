@@ -258,7 +258,9 @@ function termsFound(text, terms = [], inflections = {}) {
       if (token === candidate) return true;
       if (!((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3)) return false;
       // Preislabels such as "Festpreis" must not classify an offer as rice.
-      if (candidate === 'reis' && /(?:fest|grund|normal|angebots?|aktions?|basis)preis$/u.test(token)) return false;
+      if (candidate === 'reis' && /(?:tief|fest|grund|normal|angebots?|aktions?|basis)preis$/u.test(token)) return false;
+      // Eigenschaften wie „wasserdicht“ beschreiben Nonfood, nicht Trinkwasser.
+      if (candidate === 'wasser' && /^wasser(?:dicht|abweisend|fest|stand|kocher|waage|filter|hahn)/u.test(token)) return false;
       return token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein'));
     });
   });

@@ -2360,3 +2360,10 @@ test('Kaufland-Zieladresse bindet ausschließlich Nürnberger Straße 12 und leh
   assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland.location), 'mismatch');
   assert.equal(matchVisibleLocation('97076 Würzburg', kaufland.location), 'mismatch');
 });
+
+
+test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
+  assert.notEqual(classifyFood('CRIVIT Ski-Handschuhe', 'wasserdicht und warm gefüttert').label, 'food');
+  assert.notEqual(classifyFood('SENSIPLAST Wärmflasche', 'Tiefpreis Garantie').label, 'food');
+  assert.equal(classifyFood('Mineralwasser', '1,5 l').label, 'food');
+});
