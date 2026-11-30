@@ -2058,3 +2058,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **19** |  | **0** | **19 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Seiten 18 und 20 sind unabhängig als Nicht-Food-/Service-Seiten abgegrenzt; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 21–25 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 21 | 0 | Spendenaktion ohne Angebotskarte | 0 | 0 |
+| 22 | 0 | Spielwaren-/Geschenkhinweise ohne Foodkarte | 0 | 0 |
+| 23 | 0 | Spielwarenkarten (Matchbox, Lego, Uno, Plüschtiere) – Nonfood | 0 | 0 |
+| 24 | 7 | Lindt Weihnachtsmann 70 g/1,99 € bzw. App 1,79 €, Mentos 187,5–190 g/1,99 €, Nestlé Riegel 130–166 g/1,99 €, Smarties Riesenrolle 120–130 g/1,79 €, Alpia Party Crunch 130 g/1,99 €, Ferrero Küsschen 178–186 g/2,99 €, Maoam Kracher 200 g/1,29 € | 0 | 7 fehlend |
+| 25 | 7 | Lindt Lindor 375 g/8,99 €, Balconi Rollino 222 g/1,11 €, Balconi Snacks 400 g/2,22 €, Choco Crossies/Choclait Chips 115–150 g/2,22 €, Nippon Puffreis 200–225 g/1,99 € bzw. App 1,79 €, Ferrero Rocher 250 g/4,99 €, Milka-Mischkarte mit 8 Varianten/1,29–5,49 € | 0 | 7 fehlend |
+| **Paket** | **14** |  | **0** | **14 fehlend** |
+
+Die Milka-Mischkarte wird als eine Angebotskarte mit acht bepreisten Varianten geführt, nicht als acht unabhängige Karten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
