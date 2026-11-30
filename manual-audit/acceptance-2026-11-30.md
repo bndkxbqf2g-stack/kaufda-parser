@@ -8,6 +8,8 @@ Sollwerte verwendet.
 
 ## Aktueller Prüfstand
 
+**Aktuelle Kaufland-Regel:** Die Nutzerentscheidung hebt die pauschale DE4873-Sperre auf. DE4873-Detail-URLs werden innerhalb einer validierten DE5103-Ausgabe gleich behandelt wie andere Detail-URLs. Sie bleiben jedoch ohne DE5103-Kontext und ohne eindeutige Produkt-/Preis-/Kartenbindung kein eigenständiger Filialbeleg. Historische Abschnitte mit der früheren Sperrformulierung sind als historische Befunde zu lesen; der aktuelle Status ist in WORK_IMPORT_STATUS.md maßgeblich.
+
 - Beleg-CI [#46318525661](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46318525661) und Push-Check [#46318523178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46318523178) auf diesem Dokumentationsstand: erfolgreich.
 - Dokumentationssnapshot vor dieser Aktualisierung: PR-Head `e33caf00bf3b2cddf11c2f0d7e0af7174e5ef15e` (reiner Doku-Commit; kein neuer fachlicher Lauf).
 - Fachlicher Code-Head des letzten all-checks: `c42c24b4885128b39b177fd0a51ad45327ea53c9`.
@@ -24,7 +26,7 @@ Sollwerte verwendet.
 | Lidl Zellingen | [offizieller Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ), Filiale Am Güßgraben 2 | ja, PDF 78/78 Seiten | Seite 19 vollständig (8 Lebensmittel/Getränke + 3 Nachbarn); übrige Seiten offen | all-check #46304199701: 108 Kartenfelder, 95 erkannt, 31 food, 62 unbekannte Layouts, 300 ungeordnete Preisanker, `incomplete` |
 | EDEKA Zellingen | [offizielle Angebotsseite](https://www.edeka.de/maerkte/023738/angebote/), Markt-ID 023738 | ja, strukturierte Karten | keine seitenweise Liste (Quelle liefert keine Prospektseiten) | all-check #46285594863: 248 Karten geladen/erkannt, 123 food, Standort matched, `incomplete` |
 | Netto Marken-Discount Thüngersheim | [offizielles PDF](https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf), [Filialseite 4371](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371) | HTTP 200, 83 Seiten, 30.11.–05.12.2026; `storeid=4371` = Am Straßacker 1, Thüngersheim | unabhängiger Evidenzbestand 83/83 Seiten, 419 räumliche Preisanker auf 74 Seiten; Kartenrollen noch `needs-review` | letzter Parserstand nur KaufDA-Kacheln: 115 geladen, 104 erkannt, 103 food, `incomplete`; kein seitenweiser Vergleich |
-| Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | all-check #46285594863: 447 Kartenfelder, 184 erkannt, 165 food, `incomplete`; DE4873 bleibt gesperrt |
+| Kaufland Würzburg-Grombühl | [Filiale DE5103](https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html), [Viewer DE5103](https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103) | ja, 57 PDF-Seiten | Seite 1 vollständig (7 Lebensmittelkarten + 1 Nonfood); übrige Seiten offen | all-check #46285594863: 447 Kartenfelder, 184 erkannt, 165 food, `incomplete`; DE4873-Links werden im validierten DE5103-Kontext gleich behandelt |
 
 ## Historische Vollständigkeitsmatrix
 
