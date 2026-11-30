@@ -3547,3 +3547,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 18 enthält f�
 - Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages18-19-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 20–21 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 20 enthält acht Nonfoodkarten (Weihnachts-/Haushaltsartikel, Batterien und Karten); Seite 21 sechzehn Nonfoodkarten (Feuerwerk, Pflanzen, Kräuter und WORKZONE-Haushalts-/Sicherheitsartikel). Insgesamt 24 Nonfoodkarten, 0 Foodkarten; der Parser liefert auf beiden Seiten 0 Zeilen.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages20-21-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
