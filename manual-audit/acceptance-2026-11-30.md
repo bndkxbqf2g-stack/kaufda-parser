@@ -3679,3 +3679,10 @@ Quelle: offizieller DE5103-Prospekt, 57 Seiten, PDF-Hash laut `manual-audit/orig
 | 3 | 8 | ORO DI PARMA Tomaten/Pizzasauce/Tomatenmark | 200-g-Tube oder 400-g-Dose | – | 1,29 €; XTRA 1,11 € separat |
 
 **Abgleichstatus:** 17 unabhängige Sollkarten erfasst (9 auf Seite 2, 8 auf Seite 3). Ein gleichzeitiger aktueller Marktartefakt-Auszug für diese physischen Seiten liegt im öffentlichen Checkout nicht vor; deshalb werden keine Parserkarten als bestätigt, fehlend oder falsch zugeordnet behauptet. Nächster Prüfschritt: den Kaufland-DE5103-Marktartefaktlauf gezielt auf `pdfPageNumber=2,3` filtern und jede Karte gegen diese Liste abgleichen. Bis dahin bleiben die 17 Karten fachlich offen; DE4873-Links sind kein Standortbeleg.
+
+
+### Kaufland – Seiten 2–3 Artefaktabgleich und Preis-Sicherheitsfix
+
+Der aktuelle Kaufland-Marktbeleg [Artefakt 15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde gegen die unabhängige Soll-Liste der physischen PDF-Seiten 2–3 gefiltert. Seite 2 enthält 9 Sollkarten; das Artefakt enthält 0 Karten mit `sourcePageNumber=2`: 9 fehlen. Seite 3 enthält 8 Sollkarten; das Artefakt enthält 1 Karte, OATLY Haferdrink Barista. Diese Karte ist nicht korrekt zugeordnet: Das Artefakt führt 1,66 € als aktuellen Preis und 1,79 € als vorherigen Preis, während die Karte sichtbar 2,55 € regulär, 1,79 € Aktionspreis und einen zweiten Rabattanker 1,66 € ohne räumlich eindeutige XTRA-Bedingung zeigt. Damit sind 0/17 Karten korrekt planungsbereit; 16 fehlen und 1 ist ein bestätigter Preis-/Bedingungsfehler.
+
+Der Parser behandelt seit Commit `3359a22bf8c211498ca314736f5e0219b40c4ea4` beziehungsweise der Escape-Korrektur `d557a2b931428579acaa8327e8ae8c67ea5ef1c8` mehrere Rabattpreise ohne eindeutige XTRA-/Bedingungszuordnung fail-closed als `needs-review`, statt einen Preis zu erfinden. Regressionstest und lokale Gesamtprüfungen sind grün; die Remote-Testprüfung folgt über den PR-Head. DE4873 bleibt allein ohne Standortbeleg und wird nicht freigegeben.
