@@ -387,3 +387,8 @@ Aktueller PR-/Dokumentations-Head: `4d923ec7aece862d1460f5fa5233a5e050f229bc`. D
 ## ALDI-Abgleichspaket PDF-Seiten 1 und 24
 
 Die unabhängige Prüfung der offiziellen ALDI-PDF-Seiten 1 und 24 bestätigt vier Food-Fehlkarten: Seite 1 Pesto (190 g, 1,19 €) und Raclettekäse (500 g, 2,19 €); Seite 24 Lyttos Olivenöl (500 ml, 7,49 €) und Spießbraten (6,99 €/kg). Seite 24 enthält außerdem Schweinebraten, Entenkeulen und Gewürzmühle, die im offiziellen Artefakt vertreten sind. Geräte sowie Wein-/Spirituosenfelder bleiben getrennte Nonfood-/Getränke-Reviews. ALDI bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## EDEKA-Abnahmegrenze bestätigt
+
+Der lokal aufbewahrte offizielle EDEKA-Lauf enthält 248 strukturierte Angebotskarten, davon 121 als Food klassifiziert; für alle Karten ist `sourcePageNumber=null` und die Markt-Zusammenfassung meldet `targetPageCount=0`. Die aktuelle offizielle Angebotsseite liefert damit keinen unabhängigen Prospektseiten-/Kartendenominator. Die vorhandenen Kartenanker (Produkt, Packung, Preis, App/PAYBACK-Bedingungen) sind technisch belegt, aber eine vollständige Seitenabdeckung und unabhängige Fehlkartenliste ist aus dieser Quelle nicht ableitbar. EDEKA bleibt deshalb `incomplete`; ein PDF/Prospekt mit Seitenbelegen wäre der nächste notwendige Nachweis. Kein All-check oder Feed wurde gestartet.
