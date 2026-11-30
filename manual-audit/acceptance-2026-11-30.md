@@ -1293,3 +1293,10 @@ Die offiziellen DE5103-Seiten 30–31 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 32–33 wurden aus dem gesicherten Prospekt geprüft. **Seite 32** enthält 10 Süßwaren-/Keks-Karten: Prinzen-Rolle, Lotus Biscoff, K-Classic Mr. Creamy, K-Classic Schoko-Waffelröllchen, K-Classic Schwedische Haferkekse, K-Classic italienische Löffelbiskuits, Cookies, Nutella Biscuits, Nutella B-Ready und Brandt Gebäckspezialitäten. Das Artefakt führt unter sourcePageNumber=32 drei Karten von Seite 30 (Bull's-Eye, K-Classic Toastbrot, Hela Curry-Ketchup). **Seite 33** enthält 9 Süßwaren-/Gebäckkarten: Leibniz Kekse, Bahlsen ABC, Griesson Soft Cake, Kuchenmeister Koala, Maxies Mini-Cookies, Leibniz Cream, Lambertz Composition, Manner Mignon/Herzen und Delisana Lil' Cookies. Das Artefakt führt unter sourcePageNumber=33 zwei Karten von Seite 31 (K-Classic Flips und Lay's Bugles).
 
 **Paketbefund:** 19 sichtbare Foodkarten, 0 korrekt zugeordnet, 5 zusätzliche/falsch gebundene Artefaktzeilen. Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 34–35 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 34–35 wurden aus dem gesicherten Prospekt geprüft. **Seite 34** enthält 11 Getränke-/Bierkarten: Hohes C Super Shots, Volvic Juicy, Hohes C Vitamin Water, Captain Morgan/Smirnoff/Gordon's/Havana Mixgetränk, K-Classic Apfelsaft, Somersby Cider, Heineken, Krombacher, Bud Lagerbier, Oberbräu Hell und Schöfferhofer Weizen-Mix. Das Artefakt führt unter sourcePageNumber=34 nur Nutella Biscuits, sichtbar auf Seite 32. **Seite 35** enthält 12 Getränke-/Spirituosenkarten: Gönrgy, Emyo Limonade, MM Extra Sekt, Tourelle/Terrebonne, WZG Wein, Käfer Wein, Michel & Schneider, Tanqueray, Gordon's, Ramazzotti, Averna und Eckes. Das Artefakt führt unter sourcePageNumber=35 vier Karten von Seite 33 (Leibniz, Bahlsen ABC, Kuchenmeister Koala und Leibniz Cream).
+
+**Paketbefund:** 23 sichtbare Getränke-/Spirituosenkarten, 0 korrekt zugeordnet, 5 zusätzliche/falsch gebundene Artefaktzeilen. Alkohol-/Pfandbedingungen bleiben kartenbezogen; Kaufland DE5103 bleibt incomplete.
