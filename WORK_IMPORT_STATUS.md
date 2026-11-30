@@ -382,3 +382,8 @@ Die Schlussseiten 79–83 sind unabhängig geprüft: Seiten 79–81 enthalten 13
 ## Synchronisationsstand nach Netto-Abnahme
 
 Aktueller PR-/Dokumentations-Head: `4d923ec7aece862d1460f5fa5233a5e050f229bc`. Der dazugehörige Abnahmebeleg liegt auf `a00012042cdf706c4bd3f2a7c59f5cc16f965236`. Beide Commits enthalten ausschließlich Dokumentation. PR #23 bleibt Draft; der letzte fachliche all-check bleibt #46314838616 auf Code-Head `c42c24b4885128b39b177fd0a51ad45327ea53c9`. Kein neuer all-check, kein Merge und keine Veröffentlichung.
+
+
+## ALDI-Abgleichspaket PDF-Seiten 1 und 24
+
+Die unabhängige Prüfung der offiziellen ALDI-PDF-Seiten 1 und 24 bestätigt vier Food-Fehlkarten: Seite 1 Pesto (190 g, 1,19 €) und Raclettekäse (500 g, 2,19 €); Seite 24 Lyttos Olivenöl (500 ml, 7,49 €) und Spießbraten (6,99 €/kg). Seite 24 enthält außerdem Schweinebraten, Entenkeulen und Gewürzmühle, die im offiziellen Artefakt vertreten sind. Geräte sowie Wein-/Spirituosenfelder bleiben getrennte Nonfood-/Getränke-Reviews. ALDI bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
