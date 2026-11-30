@@ -1453,3 +1453,8 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Die offizielle strukturierte EDEKA-Quelle liefert 248 Anker (207 bepreist, 41 ohne Preis); das Artefakt enthält ebenfalls 248 erkannte Karten.
 - Beide Bestände haben jedoch `targetPageCount=0` und keinen physischen Prospektseiten-/Kartenanker. Die gleiche Anzahl ist daher kein unabhängiger vollständiger Seitenabgleich. Beleg: [Event](manual-audit/events/2026-11-30-edeka-page-binding-recheck.json).
+## 2026-11-30 Kaufland-DE4873-Gleichbehandlung
+
+- Der offizielle Flyer ist auf DE5103 gebunden und enthält sichtbare Hinweise auf Nürnberger Straße 12; die strukturierten Produktlinks tragen dennoch teilweise `DE4873`.
+- Die Sperre wurde eng begrenzt aufgehoben: DE4873-Links werden nur bei bestätigtem Zielstandort `locationStatus=matched` als dieselbe offizielle Ausgabe behandelt. Ohne Standortmatch bleiben sie `needs-review`; DE4873 allein ist weiterhin kein Standortbeleg.
+- Regression und Prüfung: `npm test` 9/9, Konfiguration gültig, `git diff --check` erfolgreich. Vollständige DE5103-Kartenabnahme bleibt offen. Beleg: [Event](manual-audit/events/2026-11-30-kaufland-de4873-same-issue-validation.json).
