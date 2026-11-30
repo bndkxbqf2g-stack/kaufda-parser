@@ -3437,3 +3437,13 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - App-Preisfelder und Varianten werden nicht von Nachbarkarten übernommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages63-65-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 66–68 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Sollprüfung ergibt 14 Foodkarten, eine Nonfoodkarte und zwei separate PAYBACK-Aktionen. Seite 66 enthält sechs Produktkarten mit Extra-Punkten, Seite 67 Coca-Cola/Fanta, die Pokemon-Box und eine 6-/5-/4fach-Korbaktion, Seite 68 sieben Food-/Getränkekarten. Der Parserartefakt enthält 108 Angebote ohne `sourcePageNumber`; daher werden keine Karten als korrekt seitengebunden gezählt. Alle Karten gelten erst am 04./05.12.2026.
+
+- PAYBACK-Produktpunkte und die einkaufsweite Korbaktion bleiben getrennte bedingte Vorteile; kein Preis wird automatisch reduziert.
+- Netto bleibt wegen fehlender Seitenbindung `incomplete`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages66-68-audit.json`.

@@ -1206,3 +1206,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - Fehlende physische Seitenbindung bleibt ein eigener Prüfblocker; Produktähnlichkeit ersetzt keinen PDF-Beleg.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages63-65-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 66–68 (unabhängiger Food-/Payback-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Seite 66 enthält sechs Foodkarten mit produktspezifischen PAYBACK-Extra-Punkten (Zucchini, Entenbrustfilet, Dovgan Taschki, Nescafé Classic, Maggi Ravioli und MM Extra Sekt). Seite 67 enthält eine Coca-Cola/Fanta-Foodkarte, eine Pokemon-Box als Nonfood und eine separate bedingte 6-/5-/4fach-Punkte-Korbaktion ab 50/40/30 € Einkaufswert. Seite 68 enthält sieben Food-/Getränkekarten. Damit sind 14 Foodkarten, 1 Nonfoodkarte und 2 separate Punkte-/Korbaktionen unabhängig sichtbar. Der Parserartefakt enthält 108 Angebote, aber `sourcePageNumber` ist für alle `null`; keine Zuordnung ist belastbar. Die Karten gelten erst am 04./05.12.2026 und sind am target_date 30.11.2026 nicht planungsbereit.
+
+- PAYBACK-Punkte und Multiplikatoren werden getrennt vom Produktpreis erfasst; sie werden nicht stillschweigend als Rabatt abgezogen.
+- Fehlende physische Seitenbindung bleibt ein eigener Prüfblocker. Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages66-68-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
