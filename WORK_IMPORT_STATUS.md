@@ -1332,3 +1332,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 2 ist eine rei
 - Keine Karte wird ready; Preisbelege bleiben offen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages2-3-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 4–5 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 4 enthält acht Foodkarten, Seite 5 sechs Foodkarten und zwei klar abgegrenzte Nonfood-/Tierbedarfskarten. Der Parser bindet auf Seite 4 acht Preiszeilen und auf Seite 5 vier Foodzeilen. Fehlend sind Heinz Tomato Ketchup 1,49 € und Dr. Oetker Backmischung 2,00 € (beide Seite 5). Alle Artefaktzeilen haben keinen belastbaren Produktnamen und bleiben needs-review.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages4-5-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
