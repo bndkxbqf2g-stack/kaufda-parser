@@ -2215,3 +2215,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **14** |  | **0** | **14 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. PAYBACK-Normal-/Vorteilspreise und die einkaufsweite Punkteaktion bleiben getrennt; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 71–75 unabhängiger PDF-/PAYBACK-Abgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Preis-Foodkarten | unabhängige Food-PAYBACK-Coupons | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---:|---|---:|---:|
+| 71 | 0 | 0 | Allgemeine PAYBACK-Anmeldung, keine Angebotskarte | 0 | 0 |
+| 72 | 0 | 2 | BioBio Kefir 44fach °P und Pringles 44fach °P; jeweils 30.11.–05.12.2026, ab 2 € Mindestumsatz | 0 | 2 Couponkarten fehlen |
+| 73 | 0 | 4 klar + 1 ungeklärt | Babygläschen, yFood, Bio-Nudelsaucen/Pestos und Mondo Italiano Pizzen sind Food; „Schloss Herrenbrunn“ ohne eindeutig sichtbare Produktkategorie bleibt `needs-review`; Hörgerätebatterien, Haarpflege und Wintervogelfutter sind Nonfood | 0 | 4 Food-Coupons fehlen, 1 ungeklärt |
+| 74 | 0 | 0 | Online-Kamera/Technik, Nonfood | 0 | 0 |
+| 75 | 0 | 0 | Online-Kopfhörer/Notebook, Nonfood | 0 | 0 |
+| **Paket** | **0** | **6 klar** | Zusätzlich 1 ungeklärter Coupon | **0** | **6 fehlend, 1 Review** |
+
+Die sechs Food-PAYBACK-Coupons sind bedingte Punkteaktionen und nicht als Produktpreise zu veröffentlichen. Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
