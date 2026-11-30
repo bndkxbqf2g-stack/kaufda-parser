@@ -2543,3 +2543,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **23** | **Kühl-, Tiefkühl- und Feinkostkarten kartenbezogen** | **0** | **23 fehlend** |
 
 Das Marktartefakt enthält für Seiten 26–27 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 28–29 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 28 | 9 | Ziegenweichkäserolle 180 g/1,99 €; Buttermilch-Dessert 200 g/0,59 €; Fruit Trio 12×60 g/1,79 €; Bio-Knusperjoghurt 150 g/0,95 €; Mango-Lassi 250 g/0,99 €; Bio-Buttermilch 500 g/0,89 €; Naturjoghurt 500 g/1,15 €; Trüffelsalami 80 g/1,99 €; Cheddar 175 g/2,19 € | 0 | 9 fehlend |
+| 29 | 9 | Vegane Tyrolini 80 g/1,69 €; Kaffee-Drink 230 ml/0,89 €; vegane Schlagcreme 200 ml/0,95 €; vegane Kochcreme 150 g/0,74 €; Cocogurt 400 g/1,29 €; laktosefreie Butter 125 g/1,05 €; laktosefreier Joghurt 500 g/0,89 €; Schmand 200 g/0,99 €; Fruchtjoghurt 150 g/0,49 € | 0 | 9 fehlend |
+| **Paket** | **18** | **Milch-, Käse- und pflanzliche Karten vollständig abgegrenzt** | **0** | **18 fehlend** |
+
+Das Marktartefakt enthält für Seiten 28–29 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
