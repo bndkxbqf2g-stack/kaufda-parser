@@ -402,3 +402,10 @@ Die offiziellen DE5103-Seiten 2–3 enthalten 17 eindeutig sichtbare Foodkarten.
 ## Kaufland-DE5103-Abgleichspaket Seiten 4–5
 
 Die unabhängige Prüfung erfasst 9 sichtbare Food-/Getränkekarten: Seite 4 fünf (Trolli, Knoppers, Ferrero Küsschen, Ferrero Collection, Gerolsteiner), Seite 5 vier Getränke (Mönchshof, Veltins, Freixenet, Lillet). Das historische DE5103-Artefakt liefert für beide Seiten 0 Karten. Finish, Fairy, Schauma, Lenor und Ariel wurden korrekt als Nonfood abgegrenzt. Kaufland bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Kaufland DE5103 – Couponseiten 6–7 und DE4873-Regel (2026-11-30)
+
+Die offiziellen PDF-Seiten 6–7 wurden unabhängig geprüft: Seite 6 ist eine reine Drogerie-Rabattseite ohne Food-Karte. Seite 7 enthält zwei bedingte Food-Coupons (K-CLASSIC Käse für den Ofen, 180 g, gratis ab 10 € Einkaufswert; NESTLÉ Cerealien, 330–400 g, gratis ab 10 € Einkaufswert), einen Nonfood-Duschgel-Coupon und eine separate 5-€-Korbaktion ab 75 € für 03.–05.12.2026. Das DE5103-Artefakt liefert auf beiden Seiten 0 Karten. Die Food-Coupons bleiben als bedingte needs-review-Aktionen getrennt von normalen Preisangeboten; kein Feed wird veröffentlicht.
+
+**Entscheidung zur Filialbehandlung:** Die pauschale Sperre von DE4873-Detail-Links ist aufgehoben. Solche Links werden wie andere Produktlinks verarbeitet, sobald sie in einem unabhängig validierten offiziellen DE5103-Prospekt liegen. DE4873 allein ist weiterhin kein Standortnachweis und darf nicht anstelle der bestätigten Ziel-Filiale Nürnberger Straße 12/DE5103 verwendet werden. Damit werden gleiche Angebote gleich behandelt, ohne die Ziel-Filiale zu wechseln.
