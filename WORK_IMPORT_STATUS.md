@@ -397,3 +397,8 @@ Der lokal aufbewahrte offizielle EDEKA-Lauf enthält 248 strukturierte Angebotsk
 ## Kaufland-DE5103-Abgleichspaket Seiten 2–3
 
 Die offiziellen DE5103-Seiten 2–3 enthalten 17 eindeutig sichtbare Foodkarten. Der historische Artefaktlauf hat auf Seite 2 keine Zuordnung und auf Seite 3 nur Oatly Haferdrink (1,66 € XTRA); damit sind 16 Karten bestätigt fehlend. Mehrfachpreise und XTRA-Bedingungen bleiben an der jeweiligen Karte. DE4873-Detail-URLs wurden nicht als Standortbeleg verwendet; der Standortnachweis bleibt ausschließlich DE5103/Nürnberger Straße 12. Kaufland bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Kaufland-DE5103-Abgleichspaket Seiten 4–5
+
+Die unabhängige Prüfung erfasst 9 sichtbare Food-/Getränkekarten: Seite 4 fünf (Trolli, Knoppers, Ferrero Küsschen, Ferrero Collection, Gerolsteiner), Seite 5 vier Getränke (Mönchshof, Veltins, Freixenet, Lillet). Das historische DE5103-Artefakt liefert für beide Seiten 0 Karten. Finish, Fairy, Schauma, Lenor und Ariel wurden korrekt als Nonfood abgegrenzt. Kaufland bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
