@@ -88,18 +88,16 @@ function cardPdfRegion(card, page, pageCards) {
   const x1 = x0 + Number(card.bounds.width);
   const top = Number(card.bounds.top);
   const bottom = top + Number(card.bounds.height);
-  const sameRow = (candidate) => {
-    const candidateTop = Number(candidate.bounds.top);
-    const candidateBottom = candidateTop + Number(candidate.bounds.height);
-    return candidateTop < bottom && candidateBottom > top;
-  };
   const leftNeighbors = pageCards
-    .filter((candidate) => candidate !== card && sameRow(candidate)
+    .filter((candidate) => candidate !== card
       && candidate.bounds.left + candidate.bounds.width <= x0 + 0.1)
     .sort((a, b) => (b.bounds.left + b.bounds.width) - (a.bounds.left + a.bounds.width));
   const rightNeighbors = pageCards
-    .filter((candidate) => candidate !== card && sameRow(candidate)
-      && candidate.bounds.left >= x1 - 0.1)
+    .filter((candidate) => candidate !== card
+      && candidate.bounds.left >= x1 - 0.1
+      // A lower-row link is not a horizontal neighbour for this card.
+      && candidate.bounds.top < bottom
+      && candidate.bounds.top + candidate.bounds.height > top)
     .sort((a, b) => a.bounds.left - b.bounds.left);
   // Official links often cover only the product image. Use the midpoint to a
   // same-row neighbour (or the page edge) so its adjacent price label remains
@@ -108,18 +106,36 @@ function cardPdfRegion(card, page, pageCards) {
     ? Number(leftNeighbors[0].bounds.left) + Number(leftNeighbors[0].bounds.width)
     : null;
   const nextLeft = rightNeighbors[0] ? Number(rightNeighbors[0].bounds.left) : null;
+  // Midpoints are deliberately kept exact. A generous safety margin causes
+  // neighbouring price labels to cross into the card corridor on dense pages;
+  // the product-link bounds already cover the adjacent label side.
+  const regionX0 = Math.max(0, x0 - 2, previousRight == null ? 0 : (previousRight + x0) / 2);
+  const regionX1 = Math.min(100, nextLeft == null ? x1 + 20 : (x1 + nextLeft) / 2);
   const peersBelow = pageCards
     .filter((candidate) => candidate !== card
-      && candidate.bounds.left < x1 && candidate.bounds.left + candidate.bounds.width > x0
-      && candidate.bounds.top > top)
+      && candidate.bounds.top >= bottom
+      // Only a lower card that intersects this card's horizontal corridor can
+      // cap its price area. Distant cards in another column must not hide a
+      // price printed below a narrow product image.
+      && candidate.bounds.left < regionX1
+      && candidate.bounds.left + candidate.bounds.width > regionX0)
     .map((candidate) => candidate.bounds.top)
     .sort((a, b) => a - b);
   const nextTop = peersBelow[0] ?? 100;
+  // Product links commonly cover only the image while the price sits below
+  // it. Allow a compact price band, but cap it at the next linked row when
+  // that row shares the horizontal corridor.
+  const naturalBottom = pageCards.length === 1
+    ? 100
+    : Math.min(100, bottom + 18);
+  const cappedBottom = peersBelow.length
+    ? Math.max(bottom + 1, nextTop - 0.75)
+    : 100;
   return {
-    x0: Math.max(0, previousRight == null ? 0 : (previousRight + x0) / 2),
-    x1: Math.min(100, nextLeft == null ? 100 : (x1 + nextLeft) / 2),
+    x0: regionX0,
+    x1: regionX1,
     y0: Math.max(0, top - 1),
-    y1: Math.min(100, Math.max(top + Number(card.bounds.height) + 1, nextTop - 0.75))
+    y1: Math.min(naturalBottom, cappedBottom)
   };
 }
 
@@ -156,14 +172,20 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       continue;
     }
     const xtraReference = items.find((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text)));
-    const directXtraLabels = items.filter((item) => /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
+    const directXtraLabels = items.filter((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text))
+      || /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
     const allDiscountLabels = items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text)));
     const xtraReferenceTop = xtraReference ? pdfItemTop(xtraReference, page) : null;
     const discountLabels = xtraReference && Number.isFinite(xtraReferenceTop)
       ? items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text))
         && pdfItemTop(item, page) > xtraReferenceTop)
       : [];
-    const loyaltyLabels = discountLabels.length ? [discountLabels.sort((a, b) => pdfItemTop(b, page) - pdfItemTop(a, page))[0]] : directXtraLabels;
+    // A bare percentage badge is not enough to prove a loyalty price. Only
+    // use it after an explicit XTRA marker; otherwise multiple discount
+    // badges remain an unresolved card-level ambiguity.
+    const loyaltyLabels = xtraReference && discountLabels.length
+      ? [discountLabels.sort((a, b) => pdfItemTop(b, page) - pdfItemTop(a, page))[0]]
+      : directXtraLabels;
     const loyaltyCandidates = uniquePrices.filter((price) => loyaltyLabels.some((label) => {
       const labelTop = pdfItemTop(label, page);
       const priceTop = pdfItemTop(price, page);
@@ -177,9 +199,10 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       return aDistance - bDistance;
     })[0] ?? null;
     const discountPriceCount = allDiscountLabels.length;
-    const ambiguousDiscountPrices = discountPriceCount > 1
+    const ambiguousDiscountPrices = (discountPriceCount > 1
       && !loyalty
-      && uniquePrices.length >= 2;
+      && uniquePrices.length >= 2)
+      || (xtraReference && !loyalty && uniquePrices.length >= 2);
     if (ambiguousDiscountPrices) {
       const text = items
         .sort((a, b) => pdfItemTop(a, page) - pdfItemTop(b, page) || Number(a.x ?? 0) - Number(b.x ?? 0))

@@ -121,6 +121,26 @@ test('Kaufland bindet seitlich neben dem Produktbild liegende Preise an Seiten-2
   assert.match(page3Card.pdfPriceEvidence.ambiguity, /Mehrere Rabattpreise/);
 });
 
+test('Kaufland trennt einen tieferen Kartenpreis trotz schmalem oberen Produktlink', () => {
+  const [upper, lower] = parseKauflandFlyerPayload(payload({ pages: [
+    page(1),
+    page(2, { links: [
+      productLink('upper', { title: 'FROSTA Fertiggericht', left: 35, top: 53, width: 15, height: 10 }),
+      productLink('lower', { title: 'OATLY Haferdrink Barista', left: 55, top: 75, width: 10, height: 10 })
+    ] })
+  ] }), { viewerUrl, targetDate: '2026-11-30' }).cards;
+  const enriched = enrichKauflandCardsFromPdf([upper, lower], [{
+    pageNumber: 2, width: 481.89, height: 793.701,
+    items: [
+      { text: 'FROSTA', x: 170, y: 310, width: 40, height: 8 },
+      { text: '2.29', x: 180, y: 270, width: 38, height: 20 },
+      { text: '1.66', x: 259, y: 51, width: 38, height: 20 }
+    ]
+  }]);
+  assert.equal(enriched[0].pdfPriceText, '2,29 €');
+  assert.equal(enriched[0].pdfPriceEvidence.currentPrice, 2.29);
+});
+
 test('Kaufland verwendet die reale PROMOTION-Positionierung 12/13 für die physische PDF-Seite', () => {
   const pages = Array.from({ length: 17 }, (_, index) => {
     const number = index + 1;
