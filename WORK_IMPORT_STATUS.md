@@ -419,3 +419,6 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 - Parserfix auf Code-Head c55d897: generische Matches aus „Tiefpreis“ und Nonfood-Eigenschaften wie „wasserdicht“ werden in der Tokenklassifikation ignoriert; exaktes Mineralwasser bleibt Food. Regressionstest ergänzt.
 - Verifikation offen: lokaler Checkout ist veraltet, GitHub-Netzwerk für eine frische Testausführung blockiert; keine CI-/All-check-Behauptung. Kein All-check, kein Merge, keine Veröffentlichung.
+
+
+- Verifikation des Fixes: isolierter lokaler Lauf mit identischem Patch erfolgreich (npm test: 7/7 Dateien bestanden). Exakter PR-Head c55d897 hat noch keinen GitHub-CI-Lauf; dieser Nachweis bleibt offen.

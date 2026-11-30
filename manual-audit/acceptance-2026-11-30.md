@@ -1893,3 +1893,10 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 Die bestätigten Fehlklassifikationen „CRIVIT Ski-Handschuhe“ (Match aus „wasserdicht“) und „SENSIPLAST Wärmflasche“ (Match aus „Tiefpreis“) wurden gezielt adressiert: Die gemeinsame Tokenprüfung ignoriert die Nonfood-Eigenschaftskomposita `wasserdicht/wasserabweisend/…` sowie Preislabels wie `Tiefpreis`, ohne den exakten Lebensmittelbegriff „Wasser“ zu sperren. Regressionstest: `Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter` mit Mineralwasser-Gegenprobe. Code-Commit: [c55d897](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264).
 
 Die Tests und ein neuer all-check sind noch nicht ausgeführt: der lokale Checkout ist nicht der Integrationsbranch und der GitHub-Abruf war aus der Umgebung nicht erreichbar. Dieser Punkt bleibt offen; kein All-check und keine Veröffentlichung.
+
+
+### Verifikation des Klassifikationsfixes (c55d897)
+
+- Isolierter lokaler Checkout mit dem Fix und Regressionstest: npm test erfolgreich, 7 Testdateien / 7 bestanden (ALDI, EDEKA, GitHub-App-Dispatcher, Kaufland, Lidl, Parser, Prospect-PDF).
+- Der Testcheckout basierte auf dem vorhandenen Integrationssnapshot 37a883e und enthielt den identischen Patch; deshalb ersetzt dieser Lauf keinen CI-Nachweis des exakten PR-Heads.
+- Für c55d897 liegt noch kein neuer GitHub-Actions-Lauf vor. Kein All-check und keine Veröffentlichung.
