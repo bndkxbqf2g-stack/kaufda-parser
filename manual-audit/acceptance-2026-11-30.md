@@ -1718,3 +1718,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 42 enthält ausschließlich Lidl-Fotos-Gutscheine und Fotoprodukte (5 € Rabatt ab 20 € Mindestbestellwert); Seite 43 ausschließlich Kleidung und Textilien (Crivit/Lupilu). Beide Seiten enthalten keine Lebensmittel- oder Getränkekarten.
 - Das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Gutschein-/Lidl-Plus-Bedingungen bleiben außerhalb des Lebensmittelfeeds.
+
+
+### Lidl Zellingen – PDF-Seiten 44–45 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 44/45 SHA-256 `7e9a7104ad8620a2a8624c0b7fde48283bc87a247d5afeeb32b7dea412685e11` bzw. `e2572ed823c5be6182f096a808fc12755a6a3f1b1f9709412147b41f4a96ea74`.
+
+- Seite 44 enthält ausschließlich Küchen-/Haushaltswaren (Gusseisentöpfe, Kochgeschirr und Organizer). Seite 45 enthält ausschließlich Küchen-/Haushaltswaren (Edelstahltöpfe, Herdabdeckplatte, Kochgeschirrsets und Pfannen).
+- Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-Versandcoupon-Hinweise bleiben außerhalb des Lebensmittelfeeds.

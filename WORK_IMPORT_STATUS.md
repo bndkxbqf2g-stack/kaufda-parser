@@ -340,3 +340,8 @@ Unabhängiger Originalabgleich: Seiten 40–41 enthalten ausschließlich Pflanze
 ### Lidl Zellingen – Seiten 42–43 geprüft
 
 Unabhängiger Originalabgleich: Seiten 42–43 enthalten ausschließlich Fotoprodukte/Gutscheine bzw. Kleidung/Textilien, jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 44–45 geprüft
+
+Unabhängiger Originalabgleich: Seiten 44–45 enthalten ausschließlich Küchen-/Haushaltswaren, jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
