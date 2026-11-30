@@ -345,3 +345,8 @@ Unabhängiger Originalabgleich: Seiten 42–43 enthalten ausschließlich Fotopro
 ### Lidl Zellingen – Seiten 44–45 geprüft
 
 Unabhängiger Originalabgleich: Seiten 44–45 enthalten ausschließlich Küchen-/Haushaltswaren, jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 46–47 geprüft
+
+Unabhängiger Originalabgleich: Seiten 46–47 enthalten ausschließlich Küchen-/Haushaltswaren (5 bzw. 6 Karten), jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
