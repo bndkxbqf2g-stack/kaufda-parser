@@ -2576,3 +2576,8 @@ Ergänzung zur bestehenden Soll-Liste: Alle 23 Getränke-/Spirituosenkarten sind
 ### Präzisierung Kaufland DE5103 – Seiten 36–37 Food-/Nonfood-Felder (2026-11-30)
 
 Die zwei sichtbaren Foodkarten wurden mit vollständigen Feldern erfasst: IronMaxx Proteinriegel 30–48 g/1,29 € und Aptamil Kindermilch 800 g/12,95 €. Alle übrigen Karten/Flächen auf diesen Seiten sind als Nonfood, Tierbedarf oder bedingte Drogerie-/Hipp-/Vogelfutteraktion abgegrenzt. Das historische Artefakt bindet 0/2 Foodkarten belastbar an die Originalseiten und enthält stattdessen vier Fehlbindungen aus vorherigen Getränkeseiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 46–47 vollständige Felder (2026-11-30)
+
+Die 19 sichtbaren Foodkarten wurden mit Produkt, Packung, Aktions-/Bedingungspreis und – soweit vorhanden – Referenzpreis erfasst. Die XTRA-Preise für Ferrero Stern und Weiss Lebkuchen sind nicht allgemeine Preise; Pfand ist nicht betroffen. Die Geschenksets (Icon Beauty, Adidas, 2in1 Shampoo) wurden als Nonfood ausgeschlossen. Das Artefakt bindet weiterhin 0/19 Foodkarten belastbar an diese Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
