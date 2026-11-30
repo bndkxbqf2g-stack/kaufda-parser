@@ -55,9 +55,43 @@ test('Kaufland official metadata binds target 5103 and indexes standard pages se
   assert.equal(result.promotionPageCount, 1);
   assert.equal(result.indexedProductLinkCount, 1);
   assert.equal(result.cards[0].sourcePageNumber, 1);
+  assert.equal(result.cards[0].viewerPageNumber, 1);
+  assert.equal(result.cards[0].viewerPageUrl, `${viewerUrl}/view/flyer/page/1`);
   assert.equal(result.cards[0].pdfPageNumber, 1);
   assert.deepEqual(result.cards[0].bounds, { left: 2, top: 30, width: 13, height: 15 });
   assert.equal('price' in result.cards[0], false);
+});
+
+test('Kaufland trennt Viewer-Seite, Viewer-URL und physische PDF-Seite bei PROMOTION-Seiten', () => {
+  const promotionPages = new Set([5, 10, 15]);
+  const pages = Array.from({ length: 17 }, (_, index) => {
+    const number = index + 1;
+    return page(number, {
+      type: promotionPages.has(number) ? 'PROMOTION' : 'STANDARD',
+      links: number === 17 ? [productLink('page-17')] : []
+    });
+  });
+  const result = parseKauflandFlyerPayload(payload({ pages }), { viewerUrl, targetDate: '2026-11-30' });
+  const [card] = result.cards;
+
+  assert.equal(card.viewerPageNumber, 17);
+  assert.equal(card.viewerPageUrl, `${viewerUrl}/view/flyer/page/17`);
+  assert.equal(card.pdfPageNumber, 14);
+  assert.equal(card.sourcePageNumber, 14);
+  assert.equal(card.sourceUrl, card.viewerPageUrl);
+
+  const [enriched] = enrichKauflandCardsFromPdf([card], [{
+    pageNumber: 14,
+    width: 481.89,
+    height: 793.701,
+    items: [
+      { text: 'K-PURLAND Hähnchen-Oberkeulenfleisch', x: 20, y: 500, width: 100, height: 8 },
+      { text: '4.99', x: 20, y: 450, width: 30, height: 20 }
+    ]
+  }]);
+  assert.equal(enriched.pdfPriceEvidence.pdfPageNumber, 14);
+  assert.equal(enriched.pdfPriceEvidence.viewerPageNumber, 17);
+  assert.equal(enriched.pdfPriceEvidence.viewerPageUrl, `${viewerUrl}/view/flyer/page/17`);
 });
 
 test('Kaufland official metadata fails closed for wrong store, page gaps and invalid links', () => {
@@ -172,6 +206,10 @@ test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg revie
     assert.equal(document.markets[0].completenessStatus, 'incomplete');
     assert.equal(document.markets[0].loadedCardCount, 1);
     assert.equal(document.reviewItems.length, 1);
+    assert.equal(document.reviewItems[0].sourcePageNumber, 1);
+    assert.equal(document.reviewItems[0].evidence.source.viewerPageNumber, 1);
+    assert.equal(document.reviewItems[0].evidence.source.viewerPageUrl, `${viewerUrl}/view/flyer/page/1`);
+    assert.equal(document.reviewItems[0].evidence.source.pdfPageNumber, 1);
   } finally {
     globalThis.fetch = originalFetch;
   }
