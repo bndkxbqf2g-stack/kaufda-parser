@@ -1462,3 +1462,13 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 47–48 (je eine
 - Seite 48: Camp-David-Bekleidung; erwartete Foodkarten 0, historische Parserkarten 0.
 - Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
 - Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 47–48. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
+
+
+### Netto Thüngersheim – Seiten 49–50
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 49–50 (je eine Seite; SHA-256: Seite 49 `65edd0a0c86449d4a6d0665081f9ef16995c2ad2d677f97884ab7cc2e98dcae8`, Seite 50 `d927dda1d156cfbf2221dc07614bc43b7cd5523580ef791358a4803defdcf5dc`).
+
+- Seite 49: Camp-David-Bekleidung und Accessoires; erwartete Foodkarten 0, historische Parserkarten 0.
+- Seite 50: Online-Elektronik und Spielwaren; erwartete Foodkarten 0, historische Parserkarten 0.
+- Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
+- Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 49–50. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
