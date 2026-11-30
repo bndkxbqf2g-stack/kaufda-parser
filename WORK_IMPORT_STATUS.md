@@ -1438,3 +1438,6 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 - ALDI Süd Seite 5: die zuvor fehlenden Karten Heinz Tomato Ketchup (400 ml, 1,49 €) und Dr. Oetker Backmischung (380/430 g, 2,00 €) werden aus PDF-Textgeometrie als `needs-review`-Kandidaten gebunden; unklare/non-food Kandidaten werden nicht ready.
 - Prüfung: `npm test` 9/9 Testdateien erfolgreich; `git diff --check` erfolgreich. Kein all-check, kein Merge, kein Feed-Publish.
 - Die vollständige Fünf-Markt-Abnahme bleibt offen: ALDI-Seitenabgleich, Netto-Kartenbindung, Lidl-Layouts, EDEKA-Seitendenominator und Kaufland-DE5103-Kartenbelege.
+## 2026-11-30 ALDI-Fallback-Scan
+
+- Der diagnostische Scan des 34-seitigen offiziellen ALDI-PDFs fand 156 Preisregionen, 129 benannte Regionen und 74 benannte Regionen mit Packungsangabe. Seite 5 enthält die zwei zuvor fehlenden Food-Kandidaten; weitere Regionen enthalten erkennbare Nonfood-/Header-Rauschen (z. B. HOME CREATION, MULTINORM, KÜHLUNG). Diese Kandidaten bleiben prüfpflichtig; der Scan ist kein Vollständigkeitsnachweis. Beleg: [Event](manual-audit/events/2026-11-30-aldi-pdf-text-fallback-scan.json).
