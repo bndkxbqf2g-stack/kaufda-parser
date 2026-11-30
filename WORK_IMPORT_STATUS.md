@@ -1445,3 +1445,7 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Die unabhängige Soll-Liste weist 8 Lebensmittelkarten aus. Im Artefakt `manual-audit`/lokal `/tmp/lidl-page19-integration.json` sind alle 8 Produktnamen vorhanden, einschließlich BACARDI Rum; der frühere Befund „Bacardi fehlt“ war eine zu enge Auswertung der Top-Level-`offers`.
 - 6 Karten bleiben prüfpflichtig, `planningReady=0`; Standortstatus bleibt `unknown`. Das ist kein Vollständigkeits- oder Standortnachweis. Beleg: [Event](manual-audit/events/2026-11-30-lidl-page19-recheck.json).
+## 2026-11-30 Netto-PDF-Paketnachprüfung
+
+- Das hashgeprüfte Netto-PDF (83 Seiten, storeid 4371) liefert für die Paketseiten 1–3 und 72–83 insgesamt 52 unabhängige Kandidatenbelege. Der aktuelle Marktartefaktbestand hat dagegen `targetCardCount=0`, `loadedCardCount=117` und nur KaufDA-Quellen ohne physische PDF-Kartenanker.
+- Damit ist keine sichere Seite-/Karte-/Preiszuordnung zwischen Original-PDF und Parserartefakt möglich; keine zusätzliche Freigabe und keine Preisableitung. Beleg: [Event](manual-audit/events/2026-11-30-netto-pdf-packet-recheck.json).
