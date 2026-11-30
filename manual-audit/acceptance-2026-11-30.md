@@ -1108,3 +1108,14 @@ Die Originalseiten 63–65 wurden aus dem offiziellen Netto-PDF gerendert und un
 - **Seite 65:** 9 Lebensmittelkarten: Manner Schnitten 300–440 g/2,79 € (App), Griesson Kekszeit 397 g/4,79 €, Ekos Kuchenmix 820 g/7,99 €, Leibniz Choco Kekse 125 g/1,99 € (App 1,49 €), Wasa Wholegrain Biscuits 230–250 g/1,99 €, Bahlsen Comtess Kuchen 350 g/1,79 €, Mulino Bianco Baiocchi 240–260 g/2,49 €, Dr. Oetker Backmischung 380–462 g/2,49 € und St. Michel Madeleines 175 g/1,49 €. Historisch erkannt: Kuchenmix, Comtess Kuchen, Wholegrain Biscuits und Madeleines. Fünf Karten fehlen (Manner, Griesson, Leibniz, Mulino Bianco, Dr. Oetker).
 
 **Paketbefund:** 23 sichtbare Karten, davon 15 Food-/Getränkekarten und 8 Nonfood-Karten. Historisch vorhanden 7 Foodzeilen; 8 Foodkarten fehlen. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängiger Kartenabgleich PDF-Seiten 66–68 (2026-11-29)
+
+Die Originalseiten 66–68 wurden aus dem offiziellen Netto-PDF gerendert und unabhängig geprüft; Payback-Kartenpreise und Korbaktionen bleiben getrennt vom Produktpreis.
+
+- **Seite 66:** 6 Food-/Getränkekarten: Dovgan Taschki Pelmeni 1 kg/3,69 € (20 Extra-Punkte), Nescafé Classic 200 g/4,99 € (50 Punkte), Maggi Ravioli 800 g/1,79 € (30 Punkte), Zucchini 1 kg/1,29 € (10 Punkte), Entenbrust ca. 250 g/0,99 € je 100 g (20 Punkte) und MM Extra Sekt 0,75 l/2,66 € (30 Punkte). Historisch erkannt sind Pelmeni, Kaffee, Ravioli, Zucchini und Entenbrust; MM Extra Sekt fehlt.
+- **Seite 67:** Coca-Cola/Fanta 2 l: 1,99 € ohne PAYBACK bzw. 1,11 € mit PAYBACK; zusätzlich eine eigenständige 4-/5-/6-fach-PAYBACK-Korbanktion ab 30/40/50 € sowie ein Nonfood-Onlineangebot. Historisch erkannt ist nur „Coca-Cola oder Fanta“ mit 1,11 € ohne Packungsbeleg; Produktpreis und Korbaktionen bleiben getrennt `needs-review`.
+- **Seite 68:** 7 Food-/Getränkekarten: Schweine-Rücken ca. 1,7 kg/3,79 € je kg, Blumenkohl 1 Stück/1,00 €, Merci 210–250 g/2,88 €, H-Vollmilch 12 × 1 l/9,99 €, Baileys 0,5–0,7 l/8,99 €, Melitta Bella Crema 1–1,1 kg/10,99 € bzw. App 9,99 €, Chiemseer Hell 20 × 0,5 l/13,99 € zzgl. Pfand. Historisch erkannt: Schweine-Rücken, Milch, Bella Crema, Likör und Hell; Blumenkohl und Merci fehlen. Mehrere Packungs-/Variantenbedingungen bleiben `needs-review`.
+
+**Paketbefund:** 14 Food-/Getränkekarten plus eine eigenständige Korbaktion und mindestens zwei Nonfood-/Serviceflächen. Historisch 11 Foodzeilen; 3 sichtbare Foodkarten fehlen (MM Extra Sekt, Blumenkohl, Merci), mehrere vorhandene Zeilen sind wegen Packung/Payback/Varianten prüfpflichtig. Netto bleibt `incomplete`; kein Parserlauf, All-check oder Feed wurde gestartet.
