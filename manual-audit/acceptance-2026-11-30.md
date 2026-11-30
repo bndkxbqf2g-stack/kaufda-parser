@@ -3565,3 +3565,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 22: zehn Foodk
 - Keine Karte wird für den 30.11.-Feed ready.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages22-23-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 2–3 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 2 enthält keine Angebotskarten. Seite 3 enthält sieben Foodkarten: Äpfel ALDIamo lose, Clementinen, Spitzpaprika rot, Granatapfel, Salatherzen Mini Romana, Kiwi Sungold und Bio-Karotten. Für alle Karten ist im Original ausschließlich ein „TAGES-FRISCHER PREIS“-Badge ohne Zahl sichtbar. Das Parserartefakt liefert sieben unbenannte numerische Zeilen, jedoch keinen unabhängigen numerischen Beleg und keine sichere Produkt-/Preisbindung; alle bleiben needs-review.
+
+- Keine Preiszuordnung wird abgenommen oder ready gesetzt.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages2-3-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

@@ -1323,3 +1323,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 22 enthält ze
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages22-23-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 2–3 (unabhängiger Frühseiten-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 2 ist eine reine Image-/Markenseite ohne Angebotskarte. Seite 3 enthält sieben Foodkarten (Äpfel, Clementinen, Spitzpaprika, Granatapfel, Salatherzen, Kiwi und Bio-Karotten), gültig 30.11.–05.12.2026. Die Originalseite druckt bei allen Karten nur „TAGES-FRISCHER PREIS“, keinen numerischen Preis. Das Artefakt liefert sieben unbenannte numerische Zeilen, alle needs-review; ihre Preise und Kartenzuordnung sind aus dem Original nicht belegbar.
+
+- Keine Karte wird ready; Preisbelege bleiben offen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages2-3-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
