@@ -3633,3 +3633,22 @@ Erforderlich ist ein frisches Artefakt auf dem aktuellen PR-Head mit sichtbaren 
 ## Korrektur Netto-CI-Zuordnung (2026-11-30)
 
 Die frühere Zuordnung nannte für den Netto-Fix die falsche Actions-Run-ID. Der exakte erfolgreiche Testlauf für Code-Head `3564f0289282c227d614e29807c907048e1d25a4` ist [Run #46457220030](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46457220030). [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) gehört zum vorherigen EDEKA-Dokumentations-Head `cc0a79fa4e5774bc297933a2814cf05c85b340bd`. Die technische Regression ist damit korrekt belegt; die unabhängige vollständige Netto-Kartenabnahme bleibt offen.
+
+
+### Kaufland-Seitenbindung – gezielter Fix (2026-11-30)
+
+Referenz ist der offizielle DE5103-Prospekt mit 57 PDF-Seiten, die vorhandenen
+Sollbelege für PDF-Seiten 14–17 sowie das Artefakt
+[15331886132 aus Run #46314838616](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46314838616/artifacts/15331886132).
+Die bisherige Weitergabe verwendete die Viewer-Seitennummer als
+`sourcePageNumber`; bei eingefügten `PROMOTION`-Seiten führte das zu falschen
+PDF-Zuordnungen. Der Fix trennt nun `viewerPageNumber`, die navigierbare
+`viewerPageUrl`/`sourcePage` und die physische `pdfPageNumber`/
+`sourcePageNumber`. Die räumliche PDF-Preiszuordnung sucht weiterhin anhand der
+physischen Seite; `evidence.source` bewahrt beide Seitennummern und die
+Viewer-URL. Ein Regressionstest prüft eine Karte auf Viewer-Seite 17 gegen
+PDF-Seite 14. DE4873 bleibt ohne unabhängigen DE5103-Beleg review-only.
+
+Gezielte Kaufland- und Parser-Tests, Konfigurationsprüfung und
+`git diff --check` bestanden. Die vollständige 57-Seiten-/Kartenabnahme bleibt
+offen; kein all-check, kein Merge und kein Publish.
