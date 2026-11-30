@@ -128,3 +128,5 @@ Die unabhängige Soll-Liste für Seiten 52–57 ist in der Abnahmedatei ergänzt
 
 - Acceptance-Dokumentation: Commit `184e38b1559848eb79fa546562c88b44f9fd1c3c`.
 - Kein Parsercode, kein Feed, kein All-check, kein Merge und keine Veröffentlichung.
+
+- Acceptance-Dokumentation wurde mit der aktuellen DE4873-Gleichbehandlung präzisiert: Commit `de80f1991a2517cee36d99ab481587bd13ce85a1`. Historische Sperrformulierungen sind als historische Befunde markiert; die aktuelle Regel steht oben in der Abnahmedatei.
