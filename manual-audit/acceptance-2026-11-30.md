@@ -3400,3 +3400,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Die sieben fehlenden Karten, die unvollständige Funny-Frisch-Bindung und beide Nonfood-Fehlklassifikationen bleiben offen; keine davon wird ready.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages74-75-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 76–77 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt acht Foodkarten und zwei Nonfoodkarten auf Seite 76; Seite 77 enthält keine Angebotskarten. Der Parser liefert 0 Karten; acht Foodkarten fehlen im Abgleich. Alle Foodkarten auf Seite 76 beginnen erst am 03.12.2026.
+
+- Nonfood- und Spendenflächen werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages76-77-audit.json`.

@@ -1170,3 +1170,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Bedingte oder mehrdeutige Zuordnungen werden nicht planungsbereit; die Datumsgrenze gilt zusätzlich.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten, falscher Zuordnungen und Layouts unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages74-75-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 76–77 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 76 enthält acht Foodkarten (Iglo Filegro, Patros Weißkäse XXL, Bresso, Wiesbauer Aufschnitt, Kinder Schoko-Bons XXL, Kinder Riegel, Mövenpick Kaffee und Gerolsteiner) sowie zwei Nonfoodkarten (Toppits und Fairy). Seite 77 enthält nur eine Spenden-/Servicefläche. Das Artefakt liefert 0 Zeilen; damit fehlen acht Foodkarten. Die Foodkarten auf Seite 76 gelten erst ab 03.12.2026.
+
+- Eindeutige Nonfood-/Serviceflächen werden nicht in den Food-Kartendenominator aufgenommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages76-77-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
