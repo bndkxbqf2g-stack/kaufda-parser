@@ -73,3 +73,8 @@ Seite 34 enthält 11 Getränke-/Bierkarten, Seite 35 zwölf Getränke-/Spirituos
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 36–37
 
 Seite 36 enthält eine Foodkarte (IronMaxx Proteinriegel), Seite 37 eine Foodkarte (Aptamil Kindermilch); übrige Karten sind Drogerie, Tierfutter oder Coupon-/Serviceflächen. Das Artefakt liefert stattdessen drei Getränkekarten von Seite 34 und eine Spirituosenkarte von Seite 35. Zwei Foodkarten fehlen, vier Zeilen sind falsch gebunden.
+
+
+### Kaufland DE5103 – Seiten 38–39
+
+Seiten 38 und 39 enthalten keine Foodkarten. Das Artefakt weist auf Seite 39 trotzdem Aptamil Kindermilch von Seite 37 aus. Die Nonfood-Abgrenzung ist bestätigt; die Seitenbindung bleibt fehlerhaft.
