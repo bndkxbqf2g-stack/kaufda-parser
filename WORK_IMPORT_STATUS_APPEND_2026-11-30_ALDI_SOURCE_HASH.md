@@ -11,3 +11,8 @@
 ## Abweichende Seiten 3 und 6
 
 Die beiden lokalen PDF-Kopien unterscheiden sich auf Seite 3 bei sichtbaren Preisen (offizielle Ausgabe: Clementinen 1,29 €, Spitzpaprika 1,99 €, Salatherzen 0,75 €, Kiwi 0,59 €, Äpfel 2,29 €, Granatapfel 0,99 €, Bio-Karotten 1,11 €) und auf Seite 6 bei der sichtbaren Clementinen-Aktionspreisfläche (offizielle Ausgabe 1,29 €). Produktkarten und Kartenanzahl bleiben jeweils gleich: Seite 3 sieben, Seite 6 acht. Die unabhängigen Akzeptanzabschnitte führen bereits die offiziellen Werte; die alte 107-Karten-Matrix wird für diese Seiten nicht als aktueller Preisbeleg verwendet.
+
+
+## Seiten 8–10
+
+Für PDF-Seiten 8–10 stimmt die layout-normalisierte Textextraktion der alten lokalen Kopie vollständig mit der manifestierten offiziellen `cc032…`-PDF überein (je Seite identischer SHA der whitespace-normalisierten Extraktion). Die vorhandenen unabhängigen Karten-/Differenzzählungen dieses Pakets können daher auf die offizielle Ausgabe übertragen werden; eine vollständige ALDI-Abnahme wird daraus weiterhin nicht abgeleitet.
