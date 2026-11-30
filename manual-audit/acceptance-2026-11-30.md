@@ -1938,3 +1938,10 @@ Ergebnis: Soll 8, Artefakt 7, Übereinstimmungen 7, Fehlkarten 1, falsche Zuordn
 ### Lidl-Metriksemantik – 2026-11-30
 
 Das Lidl-Artefakt aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863) enthält 52 Top-Level-`offers`, während das Marktobjekt 55 Food-Kandidaten meldet. Der Erzeugercode setzt die Feed-Summary aus der deduplizierten/publizierten `offers`-Liste, das Marktobjekt aus allen Food-Klassifikationen vor der Review-Auswahl. Die Differenz 3 ist daher eine Feldsemantik- bzw. Benennungsfrage, kein zusätzlicher Seite-19-Befund. Für die Abnahme werden beide Zahlen getrennt geführt; keine der beiden Zahlen beweist vollständige Kartenabdeckung. Ein gezielter Schema-/Verifikationstest bleibt offen.
+
+
+### Netto Seiten 79–83 – offizieller PDF-/Artefaktabgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec8d0e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) bestätigt 12 Foodkarten auf Seiten 79–81: drei auf Seite 79, acht auf Seite 80 und XOX Pommes auf Seite 81. Seiten 82–83 sind reine Nonfood-Seiten (Care-Bears-Sammelfigur und Geschenktaschen). Das Textpaket der fünf Seiten hat SHA-256 `27f29873e3cf33f487aa6791fca49c080289008357f0541047213f0a5e72ca0a`.
+
+Das zugehörige Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`, enthält für kein Angebot ein `sourcePageNumber`. Daher sind für dieses Seitenpaket 0 Karten belastbar zugeordnet; 12 Foodkarten bleiben offen. Die Nonfood-Abgrenzung auf Seiten 82–83 stimmt mit 0 Foodkarten überein. Netto bleibt unvollständig.

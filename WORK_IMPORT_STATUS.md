@@ -469,3 +469,11 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Im Marktartefakt aus Lauf #46285594863 zählt `summary.foodOfferCount=52` die veröffentlichte Top-Level-Liste `offers`; `market.foodOfferCount=55` zählt dagegen alle als Food klassifizierten Kandidaten vor der Veröffentlichungs-/Review-Auswahl. Die Differenz 3 ist damit keine zusätzliche Seite-19-Karte.
 - Das ist eine uneinheitliche Feldsemantik und ein Abnahmerisiko, aber kein belegter Parserfehler der Seite 19. Bis zur expliziten Schema-/Metrikbenennung dürfen diese Werte nicht als derselbe Nenner oder als Vollständigkeitsnachweis verwendet werden.
 - Kein Code- oder Feed-Fix in diesem Schritt. Nächster begrenzter Prüfauftrag: Schema-/Verifikationstest ergänzen, der `publishedFoodOfferCount` und `foodCandidateCount` getrennt ausweist und die alte Mehrdeutigkeit nicht mehr als identische Foodzählung interpretiert.
+
+
+### Netto Seiten 79–83 – offizieller PDF-/Artefaktabgleich – 2026-11-30
+
+- Originalquelle: offizielles Netto-PDF `https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf`, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, 83 Seiten, gültig 30.11.–05.12.2026. Extrahierter Text der Seiten 79–83: SHA-256 `27f29873e3cf33f487aa6791fca49c080289008357f0541047213f0a5e72ca0a`.
+- Unabhängige Soll: Seite 79 drei Foodkarten (Dressing, Beilagensalat, Salatschale), Seite 80 acht Foodkarten, Seite 81 eine Foodkarte XOX Pommes; zusammen 12 Foodkarten. Seiten 82–83 enthalten ausschließlich Care-Bears-Sammelfigur bzw. Geschenktaschen und damit 0 Foodkarten.
+- Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682), Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Artefakt-SHA-256 `6964aecc504a6644031a1b4cb109714bd54c52035c4456ff3571310adedecc07`: 117 Top-Level-Angebote, aber 0 Angebote mit `sourcePageNumber`; für Seiten 79–83 sind 0 Karten direkt gebunden.
+- Ergebnis: 12 unabhängige Foodkarten, 0 belastbar zugeordnete Artefaktkarten, 12 ungeklärte/fehlende Karten; 0 zusätzliche Foodkarten. Die beiden Nonfood-Seiten sind korrekt ohne Foodkarten. Netto bleibt `incomplete`; keine Vollständigkeit aus KaufDA-Kacheln ableiten.
