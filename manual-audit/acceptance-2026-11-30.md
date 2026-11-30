@@ -3086,3 +3086,22 @@ Quelle: offizieller Kaufland-Prospekt DE5103/Nürnberger Straße 12, Würzburg-G
 | 55 | Jack Daniel's Tennessee Whiskey, 14,79 € statt 19,99 €, 0,7 l, max. 3 Flaschen zum Aktionspreis | fehlt |
 
 Paketbilanz: 4 unabhängige Food-/Getränkekarten, 0 belastbare Parserbindungen, 1 bestätigte Seitenfehlzuordnung auf Seite 54. Keine Karte wird freigegeben.
+
+
+## Kaufland DE5103 – Seiten 56–57 unabhängiger Kartenabgleich
+
+Quelle: offizieller Kaufland-Prospekt DE5103/Nürnberger Straße 12, Würzburg-Grombühl, PDF SHA-256 `705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f`. Lokale Textbelege `/tmp/kaufland_p56.txt` und `/tmp/kaufland_p57.txt`; Vergleichsartefakt `/tmp/kaufland-result3.json`.
+
+| Seite | unabhängige Sollkarte | Parserabgleich |
+|---|---|---|
+| 56 | Spanischer Eisbergsalat, 0,79 €/Stück | fehlt |
+| 56 | K-Purland Hähnchenschenkel XXL, 6,49 €, 2-kg-Großpackung | fehlt |
+| 56 | Rama Cremefine/vegane Creme, 0,79 €, 200–250 ml | fehlt |
+| 56 | Iglo Fischstäbchen, 2,69 € regulär bzw. 2,49 € XTRA, 360–450 g | fehlt |
+| 56 | Bertolli Olivenöl, 4,99 €, 500 ml | fehlt |
+| 56 | Lindt Weihnachtsmann, 2,99 €, 125 g | fehlt |
+| 56 | Capri-Sun, 2,77 €, 10×0,2 l | fehlt |
+| 57 | Bahlsen Gebäckspezialitäten, 2,69 €, 100–125 g | fehlt |
+| 56 | K-Classic Toilettenpapier, 5,99 €, Großpackung | nonfood, ausgeschlossen |
+
+Paketbilanz: 8 Foodkarten, 0 belastbare Parserbindungen; 1 Nonfoodkarte ausgeschlossen. Keine Karte wird als planning-ready übernommen.
