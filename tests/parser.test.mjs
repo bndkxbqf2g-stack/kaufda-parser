@@ -2366,6 +2366,7 @@ test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
   assert.notEqual(classifyFood('CRIVIT Ski-Handschuhe', 'wasserdicht und warm gefüttert').label, 'food');
   assert.notEqual(classifyFood('SENSIPLAST Wärmflasche', 'Tiefpreis Garantie').label, 'food');
   assert.equal(classifyFood('Mineralwasser', '1,5 l').label, 'food');
+  assert.notEqual(classifyFood('', 'CROFTON Butterdose, Keramik').label, 'food');
 });
 
 

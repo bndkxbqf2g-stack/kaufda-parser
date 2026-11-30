@@ -1350,3 +1350,10 @@ Die frühere Kurzzeile, nach der nur Seite 4 manuell vollständig abgeglichen se
 ## ALDI-Klassifikationsursache, Codeprüfung
 
 Im aktuellen Code-Blob `592905e95835cd11605e30dfa50da54fe6748d71` akzeptiert `termsFound` bei Food-Terms auch Präfixe. Dadurch kann das Token „butterdose“ den Food-Term „butter“ auslösen. Der unabhängige Seitenabgleich bestätigt genau diesen Fehltyp auf ALDI-Seite 16: Haushaltskarte, unbenannte 4,99-€-Zeile, food/needs-review. Es wurde noch kein Parserfix übernommen; ein sicherer Fix braucht eine Regression für Lebensmittelkomposita versus Haushaltskomposita und einen Testlauf.
+
+
+## Parserfix: Butterdose-Kompositum (technischer Nachweis)
+
+Auf Code-Head `f70f542a1d4010de61a1cbcea42001e8ef8bfa4e` wurde die belegte Fehlklassifikation aus ALDI Seite 16 gezielt abgesichert: `butter` darf in Haushaltskomposita wie `Butterdose` nicht als Food-Präfix matchen. Dazu wurden `src/index.mjs` und eine Regression in `tests/parser.test.mjs` ergänzt. Der Fix ist bewusst eng begrenzt; weitere Komposita bleiben unverändert.
+
+- CI/Tests für den neuen Commit stehen noch aus; kein all-check, kein Feed, kein Merge und kein Publish.

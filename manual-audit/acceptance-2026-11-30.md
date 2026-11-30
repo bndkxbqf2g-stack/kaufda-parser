@@ -3592,3 +3592,8 @@ Die unabhängigen Pakete decken den offiziellen ALDI-Prospekt Seite 1 bis Seite 
 ## Diagnose: ALDI-Seite 16, „Butterdose“-Food-Match
 
 Die unabhängige Karte ist eine CROFTON-Keramik-/Küchenutensilienkarte, nicht Lebensmittel. Die aktuelle Food-Suche matcht den Präfix „butter“ innerhalb „Butterdose“; deshalb entsteht eine prüfpflichtige Foodzeile. Das ist als Parserursache belegt, aber noch nicht behoben. Eine spätere Korrektur muss die Haushaltskomposita abgrenzen und per Regression testen; bis dahin bleibt die Zeile needs-review.
+
+
+## Technischer Fix für ALDI-Seite 16
+
+Die bestätigte Ursache „Butterdose“ → Food-Match `butter` wurde eng begrenzt behoben: Haushaltskomposita `Butterdose`, `Butterform`, `Butterschale`, `Butterglocke` und `Butterbehälter` werden nicht mehr als Butter-Foodterm gewertet. Eine Regression prüft, dass `CROFTON Butterdose, Keramik` nicht als food klassifiziert wird. Die vollständige Markt-/Kartenabnahme bleibt unabhängig davon offen.
