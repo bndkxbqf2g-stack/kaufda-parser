@@ -1315,3 +1315,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 20 enthält ac
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen anderer ungeprüfter Foodseiten unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages20-21-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 22–23 (unabhängiger Food-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 22 enthält zehn Foodkarten, Seite 23 acht Foodkarten; die Ausgabe gilt erst ab 2026-12-04. Das Artefakt bindet Seite 22 mit neun und Seite 23 mit sechs Foodzeilen. Fehlend sind Ehrmann Grand Dessert 0,44 € (S.22) sowie Gourmet Pflaumen 2,29 € und Panettone 5,99 € (S.23). Alle vorhandenen Zeilen bleiben needs-review; keine wird für den 2026-11-30-Feed ready.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages22-23-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

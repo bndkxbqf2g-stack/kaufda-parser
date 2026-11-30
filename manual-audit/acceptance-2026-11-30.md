@@ -3556,3 +3556,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 20 enthält ac
 - Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages20-21-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 22–23 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 22: zehn Foodkarten (u. a. Landliebe H-Milch, Arla Buko/Skyr, Alpro, Müller, Melitta, Wiesbauer, Milkana, Ehrmann und Kinder Pinguí); Parser 9, Ehrmann Grand Dessert 0,44 € fehlt. Seite 23: acht Foodkarten (Pasta, Vollkornreis, Zwiebel-/Sauerbraten, Pflaumen, Jamon, Kürbiskernöl, Mini-Salami und Panettone); Parser 6, Gourmet Pflaumen 2,29 € und Panettone 5,99 € fehlen. Insgesamt 18 Sollkarten, 15 Parserzeilen, 3 fehlend; alle gelten erst ab 04.12. und bleiben needs-review.
+
+- Keine Karte wird für den 30.11.-Feed ready.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages22-23-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
