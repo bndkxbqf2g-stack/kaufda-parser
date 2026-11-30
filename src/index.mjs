@@ -1382,6 +1382,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validFrom = raw.validFrom ?? validity.validFrom ?? null;
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
   const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validity.status !== 'complete';
+  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review';
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
     ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
@@ -1506,6 +1507,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   if (pack.ambiguous) reasons.push('Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.');
   if (priceReviewReason) reasons.push(priceReviewReason);
   if (validityBlocksPlanning) reasons.push('Gültigkeit ist für den Planungspreis nicht vollständig belegt.');
+  if (bindingBlocksPlanning) reasons.push('Produkt-, Preis- und Kartenbindung bleibt wegen räumlich nicht vollständig bestätigter PDF-Karte prüfpflichtig.');
   if (activationRequired) reasons.push('Rabatt erfordert eine Aktivierung; der Preis ist nicht ohne Weiteres verfügbar.');
   if (weightUnitUnknown) reasons.push('Gewichtsabhängiger Thekenpreis ohne erkennbare Bezugsmenge.');
   if (recognized && classification.label === 'nonfood') {
@@ -1576,7 +1578,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
     name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
-    && isPlanningReadyClassification(classification) && !validityBlocksPlanning
+    && isPlanningReadyClassification(classification) && !validityBlocksPlanning && !bindingBlocksPlanning
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
     && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
   );
