@@ -855,3 +855,8 @@ Von zehn offiziellen Karten sind neun im Marktartefakt vorhanden. Acht stimmen v
 ### EDEKA Zellingen – Kartenpaket 51–60 unabhängig abgeglichen (2026-11-30)
 
 Acht von zehn offiziellen Karten sind im Artefakt vorhanden; Ferrero Artikel und Nescafé Dolce Gusto fehlen. Sechs echte Preisangebote stimmen bei Produkt, Preis, Packung und Gültigkeit; Melitta Kaffee Pads bleiben wegen fehlender Packungsgröße `needs-review`. Landliebe Joghurt (30 PAYBACK-Extra-Punkte) und Yogi Tea (40 PAYBACK-Extra-Punkte) sind im Original ausdrücklich punktbasierte Aktionen ohne Produktpreis. Das Artefakt setzt bei Landliebe dennoch `price=0` und `planningStatus=ready`; dies ist ein bestätigter Parser-/Freigabefehler. Yogi Tea bleibt zwar `needs-review`, darf aber ebenfalls nicht als Preisangebot mit 0 € gelten. Punkteaktionen müssen separat und ohne Preisabzug geführt werden.
+
+
+### EDEKA Zellingen – Kartenpaket 61–70 unabhängig abgeglichen (2026-11-30)
+
+Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Thomy Les Sauces, Maggi Terrine, Erasco, Maggi Fix/PAYBACK und der 20-%-Coffee-Balls-Rabatt fehlen als Einzelangebote. Drei Karten stimmen vollständig, Knorr Suppenliebe bleibt mangels Packung `needs-review`. Oryza Basis Reis ist im Original eine reine PAYBACK-30-Punkte-Karte ohne Produktpreis, wird aber im Artefakt mit `price=0` und `planningStatus=ready` ausgegeben: bestätigter gleicher Freigabefehler wie Landliebe. Thomy Öl führt den App-Preis korrekt separat.

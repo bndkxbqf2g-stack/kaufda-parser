@@ -2724,3 +2724,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Ferrero Artikel; Nescafé Dolce Gusto Kapseln 3,99 € | 0/2 vorhanden |
 
 Paketbefund: 8/10 Karten technisch vorhanden, 2 fehlend, ein bestätigter Ready-Freigabefehler für eine reine PAYBACK-Aktion. Erforderlicher Fix: Punkteaktionen ohne Preis separat modellieren und aus `planningStatus=ready` ausschließen. Kein Feed-Publish.
+
+
+### EDEKA Zellingen – Kartenpaket 61–70 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Thomy Les Sauces 0,99 €; Maggi Terrine/Noodles 0,99 €; Erasco Eintopf 1,77 € App/1,99 € regulär; Maggi Fix/PAYBACK 20 Punkte; 20 % Rabatt auf Kaffeeprodukte | 0/5 als passende Food-/Aktionskarte vorhanden |
+| Knorr Suppenliebe 0,69 €; Thomy Öl 0,75 l/2,22 € App bzw. 2,49 € regulär; Oryza Basis Reis/PAYBACK 30 Punkte; Oatly 1 l/1,79 €; alpro Nussdrink 1 l/1,99 € | 5/5 vorhanden; Knorr wegen Packung `needs-review`, Thomy/Oatly/alpro passend, Oryza fälschlich `price=0` und `ready` trotz punktbasierter Karte ohne Preis |
+
+Paketbefund: 5/10 vorhanden, 5 fehlend. Oryza bestätigt den PAYBACK-Preisfehler erneut; Punkteaktionen müssen ohne Produktpreis separat behandelt werden.
