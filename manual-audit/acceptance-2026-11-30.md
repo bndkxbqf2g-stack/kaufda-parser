@@ -1371,3 +1371,12 @@ Die offiziellen DE5103-Seiten 52–57 wurden vollständig als Abschlussblock gep
 - **Seite 57:** 1 sichtbare Foodkarte – Bahlsen Gebäckspezialitäten 100–125 g/2,69 €. Artefakt: 0 Karten.
 
 **Paketbefund:** 24 sichtbare Foodkarten, davon 0 korrekt zugeordnet. Drei Artefaktzeilen sind falsch gebunden (eine auf Seite 53, zwei auf Seite 54); 24 Foodkarten fehlen im Parserabgleich. Der DE5103-Prospekt ist damit auf allen 57 Seiten unabhängig abgegrenzt, aber die Parserkartenbindung bleibt unvollständig. DE4873-Detail-URLs werden innerhalb dieses validierten DE5103-Prospekts gleich behandelt; sie sind allein kein Standortbeleg.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 27–28 (2026-11-30)
+
+Die gesicherten Netto-Originalseiten 27–28 wurden unabhängig geprüft.
+
+- **Seite 27:** 4 sichtbare Getränkekarten – Finca Galana/Aljibes Monastrell 0,75 l/4,99 € je Sorte; Piccini Barrelaia Toscana IGT 0,75 l/4,99 €; Torre Santa Weine 6 × 0,75 l/22,00 € (Einzelpreis 4,99 €). Das historische Parserartefakt enthält nur Piccini Barrelaia mit 4,99 € und ohne Packungsgröße, needs-review; 3 Karten fehlen.
+- **Seite 28:** 6 sichtbare Foodkarten – Knusprige Ente 320 g/4,99 €; Serrano-Schinken 100 g/1,69 €; Neuseeländische Lammlachse ca. 200 g/3,29 € je 100 g; Obst tiefgekühlt 300 g/1,79 €; Lachsrückenfilet 125 g/3,99 €; Carpaccio di Bresaola 75 g/3,79 €. Das Artefakt enthält Knusprige Ente, Neuseeländische Lammlachse und Obst über KaufDA-Seitenlinks; diese bleiben wegen fehlender vollständiger PDF-Kartenbindung needs-review. Serrano-Schinken, Lachsrückenfilet und Carpaccio fehlen.
+  
+**Paketbefund:** 10 unabhängige Food-/Getränkekarten, 4 historische Parserkarten vorhanden, 6 bestätigt fehlend. Keine Karte wurde aus einer Nachbarkarte ergänzt. Netto bleibt incomplete; dies ist ein unabhängiger Soll-/Differenzbeleg, kein neuer Parserlauf.
