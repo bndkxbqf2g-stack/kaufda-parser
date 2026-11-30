@@ -1449,3 +1449,7 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Das hashgeprüfte Netto-PDF (83 Seiten, storeid 4371) liefert für die Paketseiten 1–3 und 72–83 insgesamt 52 unabhängige Kandidatenbelege. Der aktuelle Marktartefaktbestand hat dagegen `targetCardCount=0`, `loadedCardCount=117` und nur KaufDA-Quellen ohne physische PDF-Kartenanker.
 - Damit ist keine sichere Seite-/Karte-/Preiszuordnung zwischen Original-PDF und Parserartefakt möglich; keine zusätzliche Freigabe und keine Preisableitung. Beleg: [Event](manual-audit/events/2026-11-30-netto-pdf-packet-recheck.json).
+## 2026-11-30 EDEKA-Seitenbindung-Nachprüfung
+
+- Die offizielle strukturierte EDEKA-Quelle liefert 248 Anker (207 bepreist, 41 ohne Preis); das Artefakt enthält ebenfalls 248 erkannte Karten.
+- Beide Bestände haben jedoch `targetPageCount=0` und keinen physischen Prospektseiten-/Kartenanker. Die gleiche Anzahl ist daher kein unabhängiger vollständiger Seitenabgleich. Beleg: [Event](manual-audit/events/2026-11-30-edeka-page-binding-recheck.json).
