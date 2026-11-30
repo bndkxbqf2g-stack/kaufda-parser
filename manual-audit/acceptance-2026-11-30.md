@@ -2395,3 +2395,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **9 klar** | **zusätzlich 1 ungeklärte Preis-/Produktfläche** | **0** | **9 fehlend, 1 Review** |
 
 Die Soll-Liste belegt nur Karten der Ziel-Filiale DE5103. DE4873-Produktlinks werden nicht übernommen, solange sie nicht zusätzlich mit DE5103 verbunden sind. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt deshalb insgesamt unvollständig.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 6–7 Coupon-/Korbaktionsabgleich – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Bedingungen/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 6 | 0 | 15 % XTRA-Rabatt auf alle Drogerieartikel, 30.11.–05.12.; vollständig Nonfood-/Korbaktion | 0 | 0 Foodkarten |
+| 7 | 2 bedingte Coupons | K-Classic Ofenkäse 180 g gratis ab 10 € Einkaufswert; Nestlé Cerealien 330–400 g gratis ab 10 €; jeweils Couponaktivierung und gültig bis 24.12.; FA Duschgel Nonfood; zusätzlich 5 € Sofortrabatt ab 75 € als Korbaktion, 03.–05.12. | 0 | 2 Food-Coupons offen |
+| **Paket** | **2 bedingte Food-Coupons** | **keine unbedingten Produktpreise; Korbaktion separat** | **0** | **2 Coupons Review** |
+
+Die Couponbedingungen bleiben an ihren jeweiligen Karten. Das Marktartefakt weist keine belastbaren sourcePageNumber-Werte für diesen Block aus; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
