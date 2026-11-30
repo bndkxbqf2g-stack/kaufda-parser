@@ -357,3 +357,8 @@ Die unabhängige PDF-Prüfung bestätigt Seite 63 als reine Feuerwerks-/Nonfoods
 ## Netto-Abgleichspaket Seiten 66–68
 
 Die unabhängige PDF-Prüfung erfasst 14 Food-/Getränkekarten plus eine getrennte PAYBACK-Kor­bak­tion. Seite 66: 6 Karten, davon 5 historisch vorhanden; MM Extra Sekt fehlt. Seite 67: Coca-Cola/Fanta mit 1,99 € regulär bzw. 1,11 € mit PAYBACK sowie eigenständige 4-/5-/6-fach-Korbaktion; der Parser hat nur den bedingten Preis ohne Packungsbeleg. Seite 68: 7 Karten, davon 5 historisch vorhanden; Blumenkohl und Merci fehlen, mehrere Varianten-/Packungsfelder bleiben `needs-review`. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+## Netto-Seitenabgrenzung 69–71
+
+Die Seiten 69–71 sind ausschließlich Newsletter-/Shop-/Netto-plus-/PAYBACK-Werbung ohne Lebensmittelkarten. Der historische Parser liefert 0 Angebote; es entstehen keine Food-Fehlkarten. Netto bleibt wegen offener Foodkarten auf anderen Seiten `incomplete`.
