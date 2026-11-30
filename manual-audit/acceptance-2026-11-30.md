@@ -1427,3 +1427,10 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 38:** 6 sichtbare Süßwaren-/Snackkarten – Cherry Kiss 165 g/2,19 €; Weinbrandbohnen 200 g/2,29 €; Pfefferminzblätter 300 g/2,99 €; Meeresfrüchte 250 g/2,99 €; Rafiore 150 g/1,99 €; Crunchy Flakes 250 g/2,29 €. Das Artefakt enthält nur Crunchy Flakes; fünf Karten fehlen.
 
 **Paketbefund:** 12 unabhängige Food-/Getränkekarten, 3 historische Parserkarten vorhanden, 9 bestätigt fehlend. Netto bleibt incomplete.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 39–40 (2026-11-30)
+
+- **Seite 39:** 5 sichtbare Süßwarenkarten – Schoko-Rosinen 200 g/1,69 €; Alter Schoko-Milch-Riegel 200 g/1,99 €; Schokoladentafel 295–300 g/2,49 €; Schoko-Keks-Riegel 300 g/2,99 €; Pralinenmischung 300 g/5,49 €. Das Artefakt enthält nur Pralinenmischung; die Packung wird dort fälschlich als „28 Stück“ statt 300 g geführt und bleibt needs-review. Vier Karten fehlen.
+- **Seite 40:** Die CoffeeB-Maschine für 99 € ist Nonfood und wird ausgeschlossen. Eine sichtbare Foodkarte bleibt: CoffeeB Balls, 4 × 51–54 g, 4 für 10 € (Einzelpreis 2,99–3,99 €). Das Artefakt enthält stattdessen „d'Oro Espresso“ für 10 € mit 51–54 g – falsches Produkt und falsche Kartenbindung.
+
+**Paketbefund:** 6 sichtbare Foodkarten, keine korrekt zugeordnete Parserkarte; 1 falsche Packungszuordnung, 4 fehlende Karten auf Seite 39, 1 fehlende CoffeeB-Karte und 1 zusätzliche/falsch gebundene Artefaktzeile auf Seite 40. Netto bleibt incomplete.
