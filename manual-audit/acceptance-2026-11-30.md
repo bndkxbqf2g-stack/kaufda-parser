@@ -3150,3 +3150,10 @@ Quelle: offizielles storeid=4371-PDF, Publikation 30.11.–05.12.2026, 83 physis
 | 57–59 | 19, erst ab 03.12. | 11 | 8 | zukünftige Super-Wochenend-Ausgabe |
 
 Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichbar und vollständig abgegrenzt, aber die Parserkarten sind überwiegend nicht an konkrete PDF-Seiten gebunden. Historischer Feed und Veröffentlichungsblockade bleiben unverändert.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg (Freigabe 2026-11-30)
+
+- Lidl-Seiten 20–21 wurden gegen das offizielle KW49-PDF geprüft. Seite 20 enthält acht Food-/Getränkekarten; das Artefakt bindet nur Butaris (2,99 €, 250 g, needs-review), sieben Karten fehlen. Seite 21 enthält keine Foodkarte, sondern Lidl-Plus-/Partner- und Streamingvorteile.
+- Der Befund ergänzt die bereits dokumentierten Lidl-Seitenpakete. Unbekannte Layouts, fehlende Karten und der Filialnachweis für Am Güßgraben 2 bleiben offen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.

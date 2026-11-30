@@ -952,3 +952,8 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyroli
 - Netto Marken-Discount Thüngersheim, offizielles storeid=4371-PDF: Die folgenden Pakete wurden unabhängig gegen das 83-Seiten-Original geprüft: 27–29: 17 Karten, 6 Produktmatches, 11 ungebunden; 30–32: 16/2/14; 33–35: 22/8/14; 36–38: 16/4/12, zwei gleich benannte Rumvarianten bleiben needs-review; 39–41: 11/1/10; 42–44: 0 Foodkarten, 3 Service-/Nonfoodbereiche; 45–47: 0/19 Nonfood; 48–50: 0/18 Nonfood; 51–53: 0/24 Nonfood, Seiten 52–53 erst ab 03.12.; 54–56: 0 Foodkarten am target_date, 6 Foodkarten erst ab 03.12. sowie 14 Nonfood; 57–59: 19 Food-/Frischekarten erst ab 03.12., 11 Produktmatches ohne physische Seitenbindung. Netto bleibt unvollständig.
 - Diese Nachweise sind unabhängige Seiten-/Karteninventuren und kein Freigabenachweis. Fehlende physische Seitenbindungen, abweichende Gültigkeiten und Mehrfach-/PAYBACK-Bedingungen bleiben prüfpflichtig.
 - Kein Parser geändert, kein neuer all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+
+
+## Lidl-Seiten 20–21 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF (lokaler Beleg /tmp/lidl-kw49-official.pdf), Zielausgabe ab 30.11.2026. Seite 20 zeigt acht Food-/Getränkekarten: Milka MMMAX, Tillman's Toasty, Aoste Stickado/Longhetti, Butaris Butterschmalz, Jameson Irish Whiskey, Chivas Regal, Cimarosa Sauvignon Blanc und Ben Bracken Speyside Single Malt. Im Marktartefakt ist nur Butaris mit 2,99 € und 250 g als needs-review vorhanden; sieben Karten fehlen. Seite 21 enthält ausschließlich Lidl-Plus-Tank-, Punkte- und Streamingpartnerbedingungen und keine Foodkarte. Die Prüfung ist kein Filial- oder Vollständigkeitsnachweis; Lidl bleibt unvollständig.
