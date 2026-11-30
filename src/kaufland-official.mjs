@@ -43,17 +43,25 @@ function readCard(link, page, pdfPageNumber, viewerUrl) {
   if (!title || !detailUrl || bounds.some((value) => !Number.isFinite(value))
     || bounds[0] < 0 || bounds[1] < 0 || bounds[2] <= 0 || bounds[3] <= 0
     || bounds[0] + bounds[2] > 100.1 || bounds[1] + bounds[3] > 100.1) return null;
+  const viewerPageNumber = page.number;
+  const viewerPageUrl = `${viewerUrl.replace(/\/$/, '')}/view/flyer/page/${viewerPageNumber}`;
   return {
-    cardId: `kaufland-${page.number}-${link.id}`,
+    cardId: `kaufland-${viewerPageNumber}-${link.id}`,
     sourceId: String(link.productDetails?.productId ?? link.id),
     name: title,
     detailUrl: detailUrl.href,
-    sourcePageNumber: page.number,
+    // sourcePageNumber is the physical PDF page used by the shared feed
+    // contract. The viewer page is kept separately because PROMOTION pages
+    // may be present in the viewer index without occupying a PDF page.
+    sourcePageNumber: pdfPageNumber,
+    viewerPageNumber,
+    viewerPageUrl,
     pdfPageNumber,
     bounds: { left: bounds[0], top: bounds[1], width: bounds[2], height: bounds[3] },
     pageTitle: String(page.title ?? ''),
     pageAltText: String(page.altText ?? ''),
-    sourceUrl: `${viewerUrl.replace(/\/$/, '')}/view/flyer/page/${page.number}`
+    sourceUrl: viewerPageUrl
+  };
   };
 }
 
@@ -169,6 +177,9 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       pdfPriceText: priceParts.join(' '),
       pdfPriceEvidence: {
         pageNumber: card.pdfPageNumber,
+        pdfPageNumber: card.pdfPageNumber,
+        viewerPageNumber: card.viewerPageNumber,
+        viewerPageUrl: card.viewerPageUrl,
         cardId: card.cardId,
         product: card.name,
         currentPrice: current.value,
@@ -238,6 +249,8 @@ export function parseKauflandFlyerPayload(payload, {
       number,
       type,
       pdfPageNumber: type === 'STANDARD' ? pdfPageNumber : null,
+      viewerPageNumber: number,
+      viewerPageUrl: `${viewer.href.replace(/\/$/, '')}/view/flyer/page/${number}`,
       title: String(page.title ?? ''),
       altText: String(page.altText ?? ''),
       imageUrl,
