@@ -2042,3 +2042,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **32** |  | **0** | **32 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Soll-Liste stammt unabhängig aus dem Original-PDF; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 16–20 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 16 | 6 | Vollkorn-Schnittbrötchen Stück/0,19 €, Laugenstange mit Käse Stück/0,39 €, Weizenbrötchen Stück/0,39 €, Peperoni-Baguette 310 g/1,19 €, Bio-Vitalbrot 500 g/1,79 €, Ciabatta 300 g/0,69 € | 0 | 6 fehlend |
+| 17 | 6 | Bio-Linsenwaffeln 90 g/1,49 €, Roggenvollkorn-Knäckebrot 250 g/1,11 €, Mehrkornbrot 500 g/0,99 €, Roggenvollkornbrot 500 g/1,11 €, Finntoastbrötchen Roggen 260 g/1,11 €, Dinkelbrot 500 g/1,79 € | 0 | 6 fehlend |
+| 18 | 0 | Pflanzen, Weihnachtsdekoration und Hotelgutschein; keine Foodkarte | 0 | 0 |
+| 19 | 7 | Walnüsse 100 g/0,88 €, Maronen 100 g/0,79 €, Erdnüsse 750 g/3,79 €, Clementinen 1 kg/2,79 €, Nikolaus-Äpfel 3 kg/3,99 €, Clementinen-Jutesack 1,5 kg/2,99 €, Orangen 1,5 kg/2,99 € | 0 | 7 fehlend |
+| 20 | 0 | APPventskalender-Gewinnspielseite ohne Produktkarte | 0 | 0 |
+| **Paket** | **19** |  | **0** | **19 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Seiten 18 und 20 sind unabhängig als Nicht-Food-/Service-Seiten abgegrenzt; Netto bleibt wegen fehlender Kartenbindung gesperrt.
