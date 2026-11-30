@@ -3,3 +3,8 @@
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 8–9
 
 Die Originalseiten 8–9 enthalten zusammen 11 Lebensmittel-/Getränkekarten. Seite 8: Fol Epi, Dovgan Taschki, Teekanne, Reinert Schinken-Nuggetz, Original Wagner Piccolinis, Kiwi und Bitburger. Seite 9: Toblerone, Katjes, Saupiquet Thunfischsalat und K-Classic Pistazien. Im historischen DE5103-Artefakt sind nur Kiwi auf Seite 8 und Saupiquet auf Seite 9 vorhanden; 9 Foodkarten fehlen. Alle vorhandenen Zuordnungen bleiben needs-review, da der alte Lauf keine belastbare Prospektkartenbindung liefert. Seiten 6–9 sind damit separat geprüft; der Markt bleibt unvollständig.
+
+
+### Kaufland DE5103 – Seiten 10–11
+
+Seite 10 enthält zwei bedingte Gratis-Food-Coupons (PICK UP! Keksriegel, 5 × 28 g, gratis ab 10 €; MIRACEL WHIP Salatcreme, 500 ml, gratis ab 10 €), gültig bis 24.12.2026. Seite 11 enthält keine Foodkarte. Das historische Artefakt liefert auf beiden Seiten 0 Karten. Coupons bleiben getrennt vom normalen Preisfeed und needs-review.
