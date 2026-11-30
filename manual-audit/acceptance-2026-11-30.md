@@ -3373,3 +3373,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Baumarkt-/Farbkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages68-69-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 70–71 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten und 13 Nonfood-/Servicekarten: sieben Reiseangebote auf Seite 70 sowie vier Reisen, eine Tropical-Islands-Tageskarte und eine Lidl-Fotos-Gutscheinaktion auf Seite 71. Der Parser liefert 0 Karten. Das Paket enthält keine Food-Lücke.
+
+- Eindeutige Reise-/Freizeit-/Fotokarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages70-71-audit.json`.

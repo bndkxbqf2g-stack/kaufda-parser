@@ -1143,3 +1143,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Werkzeug-/Farbkarten werden nicht in den Food-Kartendenominator aufgenommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages68-69-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 70–71 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 70 enthält sieben Reiseangebote, Seite 71 vier weitere Reisen sowie eine Tropical-Islands-Tageskarte und eine Lidl-Fotos-Gutscheinaktion. Insgesamt sind 13 Karten eindeutig Reise-/Freizeit-/Fotodienstleistungen und damit Nonfood/Service. Das Parserartefakt liefert auf beiden Seiten 0 Zeilen; es gibt in diesem Paket keine Foodkarten und keine Food-Lücke.
+
+- Reise-, Freizeit- und Fotokarten werden nicht in den Food-Kartendenominator aufgenommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages70-71-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
