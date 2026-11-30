@@ -3602,3 +3602,12 @@ Die bestätigte Ursache „Butterdose“ → Food-Match `butter` wurde eng begre
 ## CI-Nachweis: technischer Butterdose-Fix
 
 Der GitHub-Testlauf [#46455474178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46455474178) ist auf `a8b5a52e14d30b381c450f77d5c0f677beea6a64` erfolgreich. Der Fix und die Regression sind damit technisch geprüft. Diese Prüfung ersetzt weder die unabhängige Kartenabnahme noch die vollständige Fünf-Markt-Freigabe.
+
+
+## Neuer unabhängiger EDEKA-Quellennachweis (HTML)
+
+Aus der offiziellen EDEKA-Angebotsseite wurden deterministisch 248 eindeutige `show_promotion`-Karten nach `promotion_id` extrahiert. Die Rohquelle belegt Namen, numerische Preise und Gültigkeitsenden (z. B. Salatgurke 0,69 €, Müllermilch 0,59 €, Toffifee 0,99 €, gültig bis 05.12.2026). Da die HTML-Seite keine Prospektseiten liefert, ersetzt dieser Nachweis keine physische Seiten-/Karten-Soll-Liste und keine unabhängige Foodklassifikation.
+
+- Keine Karte wird allein aus dem HTML-Denom­inator ready gesetzt.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/edeka-independent-summary.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

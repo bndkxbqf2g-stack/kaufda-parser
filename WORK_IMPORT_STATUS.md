@@ -1362,3 +1362,11 @@ Auf Code-Head `f70f542a1d4010de61a1cbcea42001e8ef8bfa4e` wurde die belegte Fehlk
 ## CI-Nachweis für Butterdose-Fix
 
 GitHub-Tests [Run #46455474178](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46455474178) lief auf dem exakten Code-Head `a8b5a52e14d30b381c450f77d5c0f677beea6a64` erfolgreich. Damit ist die Regression technisch geprüft. Der fachliche Fünf-Markt-Abgleich bleibt unabhängig offen; kein all-check, kein Feed, kein Merge und kein Publish.
+
+
+## EDEKA unabhängige HTML-Kartenextraktion
+
+Die gesicherte offizielle HTML-Quelle `/tmp/edeka-official.html` (2.058.438 Bytes) enthält 248 eindeutige `show_promotion`-Datensätze nach `promotion_id`. Jeder Datensatz liefert mindestens Produktname, numerischen Aktionspreis und Gültigkeitsende; Beispiele sind Salatgurke 0,69 €, Müllermilch 0,59 € und Storck Toffifee 0,99 €, jeweils gültig bis 05.12.2026. Die Quelle enthält weiterhin keinen physischen Prospektseiten-Denominator. Daher ist dies ein unabhängiger Karten-/Preisquellennachweis, aber noch keine vollständige Lebensmittel-Soll-Liste oder Seitenabnahme.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; EDEKA bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/edeka-independent-summary.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
