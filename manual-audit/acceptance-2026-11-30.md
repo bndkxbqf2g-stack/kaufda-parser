@@ -1877,3 +1877,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - **Seite 77:** Spenden-/Hinweisseite ohne Angebotskarten; erwarteter Foodkartenwert 0.
 - Im geprüften Lidl-Artefakt sind für `sourcePageNumber=76/77` 0 Karten vorhanden: 8 sichtbare Foodkarten fehlen; die beiden Nonfoodkarten und die spendenbezogene Seite sind korrekt nicht als Foodangebote erfasst.
 - Für target_date 2026-11-30 bleiben die Karten wegen validFrom 2026-12-03 außerhalb der Planung; für spätere Tage sind sie unabhängige Sollkarten.
+
+
+### Lidl Zellingen – PDF-Seite 78 (unabhängiger Mischkarten-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seite 78 SHA-256 `c04b7eefd6d91b513eb3edc0cf55dbe1c117eec8ec7244dd90f41ad165fc90c6`; Textauszug SHA-256 `ce895949aaffe532c553dbccd5883b621465cc1ce15bbace1e727705eaf2279b`.
+
+- **Foodkarten (gültig 04.12.–05.12.2026):** FOL EPI Käsescheiben, 210/235 g, 2,49 €; 3 GLOCKEN Genuss Pur, 1 kg, 1,88 €; TUC Cracker, 100 g, 0,79 €.
+- **Nonfoodkarten:** W5 Bad-Reiniger, LIVARNO Weihnachtsbaumdecke, LIVARNO Weihnachtsbaumständer und Nordmanntanne.
+- Im geprüften Lidl-Artefakt sind für `sourcePageNumber=78` 0 Karten vorhanden: 3 sichtbare Foodkarten fehlen; Nonfoodkarten werden nicht als Foodangebote ausgegeben. Für target_date 2026-11-30 liegen die Foodkarten außerhalb ihrer Gültigkeit.

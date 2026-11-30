@@ -411,3 +411,7 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 
 
 - Lidl-Seiten 76–77 geprüft: Seite 76 mit 8 Food-/2 Nonfoodkarten, Seite 77 ohne Angebotskarten. Parser liefert 0; 8 Foodkarten fehlen. Alle Foodkarten gelten erst ab 03.12.; target_date 30.11. bleibt ohne ready-Freigabe.
+
+
+- Lidl-Seite 78 geprüft: 3 Food-/4 Nonfoodkarten; Parser liefert 0, daher 3 fehlende Foodkarten. Foodgültigkeit beginnt erst am 04.12.; target_date 30.11. bleibt ohne ready-Freigabe.
+- Lidl-Seiten 54–78 sind jetzt unabhängig abgegrenzt; Foodkarten fehlen weiterhin auf mehreren Layoutseiten, daher bleibt der Markt incomplete.
