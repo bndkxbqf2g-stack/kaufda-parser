@@ -377,3 +377,8 @@ Die Seiten 75–78 sind ausschließlich Online-/Haushalts-/Möbel-/Elektronik- b
 ## Netto-Abnahme Seiten 79–83 abgeschlossen
 
 Die Schlussseiten 79–83 sind unabhängig geprüft: Seiten 79–81 enthalten 13 Foodkarten (3/8/1), Seiten 82–83 je eine Nonfoodkarte. Historisch erkannt wurden auf Seite 80 Quarkiger Genuss, Frische Tortelloni und Delikatess Fleischsalat sowie Seite 81 XOX Pommes; Seite 79 fehlen alle drei Karten, Seite 80 fünf Karten. Die Netto-PDF ist damit vollständig seitenweise abgegrenzt (83/83 Seiten); der Markt bleibt wegen fehlender PDF-Kartenbindung und der bestätigten Parserfehlkarten `incomplete`. Kein All-check oder Feed wurde gestartet.
+
+
+## Synchronisationsstand nach Netto-Abnahme
+
+Aktueller PR-/Dokumentations-Head: `4d923ec7aece862d1460f5fa5233a5e050f229bc`. Der dazugehörige Abnahmebeleg liegt auf `a00012042cdf706c4bd3f2a7c59f5cc16f965236`. Beide Commits enthalten ausschließlich Dokumentation. PR #23 bleibt Draft; der letzte fachliche all-check bleibt #46314838616 auf Code-Head `c42c24b4885128b39b177fd0a51ad45327ea53c9`. Kein neuer all-check, kein Merge und keine Veröffentlichung.
