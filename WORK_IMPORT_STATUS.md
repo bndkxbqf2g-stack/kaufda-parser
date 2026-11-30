@@ -588,3 +588,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Netto Seiten 61–65 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 61–65 unabhängig geprüft. Sollzählung: Seite 61 = 3 Foodkarten, Seiten 62–63 = 0 (Feuerwerk/Nonfood), Seite 64 = 6, Seite 65 = 9; Paket gesamt 18 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine Karte eine `sourcePageNumber`-Bindung; 0/18 sind belastbar zugeordnet. Netto bleibt `incomplete`.
+
+
+### Netto Seiten 66–70 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 66–70 unabhängig geprüft. Sollzählung: Seite 66 = 6 Food-/Getränkekarten, Seite 67 = 1 Foodkarte (Coca-Cola/Fanta; PAYBACK-Korbaktion separat, Online-Pokémon-Box Nonfood), Seite 68 = 7 Food-/Getränkekarten, Seiten 69–70 = 0 (Newsletter/App-/Streamingwerbung); Paket gesamt 14 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine Karte eine `sourcePageNumber`-Bindung; 0/14 sind belastbar zugeordnet. Netto bleibt `incomplete`; PAYBACK-Korbaktionen werden nicht als Produktpreis behandelt.

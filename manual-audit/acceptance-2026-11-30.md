@@ -2199,3 +2199,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **18** |  | **0** | **18 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Feuerwerk wird korrekt als Nonfood getrennt; App-/Normalpreise bleiben an die jeweilige Foodkarte gebunden.
+
+
+### Netto Thüngersheim – Seiten 66–70 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 66 | 6 | Dovgan Taschki Pelmeni 1 kg/3,69 €, Nescafé Classic 200 g/4,99 €, Maggi Ravioli 800 g/1,79 €, Zucchini 1 kg/1,29 €, Entenbrustfilet 100 g/0,99 €, MM Extra Sekt 0,75 l/2,66 € | 0 | 6 fehlend |
+| 67 | 1 | Coca-Cola oder Fanta 2 l/1,99 € ohne PAYBACK bzw. 1,11 € mit PAYBACK; PAYBACK-Korbaktion ist separat, Pokémon Elite Trainer Box online ist Nonfood | 0 | 1 fehlend |
+| 68 | 7 | Schweine-Rücken 1 kg/3,79 €, Blumenkohl/Stück/1,00 €, Merci 210–250 g/2,88 €, H-Vollmilch 12×1 l/9,00 €, Baileys 0,5–0,7 l/8,99 €, Melitta Bella Crema 1–1,1 kg/10,99 € bzw. App 9,99 €, Chiemseer Hell 20×0,5 l/13,99 € | 0 | 7 fehlend |
+| 69 | 0 | Newsletter-/Gutschein-/App-Werbung, keine Foodkarte | 0 | 0 |
+| 70 | 0 | RTL+-/Netto-plus-App-Werbung, keine Foodkarte | 0 | 0 |
+| **Paket** | **14** |  | **0** | **14 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. PAYBACK-Normal-/Vorteilspreise und die einkaufsweite Punkteaktion bleiben getrennt; Netto bleibt wegen fehlender Kartenbindung gesperrt.
