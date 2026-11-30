@@ -215,7 +215,7 @@ beschleunigt den Ablauf, überspringt aber keine Seiten und ändert keine
 Abnahmekriterien.
 
 - Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Marken-Discount Thüngersheim, Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl.
-- Kaufland Lengfeld und `DE4873` werden nicht der Ziel-Filiale `DE5103` zugeordnet.
+- Kaufland Lengfeld bleibt das falsche Ziel. `DE4873`-Detail-URLs werden innerhalb eines validierten DE5103-Prospekts wie andere Produktkarten verarbeitet; DE4873 allein ist weiterhin kein Standortbeleg.
 - `planningStatus=ready` verlangt `classification=food` mit hoher Konfidenz.
 - Offizielle Händlerquellen haben Vorrang; KaufDA ist nur gekennzeichneter Fallback.
 - Technischer Verify-Erfolg ersetzt keine unabhängige Soll-Liste und keine vollständige Kartenabdeckung.
