@@ -2942,3 +2942,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16196304 | 20 % Rabatt auf Max-Balance-Artikel, kein Einzelpreis | keine Preis-Karte | preisfreie Rabattaktion |
 
 Paketbilanz: 4 bepreiste Karten vorhanden, 2 bepreiste Karten fehlend; 4 preisfreie Aktionen separat. Der Gut-&-Günstig-Fall ist ein bestätigter Zero-Price/PAYBACK-Fehler und darf nicht als `ready` gelten. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 201–210 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16196420 | 20 % Rabatt auf Seeberger-Artikel, kein Einzelpreis | keine Preis-Karte | preisfreie Rabattaktion |
+| 16195460 | Bahlsen Comtess Kuchen, 1,79 €, 350 g | vorhanden, 1,79 €, 350 g, ready | passend |
+| 16195310 | Ritter Sport mini Mix, 2,99 €, 150 g | keine Karte | fehlt |
+| 16195294 | Milka Weihnachtsmann, 1,99 € | keine Karte | fehlt |
+| 16195338 | kinder bueno, 2,99 €, 215 g Big Pack | keine Karte | fehlt |
+| 16195331 | Storck Knoppers minis, 1,99 €, 200 g | vorhanden, 1,99 €, 200 g, ready | passend |
+| 16195353 | Haribo Minis, 1,79 € | keine Karte | fehlt |
+| 16195390 | Alpia Schoko Brezeln, 25 PAYBACK-Extra-Punkte, kein Produktpreis, 140 g | `price=0`, `planningStatus=ready` | bestätigter Parserfehler; muss prüfpflichtig bleiben |
+| 16195418 | funny-frisch Pom-Bär, 1,11 €, 75 g | keine Karte | fehlt |
+| 16195422 | Leibniz Butterkekse Minis, 1,49 €, Packung im Originalanker nicht angegeben | vorhanden, 1,49 €, Packung fehlt, needs-review | prüfpflichtig |
+
+Paketbilanz: 3/8 bepreiste Karten vorhanden, 5/8 bepreiste Karten fehlend; 2 preisfreie Aktionen separat. Alpia ist ein bestätigter Zero-Price/PAYBACK-Fehler. EDEKA bleibt unvollständig.
