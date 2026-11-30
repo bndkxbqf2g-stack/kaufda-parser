@@ -512,3 +512,10 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 | Kaufland DE5103 | offizieller Viewer/Artefakt 15319348345, Seiten 2–3 | 17 / 1 | 1 Oatly passend, 16 fehlend | restliche DE5103-Kartenabdeckung offen; DE4873 kein Standortbeleg |
 
 Diese Matrix ist ein aktueller Paketstand, keine vollständige Fünf-Markt-Abnahme. Kein neuer all-check, kein Merge und keine Veröffentlichung.
+
+
+### ALDI Seiten 5–10 – Paketabgleich – 2026-11-30
+
+Quelle: offizielle ALDI-SÜD-PDF, manifestierter Lauf #46285594863; Marktartefakt [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065), Artefakt-SHA-256 `3535498272b9ae727ef52eb5ce1bb29473e0b8e1aa8e0e150b09eefb1365c6a5`.
+
+Unabhängiger Seitenabgleich des Food-/Getränkeumfangs: Seite 5 Soll 6 / Artefakt 4, Seite 6 Soll 8 / Artefakt 6, Seite 7 Soll 8 / Artefakt 5, Seite 8 Soll 6 / Artefakt 6, Seite 9 Soll 7 / Artefakt 6, Seite 10 Soll 9 / Artefakt 5. Paket gesamt: 44 sichtbare Food-/Getränkekarten, 32 kartenbezogene Artefakt-Treffer, 12 fehlende Karten. Auf Seite 8 bleiben vier Wein-/Getränkekarten wegen der Preis-/Gebindezuordnung als Review-Fälle markiert. Kein fehlender Treffer wird automatisch als `ready` freigegeben; ALDI bleibt unvollständig.

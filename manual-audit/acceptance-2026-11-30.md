@@ -1977,3 +1977,20 @@ Commit [`6c3cea4`](https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/6c3c
 | Kaufland DE5103 | offizielle Seiten 2–3 gegen Artefakt | 17 Soll, 1 passend, 16 fehlend; Standort matched | offen |
 
 Die Paketmatrix ersetzt keine vollständige Soll-Liste je Markt. PR #23 bleibt Draft; es wurde kein all-check gestartet und kein Feed veröffentlicht.
+
+
+### ALDI SÜD – Seiten 5–10 unabhängiger Paketabgleich – 2026-11-30
+
+Quelle: offizielle ALDI-SÜD-PDF, Marktartefakt [15320097065](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320097065) aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Artefakt-SHA-256 `3535498272b9ae727ef52eb5ce1bb29473e0b8e1aa8e0e150b09eefb1365c6a5`.
+
+| Seite | sichtbare Food-/Getränkekarten (Soll) | kartenbezogene Artefakt-Treffer | fehlend |
+|---:|---:|---:|---:|
+| 5 | 6 | 4 | 2 |
+| 6 | 8 | 6 | 2 |
+| 7 | 8 | 5 | 3 |
+| 8 | 6 | 6 | 0 |
+| 9 | 7 | 6 | 1 |
+| 10 | 9 | 5 | 4 |
+| **Paket** | **44** | **32** | **12** |
+
+Vier Wein-/Getränkekarten auf Seite 8 bleiben wegen nicht eindeutig gebundener Preis-/Gebindefelder `needs-review`. Die zwölf fehlenden Karten sind einzeln weiter zu prüfen; dieses Paket liefert keinen Vollständigkeitsnachweis für ALDI. Marktstatus bleibt `incomplete`, Gesamtfeed gesperrt.
