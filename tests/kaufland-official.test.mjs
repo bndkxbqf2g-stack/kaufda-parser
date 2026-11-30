@@ -214,3 +214,30 @@ test('normaler Parserlauf hält Kaufland-Karten ohne Preis und Adressbeleg revie
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test('Kaufland lässt mehrere Rabattpreise ohne eindeutige XTRA-Bedingung prüfpflichtig', () => {
+  const card = {
+    cardId: 'kaufland-3-oatly',
+    name: 'OATLY Haferdrink Barista',
+    pdfPageNumber: 3,
+    bounds: { left: 55.394, top: 74.811, width: 9.544, height: 9.95 }
+  };
+  const page = {
+    pageNumber: 3,
+    width: 481.89,
+    height: 793.701,
+    items: [
+      { text: 'OATLY Haferdrink Barista', x: 268.8, y: 157.3, width: 42, height: 8 },
+      { text: '2.55', x: 297.3, y: 114.8, width: 12, height: 6 },
+      { text: '-29%', x: 246.8, y: 110.6, width: 31, height: 12 },
+      { text: '1.79', x: 268.2, y: 97.7, width: 19, height: 10 },
+      { text: '-34%', x: 275.5, y: 76.5, width: 36, height: 14 },
+      { text: '1.66', x: 259, y: 51, width: 38, height: 20 }
+    ]
+  };
+  const [enriched] = enrichKauflandCardsFromPdf([card], [page]);
+  assert.equal(enriched.pdfPriceText, null);
+  assert.deepEqual(enriched.pdfPriceEvidence.ambiguousPrices, [2.55, 1.79, 1.66]);
+  assert.match(enriched.pdfPriceEvidence.ambiguity, /XTRA|Bedingungszuordnung/);
+});
