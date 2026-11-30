@@ -1619,3 +1619,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 21 enthält keine Lebensmittel- oder Getränkekarte. Sichtbar sind Lidl-Plus-/Shell-, Handball- und Punkte-/Partnerhinweise; diese sind keine Produktkarten.
 - Im geprüften Lidl-Artefakt sind auf Seite 20 nur Butaris (250 g, 2,99 €) vorhanden; sieben Karten fehlen. Seite 21 enthält 0 Parserkarten, passend zur unabhängigen Soll-Liste.
 - Ergebnis: Seite 20 1/8 erkannt, 7 fehlend; Seite 21 0/0. Das Layout bleibt global unvollständig; keine Karte wird automatisch auf `ready` heraufgestuft.
+
+
+### Lidl Zellingen – PDF-Seiten 22–23 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 22/23 SHA-256 `af97263481bc3a20c03a2cc5cfe0f0258dfb077a24f731f26316873406bfa0b5` bzw. `abeae7c378da09eb3fc6f673140791936b6ec32e838e7f33afbeec9416b7eff1`.
+
+- Seite 22 enthält eine sichtbare Fin-Carré-Tafelschokolade-Karte (verschiedene Sorten, 100 g, 0,65 €; Normalpreis-/Ersparnisanker sichtbar). Der Parser bindet diese Karte mit 100 g und 0,65 €, bleibt wegen der unvollständigen Gesamtzuordnung `needs-review`.
+- Seite 23 enthält fünf sichtbare Fin-Carré-Karten: Tafelschokolade Nuss (100 g, 0,99 €), Tafelschokolade Nusskracher (100 g, 0,99 € Lidl Plus), Tafelschokolade (100 g, 0,75 €), Edel Tafelschokolade (200 g, 1,69 € Lidl Plus; Normalpreis 1,99 €) und eine weitere Tafelschokolade (100 g, 0,75 €). App-/Normalpreise bleiben jeweils an die Karte gebunden.
+- Im geprüften Lidl-Artefakt: Seite 22 1/1 Karte vorhanden; Seite 23 0/5 Karten. Ergebnis: 5 fehlende Karten auf Seite 23. Keine Karte wird automatisch auf `ready` heraufgestuft.

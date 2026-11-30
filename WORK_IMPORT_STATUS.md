@@ -285,3 +285,8 @@ Beleg: Acceptance-Abschnitt „ALDI SÜD Zellingen – unabhängiger Kartenabgle
 ### Lidl Zellingen – Seiten 20–21 geprüft
 
 Unabhängiger Originalabgleich des offiziellen Lidl-PDF: Seite 20 enthält 8 Food-/Getränkekarten, der Parser bindet dort nur Butaris (2,99 €) korrekt; 7 Karten fehlen. Seite 21 enthält ausschließlich Partner-/Lidl-Plus-/Punktehinweise und 0 Foodkarten; das Artefakt liefert dort 0 Karten. Renderbelege: Seite 20 `f2036b580edd4a8885b675a4985396e61fe5f36e7471ae9cb3a8c336420fa0a7`, Seite 21 `2ebe980782bd94e1aba062c5af26b3b5adc03e05141bda1bf7934e3aec66d2d5`. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 22–23 geprüft
+
+Unabhängiger Originalabgleich: Seite 22 enthält 1 Fin-Carré-Karte; der Parser liefert 1 passende Karte (weiterhin `needs-review`). Seite 23 enthält 5 Fin-Carré-Karten mit Lidl-Plus-/Normalpreisen; der Parser liefert 0, somit 5 fehlende Karten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
