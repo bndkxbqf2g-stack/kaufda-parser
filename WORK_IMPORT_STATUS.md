@@ -48,3 +48,8 @@ Seite 24 enthält 10 Fisch-/Käsekarten, Seite 25 14 Fleisch-/Feinkostkarten. Da
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 26–27
 
 Seite 26 enthält 12 Foodkarten, Seite 27 zwölf Kartenbereiche; ein 0,99-€-Feld auf Seite 27 hat keinen sicher lesbaren Produktnamen und bleibt needs-review. Das Artefakt liefert keine korrekte Seite-26-Zuordnung und auf Seite 27 nur einen Oliven-Mix von Seite 25. 24 Kartenbereiche bleiben ungeklärt oder fehlen; Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 28–29
+
+Seite 28 und Seite 29 enthalten jeweils 9 Dauersortiments-Foodkarten. Seite 28 hat 0 Parserkarten; Seite 29 weist drei Karten von Seite 27 aus (Kinder Maxi King, Nesquik Snack, Innocent Smoothie). Damit sind 18 Karten nicht korrekt zugeordnet; Kaufland bleibt incomplete.
