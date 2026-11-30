@@ -273,3 +273,10 @@ Unabhängiger Soll-/Parserabgleich: 8 Foodkarten erwartet, aktueller Lauf `run12
 
 EDEKA ist technisch extrahiert, aber nicht fachlich abgenommen: aktuelle lokale Artefakte melden 248 Karten bei `targetPageCount=0`, mit widersprüchlichen Food-Zählungen (121 bzw. 100). Eine ältere 42-Seiten-Datei behauptet `complete`, ist aber kein unabhängiger Originalabgleich. Vollständige Seiten-/Karten-Soll-Liste und Belegbindung fehlen; Markt bleibt `incomplete`.
 Acceptance-Commit: `60704bd10cf74a4863a05300aa551cbb1fff9dd0`.
+
+
+### ALDI SÜD Zellingen – Karten-/Gültigkeitsblocker Seiten 1 und 24
+
+Unabhängiger Originalabgleich des gesicherten ALDI-KW49-Belegs: Seite 1 enthält keine Angebotskarten. Seite 24 enthält neun sichtbare Lebensmittelkarten (Müller Froop, Ferrero Milch-Schnitte, Président Camembert, Dr. Oetker Löffelglück, Landreude Advents-Eier, Steinhaus Braten-Aufschnitt, Weihenstephan Joghurt, Cheestrings und Jacobs Ganze Bohnen), der sichtbare Datumsanker lautet jedoch nur „ab Fr. 27.11.“; ein Enddatum für die Zielwoche 30.11.–05.12. ist nicht belegt. Daher bleiben diese Karten zeitlich `needs-review` und werden nicht planungsbereit freigegeben. Das geprüfte ALDI-Artefakt liefert für sourcePageNumber=24 keine Karten. Seite 1 ist fachlich leer. Die übrigen ALDI-Seiten sind separat abgeglichen; eine vollständige Fünf-Markt-Abnahme fehlt weiterhin.
+
+Beleg: Acceptance-Abschnitt „ALDI SÜD Zellingen – unabhängiger Kartenabgleich PDF-Seiten 1 und 24 (2026-11-30)“ auf demselben Branch. Kein Parsercode, kein Feed und kein all-check wurde durch diesen Dokumentationsschritt geändert.
