@@ -3208,3 +3208,13 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Die Andalö-Karte ist als Alkoholkarte belegt und wird nicht ohne bestehende Alkoholregeln planungsbereit. Kein Karte wird automatisch `ready`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages32-33-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 34–35 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Soll-Liste umfasst 14 Karten: Seite 34 sechs Weine/Champagner (0,75 l, 4,99–55,00 €); Seite 35 Citadelle Gin (0,7 l/19,99 €), Label 5 Whisky (1 l/12,99 €), Old St. Croix Rum (0,7 l/36,99 €), Glenfarclas (0,7 l/59,99 €), zwei Ben-Bracken-Whiskys (0,7 l/29,99 € bzw. 69,99 €), Botte-del-Conti-Weinpaket (6×0,75 l/32,94 €) und Premium Sahnelikör Schokolade (0,7 l/7,99 €).
+
+- Parserabgleich: 0/6 auf Seite 34 und 1/8 auf Seite 35. Die eine Sahnelikörzeile hat keinen Packungsbeleg und bleibt needs-review; 13 Karten fehlen.
+- Die Seiten sind alkohol-/weinlastig. Gebinde, Alkoholbedingungen und bestehende Alkoholregeln bleiben getrennt; keine Karte wird automatisch `ready`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages34-35-audit.json`.

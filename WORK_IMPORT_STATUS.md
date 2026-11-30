@@ -996,3 +996,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages32-33-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 34–35 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Die unabhängige Prüfung findet auf Seite 34 sechs Wein-/Champagnerkarten und auf Seite 35 acht Wein-/Spirituosenkarten, insgesamt 14 Karten. Das Artefakt bindet nur eine Seite-35-Zeile: DELUXE Premium Sahnelikör Schokolade für 7,99 €, jedoch ohne Packungsgröße; sie bleibt needs-review. 13 Karten fehlen, und keine Karte wird wegen der Alkohol-/Gebindebedingungen automatisch planungsbereit. Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages34-35-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
