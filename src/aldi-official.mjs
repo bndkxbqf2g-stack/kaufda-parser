@@ -127,6 +127,18 @@ export async function readAldiPdfPageValidity(pdfBytes, targetDate, { includeTex
 function aldiTextPriceAnchors(page) {
   const anchors = [];
   const items = Array.isArray(page?.items) ? page.items : [];
+  for (const item of items) {
+    const text = String(item.text ?? '').trim();
+    const combined = text.match(/^(\d{1,2})[.,](\d{2})\*?$/);
+    if (!combined || Number(item.height ?? 0) < 6) continue;
+    const value = Number(`${combined[1]}.${combined[2]}`);
+    if (!Number.isFinite(value)) continue;
+    anchors.push({
+      value,
+      x: Number(item.x ?? 0) + Number(item.width ?? 0) / 2,
+      y: Number(item.y ?? 0) + Number(item.height ?? 0) / 2
+    });
+  }
   for (const integer of items) {
     if (!/^\d{1,2}$/.test(String(integer.text ?? '').trim()) || Number(integer.height ?? 0) < 40) continue;
     const integerCenterY = Number(integer.y ?? 0) + Number(integer.height ?? 0) / 2;
@@ -171,6 +183,7 @@ function aldiTextProductLines(items) {
     const letters = text.replace(/[^\p{L}]/gu, '');
     if (letters.length >= 3 && text === text.toLocaleUpperCase('de-DE')) break;
     if (/^versch(?:\.|iedene)?\s+sorten/iu.test(text)) break;
+    if (/^versch\.\s+gewichte/iu.test(text)) break;
     if (/^\d/.test(text) || /\b(?:kg|g|ml|l|cl)\b/i.test(text)) break;
     following.push(text);
     if (following.length >= 2) break;
