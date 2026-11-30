@@ -135,8 +135,8 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       continue;
     }
     const xtraReference = items.find((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text)));
-    const directXtraLabels = items.filter((item) => /kaufland\\s*card|\\bxtra\\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
-    const allDiscountLabels = items.filter((item) => /^[-–—]?\\d{1,2}%$/.test(cleanPdfText(item.text)));
+    const directXtraLabels = items.filter((item) => /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
+    const allDiscountLabels = items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text)));
     const xtraReferenceTop = xtraReference ? pdfItemTop(xtraReference, page) : null;
     const discountLabels = xtraReference && Number.isFinite(xtraReferenceTop)
       ? items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text))
@@ -164,7 +164,7 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
         .sort((a, b) => pdfItemTop(a, page) - pdfItemTop(b, page) || Number(a.x ?? 0) - Number(b.x ?? 0))
         .map((item) => cleanPdfText(item.text))
         .filter(Boolean)
-        .join('\\n');
+        .join('\n');
       result.push({
         ...card,
         pdfText: text,
