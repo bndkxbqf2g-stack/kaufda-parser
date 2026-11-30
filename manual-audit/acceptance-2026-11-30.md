@@ -1135,3 +1135,8 @@ Die Originalseiten 72–74 wurden visuell geprüft. Die Couponkarten sind keine 
 - **Seite 74:** Online-Kameraangebot, ausschließlich Nonfood; 0 Parserangebote.
 
 **Paketbefund:** 6 food-bezogene bedingte PAYBACK-Couponkarten, 4 sonstige Coupon-/Nonfoodkarten und 1 Online-Nonfoodkarte; keine normale Produktpreis-Karte. Die 6 food-bezogenen Coupons fehlen im historischen Parserartefakt, sind aber als separate Korb-/Bedingungsaktionen zu behandeln. Netto bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
+
+
+### Netto – unabhängige Seitenabgrenzung 75–78 (2026-11-29)
+
+Die Originalseiten 75–78 wurden visuell geprüft. Seiten 75–77 enthalten ausschließlich Online-/Haushalts-/Möbel-/Elektronikangebote (Kopfhörer, Notebook, Küchenmöbel, Betten); Seite 78 enthält Verpackungszubehör, Wärmesohlen und Handwärmer. Keine Seite enthält eine Lebensmittel- oder Getränkekarte; der historische Parser liefert 0 Angebote. Diese Seiten erzeugen keine Food-Fehlkarten. Die Netto-PDF ist damit seitenweise bis Seite 78 geprüft; die Schlussseiten 79–83 werden noch separat abgegrenzt.
