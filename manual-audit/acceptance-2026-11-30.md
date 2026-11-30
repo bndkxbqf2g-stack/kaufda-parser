@@ -1237,3 +1237,10 @@ Die offiziellen DE5103-Seiten 14–15 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 16–17 wurden aus dem gesicherten Prospekt geprüft. **Seite 16** ist eine reine Rettertüten-/Lebensmittelverschwendungs-Informationsseite ohne sichtbare Angebotskarte. **Seite 17** ist eine Kaufland-Card-Adventskalender-/Gewinnspielseite mit Sachpreisen, Gutscheinen und Technik, ebenfalls ohne Lebensmittelkarte. Das historische Artefakt führt dennoch unter sourcePageNumber=16 fünf Foodzeilen (Président, Zott Monte, Bergader, Pukka und einen generischen 400-g-Artikel), die laut Original auf Seite 14 gehören, sowie unter sourcePageNumber=17 drei Foodzeilen (Nutella, Ben & Jerry's und Lawa), die laut Original auf Seite 15 gehören.
 
 **Paketbefund:** 0 sichtbare Foodkarten, 8 zusätzliche/falsch gebundene Artefaktzeilen, 0 korrekt zugeordnete Karten. Die systematische Seitenverschiebung verhindert jede belastbare Seiten-/Kartenabnahme; Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 18–19 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 18–19 wurden aus dem gesicherten Prospekt geprüft. **Seite 18** enthält 11 Obstkarten: Tafeltrauben, Mango, Kulturheidelbeeren, Erdbeeren, rote Kiwis, Tafelbirnen, Pflaumen, Orangen, Mini-Wassermelone, Papaya und Pomelo. Das Artefakt liefert 0 Karten. **Seite 19** enthält 10 Gemüse-/Frischekarten: Kürbis, Spitzkohl, Möhren, Cherryrispentomaten, Zwiebeln, Romatomaten, Multicolor-/Kopfsalat, Minigurken, Rosenkohl und Ingwer. Das Artefakt liefert ebenfalls 0 Karten.
+
+**Paketbefund:** 21 sichtbare Foodkarten, 0 Parserzuordnungen, 21 bestätigte Fehlkarten. Die Obst-/Gemüseseiten sind damit vollständig unabhängig abgegrenzt, aber parserseitig nicht belegt. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
