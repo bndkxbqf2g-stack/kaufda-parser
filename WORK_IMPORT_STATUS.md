@@ -1415,3 +1415,8 @@ die Bindung bis zur physischen PDF-Seite 14 ab; die DE4873-Produktlinks bleiben
 weiterhin review-only und werden nicht als Standortbeleg für DE5103 verwendet.
 Gezielte Kaufland- und Parser-Tests, Konfigurationsprüfung und `git diff --check`
 sind erfolgreich. Kein all-check, kein Merge und kein Publish.
+
+
+## Kaufland-Abnahme: unabhängige Sollkarten Seiten 2–3 (2026-11-30)
+
+Aus dem offiziellen DE5103-PDF (57 Seiten) wurden physische PDF-Seiten 2 und 3 unabhängig abgegrenzt: 9 Karten auf Seite 2 und 8 Karten auf Seite 3, insgesamt 17 Lebensmittelkarten. Die vollständige Produkt-/Packungs-/Preis-Soll-Liste steht in `manual-audit/acceptance-2026-11-30.md`. Ein aktueller öffentlicher Marktartefakt-Auszug mit `pdfPageNumber=2,3` liegt noch nicht vor; daher wurden keine Parserkarten als bestätigt oder fehlend gezählt. Nächster begrenzter Schritt ist der gezielte Artefaktfilter und Kartenabgleich für diese 17 Karten. DE4873 bleibt ohne Standortbeleg review-only; kein All-check, Merge oder Publish.
