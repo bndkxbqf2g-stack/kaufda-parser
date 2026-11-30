@@ -2661,7 +2661,6 @@ async function scanAldiOfficialProspect(market, config, planningDate) {
     unrecognizedCount,
     reviewItemCount: reviewItems.length,
     reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
-    offerCountByPdfPage,
     offers,
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
     warnings: [
@@ -2850,6 +2849,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     unrecognizedCount: assessments.filter((item) => item.state === 'unrecognized').length,
     reviewItemCount: reviewItems.length,
     reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offerCountByPdfPage,
     offers,
     reviewItems: reviewItems.slice(0, config.maxReviewItems),
     timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, pdfTextMs: collected.pdfExtractionMs ?? null, ocrMs: 0 },
