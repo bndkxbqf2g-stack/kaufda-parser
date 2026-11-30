@@ -1134,3 +1134,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Nonfoodkarten werden nicht in den Food-Kartendenominator aufgenommen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages66-67-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 68–69 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 68 enthält fünf PARKSIDE-Werkzeug-/Akkukarten, Seite 69 sechs BAUFIX-Farbkarten. Alle elf Karten sind eindeutig Nonfood. Das Parserartefakt liefert auf beiden Seiten 0 Zeilen; es gibt in diesem Paket keine Foodkarten und keine Food-Lücke.
+
+- Eindeutige Werkzeug-/Farbkarten werden nicht in den Food-Kartendenominator aufgenommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages68-69-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

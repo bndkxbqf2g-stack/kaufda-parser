@@ -3364,3 +3364,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Online-/Haushalts-/Möbelkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages66-67-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 68–69 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten und elf Nonfoodkarten: Seite 68 fünf PARKSIDE-Werkzeug-/Akkukarten, Seite 69 sechs BAUFIX-Farbkarten. Der Parser liefert 0 Karten. Das Paket enthält keine Food-Lücke.
+
+- Eindeutige Baumarkt-/Farbkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages68-69-audit.json`.
