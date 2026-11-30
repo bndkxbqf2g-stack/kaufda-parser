@@ -1335,3 +1335,10 @@ Die offiziellen DE5103-Seiten 42–43 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 44–45 wurden aus dem gesicherten Prospekt geprüft. Seite 44 enthält ausschließlich Gesundheitselektronik, Batterien, Farben und Biozid-/Haushaltsprodukte. Seite 45 enthält ausschließlich Parkside-Werkzeuge, Akkus und Zubehör. Auf keiner der beiden Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf beiden Seiten 0 Karten.
 
 **Paketbefund:** 0 sichtbare Foodkarten, 0 Parserkarten, keine Food-Abweichung. Die Nonfood-Abgrenzung ist abgeschlossen; Kaufland bleibt wegen anderer offener Seiten/Fehlbindungen incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 46–47 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 46–47 wurden aus dem gesicherten Prospekt geprüft. **Seite 46** enthält 7 Süßwaren-/Gebäckkarten: K-Winter Edition Weihnachtsmann 200 g/1,39 €; Smarties/KitKat Weihnachtsmann 56–85 g/1,79 €; Milka Feine Kugeln 81–90 g/1,99 €; Ferrero Rocher Golden Stars 80,5 g/3,99 €; Milka Weihnachtsmischung 121 g/2,69 €; Hanuta Minis 200 g/2,79 €; Weiss Fidelis Lebkuchen 200 g/1,69 €. Das Artefakt führt auf Seite 46 nur Varta Knopfzellen (Nonfood). **Seite 47** enthält 12 Foodkarten: Lindt Weihnachtsnüsse/-mandeln, Merci Lovelies, Kinder Mix, Ferrero Stern/Küsschen/Mon Chéri/Raffaello/Rocher, K-Classic Mini-Schokoriegel, K-Classic Choc it!, Lorenz Saltletts, Bodeta gebrannte Erdnüsse, Weiss weiche Lebkuchen, Böhme Fruchtkaramellen, K-Winter Schoko-Lolli und Tafeläpfel. Das Artefakt liefert 0 Karten.
+
+**Paketbefund:** 19 sichtbare Foodkarten, 0 Parserzuordnungen, eine zusätzliche Nonfood-Zeile auf Seite 46. Kaufland DE5103 bleibt incomplete.
