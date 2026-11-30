@@ -1197,3 +1197,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://woch
 - Die fehlende Seitenbindung ist ein eigener Prüfblocker; Produktähnlichkeit ersetzt keine PDF-Kartenbindung.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/netto-pages60-62-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 63–65 (unabhängiger Food-/Nonfood-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371), Gültigkeit 03.–05.12.2026. Seite 63 enthält sieben Feuerwerks-/Wachsgießenkarten und keine Lebensmittel. Seite 64 enthält sechs Kaffee-/Teekarten, Seite 65 neun Keks-/Kuchen-/Backmischungskarten. Damit sind 15 Food- und 7 eindeutige Nonfoodkarten unabhängig sichtbar. Der Parserartefakt enthält 108 Angebote, aber `sourcePageNumber` ist für alle `null`; keine Karte kann sicher Seite 63–65 zugeordnet werden. Mehrere App-Preisfelder und Varianten bleiben an ihre jeweilige Karte gebunden. Alle Foodkarten sind am target_date 30.11.2026 noch nicht gültig.
+
+- Fehlende physische Seitenbindung bleibt ein eigener Prüfblocker; Produktähnlichkeit ersetzt keinen PDF-Beleg.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages63-65-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

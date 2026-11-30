@@ -3428,3 +3428,12 @@ Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wo
 - Keine Produkt-/Preiszuordnung ohne Seitenbeleg; Netto bleibt `incomplete`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/netto-pages60-62-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 63–65 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Sollprüfung ergibt 15 Foodkarten auf Seiten 64–65 und sieben Feuerwerkskarten als Nonfood auf Seite 63. Der Parserartefakt enthält 108 Angebote, jedoch keine physische Seitenbindung (`sourcePageNumber=null` für alle Angebote). Deshalb werden keine Parserkarten als korrekt zugeordnet gezählt; 15 Foodkarten bleiben offen. Die Karten gelten 03.–05.12.2026 und sind am Zieltag nicht planungsbereit.
+
+- App-Preisfelder und Varianten werden nicht von Nachbarkarten übernommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages63-65-audit.json`.
