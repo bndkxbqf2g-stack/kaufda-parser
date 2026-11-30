@@ -573,3 +573,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Netto Seiten 46–50 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 46–50 unabhängig geprüft. Alle fünf Seiten enthalten ausschließlich Drogerie-, TV-, Bekleidungs- oder Online-Technikangebote; sichtbare Lebensmittelkarten: 0. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist für diese Seiten ebenfalls keine Foodkarten mit `sourcePageNumber` aus. Keine Food-Lücke in diesem Paket; Netto bleibt wegen früherer Food-Pakete `incomplete`.
+
+
+### Netto Seiten 51–55 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 51–55 unabhängig geprüft. Alle fünf Seiten enthalten ausschließlich Online-, Heimtextil- oder Weihnachtsdekorationsangebote; sichtbare Lebensmittelkarten: 0. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist für diese Seiten ebenfalls keine Foodkarten mit `sourcePageNumber` aus. Keine Food-Lücke in diesem Paket; Netto bleibt wegen früherer Food-Pakete `incomplete`.

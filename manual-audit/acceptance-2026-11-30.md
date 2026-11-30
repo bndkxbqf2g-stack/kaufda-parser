@@ -2152,3 +2152,18 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | 50 | 0 | Online-Elektronik und digitale Angebote | 0 | keine Foodkarte |
 
 Das Paket liefert keinen neuen Food-Fehltreffer. Die offenen Seitenbindungen der Netto-Food-Pakete 1–40 bleiben bestehen; der Markt bleibt insgesamt unvollständig.
+
+
+### Netto Thüngersheim – Seiten 51–55 unabhängiger Nicht-Food-Abgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängiger Foodkarten-Sollwert | sichtbarer Inhalt | Parserkarten mit Seitenbeleg | Ergebnis |
+|---:|---:|---|---:|---|
+| 51 | 0 | Online-Sauna, Balkonkraftwerk, Whirlpool, E-Scooter, Smoker und Spielsofa | 0 | keine Foodkarte |
+| 52 | 0 | Bettwäsche und Heimtextilien | 0 | keine Foodkarte |
+| 53 | 0 | Teppiche, Hausschuhe, Hoodie und Heizkissen | 0 | keine Foodkarte |
+| 54 | 0 | Nordmanntanne und Christbaumzubehör | 0 | keine Foodkarte |
+| 55 | 0 | LED-Lichterketten, Lamettabaum und Dekoration | 0 | keine Foodkarte |
+
+Das Paket liefert keinen neuen Food-Fehltreffer. Die offenen Seitenbindungen der Netto-Food-Pakete 1–40 bleiben bestehen; der Markt bleibt insgesamt unvollständig.
