@@ -62,7 +62,6 @@ function readCard(link, page, pdfPageNumber, viewerUrl) {
     pageAltText: String(page.altText ?? ''),
     sourceUrl: viewerPageUrl
   };
-  };
 }
 
 function cleanPdfText(value) {
