@@ -1933,3 +1933,8 @@ Sechs Originalkarten fehlen: Wintergewürz, Penfolds Koonunga Hill, Côtes du Ro
 Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) enthält auf Seite 19 acht Food-/Getränkekarten; Softlan, Floralys und Sheba sind Nonfood/Tierbedarf. Das Marktartefakt [15320241083](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320241083) aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), SHA-256 `595f9550d58bc1f3f16fb49b05c2d4383633b5144d8a6542195cf0aed3653672`, liefert auf `sourcePageNumber=19` sieben Karten. Alle sieben stimmen bei Produkt, Packung und Preis; Paulaner Spezi führt korrekt 7,99 € normal und 7,49 € Lidl Plus. Bacardi Rum 1,5 l/18,99 € fehlt.
 
 Ergebnis: Soll 8, Artefakt 7, Übereinstimmungen 7, Fehlkarten 1, falsche Zuordnungen 0. Die Karten bleiben wegen globaler Unvollständigkeit `needs-review`. Zusätzlich ist die Artefakt-Summe `summary.foodOfferCount=52` gegenüber dem Marktwert 55 widersprüchlich; dies ist als separater Metrikblocker offen.
+
+
+### Lidl-Metriksemantik – 2026-11-30
+
+Das Lidl-Artefakt aus Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863) enthält 52 Top-Level-`offers`, während das Marktobjekt 55 Food-Kandidaten meldet. Der Erzeugercode setzt die Feed-Summary aus der deduplizierten/publizierten `offers`-Liste, das Marktobjekt aus allen Food-Klassifikationen vor der Review-Auswahl. Die Differenz 3 ist daher eine Feldsemantik- bzw. Benennungsfrage, kein zusätzlicher Seite-19-Befund. Für die Abnahme werden beide Zahlen getrennt geführt; keine der beiden Zahlen beweist vollständige Kartenabdeckung. Ein gezielter Schema-/Verifikationstest bleibt offen.

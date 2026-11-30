@@ -462,3 +462,10 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - 7 Übereinstimmungen: Bergader Bergbauern Käse 250 g/2,99 €, Babybel Mini Original 200 g/3,33 €, Bürger Gnocchi XXL 1 kg/3,49 €, Thomy Les Sauces Hollandaise 300 ml/0,99 €, Pfanner Eistee 2 l/1,29 €, Paulaner Spezi 12×0,33 l/7,99 € mit Lidl Plus 7,49 € und Red Bull 6×0,25 l/5,29 €. Bacardi Rum 1,5 l/18,99 € fehlt.
 - Alle sieben Artefaktkarten sind food/high, aber wegen globaler Unvollständigkeit `needs-review`; kein `ready` wird heraufgestuft.
 - Offene Metriklücke im selben Artefakt: `summary.foodOfferCount=52`, Marktobjekt `foodOfferCount=55`. Diese Summenabweichung wird nicht als Kartenabdeckung interpretiert und benötigt einen separaten Metriktest.
+
+
+### Lidl-Metriksemantik – 2026-11-30
+
+- Im Marktartefakt aus Lauf #46285594863 zählt `summary.foodOfferCount=52` die veröffentlichte Top-Level-Liste `offers`; `market.foodOfferCount=55` zählt dagegen alle als Food klassifizierten Kandidaten vor der Veröffentlichungs-/Review-Auswahl. Die Differenz 3 ist damit keine zusätzliche Seite-19-Karte.
+- Das ist eine uneinheitliche Feldsemantik und ein Abnahmerisiko, aber kein belegter Parserfehler der Seite 19. Bis zur expliziten Schema-/Metrikbenennung dürfen diese Werte nicht als derselbe Nenner oder als Vollständigkeitsnachweis verwendet werden.
+- Kein Code- oder Feed-Fix in diesem Schritt. Nächster begrenzter Prüfauftrag: Schema-/Verifikationstest ergänzen, der `publishedFoodOfferCount` und `foodCandidateCount` getrennt ausweist und die alte Mehrdeutigkeit nicht mehr als identische Foodzählung interpretiert.
