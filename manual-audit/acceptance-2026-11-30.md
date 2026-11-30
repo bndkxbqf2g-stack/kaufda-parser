@@ -2382,3 +2382,16 @@ Quelle: offizielles ALDI-SÜD-PDF, SHA-256 `cc032ef5e2a9db6bab2a294ce2df0c262f46
 | **Paket** | **0** | **keine Lebensmittelkarten** | **0** | **0 Foodkarten fehlend** |
 
 Dieses Paket liefert keinen neuen Food-Fehltreffer. Eindeutige Nonfood-Karten werden nicht als Lebensmittel veröffentlicht. Der vollständige ALDI-Abgleich bleibt wegen weiterer noch nicht unabhängig belegter Seiten und der offenen Kartenbindungen gesperrt.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 4–5 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 4 | 5 klar + 1 Review | Trolli Fruchtgummis 150 g/0,79 € bzw. 0,66 € ab 4/6 Packungen; Knoppers 180–200 g/1,99 €; Gerolsteiner 1,5 l/0,79 €; Ferrero Küsschen 172–178 g/2,79 €; Ferrero Collection 172 g/4,44 €; zusätzliche 0,99-/44,44-Preisfläche ohne Produktbeleg bleibt needs-review; Finish/Fairy/Schauma Nonfood | 0 | 5 Foodkarten fehlend, 1 Review |
+| 5 | 4 | Mönchshof 20×0,5 l/10,99 €; Veltins 20×0,5 l/9,99 € mit XTRA-Bedingung; Freixenet 0,75 l/3,88 €; Lillet 0,75 l/9,99 €; Lenor/Ariel Nonfood | 0 | 4 Foodkarten fehlend |
+| **Paket** | **9 klar** | **zusätzlich 1 ungeklärte Preis-/Produktfläche** | **0** | **9 fehlend, 1 Review** |
+
+Die Soll-Liste belegt nur Karten der Ziel-Filiale DE5103. DE4873-Produktlinks werden nicht übernommen, solange sie nicht zusätzlich mit DE5103 verbunden sind. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt deshalb insgesamt unvollständig.
