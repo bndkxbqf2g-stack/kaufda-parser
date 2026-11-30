@@ -972,3 +972,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 24: neun Mil
 ## Lidl-Seiten 26–27 (unabhängiger Kartenabgleich)
 
 Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026. Seite 26: acht Favorina-Foodkarten, keine Parserbindung. Seite 27: XMAS-Lollies und Musikdose mit Plätzchen als Foodkarten; drei Plüsch-/Süßwaren-Mischkarten bleiben needs-review. Weihnachtsbaumkugel und Jute-Nikolaus-Sack sind Nonfood und ausgeschlossen. Keine Karte wird ohne sichere Produkt-/Kartenabgrenzung freigegeben.
+
+
+## Lidl-Seiten 28–29 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Die unabhängige PDF-Prüfung findet auf Seite 28 fünf Foodkarten und auf Seite 29 acht Foodkarten (insgesamt 13). Das Artefakt bindet vier Zeilen an Seite 28: zwei Produkt-/Preis-/Packungszuordnungen sind plausibel (Salami Trio 2,99 € / 120 g; Salami nach französischer Art 3,49 € / 200 g), eine Ziegenfrischkäsezeile hat trotz sichtbarer 3,99 € einen Parserpreis 5,00 €, und eine Gourmet-Salami-Zeile ist ohne sichere Produkt-/Packungsbindung. Seite 29 liefert keine Parserkarte; acht Foodkarten fehlen. Alle Fälle bleiben needs-review; Lidl bleibt wegen Kartenlücken, unbekannten Layouts und offenem Filialnachweis unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages28-29-audit.json` (lokaler Prüfpfad; nicht Teil des öffentlichen Repositories).

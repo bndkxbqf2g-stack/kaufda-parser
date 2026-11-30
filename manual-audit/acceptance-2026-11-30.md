@@ -3178,3 +3178,13 @@ Netto ist damit nicht vollständig abgenommen: Die physische Quelle ist erreichb
 - Seite 26 enthält acht klare Favorina-Foodkarten; Seite 27 enthält zwei klare Foodkarten und drei Mischkarten mit Plüsch-/Nonfoodanteil, die needs-review bleiben. Der Parser bindet keine Karte dieser Seiten.
 - Zwei reine Nonfoodkarten (Weihnachtsbaumkugel, Jute-Nikolaus-Sack) wurden ausgeschlossen. Lidl bleibt wegen fehlender Karten, Mischkarten und offenem Filialnachweis unvollständig.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 28–29 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die unabhängige Soll-Liste umfasst 13 Foodkarten: Seite 28 Salami Trio (120 g, 2,99 €), Gourmet-Salami (80 g, 1,99 €), französische Salami (200 g, 3,49 €), Paleta Serrana Reserva (ab 3,75 kg, 42,99 €; Lidl-Plus-Coupon −5 €) und Ziegenfrischkäse im Speckmantel (150 g, 3,99 €); Seite 29 Pizza (430/470 g, 3,29 €; Lidl Plus −17 %), frische gefüllte Eierteigware (250 g, 1,99 €), Pesto (190 g, 1,99 €), Stracciatella di Burrata (140 g, 1,99 €), Parmigiano Reggiano (100 g, 2,69 €), Tête de Moine AOP (400 g, 12,99 €), Vita d’Or Nussöl (250 ml, 3,49 €) und Carpaccio vom Rind (120 g, 3,99 €).
+
+- Parserabgleich: 4 Zeilen auf Seite 28, davon 2 plausibel produkt-/preis-/packungsgebunden; die Ziegenfrischkäsezeile ist mit 5,00 € statt sichtbarer 3,99 € fehlgebunden, die Gourmet-Salami-Zeile ohne sichere Produkt-/Packungsbindung. Seite 29: 0 Parserkarten; 8 Foodkarten fehlen. Keine Karte wird ready.
+- Offene Abweichungen: Paleta Serrana und alle acht Seite-29-Karten fehlen; die beiden uneindeutigen Seite-28-Zeilen bleiben needs-review. Die Originalquelle liefert die Sollwerte, nicht die Parserausgabe.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; die Lidl-Vollabnahme bleibt offen.
+- Detailbeleg lokal: `/tmp/lidl-pages28-29-audit.json`.
