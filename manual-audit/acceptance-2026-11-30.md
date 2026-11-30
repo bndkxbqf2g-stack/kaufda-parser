@@ -2231,3 +2231,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **0** | **6 klar** | Zusätzlich 1 ungeklärter Coupon | **0** | **6 fehlend, 1 Review** |
 
 Die sechs Food-PAYBACK-Coupons sind bedingte Punkteaktionen und nicht als Produktpreise zu veröffentlichen. Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 76–80 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 76 | 0 | Modulare Küche, Buffetschrank und Kücheninsel, ausschließlich Online-/Nonfood | 0 | 0 |
+| 77 | 0 | Betten und Tagesbett, ausschließlich Online-/Nonfood | 0 | 0 |
+| 78 | 0 | Geschenkband, Wärmesohlen und Handwärmer, Nonfood | 0 | 0 |
+| 79 | 3 | Dressing 250 ml/0,79 €, Beilagensalat 1 kg/2,29 €, Salatschale 300 g/2,29 € | 0 | 3 fehlend |
+| 80 | 8 | Quarkiger Genuss 500 g/1,49 €, Brotaufstrich 150 g/1,19 €, Flammkuchenteig 280 g/0,99 €, Hummus 200 g/0,79 €, Frische Tortelloni 400 g/1,69 €, Gnocchi 600 g/1,49 €, Delikatess Fleischsalat 400 g/1,49 €, Doppel Sandwich 185 g/1,79 € | 0 | 8 fehlend |
+| **Paket** | **11** |  | **0** | **11 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; Netto bleibt wegen fehlender Kartenbindung gesperrt.
