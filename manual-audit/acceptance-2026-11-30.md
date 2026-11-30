@@ -1387,3 +1387,8 @@ Die gesicherten Netto-Originalseiten 27–28 wurden unabhängig geprüft.
 - **Seite 24:** Die Originalseite trägt sichtbar nur den Datumsanker „ab Fr. 27.11.“ und enthält 9 sichtbare Lebensmittelkarten: Müller Froop 150 g/0,39 €; Ferrero Milch-Schnitte 5 × 28 g/1,39 €; Président Camembert L’Aromatique 250 g/2,59 €; Dr. Oetker Löffelglück 500 g/1,99 €; Landreude Advents-Eier 6 Stück/1,99 €; Steinhaus Braten-Aufschnitt 120 g/1,79 €; Weihenstephan Joghurt 500 g/0,89 €; Cheestrings 4 × 20 g/1,79 €; Jacobs Ganze Bohnen 1 kg/12,99 €. Ein Enddatum für diese „ab Fr. 27.11.“-Seite ist im sichtbaren Beleg nicht angegeben; deshalb wird sie für die Zielwoche 30.11.–05.12. nicht als planungsbereite Sollkarte freigegeben und bleibt zeitlich needs-review. Das ALDI-Artefakt liefert auf sourcePageNumber=24 0 Karten.
 
 **Paketbefund:** Seite 1 ist fachlich leer; Seite 24 enthält 9 sichtbare, aber für die Zielwoche zeitlich nicht eindeutig freigegebene Karten. Keine Karte wird automatisch heraufgestuft.
+
+
+## Dokumentationssynchronisierung – 2026-11-30
+
+Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be950f1`. Der aktuelle Statusabgleich steht in `WORK_IMPORT_STATUS.md`, Commit `0a8751ebf533aabf16d401ea3231a60d1be950f1`. Die vorstehenden Lauf- und Prüfstände bleiben historische Belege; sie werden nicht als neuer fachlicher all-check ausgegeben. Die vollständige Fünf-Markt-Abnahme, der Merge und die Veröffentlichung bleiben offen.
