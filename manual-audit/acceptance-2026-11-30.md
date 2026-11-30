@@ -2842,3 +2842,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195250 | Tanqueray Gin, 14,99 €, 0,7 l | keine Karte | fehlt |
 
 Paketbilanz: 5/10 unabhängige Sollkarten im Parserartefakt, 5 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Diese Karten sind Getränke/Lebensmittel und für die Zielwoche gültig. Die EDEKA-Abnahme bleibt offen, weil die offizielle Quelle keine Prospektseitenbindung liefert und weitere Kartenpakete noch nicht abgeglichen sind.
+
+
+## EDEKA-Karten 151–160 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16196432 | Red Bull Energy Drink, 0,99 €, 0,25 l Dose + 0,25 € Pfand | vorhanden, 0,99 €, 0,25 l, ready | passend |
+| 16196430 | Vitrex Mineralwasser, 3,49 €, 6×1,5 l + 1,50 € Pfand | vorhanden, 3,49 €, 6×1,5 l, ready | passend |
+| 16196438 | Valensina Saft/Nektar, 1,65 € regulär bzw. 1,40 € App, 1 l + 0,25 € Pfand | vorhanden, regulär 1,65 €, loyaltyPrice 1,40 €, 1 l, ready | passend |
+| 16196440 | Coca-Cola/Fanta/Sprite/Mezzo Mix, 1,11 €, 1,25 l + 0,25 € Pfand | vorhanden, 1,11 €, 1,25 l, ready | passend |
+| 16196794 | Veltins Pilsener, 11,99 € regulär bzw. 10,99 € App, 20×0,5 l + 3,10 € Pfand | keine Karte | fehlt |
+| 16195226 | Sierra Tequila, 9,99 €, 0,7 l | keine Karte | fehlt |
+| 16195237 | Grey Goose Vodka, 29,99 € regulär bzw. 27,99 € App, 0,7 l | keine Karte | fehlt |
+| 16195132 | Glenmorangie Whisky, 29,99 € regulär bzw. 27,99 € App, 0,7 l | keine Karte | fehlt |
+| 16195130 | Rotkäppchen Sekt/Fruchtsecco, 1,00 €, 0,2 l | keine Karte | fehlt |
+| 16195249 | Maybach Wein, 7,99 €, 3 l | keine Karte | fehlt |
+
+Paketbilanz: 5/10 unabhängige Sollkarten vorhanden, 5/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Die vorhandenen App-/Regulärpreise sind getrennt und Pfandangaben stehen im sichtbaren Beschreibungstext. EDEKA bleibt wegen fehlender Prospektseitenbindung und weiterer Kartenpakete unvollständig.
