@@ -2367,3 +2367,32 @@ test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
   assert.notEqual(classifyFood('SENSIPLAST Wärmflasche', 'Tiefpreis Garantie').label, 'food');
   assert.equal(classifyFood('Mineralwasser', '1,5 l').label, 'food');
 });
+
+
+test('Metriken trennen veröffentlichte Angebote von Food-Kandidaten', () => {
+  const offer = { ...assessOffer(fixture.cards[0], market, mergeConfig(), fixture.capturedAt).offer, marketLocationStatus: 'matched' };
+  const result = {
+    market: 'Lidl Zellingen',
+    marketKey: 'Lidl-Zellingen',
+    locationStatus: 'matched',
+    completenessStatus: 'incomplete',
+    recognizedOfferCount: 2,
+    foodOfferCount: 2,
+    uncertainCount: 0,
+    rejectedCount: 0,
+    unrecognizedCount: 0,
+    offers: [offer],
+    reviewItems: [{ state: 'needs-review', classification: { label: 'food' } }]
+  };
+  const document = buildOffersDocument({
+    config: mergeConfig(),
+    results: [result],
+    offers: [offer],
+    fetchedAt: fixture.capturedAt
+  });
+
+  // Summary.foodOfferCount is the published Top-Level-Angebotbestand;
+  // markets[0].foodOfferCount is the upstream Food-Kandidatenbestand.
+  assert.equal(document.summary.foodOfferCount, 1);
+  assert.equal(document.markets[0].foodOfferCount, 2);
+});
