@@ -1169,3 +1169,18 @@ Die offiziellen ALDI-Seiten wurden aus dem gesicherten 34-seitigen KW49-PDF gere
 ### EDEKA – unabhängiger Seitendenominator weiterhin nicht verfügbar
 
 Der offizielle strukturierte Angebotslauf belegt 248 Karten (121 Food), aber `targetPageCount=0` und für jede Karte `sourcePageNumber=null`. Die Karten enthalten Produkt-, Packungs-, Preis-, App- und teilweise PAYBACK-Felder, liefern jedoch keine unabhängige Prospektseiten- oder Kartenflächenreferenz. Eine vollständige Soll-Liste mit Seitenbelegen und daraus abgeleiteten Fehlkarten wäre daher nicht belegbar. EDEKA bleibt `incomplete`; benötigt wird ein offizielles Prospekt/PDF mit Seiten- oder Kartenbelegen. Kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 2–3
+
+Die offiziellen DE5103-Seiten 2 und 3 wurden aus dem gesicherten 57-seitigen Prospekt gerendert. Die Standortbindung stammt weiterhin ausschließlich aus Viewer/Region DE5103 und der Filiale Nürnberger Straße 12; DE4873-Detail-URLs werden nur als eingebettete Produktlinks behandelt.
+
+**Seite 2 – 9 Lebensmittelkarten**
+
+Tafeläpfel 2-kg-Beutel 1,99 €; rote Spitzpaprika 1 kg 1,79 €; Kerrygold Butter 250 g 1,49 €; Müller Milchreis/Kochmilchreis/Grießpudding 160–200 g 0,44 €; K-Classic Mini-Mozzarella 125 g 0,99 €; K-Classic Hirtenkäse 250 g 1,19 €; Corny Müsliriegel 96–150 g 1,79 €; Müllermilch 400 ml 0,69 €; Ferdi Fuchs Mini-Würstchen 130 g 1,11 €. Das historische DE5103-Artefakt enthält für `sourcePageNumber=2` **0 Karten**; alle neun bleiben bestätigte Fehlkarten.
+
+**Seite 3 – 8 Lebensmittelkarten**
+
+Rama 500 g 1,29 €; Birkel Trulli 500 g mit Mehrfachpreis 1,29 € je 1, 0,99 € je 4 bzw. 0,89 € je 6 Packungen; Chio Chips 150 g 0,99 €; Frosta Fertiggericht 450–500 g 2,59 € bzw. XTRA 2,29 €; Philadelphia 175 g 1,11 € bzw. XTRA 0,99 €; Rougette Ofenkäse 180 g 2,49 €; Oatly Haferdrink 1 l 1,79 € bzw. XTRA 1,66 €; Oro di Parma Tomatenmark 200 g 1,29 € bzw. XTRA 1,11 €. Das historische Artefakt enthält nur Oatly mit 1,66 €; sieben Karten fehlen, Mehrfach- und XTRA-Bedingungen bleiben kartenbezogen.
+
+**Paketbefund:** 17 unabhängige Foodkarten, 1 historische Zuordnung, 16 bestätigte Fehlkarten. Der Karten-/Preisabgleich bleibt für DE5103 unvollständig; kein All-check oder Feed wurde gestartet.
