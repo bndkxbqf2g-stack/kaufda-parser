@@ -3628,3 +3628,8 @@ Der GitHub-Testlauf [#46456471684](https://github.com/bndkxbqf2g-stack/kaufda-pa
 Das historische Artefakt bestätigt den Standort Nürnberger Straße 12, 97076 Würzburg-Grombühl (DE5103), ist fachlich aber nicht abnahmefähig: 59 Seiten und 447 Indexkarten wurden geladen, jedoch 0 Offers erkannt; `targetPageCount=0`, `imageOcrAttempted=0`, Preisfelder in den Reviewdaten fehlen, und die Reviewliste ist auf 396 Einträge gekürzt. Hinweise nennen fehlende Produkt-/Preiszuordnung im Viewerindex und unlesbaren PDF-Text. Das beweist weder „keine Angebote“ noch Vollständigkeit.
 
 Erforderlich ist ein frisches Artefakt auf dem aktuellen PR-Head mit sichtbaren Seiten-/Kartenbelegen und vollständiger Rohdiagnostik. Andere Marktprüfungen sind davon unabhängig.
+
+
+## Korrektur Netto-CI-Zuordnung (2026-11-30)
+
+Die frühere Zuordnung nannte für den Netto-Fix die falsche Actions-Run-ID. Der exakte erfolgreiche Testlauf für Code-Head `3564f0289282c227d614e29807c907048e1d25a4` ist [Run #46457220030](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46457220030). [Run #46456471684](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46456471684) gehört zum vorherigen EDEKA-Dokumentations-Head `cc0a79fa4e5774bc297933a2814cf05c85b340bd`. Die technische Regression ist damit korrekt belegt; die unabhängige vollständige Netto-Kartenabnahme bleibt offen.
