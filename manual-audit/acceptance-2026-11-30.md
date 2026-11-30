@@ -2922,3 +2922,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195361 | Ritter Sport, 1,69 € regulär bzw. 1,44 € App, Packungsgröße im Originalanker nicht angegeben | vorhanden, regulär 1,69 €, loyaltyPrice 1,44 €, Packung fehlt, needs-review | prüfpflichtig |
 
 Paketbilanz: 5/10 vorhanden, 5/10 fehlend, 0 falsch zugeordnet; 2 vorhandene Karten bleiben wegen fehlender Packungsbelege prüfpflichtig. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 191–200 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16195363 | Trolli Fruchtgummi, 0,79 €, 150 g | keine Karte | fehlt |
+| 16195386 | funny-frisch Ofen Chips, 1,19 €, 115 g | vorhanden, 1,19 €, 115 g, ready | passend |
+| 16195393 | funny-frisch Intense, 1,19 €, 110 g | keine Karte | fehlt |
+| 16195407 | funny-frisch Erdnuss Flippies, 1,29 €, 175 g | vorhanden, 1,29 €, 175 g, ready | passend |
+| 16195416 | M&M's, 40 PAYBACK-Extra-Punkte, kein Produktpreis | keine Preis-Karte | preisfreie Punkteaktion |
+| 16195453 | Maoam Kracher, 20 PAYBACK-Extra-Punkte, kein Produktpreis | keine Preis-Karte | preisfreie Punkteaktion |
+| 16195499 | Lambertz Compliments, 50 PAYBACK-Extra-Punkte, kein Produktpreis | keine Preis-Karte | preisfreie Punkteaktion |
+| 16195461 | Gut & Günstig Stapelchips, 15 PAYBACK-Extra-Punkte, kein Produktpreis | `price=0`, `planningStatus=ready` | bestätigter Parserfehler; muss prüfpflichtig bleiben |
+| 16195492 | EDEKA Herzstücke Tafelschokolade, 1,49 €, 100 g | vorhanden, 1,49 €, 100 g, ready | passend |
+| 16196304 | 20 % Rabatt auf Max-Balance-Artikel, kein Einzelpreis | keine Preis-Karte | preisfreie Rabattaktion |
+
+Paketbilanz: 4 bepreiste Karten vorhanden, 2 bepreiste Karten fehlend; 4 preisfreie Aktionen separat. Der Gut-&-Günstig-Fall ist ein bestätigter Zero-Price/PAYBACK-Fehler und darf nicht als `ready` gelten. EDEKA bleibt unvollständig.
