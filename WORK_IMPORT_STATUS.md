@@ -613,3 +613,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Lidl Seiten 1–3 – offizieller PDF-/Lidl-Plus-Abgleich – 2026-11-30
 
 Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 1–3 unabhängig geprüft. Seite 1 ist eine allgemeine Lidl-Plus-Adventskalenderwerbung ohne eigenständige Angebotskarte. Seite 2 enthält drei bedingte Food-Coupons (Belbake, Backwaren, Alesto); der 5-€-Coupon und Parkside-Rabatt sind keine Foodkarten. Seite 3 enthält drei klare Food-Coupons (Favorina-Weihnachtsmann, Milbona, Weine) sowie eine gemischte Karte „Mini-Weihnachtsstern oder Fin Carré Schokolade“, die wegen der Nonfood-/Food-Alternative `needs-review` bleibt. Diese Lidl-Plus-Coupons haben keinen Produktpreis und dürfen nicht als normale Preisangebote veröffentlicht werden. Für Seiten 1–3 ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; der Block bleibt offen.
+
+
+### Lidl Seiten 4–5 – offizieller PDF-Abgleich – 2026-11-30
+
+Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 4–5 unabhängig geprüft. Seite 4 ist ein Gewinnspiel-/Werbeabschnitt ohne Lebensmittelkarten. Seite 5 enthält zwei Foodkarten: Alesto Walnusskerne 200 g/1,49 € (gültig ab 30.11.) und Milka Weihnachtsmann 45 g/0,99 € (gültig ab 30.11.); Starbox, Raclette-Grill und Boots sind Nonfood. Für diesen Block ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; beide Foodkarten bleiben im Abgleich offen.

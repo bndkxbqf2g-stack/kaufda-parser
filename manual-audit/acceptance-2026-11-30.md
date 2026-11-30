@@ -2275,3 +2275,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **6 klar** | **zusätzlich 1 gemischte Review-Karte** | **0** | **6 fehlend, 1 Review** |
 
 Der Lidl-Plus-Block ist damit unabhängig abgegrenzt, aber nicht als Preisangebot freigegeben. Die vorhandene Parserausgabe liefert für diese Seiten keinen belastbaren Seiten-/Kartenbeleg; unbekannte Zuordnungen bleiben `needs-review`.
+
+
+### Lidl Zellingen – PDF-Seiten 4–5 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig im Prospekt KW 49/2026.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 4 | 0 | Gewinnspiel-/Teilnahmebedingungen, keine Foodkarte | 0 | 0 |
+| 5 | 2 | Alesto Walnusskerne 200 g/1,49 €; Milka Weihnachtsmann 45 g/0,99 €; Starbox, Raclette-Grill und Boots Nonfood | 0 | 2 fehlend |
+| **Paket** | **2** |  | **0** | **2 fehlend** |
+
+Der Preis-/Gültigkeitsbeleg stammt aus derselben Originalkarte. Die vorhandene Parserausgabe liefert für Seiten 4–5 keinen belastbaren Seiten-/Kartenbeleg; unbekannte Zuordnungen bleiben `needs-review`.
