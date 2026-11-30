@@ -2327,3 +2327,16 @@ Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f26
 | **Paket** | **0** | **8 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
 
 Die unabhängige Abgrenzung bestätigt, dass Seiten 10–11 keine Foodkarten enthalten. Die fehlende Seitenbindung des Artefakts verhindert hier keine Food-Abnahme.
+
+
+### Lidl Zellingen – PDF-Seiten 12–13 unabhängiger Kartenabgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig im Prospekt KW 49/2026.
+
+| Seite | unabhängige Foodkarten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 12 | 0 | Handtuchwärmer, Wandheizlüfter, Ölradiator, Glaspanel-Heizgerät, Heizlüfter und Infrarot-Heizpanel, Online-Nonfood | 0 | 0 |
+| 13 | 0 | Schneejacke/-hose, Schneeoverall, LED-Winterstiefel, Seamless-Unterwäsche, Kinder-Skibrille, Ski-/Snowboardhelm und Premium-Photochromic-Helm, Nonfood | 0 | 0 |
+| **Paket** | **0** | **13 Nonfoodkarten** | **0** | **0 Foodkarten fehlend** |
+
+Die unabhängige Abgrenzung bestätigt, dass Seiten 12–13 keine Foodkarten enthalten. Die fehlende Seitenbindung des Artefakts verhindert hier keine Food-Abnahme.
