@@ -813,3 +813,10 @@ Die offizielle Netto-Seite 9 wurde unabhängig gerendert. Acht Foodkarten sind e
 ### Netto Thüngersheim – Seite 10 Fleisch-/Backabgleich (2026-11-30)
 
 Die offizielle Netto-Seite 10 wurde unabhängig gerendert. Fünf Foodkarten sind eindeutig: Hähnchen-Minutensteaks 400 g/4,99 €; Schweine-Nackensteaks 600 g/4,49 €; Schnittbrötchen Stück/0,19 €; Bratwurst gebrüht 540 g/3,79 €; Geflügelbratwurst 400 g/3,69 €. Alle fünf sind als Dauertief-/Dauersortimentspreise gekennzeichnet. Das Artefakt liefert 0/5 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Abnahmefortschritt ALDI – Seiteninventur synchronisiert (2026-11-30)
+
+Die aktuelle Abnahmedatei enthält jetzt unabhängige Original-/Parserabgleiche für alle ALDI-Seitenbereiche 1–34: Seiten 1–3, 4, 5–10, 11–15, 16–21, 22–24, 25–29 und 30–34. Für Seite 5 ist die Originalquelle [KW49-Seite 5](https://prospekt.aldi-sued.de/kw49-26-op-mp/page/5) mit acht räumlich getrennten Karten belegt: sechs Foodkarten (Dr. Oetker Backmischung, Iglo Schlemmerfilet, Iglo Rahm-Spinat, Fuze Tea, Heinz Ketchup, Melitta Filterkaffee) sowie Perwoll und Purina One als Nonfood/Tierbedarf. Das zugehörige Marktartefakt bestätigt vier Foodkarten korrekt; Dr. Oetker und Heinz fehlen. Die Nonfood-Karten wurden nicht als Food veröffentlicht.
+
+Diese Synchronisierung ist eine Dokumentationszusammenfassung und kein neuer Parser- oder All-check-Lauf. Die ALDI-Abnahme bleibt gesperrt, weil trotz der vorhandenen Seiteninventur offene Karten-/Preisfälle bestehen (u. a. Seite 1, Seite 24 und weitere fehlende Karten in den dokumentierten Paketen). Die vollständige Fünf-Markt-Abnahme ist weiterhin nicht erreicht; kein Feed wurde veröffentlicht.
