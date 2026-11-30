@@ -453,3 +453,12 @@ Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuch
 - Diese vier Karten passen zu vier Originalblöcken. Die Packungs-/Mengenbindung der Entenkeulen ist unvollständig (Original: 530 g plus 120 g Sauce = 650-g-Packung; Artefakt: nur „2 Stück“), daher `needs-review`.
 - Sechs Originalblöcke fehlen im Artefakt: LE GUSTO Wintergewürz, PENFOLDS Koonunga Hill, 2025 Côtes du Roussillon, MEINE METZGEREI Spießbraten, Spirituosen-Sammelfeld und Geldermann Les Premiers Rosé. Die frühere Angabe „4 im Artefakt / 7 fehlend“ war rechnerisch falsch; die nicht zugeordnete „ab Fr. 27.11.“-Liste bleibt fremder historischer Befund.
 - Ergebnis: Seite 24 ist jetzt mit Sollzahl 10, Parserzahl 4, Übereinstimmungen 4, Fehlkarten 6 und 1 unvollständiger Packungszuordnung belegt. Wegen Gültigkeit ab 04.12. und offener Karten bleibt ALDI unvollständig; kein `ready` für den Planungstag 30.11.
+
+
+### Lidl Seite 19 – belegter Golden-Fixture-Abgleich mit Marktartefakt – 2026-11-30
+
+- Original-Soll: offizielles Lidl-PDF SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, Seite 19; 8 Food-/Getränkekarten. Softlan, Floralys und Sheba bleiben ausgeschlossen.
+- Marktartefakt [15320241083](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320241083), Lauf [#46285594863](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863), Artefakt-SHA-256 `595f9550d58bc1f3f16fb49b05c2d4383633b5144d8a6542195cf0aed3653672`: `sourcePageNumber=19` enthält 7 Karten.
+- 7 Übereinstimmungen: Bergader Bergbauern Käse 250 g/2,99 €, Babybel Mini Original 200 g/3,33 €, Bürger Gnocchi XXL 1 kg/3,49 €, Thomy Les Sauces Hollandaise 300 ml/0,99 €, Pfanner Eistee 2 l/1,29 €, Paulaner Spezi 12×0,33 l/7,99 € mit Lidl Plus 7,49 € und Red Bull 6×0,25 l/5,29 €. Bacardi Rum 1,5 l/18,99 € fehlt.
+- Alle sieben Artefaktkarten sind food/high, aber wegen globaler Unvollständigkeit `needs-review`; kein `ready` wird heraufgestuft.
+- Offene Metriklücke im selben Artefakt: `summary.foodOfferCount=52`, Marktobjekt `foodOfferCount=55`. Diese Summenabweichung wird nicht als Kartenabdeckung interpretiert und benötigt einen separaten Metriktest.
