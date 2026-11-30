@@ -2882,3 +2882,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16196404 | hohes C ALL-IN-ONE Fruchtsaftgetränk, 1,99 €, 0,85 l + 0,25 € Pfand | keine Karte | fehlt |
 
 Paketbilanz: 0/10 vorhanden, 10/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. Die Sollkarten sind eindeutig bepreiste Getränkeangebote und für die Zielwoche gültig. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 171–180 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16196424 | Volvic Tee/Touch, 1,19 €, 1,5 l + 0,25 € Pfand | vorhanden, 1,19 €, 1,5 l, ready | passend |
+| 16196406 | Knabe Kola/Mix Kola & Orange, 0,99 €, 0,33 l + 0,25 € Pfand | vorhanden, 0,99 €, 0,33 l, ready | passend |
+| 16196416 | Capri-Sun, 3,49 €, 10×0,2 l | keine Karte | fehlt |
+| 16196484 | true fruits Smoothie, 2,29 €, 250 ml | vorhanden, 2,29 €, 250 ml, ready | passend |
+| 16196701 | Bayreuther Hell/Alkoholfrei, 13,99 €, 20×0,5 l + 3,10 € Pfand | keine Karte | fehlt |
+| 16196726 | Adelholzener Mineralwasser, 5,99 €, 12×0,75 l + 3,30 € Pfand | vorhanden, 5,99 €, 12×0,75 l, ready | passend |
+| 16196718 | flumi Cola-Mix/Limonade, 5,99 €, 20×0,5 l + 3,10 € Pfand | vorhanden, 5,99 €, 20×0,5 l, ready | passend |
+| 16196750 | Tyskie Pils, 300 PAYBACK-Extra-Punkte, 20×0,5 l + 3,10 € Pfand, kein Produktpreis | keine Preis-Karte | separat prüfpflichtige Punkteaktion |
+| 16196741 | Franken Brunnen/Förstina Schorle, 7,49 €, 12×0,75 l + 3,30 € Pfand | vorhanden, 7,49 €, 12×0,75 l, ready | passend |
+| 16196802 | Erdinger Weissbräu, 13,99 € regulär bzw. 12,99 € App, 20×0,5 l + 3,10 € Pfand | keine Karte | fehlt |
+
+Paketbilanz: 6/9 bepreiste Karten vorhanden, 3/9 bepreiste Karten fehlend; die zehnte Kartenfläche (Tyskie) ist eine preisfreie PAYBACK-Aktion und wird nicht als Produktpreis gezählt. Keine falsche Preis-/Packungszuordnung. EDEKA bleibt unvollständig.
