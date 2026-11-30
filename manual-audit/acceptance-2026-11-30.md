@@ -2473,3 +2473,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **0** | **keine konkreten Lebensmittelangebote** | **0** | **0 Foodkarten fehlend** |
 
 Dieser Block liefert keinen Food-Fehltreffer. Die fehlende Seitenbindung in den übrigen Kaufland-Paketen und die offene Gesamtseitenabdeckung bleiben bestehen; DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 18–19 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 18 | 11 | Tafeltrauben 2,99 €/kg; Mango 0,99 €/Stück; Heidelbeeren 125 g/1,99 €; Erdbeeren 250 g/2,99 €; rote Kiwis 300 g/2,79 €; Birnen 1 kg/2,49 €; Pflaumen 1 kg/1,99 €; Orangen 1,5 kg/2,49 €; Mini-Wassermelone 2,99 €; Papaya 2,49 €; Pomelo 1,99 € | 0 | 11 fehlend |
+| 19 | 10 | Kürbis 0,99 €/kg; Spitzkohl 0,99 €; Möhren 1 kg/0,99 €; Cherryrispentomaten 200 g/2,49 €; Zwiebeln 2 kg/1,79 €; Romatomaten 500 g/1,59 €; Salat 1,59 €; Minigurken 750 g/2,49 €; Rosenkohl 750 g/1,11 €; Ingwer 3,99 €/kg | 0 | 10 fehlend |
+| **Paket** | **21** | **Obst-, Gemüse- und Grundpreise kartenbezogen** | **0** | **21 fehlend** |
+
+Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für Seiten 18–19 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
