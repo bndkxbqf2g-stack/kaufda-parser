@@ -1164,3 +1164,8 @@ Die offiziellen ALDI-Seiten wurden aus dem gesicherten 34-seitigen KW49-PDF gere
 **PDF-Seite 24:** Fünf Foodkarten sind sichtbar: KÄFER Schweinebraten vom Nacken, 500 g, 5,49 €; KÄFER Entenkeulen, 650-g-Packung, 9,99 €; LE GUSTO Gewürzmühlen, 38/80/160 g, 5,99 €; Lyttos griechisches natives Olivenöl extra, 500 ml, 7,49 €; sowie Spießbraten, variable Gewichte, 6,99 €/kg. Das offizielle ALDI-Artefakt enthält Schweinebraten, Entenkeulen und Gewürzmühle; Olivenöl und Spießbraten fehlen. Zusätzlich sichtbare Wein-/Spirituosenkarten bleiben getrennte Getränke-Reviews.
 
 **Paketbefund:** 7 eindeutig bepreiste Foodkarten auf den beiden Seiten; 3 historische/offizielle Parserzuordnungen, 4 bestätigte Fehlkarten (Pesto, Raclettekäse, Olivenöl, Spießbraten). Variable Packung/Varianten bleiben `needs-review`. ALDI bleibt fachlich unvollständig; kein All-check oder Feed wurde gestartet.
+
+
+### EDEKA – unabhängiger Seitendenominator weiterhin nicht verfügbar
+
+Der offizielle strukturierte Angebotslauf belegt 248 Karten (121 Food), aber `targetPageCount=0` und für jede Karte `sourcePageNumber=null`. Die Karten enthalten Produkt-, Packungs-, Preis-, App- und teilweise PAYBACK-Felder, liefern jedoch keine unabhängige Prospektseiten- oder Kartenflächenreferenz. Eine vollständige Soll-Liste mit Seitenbelegen und daraus abgeleiteten Fehlkarten wäre daher nicht belegbar. EDEKA bleibt `incomplete`; benötigt wird ein offizielles Prospekt/PDF mit Seiten- oder Kartenbelegen. Kein All-check oder Feed wurde gestartet.
