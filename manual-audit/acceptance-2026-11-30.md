@@ -3355,3 +3355,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Keine Foodkarte fehlt in diesem Paket; die zusätzliche Fehlklassifikation wird nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages64-65-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 66–67 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten und neun Nonfoodkarten: Seite 66 zwei Matratzen sowie Spannbettlaken und Bettwäsche; Seite 67 Thermo-Rollo, Duo-Rollo, Plissee, Drehtürenschrank und Funktionsbett. Der Parser liefert 0 Karten. Das Paket enthält keine Food-Lücke.
+
+- Eindeutige Online-/Haushalts-/Möbelkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages66-67-audit.json`.

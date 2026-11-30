@@ -1125,3 +1125,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Nonfood-/Servicekarten wurden nicht in den Food-Kartendenominator aufgenommen; es gibt in diesem Paket 0 Foodkarten und 0 Food-Lücken.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-pages64-65-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 66–67 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 66 enthält vier Online-/Schlafzimmerkarten (zwei Matratzen, Spannbettlaken und Bettwäsche), Seite 67 fünf Haushalts-/Möbelkarten (Rollos, Plissee, Drehtürenschrank und Funktionsbett). Alle neun Karten sind eindeutig Nonfood. Das Parserartefakt liefert auf beiden Seiten 0 Zeilen; es gibt in diesem Paket keine Foodkarten und keine Food-Lücke.
+
+- Eindeutige Nonfoodkarten werden nicht in den Food-Kartendenominator aufgenommen.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages66-67-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
