@@ -2616,3 +2616,8 @@ Soll: 3 Getränkekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 3 offen/feh
 ### Netto Thüngersheim – Seite 4 vollständige Obstfelder (2026-11-30)
 
 Soll: 7 Obstkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 offen/fehlend. Referenzpreise und Aktionspreise wurden getrennt erfasst; keine Karte wird aus der sichtbaren Highlight-Fläche ohne Seitenbindung freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 5 vollständige Gemüsefelder (2026-11-30)
+
+Soll: 7 Gemüse-/Frischekarten, 0 Parserkarten mit belastbarem Seitenbeleg, 7 offen/fehlend. Aktions- und Referenzpreise sind getrennt erfasst; keine Karte wird ohne Seitenbindung freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.

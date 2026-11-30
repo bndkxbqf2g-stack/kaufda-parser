@@ -783,3 +783,8 @@ Die offizielle Netto-Seite 3 wurde unabhängig gerendert. Drei Getränkekarten s
 ### Netto Thüngersheim – Seite 4 Obstabgleich (2026-11-30)
 
 Die offizielle Netto-Seite 4 wurde unabhängig gerendert. Sieben Obstkarten sind eindeutig: Chiquita Passionsfrüchte 3er-Schale/1,99 €; Ananas 1 kg/1,49 € statt 1,69 €; Mango Stück/1,11 € statt 1,59 €; Chiquita Bananen 1 kg/1,99 € statt 2,49 €; Erdbeeren 250 g/2,99 € statt 3,79 €; Avocado Stück/1,99 € statt 2,29 €; Himbeeren 125 g/1,99 €. Das Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 5 Gemüseabgleich (2026-11-30)
+
+Die offizielle Netto-Seite 5 wurde unabhängig gerendert. Sieben Gemüse-/Frischekarten sind eindeutig: Gurke Stück/0,69 € statt 0,89 €; Snackradieschen 200 g/0,66 € statt 0,79 €; Eisbergsalat Stück/0,99 € statt 1,29 €; Champignons weiß 400 g/1,69 € statt 1,99 €; Tomaten 500 g/1,39 € statt 1,69 €; Chinakohl 1 kg/0,99 € statt 1,29 €; Speisekürbis Hokkaido 1 kg/0,99 € statt 1,19 €. Das Artefakt liefert 0/7 belastbare Seitenbindungen; Netto bleibt `incomplete`.
