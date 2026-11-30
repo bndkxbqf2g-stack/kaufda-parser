@@ -1267,3 +1267,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 6 enthält ach
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen weiterer ungeprüfter Seiten und fünf offenen Karten unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages6-7-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 8–10 (unabhängiger Food-/Getränke-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 8 enthält acht Food-/Getränkekarten; der Parser bindet fünf und übersieht drei Weinkarten (Grauburgunder, Vino Nobile, Foglia Primitivo). Seite 9 enthält sieben Foodkarten; sechs sind gebunden, die Vanillestange fehlt. Seite 10 enthält neun Food-/Getränkekarten; fünf sind gebunden, H-Milch, Jaffa Cake, Winterpunsch und Glühwein fehlen. Damit sind 24 Karten sichtbar, 16 Parserzeilen plausibel gebunden und acht offen. Kornschatz bleibt wegen fehlender Packungsangabe needs-review; Zeitraum 30.11.–05.12.2026 ist sichtbar.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen weiterer ungeprüfter Seiten und acht offenen Karten unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages8-10-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
