@@ -1758,3 +1758,13 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 52 enthält ausschließlich Beleuchtungs-/Nonfoodkarten (LED-Leuchtpanel, LED-Schienenleuchte/Deckenspot, LED-Tisch-/Klemmleuchte und LED-Solar-Strahler). Seite 53 enthält ausschließlich weitere Beleuchtungs-/Nonfoodkarten (LED-Wand-/Deckenleuchte, LED-Deckenleuchte, OSRAM LED-Lampen, LIVARNO LED-Filamentlampen und LED-Röhren-Stehleuchte).
 - Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-/Nonfood-Bedingungen bleiben außerhalb des Lebensmittelfeeds.
+
+
+### Lidl Zellingen – PDF-Seiten 54–55 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 54/55 SHA-256 `9eb434f3fbd1b9e065dc4ae161d669ae6894e60b85c8d8c0a6ce90e9735fc982` bzw. `d99e3d4d4cdfa38bd6abea6d7f0d38cffc76a0d8cdca0f5a99df1b9c1c2ef8df`; Textauszug SHA-256 `6d60db6463096cd69fee463cc0512f01456a1da0fb0ceccbaa174c9d0933de7b`.
+
+- Seite 54 enthält ausschließlich sechs Lupilu-Bekleidungs-/Schuhkarten: Sweatanzug, Strickpullover, Thermo-Leggings, Thermo-Cargohose, Wide-Leg-Jeans und Winterstiefel.
+- Seite 55 enthält ausschließlich fünf Kinderbekleidungs-/Schuhkarten: Lupilu Langarmkleid, Thermo-Jeggings, ESMARA KIDS Nicki-Anzug, ESMARA KIDS Thermoleggings und ESMARA KIDS/Lupilu Thermo-Socken.
+- Erwarteter Lebensmittelstatus: alle 11 Karten `nonfood`; keine Lebensmittel- oder Getränkekarte sichtbar. Preise und Größen werden deshalb nicht als Food-Sollwerte geführt.
+- Im geprüften Lidl-Artefakt `/tmp/run125-lidl/parts/Lidl-Zellingen.json` sind für `sourcePageNumber=54/55` 0 Karten vorhanden. Das stimmt mit der unabhängigen Abgrenzung überein; diese Seiten liefern keinen Food-Fehlbestand.

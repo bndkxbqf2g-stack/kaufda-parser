@@ -365,3 +365,7 @@ Unabhängiger Originalabgleich: Seiten 50–51 enthalten ausschließlich Elektro
 ### Lidl Zellingen – Seiten 52–53 geprüft
 
 Unabhängiger Originalabgleich: Seiten 52–53 enthalten ausschließlich Beleuchtungs-/Nonfoodkarten (4 bzw. 5 Karten), jeweils 0 Foodkarten und 0 Parser-Foodkarten. Keine Foodabweichung; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+- Lidl-Seiten 54–55 geprüft: PDF/Text und gerenderte Seiten zeigen ausschließlich Kinderbekleidung, Schuhe und Thermowäsche (6 Karten auf Seite 54, 5 auf Seite 55). Erwarteter Status für alle 11 Karten: `nonfood`; Parserartefakt liefert 0 Foodkarten, daher kein Food-Fehltreffer.
+- Lidl-Foodabdeckung bleibt trotzdem unvollständig: die offenen Food-Layouts der Seiten 20–38 sowie die globale `targetCardCount=0`-/Review-Trunkierungssperre bestehen. Kein All-check und keine Veröffentlichung ausgelöst.
