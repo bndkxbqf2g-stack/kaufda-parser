@@ -3022,3 +3022,21 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195886 | L'Oréal Paris men expert Deospray/Roll-on | nonfood, preisfreie Aktion | ausgeschlossen |
 
 Paketbilanz: 1 bepreiste Lebensmittelkarte fehlt, 9 Karten korrekt als Nonfood oder preisfreie Nonfood-Aktionen abgegrenzt. Keine falsche Lebensmittelzuordnung.
+
+
+## EDEKA-Karten 241–248 (Abschluss des Kartenankerabgleichs)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | erwarteter Status | Parserabgleich |
+|---|---|---|---|
+| 16195718 | Vitakraft Hunde-Snacks, 1,79 €, 80 g | nonfood/Tiernahrung | ausgeschlossen |
+| 16195756 | Purina Gourmet Katzennahrung, 0,39 €, 85 g | nonfood/Tiernahrung | ausgeschlossen |
+| 16195815 | Purina felix Katzen-Snack, 0,88 € | nonfood/Tiernahrung | ausgeschlossen |
+| 16195775 | Dokas Hunde-Kaustange, 50 PAYBACK-Punkte, 200 g | nonfood/Tiernahrung | ausgeschlossen |
+| 16196513 | Mehrkornbrot, 1,69 €, 750 g | food, bepreist | vorhanden, passend, ready |
+| 16196506 | Gut & Günstig Nuss-Nougat Croissant, 0,59 €/Stück | food, bepreist | vorhanden, passend, ready |
+| 16196494 | Gut & Günstig Baguette, 0,59 €/ca. 250 g | food, bepreist | keine Karte; fehlt |
+| 16196582 | Sweet-Peppacaps-Kirschpaprika, 1,99 €, 100 g | food, bepreist | vorhanden, passend, ready |
+
+Paketbilanz: 3/4 Lebensmittelkarten vorhanden, 1/4 fehlend; 4/4 Tiernahrungskarten ausgeschlossen. Damit sind 248/248 offizielle EDEKA-Kartenanker unabhängig geprüft. Der Markt bleibt wegen fehlender Seitenbindung, fehlender bepreister Karten und ungeklärter PAYBACK-Freigaben unvollständig.

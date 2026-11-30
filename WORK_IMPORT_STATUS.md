@@ -925,3 +925,6 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyroli
 
 
 - EDEKA-Karten 231–240 unabhängig geprüft: 1 bepreiste Lebensmittelkarte fehlt, 9 Karten sind eindeutig Nonfood/Drogerie oder preisfreie Markenaktionen. Fehlend: Freche Freunde Bio-Früchte-Quetschmus 0,79 €/100 g (16195784). Nonfood bzw. preisfreie Aktionen: Coral, Nivea, Odol-med, Tena, Dove, elmex, dusch das, Garnier und L'Oréal. Keine neue Fehlzuordnung; EDEKA bleibt unvollständig. Dokumentations-Head: 9bed60e5d5921cfeeeccaf60b31322cb89db39d3.
+
+
+- EDEKA-Karten 241–248 unabhängig geprüft; damit sind alle 248 offiziellen Kartenanker einmalig abgeglichen. Paket 241–248: 3/4 Lebensmittelkarten vorhanden, 1 bepreiste Lebensmittelkarte fehlt; 4 Tiernahrungskarten als Nonfood ausgeschlossen. Vorhanden: Mehrkornbrot 1,69 €/750 g, Gut & Günstig Nuss-Nougat Croissant 0,59 €/Stück, Sweet-Peppacaps-Kirschpaprika 1,99 €/100 g. Fehlend: Gut & Günstig Baguette 0,59 €/ca. 250 g (16196494). Tiernahrung: Vitakraft, Purina Gourmet, Purina felix und Dokas; keine Lebensmittel-Fehltreffer. EDEKA-Kartenankerabgleich 248/248 abgeschlossen, aber Prospektseitenbindung, 27 bepreiste Fehlkarten und bestätigte PAYBACK-Zero-Price-Fälle halten den Markt unvollständig. Dokumentations-Head: 545f2186c6913309b16670ff087a6284aae81e21.
