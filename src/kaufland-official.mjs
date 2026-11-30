@@ -30,6 +30,20 @@ function validDate(value) {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+/**
+ * Resolve a detail-link store code only in the context of the validated
+ * official 5103 flyer/store proof. DE4873 links may occur in that same issue;
+ * they are not a standalone branch proof.
+ */
+export function kauflandDetailLinkStatus(detailUrlOrStore, locationStatus = 'unknown') {
+  const value = String(detailUrlOrStore ?? '');
+  const store = value.match(/(?:storeName=|DE)(\d{4})/i)?.[1] ?? value.toUpperCase();
+  if (locationStatus !== 'matched') return 'needs-review';
+  if (store === '5103') return 'validated-target-store';
+  if (store === '4873') return 'validated-same-official-issue';
+  return 'needs-review';
+}
+
 function positive(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) && parsed > 0;
