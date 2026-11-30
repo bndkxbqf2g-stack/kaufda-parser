@@ -2122,3 +2122,18 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **22** |  | **0** | **22 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Mehrfachpreis und Nonfood-Abgrenzung bleiben explizit dokumentiert; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 41–45 unabhängiger Nicht-Food-Abgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängiger Foodkarten-Sollwert | sichtbarer Inhalt | Parserkarten mit Seitenbeleg | Ergebnis |
+|---:|---:|---|---:|---:|
+| 41 | 0 | Eventim-/Gutscheinkarten, Gutscheingold, Prepaid-Startpakete | 0 | keine Foodkarte |
+| 42 | 0 | Geschenkkartenübersicht | 0 | keine Foodkarte |
+| 43 | 0 | Holiday-on-Ice-Ticketaktion | 0 | keine Foodkarte |
+| 44 | 0 | Hygieneeinlagen und Hygiene Pants | 0 | keine Foodkarte |
+| 45 | 0 | Slipeinlagen, Tampons und Damenbinden | 0 | keine Foodkarte |
+
+Das Paket liefert keinen neuen Food-Fehltreffer. Die fehlende Seitenbindung des Netto-Artefakts bleibt für die Food-Pakete 1–40 offen; der Markt bleibt insgesamt unvollständig.
