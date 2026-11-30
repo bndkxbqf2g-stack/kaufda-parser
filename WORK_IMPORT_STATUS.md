@@ -192,3 +192,8 @@ Diese Dokumentation ändert keinen Parsercode, keinen Feed und startet keinen al
 ### Netto Thüngersheim – Seiten 45–46
 
 Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 45–46: 0 Foodkarten auf Seite 45 (Hygiene/Drogerie) und 0 Foodkarten auf Seite 46 (Drogerie/Haushalt); historische Parserkarten je Seite 0. Damit 0 fehlende, 0 zusätzliche und 0 falsch zugeordnete Foodkarten für dieses Seitenpaket. Acceptance-Commit: `2975b869e29e0edca888c28b1ae103e2a84e06c5`. Netto bleibt wegen offener Foodkarten-Bindungen auf übrigen Seiten `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 47–48
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 47–48: Seite 47 enthält ausschließlich TV-/Online-, Wellness- und Haushaltsangebote; Seite 48 ausschließlich Bekleidung. Erwartete Foodkarten je Seite 0, historische Parserkarten je Seite 0. Keine Foodabweichung. Acceptance-Commit: `a916c80b380cbf880899dbde3ed0262e52cb0f0c`. Netto bleibt wegen offener Foodkarten-Bindungen auf anderen Seiten `incomplete`.
