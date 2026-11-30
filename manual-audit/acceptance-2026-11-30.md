@@ -1203,3 +1203,10 @@ Die offiziellen DE5103-Seiten 6 und 7 wurden aus dem gesicherten 57-seitigen Pro
 Die beiden Gratis-Coupons und die Korbaktion sind keine unbedingten Produktpreise. Sie bleiben als bedingte Aktionen/needs-review außerhalb normaler planningStatus=ready-Preisangebote, bis ein entsprechendes Datenmodell und eine unabhängige Standort-/Bedingungsprüfung vorliegen. Seite 6 erzeugt keine Food-Fehlkarte; Seite 7 erzeugt zwei fehlende bedingte Food-Aktionen.
 
 Die Nutzerentscheidung hebt die pauschale DE4873-Sperre auf: Ein DE4873-Detail-Link darf innerhalb eines unabhängig validierten DE5103-Prospekts als Produktbeleg verarbeitet werden. Er ersetzt jedoch weiterhin nicht den DE5103-Standortbeleg und darf allein keine Ziel-Filialzuordnung begründen.
+
+
+### Kaufland DE5103 – Coupon-/Serviceabgleich PDF-Seiten 10–11 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 10 und 11 wurden aus dem gesicherten Prospekt geprüft. **Seite 10** enthält zwei bedingte Gratis-Food-Coupons, jeweils gültig bis 24.12.2026 und jeweils mit Mindestkauf von 10 €: PICK UP! Keksriegel, 5 × 28 g, gratis; sowie MIRACEL WHIP Salatcreme, 500 ml, gratis. Das historische Artefakt liefert 0 Karten. **Seite 11** ist eine reine Kaufland-/Online-Marktplatz-Werbeseite ohne Lebensmittelkarte; das Artefakt liefert ebenfalls 0 Karten.
+
+Die beiden Coupons sind keine unbedingten Preisangebote und bleiben als bedingte needs-review-Aktionen getrennt vom normalen Food-Feed. Seite 11 erzeugt keine Food-Fehlkarte. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
