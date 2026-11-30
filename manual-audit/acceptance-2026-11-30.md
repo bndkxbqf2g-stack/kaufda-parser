@@ -2962,3 +2962,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195422 | Leibniz Butterkekse Minis, 1,49 €, Packung im Originalanker nicht angegeben | vorhanden, 1,49 €, Packung fehlt, needs-review | prüfpflichtig |
 
 Paketbilanz: 3/8 bepreiste Karten vorhanden, 5/8 bepreiste Karten fehlend; 2 preisfreie Aktionen separat. Alpia ist ein bestätigter Zero-Price/PAYBACK-Fehler. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 211–220 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16195430 | Storck merci Petits, 1,59 €, 125 g | keine Karte | fehlt |
+| 16195507 | Loacker Waffeln, 1,79 €, 135 g | keine Karte | fehlt |
+| 16195502 | kinder Schokolade, 1,29 €, 100 g | vorhanden, 1,29 €, 100 g, ready | passend |
+| 16195456 | Maoam, 1,99 € | keine Karte | fehlt |
+| 16195539 | Storck merci together, 2,29 €, 175 g | keine Karte | fehlt |
+| 16195494 | Sarotti Tiamo Trüffel, 2,49 €, 125 g | keine Karte | fehlt |
+| 16195512 | Choco Crossies Snack Vibes, 1,99 €, 100 g | vorhanden, 1,99 €, 100 g, ready | passend |
+| 16195524 | Schogetten, 0,99 €, 100 g | keine Karte | fehlt |
+| 16195510 | Amicelli, 2,99 €, 200 g | keine Karte | fehlt |
+| 16195516 | kinder Crispy, 2,99 €, 170 g | keine Karte | fehlt |
+
+Paketbilanz: 2/10 vorhanden, 8/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. EDEKA bleibt unvollständig.
