@@ -885,3 +885,8 @@ Keine der zehn offiziellen Karten ist im Artefakt vorhanden. Acht klar bepreiste
 ### EDEKA Zellingen – Kartenpaket 111–120 unabhängig abgeglichen (2026-11-30)
 
 Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Hamburger Heringstopf, Kabeljaufilet, Forelle, Sherrymatjes und Herta Finesse fehlen. Vier vorhandene Karten stimmen vollständig, Wiltmann Bio Salami bleibt wegen fehlender Packungsgröße `needs-review`. Keine Preisvertauschung und kein neuer 0‑€‑Fehler.
+
+
+### EDEKA Zellingen – Kartenpaket 121–130 unabhängig abgeglichen (2026-11-30)
+
+Sechs von zehn offiziellen Karten sind im Artefakt vorhanden; Belgische Leberpasteten, Weißwürstchen, Bauernschätze Bierbeißer und Bayerische Leberknödel fehlen. Die sechs vorhandenen Wurstkarten stimmen bei Produkt, Preis, Packung und Gültigkeit vollständig. Kein neuer 0‑€‑ oder Preiszuordnungsfehler.

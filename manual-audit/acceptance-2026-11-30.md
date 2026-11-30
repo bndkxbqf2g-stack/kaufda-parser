@@ -2798,3 +2798,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Serrano-Schinken 100 g/1,66 €; Wiltmann Bio Salami 1,99 €; Familien-Wurstkonserve 250 g/1,99 €; Paprikaschinken/Schinkenwurst 100 g/1,00 €; Wiesbauer Schinken 100 g/1,79 € | 5/5 vorhanden; Wiltmann wegen Packung `needs-review`, übrige vier passend |
 
 Paketbefund: 5/10 vorhanden, 5 fehlend; keine Preisvertauschung und kein neuer 0‑€‑Fehler.
+
+
+### EDEKA Zellingen – Kartenpaket 121–130 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarten | Artefaktbefund |
+|---|---|
+| Belgische Leberpasteten 1,89 €; Weißwürstchen 0,99 €; Bauernschätze Bierbeißer 1,99 €; Bayerische Leberknödel 1,29 € | 0/4 vorhanden |
+| Gänse-/Steinpilzleberwurst 100 g/1,29 €; Sportsalami 100 g/1,69 €; Wiltmann Original Salami 100 g/2,49 €; Kaiserfleisch 100 g/1,69 €; Bauernschwarzwurst 100 g/1,29 €; Mettwurst 100 g/1,19 € | 6/6 vollständig passend |
+
+Paketbefund: 6/10 vorhanden, 4 fehlend; kein neuer Preis- oder Klassifikationsfehler.
