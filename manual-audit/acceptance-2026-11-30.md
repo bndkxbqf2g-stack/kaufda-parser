@@ -1560,3 +1560,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 65–66 (SHA-256
 - Seite 65: neun Foodkarten aus Süßwaren/Backen: Griesson Unsere Kekszeit, Leibniz Choco Kekse, Mulino Bianco Baiocchi, Manner Schnitten, Ekos Kuchenmix, Wasa Wholegrain Biscuits, Bahlsen Comtess Kuchen, Dr.-Oetker-Backmischung und St. Michel Madeleines. Historische Parserkarten: 0; 9 fehlen.
 - Seite 66: sechs Foodkarten: Zucchini (1 kg, 1,29 €), Entenbrustfilet (100 g, 0,99 €), Dovgan Taschki Pelmeni (1 kg, 3,69 €), Nescafé Classic (200 g, 4,99 €), Maggi Ravioli (800 g, 1,79 €) und MM Extra Sekt (0,75 l, 2,66 €). Mehrere Karten tragen sichtbare Extra-Punkte; diese bleiben Kartenbedingungen. Historische Parserkarten: 0; 6 fehlen.
 - Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Netto bleibt wegen fehlender Parserbindungen `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 67–68
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 67–68 (SHA-256: Seite 67 `21536c333e60dc8fcf4943501b869d23c6cb79aae591048a5fc2eeb55f2042e9`, Seite 68 `791f962db9b854635470d0801980923eed0cbeb5ab4cae283654dbe97d82d074`).
+
+- Seite 67: eine Foodkarte Coca-Cola oder Fanta (2 l, 1,11 € mit PAYBACK; 1,99 € ohne PAYBACK, zzgl. Pfand). Zusätzlich eine separate PAYBACK-Korbaktion: 6fach Punkte ab 50 €, 5fach ab 40 € oder 4fach ab 30 €, gültig am 04.12.2026, einmalig ab 2 € Mindestumsatz, Papier- oder eCoupon, nicht kombinierbar. Die Pokémon Elite Trainer Box ist Nonfood.
+- Seite 68: sieben Foodkarten: Schweine-Rücken (1 kg, 3,79 €), Blumenkohl (Stück, 1,00 €), Merci (210–250 g, 2,88 €), Baileys (0,5–0,7 l, 8,99 €), Melitta Bella Crema (1–1,1 kg, 9,99 € mit App), H-Vollmilch (12 × 1 l, 9,00 €) und Chiemseer Hell (20 × 0,5 l, 13,99 € zzgl. Pfand). Historische Parserkarten: je 0; Seite 67: 1 Foodkarte fehlt, Seite 68: 7 Foodkarten fehlen.
+- Quelle: offizielle Netto-Ausgabe 04.–05.12.2026. PAYBACK-Aktion bleibt getrennt vom Produktpreis.
