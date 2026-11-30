@@ -1,3 +1,21 @@
+# Aktueller Arbeitsstand – 2026-11-30
+
+- Branch: `codex/offer-feed-unified`; PR #23 bleibt Draft und nicht mergebar.
+- Dokumentations-Head vor diesem Update: `91218075a441c852ceeae90185c68ee65e2db05e`.
+- Letzter fachlicher Code-Stand: `c42c24b4885128b39b177fd0a51ad45327ea53c`; all-check #46281092273 lief erfolgreich technisch, aber der Gesamtfeed bleibt `completenessStatus=incomplete`; kein Feed wurde veröffentlicht.
+- Zielmärkte: ALDI SÜD Zellingen, Lidl Zellingen, EDEKA Zellingen, Netto Thüngersheim und Kaufland Nürnberger Straße 12, Würzburg-Grombühl (DE5103). Würzburg-Lengfeld ist kein Ziel.
+- **Kaufland-Entscheidung:** DE4873-Detail-URLs werden innerhalb eines validierten DE5103-Prospekts gleich behandelt wie andere Detail-URLs. DE4873 ersetzt keinen Standortnachweis; Produkt, Preis und Prospektkarte müssen weiterhin eindeutig derselben DE5103-Ausgabe zugeordnet sein. Die frühere pauschale Sperre ist aufgehoben.
+- Unvollständige oder mehrdeutige Karten bleiben `needs-review`; `planningStatus=ready` setzt sichere Food-Klassifikation voraus. Historische Feeds bleiben unverändert.
+- Unabhängige Kartenabgleiche und Differenzen stehen in [manual-audit/acceptance-2026-11-30.md](manual-audit/acceptance-2026-11-30.md). Die vollständige Fünf-Markt-Abnahme ist offen.
+
+## Aktuelle Markt-Sperren
+
+- Lidl: 78/78 PDF-Seiten gelesen; 52 Layoutseiten bleiben unbekannt, vollständige Kartenabdeckung fehlt.
+- ALDI: 34/34 Seiten technisch gelesen; unabhängiger Vollabgleich fehlt.
+- EDEKA: offizielle Karten geladen; unabhängiger Seiten-/Kartenabgleich fehlt.
+- Netto: offizielles 83-Seiten-PDF und `storeid=4371` belegt; vollständige Kartenbindung fehlt.
+- Kaufland DE5103: Seiten 2–51 unabhängig abgeglichen; Seiten 50–51 enthalten 17 sichtbare Foodkarten, das Artefakt liefert 0. Der Markt bleibt incomplete.
+
 
 
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 8–9
@@ -98,3 +116,9 @@ Seiten 44 und 45 enthalten ausschließlich Gesundheitselektronik, Batterien, Far
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 46–47
 
 Seite 46 enthält 7 Foodkarten, Seite 47 zwölf. Das Artefakt weist auf Seite 46 nur eine Varta-Batterie (Nonfood) und auf Seite 47 keine Karten aus. 19 Foodkarten fehlen; die Nonfood-Zeile ist eine zusätzliche Fehlbindung.
+
+
+### Kaufland DE5103 – Statusseiten 50–51
+
+Die unabhängige Abnahme dokumentiert 17 sichtbare Foodkarten auf den offiziellen Seiten 50–51; das historische Artefakt liefert für beide Seiten 0 Karten. Die vollständige Detail-Soll-Liste und die 17 Karten stehen in der Abnahmedatei. DE4873-Detail-URLs werden dabei nicht mehr pauschal ausgeschlossen, aber ohne DE5103-Kontext nicht übernommen.
+
