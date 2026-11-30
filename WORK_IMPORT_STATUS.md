@@ -875,3 +875,8 @@ Nur zwei von zehn offiziellen Karten sind im Artefakt vorhanden. Nutella 450 g/2
 ### EDEKA Zellingen – Kartenpaket 91–100 unabhängig abgeglichen (2026-11-30)
 
 Sieben von zehn offiziellen Karten sind im Artefakt vorhanden; Meggle Baguette, McCain Frites und Tillman’s Toasty fehlen. Tillman’s ist im Original eine PAYBACK-50-Punkte-Karte ohne Preis. Bei den sieben vorhandenen Karten stimmen Produkt und Preis; Eier, Wagner Pizza und Coppenrath bleiben wegen fehlender Packungsfelder `needs-review`. Wagner und Häagen-Dazs führen App-/Regulärpreise getrennt korrekt. Kein neuer 0‑€‑Fehler in diesem Paket.
+
+
+### EDEKA Zellingen – Kartenpaket 101–110 unabhängig abgeglichen (2026-11-30)
+
+Keine der zehn offiziellen Karten ist im Artefakt vorhanden. Acht klar bepreiste Foodkarten fehlen (drei Iglo-Fischkarten, Junge Ente, Coppenrath-Strudel, Dr. Oetker Intermezzo, Frozen Ice Dessert und weitere); zwei Karten sind rabatt-/aktionsbezogen ohne Einzelpreis (Dr. Schär, Mälzer&Fu). In diesem Paket kein Preis- oder Zuordnungsfehler, sondern vollständige Nichterfassung.

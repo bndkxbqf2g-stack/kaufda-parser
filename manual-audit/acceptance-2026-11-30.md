@@ -2774,3 +2774,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Meggle Baguette 1,11 €; McCain Frites 1,99 €; Tillman’s Toasty/PAYBACK 50 Punkte | 0/3 vorhanden; Tillman’s ist preisfreie Punktekarte |
 
 Paketbefund: 7/10 vorhanden, 3 fehlend; App-/Regulärpreise korrekt getrennt, kein neuer 0‑€‑Fehler.
+
+
+### EDEKA Zellingen – Kartenpaket 101–110 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarten | Artefaktbefund |
+|---|---|
+| iglo Schlemmer Filet 2,79 €; iglo Filegro 2,79 €; iglo Goldknusper Filet 2,79 €; Junge Ente 4,99 €; Coppenrath & Wiese Strudel 2,79 €; Dr. Oetker Intermezzo 1,79 €; Frozen Ice Dessert 1,99 €; Ferrero/kinder Gesamtsortiment | 0/8 vorhanden; acht Foodkarten fehlen |
+| 30 % Dr. Schär; Mälzer&Fu Ice C.r.e.a.m. Creations | 0/2 vorhanden; preisfreie Rabatt-/Aktionsflächen |
+
+Paketbefund: 0/10 Karten im Artefakt, davon 8 klar bepreiste Foodkarten vollständig übersehen. In diesem Paket kein falscher Preis, aber ein erheblicher Erfassungsfehler.
