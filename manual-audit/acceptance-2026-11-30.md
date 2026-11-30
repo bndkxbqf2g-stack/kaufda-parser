@@ -1499,3 +1499,12 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 53–56 (SHA-256
 ### Korrektur der Zählweise – Netto Seite 56
 
 Die visuelle Prüfung präzisiert die vorherige Zählung: Seite 56 zeigt **drei einzelne Produktkarten** (Zott Sahnejoghurt, Lorenz Crunchips/NicNac’s, Rispentomaten) sowie **einen zusammenhängenden Spirituosen-Mehrfachkaufblock** mit mehreren Varianten und Preisstufen. Der Block wird nicht in Einzelkarten aufgespalten. Damit: 3 Einzelkarten + 1 kombinierter Bedingungsblock; historische Parserkarten 0. Die vorherige Kurzformulierung „4 Foodkarten“ ist als 4 sichtbare Angebotsblöcke zu lesen, nicht als vier unabhängige Produktkarten.
+
+
+### Netto Thüngersheim – Seiten 57–58
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 57–58 (SHA-256: Seite 57 `1f2bbad55721f365a8435cb981e6471a5383de01af78ee1327625eac861eb6ef`, Seite 58 `787830869aa68d85f76e6d9142e53961f32f578d7a2a1a2e9422c604ab1e8d9f`).
+
+- Seite 57: fünf sichtbare Food-Angebotsblöcke: Tafelspitz (100 g, 1,29 €), Haribo Fruchtgummi (160–175 g, 0,69 €), allgemeine Weihnachtssüßwaren-Aktion (20 %, ohne eindeutige Einzelpackung; needs-review), Heidelbeeren (300 g, 3,99 €) und Frankenbrunnen Mineralwasser (12 × 0,75 l, 4,99 € zzgl. Pfand). Kuschelweich-Weichspüler bleibt Nonfood. Historische Parserkarten: 0; 5 Foodblöcke fehlen.
+- Seite 58: sechs sichtbare Foodkarten: Möhren (2 kg, 1,29 €), Zitronen (1 kg, 2,22 €), Birnen (1,5 kg, 2,22 €), Rosenkohl (1 kg, 1,49 €), Speisekartoffeln (7,5 kg, 4,99 €) und Zwiebeln (3 kg, 2,69 €). Edelrosen bleiben Nonfood. Historische Parserkarten: 0; 6 Foodkarten fehlen.
+- Quelle: offizielle Netto-Ausgabe 03.–05.12.2026, `storeid=4371`. Diese Seiten erweitern die unabhängige Soll-Liste; Netto bleibt wegen fehlender Parserbindungen `incomplete`.
