@@ -262,3 +262,8 @@ Unabhängiger Originalabgleich: Seiten 74–78 ausschließlich Online-/Nonfood-A
 ### Netto Thüngersheim – Seiten 79–83
 
 Korrektur der Seitenabgrenzung: Seite 79 enthält 3 Foodkarten, Seite 80 8 Foodkarten und Seite 81 1 Foodkarte; historische Parserkarten je Seite 0. Seiten 82–83 sind Nonfood (Sammelfigur/Geschenktaschen), je 0 Foodkarten. Acceptance-Commit: `36801ee7a4b452c8cd9e411201fa3c8832b78bca`. Netto bleibt `incomplete`.
+
+
+### Lidl Zellingen – Seite 19 Golden-Fixture-Abgleich
+
+Unabhängiger Soll-/Parserabgleich: 8 Foodkarten erwartet, aktueller Lauf `run125-lidl` erfasst 7 korrekt; Bacardi Rum 1,5 l/18,99 € fehlt. Die 7 vorhandenen Produkt-, Packungs- und Preiswerte stimmen; Paulaner Spezi führt Lidl-Plus 7,49 €. Drei sichtbare Karten (Softlan, Floralys, Sheba) sind ausgeschlossen. `targetCardCount=0` und `completenessStatus=incomplete` bleiben korrekt. Acceptance-Commit: `a5c39c9d21e9c5235b7311faab0bfd5039361476`.
