@@ -2090,3 +2090,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **28** |  | **0** | **28 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Die Soll-Liste stammt unabhängig aus dem Original-PDF; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 31–35 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 31 | 5 | Premium-Knuspermüsli 500 g/3,49 €, Dinkelflocken 500 g/1,19 €, Nuss-Nougat-Creme 400 g/3,29 €, Chocoluv 150 g/2,99 €, Schokolade 90 g/1,49 € | 0 | 5 fehlend |
+| 32 | 6 | Mondamin Soßenbinder 250 g/1,29 €, Knorr Feinschmecker-Suppe 0,5–0,75 l/1,00 €, Knorr Feinschmecker-Sauce 250 ml/0,79 €, Pfanni Kartoffelpüree 1,5 l/1,49 €, Knorr Pasta Pot 59–82 g/1,00 €, Knorr Salat Krönung 5×90 ml/0,79 € | 0 | 6 fehlend |
+| 33 | 8 | Gefriergetrocknete Früchte 70–150 g/6,99 €, Kölln Haferflocken 500 g/0,79 € bzw. App 0,63 €, Italienische Teigwaren 500 g/0,79 €, Maille Senf 200 ml/1,99 €, Barilla Pesto/Pastasauce 190–400 g/1,49 € bzw. App 1,29 €, Erasco Heiße Tasse 4×150 ml/1,11 €, Coppenrath & Wiese Weizenbrötchen 0,7–1 kg/3,33 €, Costa Tintenfischringe/Garnelenpfanne 225–300 g/4,99 € | 0 | 8 fehlend |
+| 34 | 9 | Arizona 1,75 l/1,49 €, Volvic Juicy 1 l/1,29 €, Energy Drink 0,25 l/0,25 €, Beck’s Pils 0,5 l/0,79 €, Siegsdorf 0,75 l/1,00 €, Active O2 0,75 l/1,00 €, Fruchtsaftgetränk 1,5 l/0,99 €, Coca-Cola/Fanta 6×0,33 l/3,99 €, Gerolsteiner 1,5 l/0,89 € | 0 | 9 fehlend |
+| 35 | 6 | Warsteiner 20×0,5 l/10,99 € bzw. App 9,99 €, Apfelschorle 1,5 l/0,89 €, Alb-Perle 12×1 l/3,29 €, Bionade 12×0,33 l/8,49 €, Beck’s Pils 6×0,33 l/3,99 €, Wasser mit Geschmack 1,5 l/0,49 € | 0 | 6 fehlend |
+| **Paket** | **34** |  | **0** | **34 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. App-Preise und Pfandbedingungen bleiben Bestandteil der jeweiligen Sollkarte; Netto bleibt wegen fehlender Kartenbindung gesperrt.
