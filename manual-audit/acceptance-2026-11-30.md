@@ -1220,3 +1220,13 @@ Die offiziellen DE5103-Seiten 12–13 wurden aus dem gesicherten Prospekt geprü
 - **Seite 13:** 9 Lebensmittelkarten bzw. eine gruppierte Gutfried-Aktion: Gutfried-Artikel −25 %; K-Classic Pastasauce 420 g/1,19 € bzw. 3 für 3 €; Hafermastgans 7,99 €/kg; Harry Rosenbrötchen 6 Stück/510 g/1,99 €; Erasco Eintopf 400 g/1,49 €; Iglo Gemüsestäbchen 426 g/2,49 €; Hohes C 0,85–1 l/1,59 €; K-Classic Hähnchen-Knusperdinos 400 g/2,79 €; Iglo Rahm-Spinat 750 g/1,99 €. Das Artefakt enthält 0 Karten; alle bleiben bestätigt fehlend.
 
 **Paketbefund:** 20 sichtbare Foodkarten bzw. Aktionsflächen, 0 historische Zuordnungen, 20 bestätigte Fehlkarten. Mehrfach-/Gruppenpreise und XTRA-Bedingungen bleiben kartenbezogen. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 14–15 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 14–15 wurden aus dem gesicherten Prospekt geprüft.
+
+- **Seite 14:** 11 Lebensmittel-/Getränkekarten: Président Weichkäse 200 g/2,49 €; Zott Monte 400 g bzw. 4 × 100 g/1,49 €; Weizenmischbrot 1 kg/1,49 €; Bergader Schnittkäse 130–170 g/1,69 €; Räucherlachs 100 g/3,29 €; Dovgan Kondensmilch 370 g/1,11 €; Montorsi Salami 100 g/2,79 €; Pukka Tee 20 Beutel/2,99 €; Krüger Cappuccino 500 g/2,79 €; Nestlé Cerealien 550–675 g/3,99 €; Kaba Getränkepulver 400 g/1,99 €. Das Artefakt führt unter sourcePageNumber=14 nur Friweika Kartoffelklöße 1,49 €, die im Original auf Seite 12 stehen. Das ist eine bestätigte falsche Seiten-/Karten-Zuordnung; keine Seite-14-Karte ist belastbar erkannt.
+- **Seite 15:** 11 Lebensmittel-/Getränkekarten bzw. Aktionsflächen: Mionetto Prosecco/Orange Spritz, Dorfkrug Fruchtgrütze, Bonne Maman Konfitüre, Minuto Pfannkuchen-/Pancake-Mix, Nutella, Kathi Kuchen, Ben & Jerry's Eis, Kuchenmeister Zimtstollen, Dr. Oetker Backmischung, Dr. Oetker Paradiescreme und Lawa Plätzchenteig. Das Artefakt führt unter sourcePageNumber=15 vier Karten (Hafermastgans, Iglo Gemüsestäbchen, Hohes C und K-Classic Hähnchen-Knusperdinos), die im Original auf Seite 13 stehen. Auch dies ist eine bestätigte falsche Seiten-/Karten-Zuordnung; keine Seite-15-Karte ist belastbar erkannt.
+
+**Paketbefund:** 22 sichtbare Food-/Getränkekarten/Aktionsflächen, 0 korrekt zugeordnete Karten, 8 Artefaktzeilen mit falscher Seitenbindung. Die Seiten-/Kartenreferenz muss vor einer ready-Freigabe korrigiert werden. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
