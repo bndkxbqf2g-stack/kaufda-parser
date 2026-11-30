@@ -1452,3 +1452,13 @@ Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 45–46 (je eine
 - Seite 46: sechs sichtbare Drogerie-/Haushaltskarten (Zahncreme, Spülmittel, Duschgel/Flüssigseife, Küchentücher, Toilettenpapier, Waschmittel); erwartete Foodkarten 0, historische Parserkarten 0.
 - Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesen Seiten. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
 - Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 45–46. Diese Seitenprüfung erweitert die Abdeckung, behebt aber nicht die offenen Foodkarten-Bindungen der übrigen Seiten.
+
+
+### Netto Thüngersheim – Seiten 47–48
+
+Unabhängiger Originalabgleich der offiziellen Netto-PDF-Seiten 47–48 (je eine Seite; SHA-256: Seite 47 `e0eb6981018a4d606fe793763d71e5017c94a34a4a2f906b3650102a68d8569fb`, Seite 48 `d208b44084456a875d0b37d764660ec34a2f268ef3c08b8c4e6b2f3862f10271`).
+
+- Seite 47: TV-/Online-Werbung mit Heizung, Wellness- und Haushaltsartikeln; erwartete Foodkarten 0, historische Parserkarten 0.
+- Seite 48: Camp-David-Bekleidung; erwartete Foodkarten 0, historische Parserkarten 0.
+- Ergebnis: 0 fehlende Foodkarten, 0 zusätzliche Foodkarten und 0 falsche Food-Zuordnungen auf diesem Seitenpaket. Nonfood bleibt aus dem Lebensmittelfeed ausgeschlossen.
+- Quelle: offizielle Netto-Ausgabe 30.11.–05.12.2026, `storeid=4371`, Seiten 47–48. Die verbleibende Netto-Abnahmelücke betrifft andere Seiten mit Lebensmittelkarten.
