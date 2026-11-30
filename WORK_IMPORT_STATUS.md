@@ -880,3 +880,8 @@ Sieben von zehn offiziellen Karten sind im Artefakt vorhanden; Meggle Baguette, 
 ### EDEKA Zellingen – Kartenpaket 101–110 unabhängig abgeglichen (2026-11-30)
 
 Keine der zehn offiziellen Karten ist im Artefakt vorhanden. Acht klar bepreiste Foodkarten fehlen (drei Iglo-Fischkarten, Junge Ente, Coppenrath-Strudel, Dr. Oetker Intermezzo, Frozen Ice Dessert und weitere); zwei Karten sind rabatt-/aktionsbezogen ohne Einzelpreis (Dr. Schär, Mälzer&Fu). In diesem Paket kein Preis- oder Zuordnungsfehler, sondern vollständige Nichterfassung.
+
+
+### EDEKA Zellingen – Kartenpaket 111–120 unabhängig abgeglichen (2026-11-30)
+
+Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Hamburger Heringstopf, Kabeljaufilet, Forelle, Sherrymatjes und Herta Finesse fehlen. Vier vorhandene Karten stimmen vollständig, Wiltmann Bio Salami bleibt wegen fehlender Packungsgröße `needs-review`. Keine Preisvertauschung und kein neuer 0‑€‑Fehler.

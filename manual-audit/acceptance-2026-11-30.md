@@ -2786,3 +2786,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | 30 % Dr. Schär; Mälzer&Fu Ice C.r.e.a.m. Creations | 0/2 vorhanden; preisfreie Rabatt-/Aktionsflächen |
 
 Paketbefund: 0/10 Karten im Artefakt, davon 8 klar bepreiste Foodkarten vollständig übersehen. In diesem Paket kein falscher Preis, aber ein erheblicher Erfassungsfehler.
+
+
+### EDEKA Zellingen – Kartenpaket 111–120 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarten | Artefaktbefund |
+|---|---|
+| Hamburger Heringstopf 0,99 €; Kabeljaufilet 2,99 €; Forelle 1,89 €; Sherrymatjes 1,79 €; Herta Finesse 1,39 € | 0/5 vorhanden |
+| Serrano-Schinken 100 g/1,66 €; Wiltmann Bio Salami 1,99 €; Familien-Wurstkonserve 250 g/1,99 €; Paprikaschinken/Schinkenwurst 100 g/1,00 €; Wiesbauer Schinken 100 g/1,79 € | 5/5 vorhanden; Wiltmann wegen Packung `needs-review`, übrige vier passend |
+
+Paketbefund: 5/10 vorhanden, 5 fehlend; keine Preisvertauschung und kein neuer 0‑€‑Fehler.
