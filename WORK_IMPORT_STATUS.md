@@ -1188,3 +1188,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Eindeutige Nonfoodkarten werden ausgeschlossen; die Datumsgrenze wird getrennt ausgewiesen.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht. Mit Seite 78 ist der offizielle Lidl-Prospekt seitenweise vollständig abgegrenzt; der Markt bleibt wegen fehlender bzw. falsch gebundener Foodkarten und unbekannter Layouts unvollständig.
 - Kompakter Detailbeleg: `/tmp/lidl-page78-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Netto-Seiten 60–62 (unabhängiger Food-/Nonfood-Abgleich)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für storeid=4371, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371), Gültigkeit der Karten 03.–05.12.2026. Seite 60 enthält acht Foodkarten (Protein-Pudding, Milch, Lätta, Lava Cake, Petrella, Milram, President und Dovgan). Seite 61 enthält drei Foodkarten (Funny-Frisch, Doritos, Chio) und vier Feuerwerkskarten; Seite 62 enthält ausschließlich vier Feuerwerkskarten. Damit sind 11 Food- und 8 eindeutige Nonfoodkarten unabhängig sichtbar. Im Parserartefakt sind 108 Angebote vorhanden, aber `sourcePageNumber` ist für alle `null`; keine Zeile kann sicher Seite 60–62 zugeordnet werden. Alle Foodkarten sind am target_date 30.11.2026 noch nicht gültig.
+
+- Die fehlende Seitenbindung ist ein eigener Prüfblocker; Produktähnlichkeit ersetzt keine PDF-Kartenbindung.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Netto bleibt unvollständig.
+- Kompakter Detailbeleg: `/tmp/netto-pages60-62-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

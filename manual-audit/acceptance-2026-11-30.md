@@ -3419,3 +3419,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/pr
 - Mit Seite 78 ist die 78-seitige Lidl-PDF unabhängig seitenweise abgegrenzt; die Angebotskartenabdeckung ist weiterhin nicht vollständig.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/lidl-page78-audit.json`.
+
+
+## Neuer unabhängiger Netto-Abnahmebeleg, Seiten 60–62 (Freigabe 2026-11-30)
+
+Quelle: offizielles Netto-HZ49/2026-PDF für `storeid=4371`, [Viewer](https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371). Die Sollprüfung ergibt 11 Foodkarten auf Seite 60/61 und acht Feuerwerkskarten als Nonfood auf Seite 61/62. Der Parserartefakt enthält zwar 108 Angebote, jedoch keine physische Seitenbindung (`sourcePageNumber=null` für alle Angebote). Deshalb werden keine Parserkarten als korrekt zugeordnet gezählt; die 11 Foodkarten bleiben offen. Gültigkeit der Foodkarten: 03.–05.12.2026, somit nicht planungsbereit am 30.11.
+
+- Keine Produkt-/Preiszuordnung ohne Seitenbeleg; Netto bleibt `incomplete`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/netto-pages60-62-audit.json`.
