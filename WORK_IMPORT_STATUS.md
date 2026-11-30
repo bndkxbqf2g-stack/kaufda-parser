@@ -392,3 +392,8 @@ Die unabhängige Prüfung der offiziellen ALDI-PDF-Seiten 1 und 24 bestätigt vi
 ## EDEKA-Abnahmegrenze bestätigt
 
 Der lokal aufbewahrte offizielle EDEKA-Lauf enthält 248 strukturierte Angebotskarten, davon 121 als Food klassifiziert; für alle Karten ist `sourcePageNumber=null` und die Markt-Zusammenfassung meldet `targetPageCount=0`. Die aktuelle offizielle Angebotsseite liefert damit keinen unabhängigen Prospektseiten-/Kartendenominator. Die vorhandenen Kartenanker (Produkt, Packung, Preis, App/PAYBACK-Bedingungen) sind technisch belegt, aber eine vollständige Seitenabdeckung und unabhängige Fehlkartenliste ist aus dieser Quelle nicht ableitbar. EDEKA bleibt deshalb `incomplete`; ein PDF/Prospekt mit Seitenbelegen wäre der nächste notwendige Nachweis. Kein All-check oder Feed wurde gestartet.
+
+
+## Kaufland-DE5103-Abgleichspaket Seiten 2–3
+
+Die offiziellen DE5103-Seiten 2–3 enthalten 17 eindeutig sichtbare Foodkarten. Der historische Artefaktlauf hat auf Seite 2 keine Zuordnung und auf Seite 3 nur Oatly Haferdrink (1,66 € XTRA); damit sind 16 Karten bestätigt fehlend. Mehrfachpreise und XTRA-Bedingungen bleiben an der jeweiligen Karte. DE4873-Detail-URLs wurden nicht als Standortbeleg verwendet; der Standortnachweis bleibt ausschließlich DE5103/Nürnberger Straße 12. Kaufland bleibt `incomplete`; kein All-check oder Feed wurde gestartet.
