@@ -1912,3 +1912,10 @@ Die Tests und ein neuer all-check sind noch nicht ausgeführt: der lokale Checko
 ### CI-Nachweis des Klassifikationsfixes c55d897 – 2026-11-30
 
 Der bisherige offene CI-Hinweis ist korrigiert: GitHub-Tests-Lauf [#46365164234](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46365164234) lief erfolgreich auf dem exakten Parserfix-Commit `c55d897f6c68fb5169f9a9fc7f4fe47cd0dde264` (Branch `codex/offer-feed-unified`). Der Lauf verifiziert die Tests des Fixes; er ist kein all-check und ersetzt weder die unabhängige Seiten-/Kartenabnahme noch die Fünf-Markt-Freigabe. PR #23 bleibt Draft; kein Merge und keine Veröffentlichung.
+
+
+### Auflösung ALDI Seite 24 Quellenkonflikt – 2026-11-30
+
+Die manifestierte offizielle ALDI-PDF ist durch URL und SHA-256 `cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef` eindeutig bestimmt (34 Seiten). Ein erneuter Download bestätigt diesen Hash. Seite 24 beginnt im Original mit „ab Fr. 4.12.“ und zeigt zehn Angebotsblöcke: Käfer Schweinebraten, Le Gusto Wintergewürz, Le Gusto Gewürzmühle, Penfolds Koonunga Hill, Käfer Entenkeulen, Lyttos Olivenöl, Côtes du Roussillon, Meine Metzgerei Spießbraten, ein Spirituosen-Sammelfeld und Geldermann Les Premiers Rosé. Render-Hash: `c01e66e7991651b074a457829e7aab112d706b0467b59cb5b225b85e5b0b86bc`; Text-Hash: `5afbdb498c9fa781361478b85a009d0ea32283013c7a834b3fa61cbb647ef99c`.
+
+Der frühere Seiten-24-Befund „ab Fr. 27.11.“ mit neun anderen Produkten ist keiner manifestierten Quelle/Run-ID zugeordnet und wird daher als fremder historischer Befund markiert. Die Tabellenangabe „10 Karten, 4 im Artefakt“ ist für diese Quelle nicht mit dem späteren „0 Karten“-Beleg vereinbar; ohne eindeutige Artefaktbindung bleibt die Artefaktzahl ungeklärt. Für den Planungstag 2026-11-30 sind die Karten wegen „ab Fr. 4.12.“ ohnehin nicht planungsbereit. Nächster Prüfschritt ist ausschließlich die Bindung des passenden Rohartefakts an die zehn Originalblöcke; bis dahin ALDI `needs-review`, Markt und Gesamtfeed bleiben unvollständig.
