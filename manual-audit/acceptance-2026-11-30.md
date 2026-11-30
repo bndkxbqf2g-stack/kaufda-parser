@@ -2261,3 +2261,17 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **1** |  | **0** | **1 fehlend** |
 
 Mit diesem Paket sind die Seiten 1–83 der offiziellen Netto-Ausgabe unabhängig abgegrenzt. Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus; die vollständige Seitenabdeckung ersetzt daher nicht den fehlenden Karten-/Parserabgleich. Netto bleibt wegen 0 belastbarer Seitenbindungen und offener Feedzuordnung gesperrt.
+
+
+### Lidl Zellingen – PDF-Seiten 1–3 unabhängiger Lidl-Plus-Abgleich – 2026-11-30
+
+Quelle: offizielles Lidl-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, gültig im Prospekt KW 49/2026. Die Coupons sind vom jeweiligen App-Coupon abhängig und enthalten keinen normalen Prospektpreis.
+
+| Seite | unabhängige Food-/Lidl-Plus-Karten | sichtbare Soll-/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 1 | 0 | Allgemeiner Adventskalender-/Lidl-Plus-Hinweis, keine eigenständige Karte | 0 | 0 |
+| 2 | 3 | 25 % auf Belbake, 30 % auf Backwaren, 30 % auf Alesto; 5-€-Coupon und Parkside-Rabatt nicht Food | 0 | 3 fehlend |
+| 3 | 3 klar + 1 gemischt | Favorina Weihnachtsmann, 20 % Milbona und 30 % Weine klar Food; „Mini-Weihnachtsstern oder Fin Carré Schokolade“ gemischte Food-/Nonfood-Karte, `needs-review` | 0 | 3 Food fehlend, 1 Review |
+| **Paket** | **6 klar** | **zusätzlich 1 gemischte Review-Karte** | **0** | **6 fehlend, 1 Review** |
+
+Der Lidl-Plus-Block ist damit unabhängig abgegrenzt, aber nicht als Preisangebot freigegeben. Die vorhandene Parserausgabe liefert für diese Seiten keinen belastbaren Seiten-/Kartenbeleg; unbekannte Zuordnungen bleiben `needs-review`.

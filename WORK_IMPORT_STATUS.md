@@ -608,3 +608,8 @@ Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d0
 ### Netto Seiten 81–83 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 81–83 unabhängig geprüft. Seite 81 enthält 1 Foodkarte (XOX Pommes, 125 g, 1,79 €); Seiten 82–83 enthalten ausschließlich Nonfood-Kassenartikel (Care-Bears-Sammelfigur und Geschenktaschen). Das Paket schließt die unabhängige Seitenprüfung der offiziellen 83-seitigen Netto-Ausgabe ab. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für die Karte keine `sourcePageNumber`-Bindung; 0/1 sind belastbar zugeordnet. Netto bleibt für die Feedfreigabe `incomplete`.
+
+
+### Lidl Seiten 1–3 – offizieller PDF-/Lidl-Plus-Abgleich – 2026-11-30
+
+Das offizielle Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) wurde für Seiten 1–3 unabhängig geprüft. Seite 1 ist eine allgemeine Lidl-Plus-Adventskalenderwerbung ohne eigenständige Angebotskarte. Seite 2 enthält drei bedingte Food-Coupons (Belbake, Backwaren, Alesto); der 5-€-Coupon und Parkside-Rabatt sind keine Foodkarten. Seite 3 enthält drei klare Food-Coupons (Favorina-Weihnachtsmann, Milbona, Weine) sowie eine gemischte Karte „Mini-Weihnachtsstern oder Fin Carré Schokolade“, die wegen der Nonfood-/Food-Alternative `needs-review` bleibt. Diese Lidl-Plus-Coupons haben keinen Produktpreis und dürfen nicht als normale Preisangebote veröffentlicht werden. Für Seiten 1–3 ist im vorhandenen Marktartefakt keine belastbare Seitenbindung dokumentiert; der Block bleibt offen.
