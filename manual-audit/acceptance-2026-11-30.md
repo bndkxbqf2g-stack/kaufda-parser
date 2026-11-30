@@ -2581,3 +2581,8 @@ Die zwei sichtbaren Foodkarten wurden mit vollständigen Feldern erfasst: IronMa
 ### Präzisierung Kaufland DE5103 – Seiten 46–47 vollständige Felder (2026-11-30)
 
 Die 19 sichtbaren Foodkarten wurden mit Produkt, Packung, Aktions-/Bedingungspreis und – soweit vorhanden – Referenzpreis erfasst. Die XTRA-Preise für Ferrero Stern und Weiss Lebkuchen sind nicht allgemeine Preise; Pfand ist nicht betroffen. Die Geschenksets (Icon Beauty, Adidas, 2in1 Shampoo) wurden als Nonfood ausgeschlossen. Das Artefakt bindet weiterhin 0/19 Foodkarten belastbar an diese Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 48–49 vollständige Felder (2026-11-30)
+
+Die Pflanzen-/Gartenkarten auf Seite 48 wurden ausdrücklich als Nonfood ausgeschlossen. Die sieben Fleisch-/Fischkarten auf Seite 49 sind mit Menge, Preis, Referenzpreis und Aktionskennzeichnung erfasst; Grundpreise je kg bleiben vom Packungspreis getrennt. Das Artefakt bindet 0/7 Karten belastbar an Seite 49. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
