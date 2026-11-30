@@ -2810,3 +2810,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Gänse-/Steinpilzleberwurst 100 g/1,29 €; Sportsalami 100 g/1,69 €; Wiltmann Original Salami 100 g/2,49 €; Kaiserfleisch 100 g/1,69 €; Bauernschwarzwurst 100 g/1,29 €; Mettwurst 100 g/1,19 € | 6/6 vollständig passend |
 
 Paketbefund: 6/10 vorhanden, 4 fehlend; kein neuer Preis- oder Klassifikationsfehler.
+
+
+### EDEKA Zellingen – Kartenpaket 131–140 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarten | Artefaktbefund |
+|---|---|
+| Bifi The Original 1,99 €; Handl Tyrolini XXL; irisches falsches Filet 1,66 €; Rinderzunge 1,19 €; Bauernschätze Hackbraten 0,99 € | 0/5 vorhanden |
+| Putenbrust in Mandarinensauce 100 g/1,69 €; Berger Schinken 80 g/1,49 €; Schweineschnitzel/Schlegelbraten/Gulasch 100 g/0,66 € App bzw. 0,69 € regulär; Hausmacher Bratwurst 100 g/0,99 €; Hähnchenoberschenkel 100 g/0,99 € | 5/5 vollständig passend; App-/Regulärpreis korrekt getrennt |
+
+Paketbefund: 5/10 vorhanden, 5 fehlend; keine neue Freigabeabweichung.

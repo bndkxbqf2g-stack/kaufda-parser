@@ -890,3 +890,8 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Hamburger Heringst
 ### EDEKA Zellingen – Kartenpaket 121–130 unabhängig abgeglichen (2026-11-30)
 
 Sechs von zehn offiziellen Karten sind im Artefakt vorhanden; Belgische Leberpasteten, Weißwürstchen, Bauernschätze Bierbeißer und Bayerische Leberknödel fehlen. Die sechs vorhandenen Wurstkarten stimmen bei Produkt, Preis, Packung und Gültigkeit vollständig. Kein neuer 0‑€‑ oder Preiszuordnungsfehler.
+
+
+### EDEKA Zellingen – Kartenpaket 131–140 unabhängig abgeglichen (2026-11-30)
+
+Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Bifi, Handl Tyrolini, irisches falsches Filet, Rinderzunge und Hackbraten fehlen. Die fünf vorhandenen Karten stimmen vollständig; beim Schweineschnitzel ist der App-Preis 0,66 € korrekt getrennt vom regulären Preis 0,69 €. Kein neuer 0‑€‑Fehler.
