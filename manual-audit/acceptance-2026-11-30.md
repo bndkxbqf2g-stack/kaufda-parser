@@ -2982,3 +2982,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16195516 | kinder Crispy, 2,99 €, 170 g | keine Karte | fehlt |
 
 Paketbilanz: 2/10 vorhanden, 8/10 fehlend, 0 falsch zugeordnet, 0 neue Klassifikationsfehler. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 221–230 (Lebensmittel-/Nonfood-Abgrenzung)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | erwarteter Status | Parserabgleich |
+|---|---|---|---|
+| 16195526 | Ferrero Hanuta, 2,49 €, 220 g | food, bepreist | keine Karte; fehlt |
+| 16195534 | Ferrero/kinder Gesamtsortiment, kein Einzelpreis | food, preisfreie Aktion | keine Preis-Karte; separat |
+| 16195557 | 33 % App-Rabatt auf Mondelez-Adventskalender, kein Einzelpreis | food, preisfreie Aktion | keine Preis-Karte; separat |
+| 16195785 | Persil Vollwaschmittel, 14,00 € App/16,99 € regulär | nonfood | ausgeschlossen |
+| 16195765 | Somat Maschinengeschirr-Reiniger, 6,99 € | nonfood | ausgeschlossen |
+| 16195741 | Regina Toilettenpapier, 2,99 €, 8×150 Blatt | nonfood | ausgeschlossen |
+| 16195734 | Schwarzkopf taft, 2,49 € App/2,99 € regulär | nonfood | ausgeschlossen |
+| 16195754 | Tena discreet Hygiene-Einlagen, 2,99 € | nonfood | ausgeschlossen |
+| 16195783 | Pampers Höschenwindeln, 80 PAYBACK-Punkte, 7,99 € | nonfood | ausgeschlossen |
+| 16195781 | Curafit plus Brausetabletten, PAYBACK-Punkte, kein Preis | nonfood/Apotheke | ausgeschlossen |
+
+Paketbilanz: 1 bepreiste Lebensmittelkarte fehlend, 2 preisfreie Lebensmittelaktionen separat, 7 Nonfoodkarten ausgeschlossen. Keine falsche Lebensmittelzuordnung.
