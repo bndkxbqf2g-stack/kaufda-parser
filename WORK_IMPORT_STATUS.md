@@ -145,3 +145,8 @@ Der vorherige Statusinhalt wurde vollständig über den Git-Tree/Blob-Weg gelese
 ### Netto Thüngersheim – Seiten 29–30
 
 Unabhängiger PDF-Abgleich: 12 Foodkarten, 3 historische Parserkarten, 9 fehlend. Acceptance-Commit: `b0fa97ec2d8e765ce27d761946bbf6057349eb90`. Netto bleibt `incomplete`; kein neuer Parserlauf.
+
+
+### Netto Thüngersheim – Seiten 31–32
+
+Unabhängiger PDF-Abgleich: 11 Foodkarten, 0 historische Parserkarten, 11 fehlend. Acceptance-Commit: `4b01e681b3e2754bf9610002fc22ee6ba9fbdeec`. Netto bleibt `incomplete`; kein neuer Parserlauf.
