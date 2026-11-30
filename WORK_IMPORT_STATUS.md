@@ -1441,3 +1441,7 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 ## 2026-11-30 ALDI-Fallback-Scan
 
 - Der diagnostische Scan des 34-seitigen offiziellen ALDI-PDFs fand 156 Preisregionen, 129 benannte Regionen und 74 benannte Regionen mit Packungsangabe. Seite 5 enthält die zwei zuvor fehlenden Food-Kandidaten; weitere Regionen enthalten erkennbare Nonfood-/Header-Rauschen (z. B. HOME CREATION, MULTINORM, KÜHLUNG). Diese Kandidaten bleiben prüfpflichtig; der Scan ist kein Vollständigkeitsnachweis. Beleg: [Event](manual-audit/events/2026-11-30-aldi-pdf-text-fallback-scan.json).
+## 2026-11-30 Lidl-Seite-19-Nachprüfung
+
+- Die unabhängige Soll-Liste weist 8 Lebensmittelkarten aus. Im Artefakt `manual-audit`/lokal `/tmp/lidl-page19-integration.json` sind alle 8 Produktnamen vorhanden, einschließlich BACARDI Rum; der frühere Befund „Bacardi fehlt“ war eine zu enge Auswertung der Top-Level-`offers`.
+- 6 Karten bleiben prüfpflichtig, `planningReady=0`; Standortstatus bleibt `unknown`. Das ist kein Vollständigkeits- oder Standortnachweis. Beleg: [Event](manual-audit/events/2026-11-30-lidl-page19-recheck.json).
