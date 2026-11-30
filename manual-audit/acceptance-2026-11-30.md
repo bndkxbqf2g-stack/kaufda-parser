@@ -1244,3 +1244,10 @@ Die offiziellen DE5103-Seiten 16–17 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 18–19 wurden aus dem gesicherten Prospekt geprüft. **Seite 18** enthält 11 Obstkarten: Tafeltrauben, Mango, Kulturheidelbeeren, Erdbeeren, rote Kiwis, Tafelbirnen, Pflaumen, Orangen, Mini-Wassermelone, Papaya und Pomelo. Das Artefakt liefert 0 Karten. **Seite 19** enthält 10 Gemüse-/Frischekarten: Kürbis, Spitzkohl, Möhren, Cherryrispentomaten, Zwiebeln, Romatomaten, Multicolor-/Kopfsalat, Minigurken, Rosenkohl und Ingwer. Das Artefakt liefert ebenfalls 0 Karten.
 
 **Paketbefund:** 21 sichtbare Foodkarten, 0 Parserzuordnungen, 21 bestätigte Fehlkarten. Die Obst-/Gemüseseiten sind damit vollständig unabhängig abgegrenzt, aber parserseitig nicht belegt. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 20–21 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 20–21 wurden aus dem gesicherten Prospekt geprüft. **Seite 20** enthält 6 Foodkarten: Bio-Miniromatomaten 250 g/1,49 €; Bio-Blumenkohl je Stück/1,99 €; Bio-Broccoli 350 g/1,99 €; Bioland-Tafeläpfel 1 kg/2,99 €; Bio-Zitronen 500 g/1,49 €; Bio-Clementinen 750 g/2,49 €. Nordmanntanne und Baumständer sind Nonfood. Das Artefakt liefert 0 Karten. **Seite 21** enthält 8 Backwarenkarten: Bauernbrötchen 0,39 €; Weltmeister-Bauernbrötchen/Chia-Krüstchen 0,33 €; Franzbrötchen 0,69 €; Schinken-Käse-Croissant 0,69 €; Pizza Salami 0,79 €; Käseschnecke 0,79 €; Käseschnecke Jalapeño 0,69 €; Weihnachtsdonut 0,49 €. Das Artefakt liefert 0 Karten.
+
+**Paketbefund:** 14 sichtbare Foodkarten, 0 Parserzuordnungen, 14 bestätigte Fehlkarten. Kaufland DE5103 bleibt incomplete; kein All-check oder Feed wurde gestartet.
