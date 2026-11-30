@@ -372,3 +372,8 @@ Seite 72 enthält zwei food-bezogene 44-fach-PAYBACK-Coupons (BioBio Kefir, Prin
 ## Netto-Seitenabgrenzung 75–78
 
 Die Seiten 75–78 sind ausschließlich Online-/Haushalts-/Möbel-/Elektronik- bzw. Nonfood-Angebote (Kopfhörer, Notebook, Küchenmöbel, Betten, Geschenkband, Wärmesohlen/Handwärmer). Keine Foodkarten und 0 Parserangebote; keine Food-Fehlkarten. Netto ist bis Seite 78 unabhängig abgegrenzt, Seiten 79–83 bleiben offen.
+
+
+## Netto-Abnahme Seiten 79–83 abgeschlossen
+
+Die Schlussseiten 79–83 sind unabhängig geprüft: Seiten 79–81 enthalten 13 Foodkarten (3/8/1), Seiten 82–83 je eine Nonfoodkarte. Historisch erkannt wurden auf Seite 80 Quarkiger Genuss, Frische Tortelloni und Delikatess Fleischsalat sowie Seite 81 XOX Pommes; Seite 79 fehlen alle drei Karten, Seite 80 fünf Karten. Die Netto-PDF ist damit vollständig seitenweise abgegrenzt (83/83 Seiten); der Markt bleibt wegen fehlender PDF-Kartenbindung und der bestätigten Parserfehlkarten `incomplete`. Kein All-check oder Feed wurde gestartet.
