@@ -295,3 +295,8 @@ Unabhängiger Originalabgleich: Seite 22 enthält 1 Fin-Carré-Karte; der Parser
 ### Lidl Zellingen – Seiten 24–25 geprüft
 
 Unabhängiger Originalabgleich: Seite 24 enthält 9 Käsekarten; 3 Parserkarten sind vorhanden, 6 fehlen. Eine Bioland-Karte ist mengenmäßig nicht eindeutig und bleibt `needs-review`. Seite 25 enthält 6 Foodkarten plus eine gemischte Plüsch-/Süßwarenkarte, die nicht als reine Foodkarte übernommen wird; der Parser liefert 0, somit 6 fehlende Foodkarten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 26–27 geprüft
+
+Unabhängiger Originalabgleich: Seite 26 enthält 8 eindeutige Süßwarenkarten, der Parser liefert 0; 8 fehlen. Seite 27 enthält 1 eindeutige Foodkarte (XMAS Lollies), 1 gemischte Musikdosenkarte und 4 weitere gemischte Plüsch-/Süßwarenkarten, die prüfpflichtig bleiben, sowie 2 Nonfoodkarten. Der Parser liefert 0 Karten. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
