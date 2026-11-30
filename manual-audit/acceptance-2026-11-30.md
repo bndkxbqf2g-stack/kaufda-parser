@@ -2460,3 +2460,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **22** | **Mehrfachkauf- und XTRA-Bedingungen kartenbezogen** | **0** | **22 fehlend** |
 
 Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte. Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 16–17 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängiger Foodkarten-Sollwert | sichtbare Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 16 | 0 | Rettertüten-Information ohne Preis oder konkrete Angebotskarte | 0 | 0 |
+| 17 | 0 | Adventskalender-Gewinnspiel, Gutscheine und Nonfood-Preise | 0 | 0 |
+| **Paket** | **0** | **keine konkreten Lebensmittelangebote** | **0** | **0 Foodkarten fehlend** |
+
+Dieser Block liefert keinen Food-Fehltreffer. Die fehlende Seitenbindung in den übrigen Kaufland-Paketen und die offene Gesamtseitenabdeckung bleiben bestehen; DE4873 wird nicht als Standortbeleg verwendet.
