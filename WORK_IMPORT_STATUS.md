@@ -315,3 +315,8 @@ Unabhängiger Originalabgleich: Seite 30 enthält 7 Fleisch-/Tiefkühlkarten, Pa
 ### Lidl Zellingen – Seiten 32–33 geprüft
 
 Unabhängiger Originalabgleich: Seite 32 enthält 8 Karten, Parser 0; 8 fehlen. Seite 33 enthält 9 Karten; 2 stimmen, 2 haben falsche Packung/Preiszuordnung und 4 fehlen. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 34–35 geprüft
+
+Unabhängiger Originalabgleich: Seite 34 enthält 6 Wein-/Champagnerkarten, Parser 0; 6 fehlen. Seite 35 enthält 8 Spirituosen-/Weinkarten, 1 korrekt erkannt und 7 fehlend. Das Weinpaket bleibt als bedingte Karte gekennzeichnet; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.

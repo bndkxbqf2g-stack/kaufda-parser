@@ -1675,3 +1675,12 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 - Seite 33 enthält neun Food-/Getränkekarten: Milbona Dessert Spezialitäten (500 g, 2,99 €), Mousse au Chocolat (350 g, 3,49 €), Andalö Sanddornlikör (0,7 l, 9,99 €), Deluxe Schokoladenküchlein (2 × 90 g, 1,99 €), Deluxe Weicher Torrone (100 g, 1,99 €), Deluxe Krokant (140 g, 2,49 €), gefriergetrocknete Früchte (100 g, 2,79 €), J.D. Gross Schokolierte Früchte (200 g, 2,99 €) und Deluxe Mini Sahne Dessert (124 g, 4,99 €).
 - Das Artefakt liefert vier Zeilen: Schokoladenküchlein und gefriergetrocknete Früchte stimmen; Milbona Dessert ist mit 350 g statt 500 g falsch gepackt; Mini Sahne Dessert ist mit 2,99 € statt 4,99 € falsch bepreist. Mousse au Chocolat, Andalö, Torrone und J.D. Gross fehlen.
 - Ergebnis: Seite 32 0/8; Seite 33 2/9 korrekt, 2 Fehlzuordnungen und 4 fehlende Karten. Keine fehlerhafte Karte wird auf `ready` heraufgestuft.
+
+
+### Lidl Zellingen – PDF-Seiten 34–35 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 34/35 SHA-256 `593b93a64c06a514fbfb7b0c82385d3b96d50a39e68f0ff05dc95d5212e780b5` bzw. `5e888e56970b720729d3bfa18fa4556bb2b342b0a45ebcaa63b8c50801bd8b9c`.
+
+- Seite 34 enthält sechs Wein-/Champagnerkarten: Saint-Aygade Roséwein (0,75 l, 6,99 €), Mezquiriz Tempranillo Reserva (0,75 l, 5,99 €), Dieci Nove Montepulciano (0,75 l, 4,99 €), R de Ruinart Champagner (0,75 l, 55 €), Cuvée Prestige Crémant (0,75 l, 8,99 €) und Cloudy Bay Sauvignon Blanc (0,75 l, 26,90 €). Der Parser liefert 0; 6 Getränkekarten fehlen.
+- Seite 35 enthält acht Spirituosen-/Weinkarten: Citadelle Gin (0,7 l, 19,99 €), Label 5 Whisky (1 l, 12,99 €), Old St. Croix XO Rum (0,7 l, 36,99 €), Glenfarclas Whisky (0,7 l, 59,99 €), Ben Bracken Peated Whisky (0,7 l, 29,99 €), Ben Bracken Speyside Whisky (0,7 l, 69,99 €), Botte del Conti Weinpaket (6 × 0,75 l, 32,94 €; 47,94 € normal, 5,49 €/Stück bei Kauf von 6) und Deluxe Premium Sahnelikör Schokolade (0,7 l, 7,99 €). Nur die Sahnelikörkarte ist im Artefakt vorhanden; die sieben übrigen Karten fehlen. Das Weinpaket bleibt wegen der Mindestmenge eine bedingte Sammelkarte.
+- Ergebnis: Seite 34 0/6; Seite 35 1/8 korrekt, 7 fehlend. Keine Mehrfachkaufkarte wird ohne Bedingung als `ready` veröffentlicht.
