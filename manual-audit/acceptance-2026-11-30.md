@@ -2902,3 +2902,23 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16196802 | Erdinger Weissbräu, 13,99 € regulär bzw. 12,99 € App, 20×0,5 l + 3,10 € Pfand | keine Karte | fehlt |
 
 Paketbilanz: 6/9 bepreiste Karten vorhanden, 3/9 bepreiste Karten fehlend; die zehnte Kartenfläche (Tyskie) ist eine preisfreie PAYBACK-Aktion und wird nicht als Produktpreis gezählt. Keine falsche Preis-/Packungszuordnung. EDEKA bleibt unvollständig.
+
+
+## EDEKA-Karten 181–190 (unabhängiger Kartenabgleich)
+
+Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/023738/angebote/; HTML-Snapshot SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`. Vergleichsartefakt: Actions-Lauf #46285594863, Artefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Kartenanker | unabhängige Sollkarte | Parserabgleich | Ergebnis |
+|---|---|---|---|
+| 16196785 | Erdinger Brauhaus, 13,99 € regulär bzw. 12,99 € App, 20×0,5 l + 3,10 € Pfand | keine Karte | fehlt |
+| 16196777 | Corona, 16,99 €, 20×0,355 l + 3,10 € Pfand | keine Karte | fehlt |
+| 16196809 | Krombacher, 3,99 €, 6×0,33 l + 0,48 € Pfand | keine Karte | fehlt |
+| 16196796 | schwip schwap/pepsi, 9,99 €, 12×1 l + 3,30 € Pfand | vorhanden, 9,99 €, 12×1 l, ready | passend |
+| 16195288 | Lindt Weihnachtsmann, 2,19 € regulär bzw. 1,99 € App, 70 g | keine Karte | fehlt |
+| 16195291 | Storck Toffifee, 0,99 €, 125 g | vorhanden, 0,99 €, 125 g, ready | passend |
+| 16195330 | Prinzen Rolle, 1,69 € regulär bzw. 1,49 € App | keine Karte | fehlt |
+| 16195323 | funny-frisch Chipsfrisch, 1,19 €, Packung im Original ohne Größenangabe | vorhanden, 1,19 €, Packung fehlt, needs-review | prüfpflichtig |
+| 16195337 | Twix/Snickers/Bounty/Mars/Milky Way, 2,99 €, 227 g | vorhanden, 2,99 €, 227 g, ready | passend |
+| 16195361 | Ritter Sport, 1,69 € regulär bzw. 1,44 € App, Packungsgröße im Originalanker nicht angegeben | vorhanden, regulär 1,69 €, loyaltyPrice 1,44 €, Packung fehlt, needs-review | prüfpflichtig |
+
+Paketbilanz: 5/10 vorhanden, 5/10 fehlend, 0 falsch zugeordnet; 2 vorhandene Karten bleiben wegen fehlender Packungsbelege prüfpflichtig. EDEKA bleibt unvollständig.
