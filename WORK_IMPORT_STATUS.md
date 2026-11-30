@@ -310,3 +310,8 @@ Unabhängiger Originalabgleich: Seite 28 enthält 5 Foodkarten; 2 Parserkarten s
 ### Lidl Zellingen – Seiten 30–31 geprüft
 
 Unabhängiger Originalabgleich: Seite 30 enthält 7 Fleisch-/Tiefkühlkarten, Parser 0; 7 fehlen. Seite 31 enthält 9 Wein-/Spirituosenkarten, Parser 0; 9 fehlen. Die variable Hirschkeule bleibt `needs-review`; Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
+
+
+### Lidl Zellingen – Seiten 32–33 geprüft
+
+Unabhängiger Originalabgleich: Seite 32 enthält 8 Karten, Parser 0; 8 fehlen. Seite 33 enthält 9 Karten; 2 stimmen, 2 haben falsche Packung/Preiszuordnung und 4 fehlen. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
