@@ -252,3 +252,8 @@ Unabhängiger Originalabgleich: Seite 65 enthält 9 Foodkarten, Seite 66 6 Foodk
 ### Netto Thüngersheim – Seiten 67–68
 
 Unabhängiger Originalabgleich: Seite 67 enthält 1 Foodkarte plus eine separate PAYBACK-Korbaktion (6/5/4fach Punkte nach Einkaufswert); Seite 68 enthält 7 Foodkarten. Historische Parserkarten je Seite 0. Acceptance-Commit: `1205902b16c621e35dad652445befba699bf92f7`. Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seiten 74–78
+
+Unabhängiger Originalabgleich: Seiten 74–78 ausschließlich Online-/Nonfood-Angebote (Technik, Möbel, Multimedia, Verpackung/Handwärmer); je Seite 0 Foodkarten und 0 Parser-Foodkarten. Acceptance-Commit: `9f348985ab5904efda354c8a38b22694b1168767`. Netto-Seitenabgrenzung abgeschlossen; Foodkarten-Bindungen der Lebensmittel-Seiten bleiben offen.
