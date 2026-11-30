@@ -1420,3 +1420,10 @@ sind erfolgreich. Kein all-check, kein Merge und kein Publish.
 ## Kaufland-Abnahme: unabhängige Sollkarten Seiten 2–3 (2026-11-30)
 
 Aus dem offiziellen DE5103-PDF (57 Seiten) wurden physische PDF-Seiten 2 und 3 unabhängig abgegrenzt: 9 Karten auf Seite 2 und 8 Karten auf Seite 3, insgesamt 17 Lebensmittelkarten. Die vollständige Produkt-/Packungs-/Preis-Soll-Liste steht in `manual-audit/acceptance-2026-11-30.md`. Ein aktueller öffentlicher Marktartefakt-Auszug mit `pdfPageNumber=2,3` liegt noch nicht vor; daher wurden keine Parserkarten als bestätigt oder fehlend gezählt. Nächster begrenzter Schritt ist der gezielte Artefaktfilter und Kartenabgleich für diese 17 Karten. DE4873 bleibt ohne Standortbeleg review-only; kein All-check, Merge oder Publish.
+
+
+## Kaufland Seiten 2–3: belegte Differenz und Sicherheitskorrektur (2026-11-30)
+
+Artefakt [15327630847](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701/artifacts/15327630847) aus Lauf [#46304199701](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701) wurde gegen die unabhängige Soll-Liste gefiltert: physische PDF-Seite 2 = 9 Sollkarten, 0 Artefaktkarten; Seite 3 = 8 Sollkarten, 1 Artefaktkarte (OATLY), deren 1,66-€/1,79-€-Zuordnung die sichtbare Mehrfachrabattkarte nicht eindeutig abbildet. Ergebnis: 16 fehlende Karten, 1 bestätigter Preis-/Bedingungsfehler, 0 korrekt planungsbereite Karten in diesem Paket.
+
+Der Parser behandelt seit den Remote-Commits `3359a22`, `d557a2b` und `97eb94a` mehrere Rabattpreise ohne eindeutige XTRA-/Bedingungszuordnung fail-closed als `needs-review`; Testlauf [#46473473053](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46473473053) auf dem aktuellen Head war erfolgreich. PR #23 bleibt Draft; kein All-check, Merge oder Publish.
