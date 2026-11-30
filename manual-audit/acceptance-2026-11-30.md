@@ -2421,3 +2421,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **11** | **Normalpreise, Aktionspreise und Grundpreise kartenbezogen** | **0** | **11 fehlend** |
 
 Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte. Die Soll-Liste ist unabhängig aus dem DE5103-Originalprospekt abgelesen; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 10–11 Coupon-/Serviceabgleich – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f.
+
+| Seite | unabhängige Foodkarten | sichtbare Bedingungen/Abgrenzung | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 10 | 2 bedingte Coupons | Pick Up! Keksriegel 5×28 g gratis ab 10 € Einkaufswert; Miracel Whip 500 ml gratis ab 10 €; Couponaktivierung, gültig bis 24.12.; Gewinnspiel ist keine Produktkarte | 0 | 2 Food-Coupons offen |
+| 11 | 0 | Online-/Servicewerbung, keine Lebensmittelkarte | 0 | 0 |
+| **Paket** | **2 bedingte Food-Coupons** | **keine unbedingten Produktpreise** | **0** | **2 Coupons Review** |
+
+Die Couponbedingungen bleiben an ihren Karten. Das Marktartefakt weist für diesen Block keine belastbaren sourcePageNumber-Werte aus; Kaufland bleibt insgesamt unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
