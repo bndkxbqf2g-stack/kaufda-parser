@@ -13,3 +13,8 @@ Seite 10 enthält zwei bedingte Gratis-Food-Coupons (PICK UP! Keksriegel, 5 × 2
 ### Kaufland DE5103 – Kartenabgleich PDF-Seiten 12–13
 
 Seite 12 enthält 11 Foodkarten (u. a. Damhirschgulasch, Fond, Reis, Sahne, Maultaschen, Pasta, Kartoffelklöße, Schupfnudeln/Spätzle, vegane Produkte, Oliven und Schmand). Seite 13 enthält 9 Foodkarten/Aktionsflächen (Gutfried −25 %, Pastasauce, Hafermastgans, Rosenbrötchen, Erasco, Iglo Gemüsestäbchen, Hohes C, Hähnchen-Knusperdinos und Rahm-Spinat). Das historische DE5103-Artefakt liefert auf beiden Seiten 0 Karten; 20 Karten fehlen. Kaufland bleibt incomplete.
+
+
+### Kaufland DE5103 – Seiten 14–15 und Seitenbindungsfehler
+
+Seite 14 enthält 11, Seite 15 weitere 11 Food-/Getränkekarten bzw. Aktionsflächen. Das Artefakt weist auf Seite 14 nur Friweika Kartoffelklöße (sichtbar auf Seite 12) und auf Seite 15 vier Karten (Hafermastgans, Iglo Gemüsestäbchen, Hohes C, Hähnchen-Knusperdinos; sichtbar auf Seite 13) aus. Damit sind 0 Karten korrekt zugeordnet und 8 Einträge falsch an diese Seiten gebunden. Die Seitenreferenz bleibt ein eigener Parserblocker; Kaufland bleibt incomplete.
