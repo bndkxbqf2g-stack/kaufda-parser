@@ -3228,3 +3228,13 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Alkohol-, Gebinde- und Gültigkeitsbedingungen bleiben separat; keine Karte wird automatisch `ready`.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages36-37-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 38–39 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 38 liefert neun Sollkarten: Bon Gelati Hörnchen, Waffel-Sandwich-Eis, Gelatelli Protein Ice Bar, Bon Gelati Stieleis Mini, Bon Gelati Stieleis, Gelatelli Premium Eisbecher, Gelatelli Dessertgenuss Eis, Bon Gelati Eiscreme und Bon Gelati Eis Bourbon Vanille. Seite 39 enthält keine Foodkarte, sondern Beschäftigungs-/Serviceinhalt.
+
+- Parserabgleich: 1/9 plausibel (Waffel-Sandwich-Eis), 1/9 needs-review wegen falschem Lidl-Plus-Preis (Bourbon Vanille 1,59 € statt 2,49 €), 8/9 fehlend.
+- App-Preise bleiben an die jeweilige Karte gebunden; die Nonfood-/Service-Abgrenzung von Seite 39 ist bestätigt. Kein Karte wird automatisch `ready`.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen Kartenlücken und offenem Filialnachweis unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages38-39-audit.json`.

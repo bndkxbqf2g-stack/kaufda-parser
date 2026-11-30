@@ -1012,3 +1012,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages36-37-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 38–39 (unabhängiger Kartenabgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Seite 38 enthält neun klar abgegrenzte Eis-/Tiefkühlkarten; Seite 39 ist eine Lidl-Beschäftigungs-/Service-Seite ohne Foodkarten. Das Artefakt bindet auf Seite 38 zwei Zeilen: Waffel-Sandwich-Eis 1,59 € / 720 ml ist plausibel; die Bourbon-Vanille-Zeile trägt 1,59 € statt des sichtbaren Lidl-Plus-Preises 2,49 € und bleibt needs-review. Acht Foodkarten fehlen. Der Übergang in den Nonfood-Block ab Seite 39 ist damit unabhängig belegt; Lidl bleibt unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages38-39-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
