@@ -2686,3 +2686,15 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Chiquita Bananen; Gut & Günstig Champignons braun; Avocado „Hass“; Fränkisches Salat-Trio; Mini-Gurken; Jingold Jumbo Kiwi; Looye Honigtomaten; Mini-Pflaumentomaten; EDEKA Bio Clementinen; Cambozola/Allgäuer Rahmtorten | 10/10 vorhanden; Produktname, Preis, Packung und Gültigkeit 30.11.–05.12.2026 stimmen |
 
 Keine App-/Mehrfachbedingung, keine zusätzliche oder fehlende Foodkarte in diesem Paket. Der Abgleich ist unabhängig vom Seitenlayout, ersetzt aber weder den fehlenden Seiten-Denominator noch die Prüfung der übrigen 218 Karten.
+
+
+### EDEKA Zellingen – Kartenpaket 31–40 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Arla Buko Frischkäse 0,99 €; Arla Finello 150 g/1,49 €; Arla Skyr/Drink 1,49 €; Grünländer 1,49 €; Müller Müllermilch 400 ml/0,59 € App bzw. 0,69 € regulär; Andechser Bio-Joghurt 1,11 € App bzw. 1,29 € regulär; Bauer Joghurt/Kefir 0,49 €; Président Meersalzbutter 250 g/2,79 € | 8/8 vorhanden; vier mit Packung `ready`, vier ohne sichere Packungsgröße `needs-review`; App-/Regulärpreise getrennt korrekt |
+| Minus L Sortiment; Mini Babybel | 0/2 vorhanden; zwei bestätigte fehlende Karten |
+
+Paketbefund: 8/10 vorhanden, 2 fehlend, keine Preisvertauschung. Die fehlenden 2 Karten, der Packungsabgleich der Review-Fälle und die übrigen 208 Karten bleiben offen.

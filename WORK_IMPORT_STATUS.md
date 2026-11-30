@@ -840,3 +840,8 @@ Die Karten 11–20 der offiziellen HTML-Quelle wurden unabhängig gegen das EDEK
 ### EDEKA Zellingen – Kartenpaket 21–30 unabhängig abgeglichen (2026-11-30)
 
 Zehn weitere offizielle promotion_id-Karten wurden unabhängig mit dem Marktartefakt verglichen: Chiquita Bananen, Gut & Günstig Champignons, Avocado, Salat-Trio, Mini-Gurken, Jingold Kiwi, Looye Honigtomaten, Mini-Pflaumentomaten, EDEKA Bio Clementinen und Cambozola. Ergebnis: 10/10 Produktnamen, Preise, Packungen und Gültigkeitsdaten stimmen. Keine App-/Mehrfachbedingung und keine zusätzliche oder fehlende Foodkarte in diesem Paket. Die übrigen Karten bleiben offen.
+
+
+### EDEKA Zellingen – Kartenpaket 31–40 unabhängig abgeglichen (2026-11-30)
+
+Im offiziellen HTML wurden zehn Karten unabhängig gegen das Marktartefakt geprüft. 8/10 Karten sind vorhanden; Minus L Sortiment und Mini Babybel fehlen im Artefakt. Bei den acht vorhandenen Karten stimmt der Preis: vier sind mit vollständiger Packung `ready`, vier (Arla Skyr/Drink, Grünländer, Andechser Bio-Joghurt, Bauer Joghurt/Kefir) bleiben wegen fehlender Packungsgröße `needs-review`. Müllermilch und Andechser führen den offiziellen niedrigeren Preis getrennt als loyaltyPrice; keine Preisvertauschung. EDEKA bleibt unvollständig.
