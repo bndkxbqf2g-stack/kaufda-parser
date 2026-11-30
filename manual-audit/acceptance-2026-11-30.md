@@ -2026,3 +2026,19 @@ Quelle: dieselbe offizielle 83-seitige Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8
 | **Paket** | **23** |  | **0** | **23 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Soll-Liste ist unabhängig aus dem Original-PDF abgelesen; Netto bleibt wegen fehlender Kartenbindung und unvollständiger Gesamtabdeckung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 11–15 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 11 | 7 | Mandeln 200 g/3,49 €, Zucker 1 kg/1,39 €, Kinderpunsch 1 l/1,69 €, Ingwer Tee 43,75–50 g/1,19 €, Nürnberger Christkindles Glühwein 1 l/4,49 €, Christkindl Glühwein 1 l/1,99 €, Schwarztee 70–87,5 g/0,99 € | 0 | 7 fehlend |
+| 12 | 6 | Berchtesgadener Joghurt 150 g/0,69 €, Alpro Not Milk 1 l/1,69 €, Starbucks Caffe 330 ml/1,99 €, Wachteleier 12 Stück/2,99 €, Settele Gnocchetti 400–500 g/1,99 €, Grana Padano 200 g/4,49 € | 0 | 6 fehlend |
+| 13 | 6 | Rougette Ofenkäse 320 g/3,99 €, Le Rustique Raclette 400 g/3,99 € bzw. App 3,69 €, Rügenwalder Pfannengerichte 180–200 g/3,29 €, Maxi Dessert Ei 160 g/3,99 €, Smarties/Lion Joghurt 6×120 g/3,99 €, Plätzchenteig 300 g/1,99 € | 0 | 6 fehlend |
+| 14 | 7 | Iglo Filegro 240–250 g/2,99 €, Hummer 350 g/9,99 €, Mälzer & Fu Eis 500 ml/4,49 € bzw. App 3,99 €, Kaninchen 1,15 kg/8,99 €, McCain Frites 750 g/1,99 € bzw. App 1,79 €, Wagner Piccolinis 270 g/1,99 €, Lotus Biscoff Eis 270–320 ml/2,99 € | 0 | 7 fehlend |
+| 15 | 6 | Pizza Margherita Stück/0,79 €, Laugenstange Stück/0,33 €, Schoko-Winterkissen Stück/0,89 €, Weizenmischbrot 1 kg/1,49 €, Buttercroissant 3 Stück/1,47 €, Kaiser-/Mohn-/Sesambrötchen 7 Stück/1,33–1,75 € | 0 | 6 fehlend |
+| **Paket** | **32** |  | **0** | **32 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin `loadedPageCount=0` und keine `sourcePageNumber`-Werte aus. Die Soll-Liste stammt unabhängig aus dem Original-PDF; Netto bleibt wegen fehlender Kartenbindung gesperrt.

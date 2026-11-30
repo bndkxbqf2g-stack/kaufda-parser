@@ -533,3 +533,8 @@ Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/ac
 ### Netto Seiten 6–10 – offizieller PDF-Abgleich – 2026-11-30
 
 Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 6–10 unabhängig textuell geprüft. Sollzählung: Seite 6 = 1, Seite 7 = 1, Seite 8 = 8, Seite 9 = 8, Seite 10 = 5; Paket gesamt 23 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine dieser Karten eine `sourcePageNumber`-Bindung; 0/23 sind belastbar zugeordnet. Netto bleibt `incomplete`.
+
+
+### Netto Seiten 11–15 – offizieller PDF-Abgleich – 2026-11-30
+
+Die offizielle Netto-PDF (SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`) wurde für Seiten 11–15 unabhängig textuell geprüft. Sollzählung: Seite 11 = 7, Seite 12 = 6, Seite 13 = 6, Seite 14 = 7, Seite 15 = 6; Paket gesamt 32 Food-/Getränkekarten. Das Artefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) enthält für keine dieser Karten eine `sourcePageNumber`-Bindung; 0/32 sind belastbar zugeordnet. Netto bleibt `incomplete`.
