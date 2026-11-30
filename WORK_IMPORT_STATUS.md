@@ -93,3 +93,8 @@ Seiten 42 und 43 enthalten ausschließlich Nonfood-/Haushaltsangebote. Keine Foo
 ### Kaufland DE5103 – Seiten 44–45
 
 Seiten 44 und 45 enthalten ausschließlich Gesundheitselektronik, Batterien, Farben, Werkzeuge und Akkuzubehör. Keine Foodkarten und keine Parserkarten; keine Food-Abweichung.
+
+
+### Kaufland DE5103 – Kartenabgleich PDF-Seiten 46–47
+
+Seite 46 enthält 7 Foodkarten, Seite 47 zwölf. Das Artefakt weist auf Seite 46 nur eine Varta-Batterie (Nonfood) und auf Seite 47 keine Karten aus. 19 Foodkarten fehlen; die Nonfood-Zeile ist eine zusätzliche Fehlbindung.
