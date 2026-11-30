@@ -140,3 +140,8 @@ Der vorherige Statusinhalt wurde vollständig über den Git-Tree/Blob-Weg gelese
 - Kaufland-DE4873-Links werden im validierten DE5103-Kontext gleich behandelt; DE4873 allein bleibt kein Standortnachweis.
 - Der Status bleibt fachlich unvollständig: keine vollständige Fünf-Markt-Abnahme, kein Merge und keine Veröffentlichung. Kein neuer all-check wurde gestartet.
 - Diese Änderung ist append-only; bestehende Belege, Links, Konflikte und historische Einträge wurden nicht ersetzt oder entfernt.
+
+
+### Netto Thüngersheim – Seiten 29–30
+
+Unabhängiger PDF-Abgleich: 12 Foodkarten, 3 historische Parserkarten, 9 fehlend. Acceptance-Commit: `b0fa97ec2d8e765ce27d761946bbf6057349eb90`. Netto bleibt `incomplete`; kein neuer Parserlauf.
