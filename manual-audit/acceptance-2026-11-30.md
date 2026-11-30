@@ -2571,3 +2571,8 @@ Ergänzung zur bestehenden Soll-Liste: Alle 19 Karten sind aus dem Original mit 
 ### Präzisierung Kaufland DE5103 – Seiten 34–35 vollständige Felder (2026-11-30)
 
 Ergänzung zur bestehenden Soll-Liste: Alle 23 Getränke-/Spirituosenkarten sind aus dem Original mit Packung, Preis, Referenzpreis und sichtbaren Pfand-/XTRA-Bedingungen erfasst. Die XTRA-Angabe bei WZG (2,99 €) ist kein allgemeiner Preis; Pfandbeträge werden nicht in den Produktpreis eingerechnet. Das Artefakt bindet weiterhin 0/23 Karten belastbar an diese Seiten und enthält fünf bereits dokumentierte Fehlbindungen aus älteren Seiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
+
+
+### Präzisierung Kaufland DE5103 – Seiten 36–37 Food-/Nonfood-Felder (2026-11-30)
+
+Die zwei sichtbaren Foodkarten wurden mit vollständigen Feldern erfasst: IronMaxx Proteinriegel 30–48 g/1,29 € und Aptamil Kindermilch 800 g/12,95 €. Alle übrigen Karten/Flächen auf diesen Seiten sind als Nonfood, Tierbedarf oder bedingte Drogerie-/Hipp-/Vogelfutteraktion abgegrenzt. Das historische Artefakt bindet 0/2 Foodkarten belastbar an die Originalseiten und enthält stattdessen vier Fehlbindungen aus vorherigen Getränkeseiten. Abnahmekriterium nicht erreicht; Kaufland bleibt `needs-review`/ `incomplete`.
