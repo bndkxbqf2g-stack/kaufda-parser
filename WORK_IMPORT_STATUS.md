@@ -1116,3 +1116,12 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages62-63-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 64–65 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Seite 64 enthält vier klar erkennbare SENSIPLAST-Gesundheits-/Haushaltskarten (Blutdruckmessgerät 12,99 €, Shiatsu-Massagekissen 34,99 €, Wärmflasche ca. 2 l für 2,99 €, Infrarot-Thermometer 8,99 €); alle gelten erst ab 03.12.2026 und sind Nonfood. Seite 65 enthält ausschließlich eine Apple-Geschenkkarten-Cashback-Aktion sowie ein Vodafone/Lidl-Connect-Starterpaket; beides ist Nonfood/Service und keine Lebensmittelkarte. Das Artefakt liefert auf Seite 65 keine Zeile. Auf Seite 64 erscheint eine Parserzeile zur Wärmflasche (2,99 €, 2 l), deren food-Klassifikation nur auf dem falschen Wortmatch 'reis' beruht; sie bleibt needs-review und darf nicht ready werden.
+
+- Eindeutige Nonfood-/Servicekarten wurden nicht in den Food-Kartendenominator aufgenommen; es gibt in diesem Paket 0 Foodkarten und 0 Food-Lücken.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt wegen offener Foodseiten und Kartenbindungen unvollständig.
+- Kompakter Detailbeleg: `/tmp/lidl-pages64-65-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

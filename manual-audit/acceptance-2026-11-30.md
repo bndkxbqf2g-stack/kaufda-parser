@@ -3346,3 +3346,12 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Eindeutige Gesundheits-/Sport-/Bekleidungskarten werden ausgeschlossen und nicht als Lebensmittel veröffentlicht. Die Datumsgrenze wird separat berücksichtigt.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages62-63-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 64–65 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten: Seite 64 zeigt vier SENSIPLAST-Gesundheits-/Haushaltskarten, Seite 65 eine Apple-Geschenkkarten-Cashback-Aktion und ein Vodafone/Lidl-Connect-Starterpaket. Diese Karten sind Nonfood bzw. Service. Die Angebote auf Seite 64 gelten erst ab 03.12.2026; die Seite-65-Aktionen sind ebenfalls keine Lebensmittelangebote. Der Parser liefert auf Seite 64 eine Wärmflaschenzeile mit 2,99 € und 2 l, klassifiziert sie aber wegen des falschen Matches 'reis' als food; sie bleibt needs-review. Seite 65 liefert 0 Parserzeilen.
+
+- Keine Foodkarte fehlt in diesem Paket; die zusätzliche Fehlklassifikation wird nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages64-65-audit.json`.
