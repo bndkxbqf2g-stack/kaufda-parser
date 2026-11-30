@@ -1328,3 +1328,10 @@ Die offiziellen DE5103-Seiten 40–41 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 42–43 wurden aus dem gesicherten Prospekt geprüft. Seite 42 enthält ausschließlich Heimtextilien, Badartikel, Raumduft und Hausschuhe; Seite 43 ausschließlich Wärme-/Haushaltsartikel, Dekoration und Elektrogeräte. Auf keiner Seite ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf beiden Seiten 0 Karten.
 
 **Paketbefund:** 0 sichtbare Foodkarten, 0 Parserkarten, keine Food-Abweichung. Die Seiten sind für das Food-Soll abgeschlossen; Kaufland bleibt wegen anderer offener Seiten/Fehlbindungen incomplete.
+
+
+### Kaufland DE5103 – Seitenabgrenzung 44–45 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 44–45 wurden aus dem gesicherten Prospekt geprüft. Seite 44 enthält ausschließlich Gesundheitselektronik, Batterien, Farben und Biozid-/Haushaltsprodukte. Seite 45 enthält ausschließlich Parkside-Werkzeuge, Akkus und Zubehör. Auf keiner der beiden Seiten ist eine Lebensmittel- oder Getränkekarte sichtbar. Das historische Artefakt liefert auf beiden Seiten 0 Karten.
+
+**Paketbefund:** 0 sichtbare Foodkarten, 0 Parserkarten, keine Food-Abweichung. Die Nonfood-Abgrenzung ist abgeschlossen; Kaufland bleibt wegen anderer offener Seiten/Fehlbindungen incomplete.
