@@ -122,3 +122,9 @@ Seite 46 enthält 7 Foodkarten, Seite 47 zwölf. Das Artefakt weist auf Seite 46
 
 Die unabhängige Abnahme dokumentiert 17 sichtbare Foodkarten auf den offiziellen Seiten 50–51; das historische Artefakt liefert für beide Seiten 0 Karten. Die vollständige Detail-Soll-Liste und die 17 Karten stehen in der Abnahmedatei. DE4873-Detail-URLs werden dabei nicht mehr pauschal ausgeschlossen, aber ohne DE5103-Kontext nicht übernommen.
 
+### Kaufland DE5103 – Abschlussseiten 52–57
+
+Die unabhängige Soll-Liste für Seiten 52–57 ist in der Abnahmedatei ergänzt. Sichtbar: 24 Foodkarten; Parser: 0 korrekt zugeordnet, 3 falsche Seitenbindungen (eine auf Seite 53, zwei auf Seite 54). Die Seiten enthalten zusätzlich abgegrenzte Nonfood-/Tierkarten. Kaufland bleibt `incomplete`; DE4873-Detail-URLs werden im validierten DE5103-Kontext gleich behandelt und nicht als alleiniger Filialbeleg verwendet.
+
+- Acceptance-Dokumentation: Commit `184e38b1559848eb79fa546562c88b44f9fd1c3c`.
+- Kein Parsercode, kein Feed, kein All-check, kein Merge und keine Veröffentlichung.
