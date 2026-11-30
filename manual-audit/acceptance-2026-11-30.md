@@ -3040,3 +3040,35 @@ Quelle: offizielle EDEKA-Trabold-Angebotsseite https://www.edeka.de/maerkte/0237
 | 16196582 | Sweet-Peppacaps-Kirschpaprika, 1,99 €, 100 g | food, bepreist | vorhanden, passend, ready |
 
 Paketbilanz: 3/4 Lebensmittelkarten vorhanden, 1/4 fehlend; 4/4 Tiernahrungskarten ausgeschlossen. Damit sind 248/248 offizielle EDEKA-Kartenanker unabhängig geprüft. Der Markt bleibt wegen fehlender Seitenbindung, fehlender bepreister Karten und ungeklärter PAYBACK-Freigaben unvollständig.
+
+
+## Kaufland DE5103 – Seiten 52–53 unabhängiger Kartenabgleich
+
+Quelle: offizieller Kaufland-Prospekt DE5103/Nürnberger Straße 12, Würzburg-Grombühl, Prospekt-PDF SHA-256 `705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f`. Lokale Textbelege `/tmp/kaufland_p52.txt` und `/tmp/kaufland_p53.txt`; die PDF-Kopfzeile enthält gemischte Startangaben ab 30.11. bzw. 03.12.2026. Vergleichsartefakt: `/tmp/kaufland-result3.json`, offizielle Quelle mit Standortstatus matched.
+
+### Seite 52
+
+| Sollkarte | Beleg | Parserabgleich |
+|---|---|---|
+| Ültje Erdnüsse, 1,79 €, 150–180 g, 3+1 gratis | PDF-Text und Preisfeld | keine Seitenbindung; offen |
+| Funny-Frisch Knuspersnack, 1,11 €, 75–100 g | PDF-Text und Preisfeld | keine Seitenbindung; offen |
+| Haribo Fruchtgummis/Lakritze XXL, 340 g, 4 für 3 €; weitere Preisflächen räumlich benachbart | PDF-Text, Mehrfachpreis nicht eindeutig einem Einzelpreis zuordenbar | needs-review; keine Freigabe |
+| Elephant Knabbergebäck, 1,69 €, XTRA 1,49 €, 125–180 g | PDF-Text und XTRA-Feld | keine Seitenbindung; offen |
+
+Purina Gourmet, Dokas, Lenor, WC-Frisch und Odol/Dr. Best sind Nonfood/Tiernahrung und werden ausgeschlossen.
+
+### Seite 53
+
+| Sollkarte | Beleg | Parserabgleich |
+|---|---|---|
+| Original Oettinger Bier, 6,99 €, Kasten 20×0,5 l + Pfand | PDF-Text und Preisfeld | fehlt |
+| Erdinger Weißbier, 12,99 €, Kasten 20×0,5 l + Pfand | PDF-Text und Preisfeld | fehlt |
+| Sierra Tequila, 10,99 €, 0,7 l | PDF-Text und Preisfeld | fehlt |
+| Storck Nimm2, 1,69 €, 200–429 g | PDF-Text und Preisfeld | fehlt |
+| merci Together, 2,19 €, 175 g | PDF-Text und Preisfeld | fehlt |
+| Gerstacker Glühwein, 2,79 €, 1 l | PDF-Text und Preisfeld | fehlt |
+| Fuze Tea, 1,29 €, XTRA 0,99 €, 1,25 l + Pfand | PDF-Text und XTRA-Feld | fehlt |
+| Rockstar Energy, 0,88 €, XTRA 0,75 €, 0,5 l + Pfand | PDF-Text und XTRA-Feld | fehlt |
+| Ouzo 12/Gold 12, 9,99 €, XTRA 8,99 €, 0,7 l | PDF-Text und XTRA-Feld | fehlt |
+
+Paketbilanz: Seite 52 vier Foodkarten, davon eine needs-review; Seite 53 neun Food-/Getränkekarten, alle ohne belastbare Parser-Seitenbindung. Zusätzlich besteht eine Seiten-53-Fehlzuordnung zur sachfremden K-Classic-H-Milch-Karte. Keine Karte wird als planning-ready übernommen.
