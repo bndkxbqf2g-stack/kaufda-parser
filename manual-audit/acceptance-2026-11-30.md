@@ -3520,3 +3520,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seiten 11–13 entha
 - Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/aldi-pages11-13-audit.json`.
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 14–15 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 14 enthält fünf Nonfoodkarten (UP2FASHION Flanell-Pyjama 12,99 €, UP2FASHION Pyjama 9,99 €, CRANE Thermosocken 6,99 €, RTL+ 25-€-Guthabenkarte 17,00 € nach 15-%-Rabatt und Flix 20-€-Guthabenkarte 21,25 € nach 15-%-Rabatt). Seite 15 enthält fünf Bekleidungs-/Schuhkarten (TOPCRAFT Arbeits-Fleecejacke 9,99 €, UP2FASHION Anti-Rutsch-Socken 3,99 €, UP2FASHION Pantoletten 6,99 €, CRANE Thermo-Jogginghose 8,99 € und UP2FASHION Pullover 9,99 €). Insgesamt 10 Nonfoodkarten, 0 Foodkarten; der Parser liefert 0 Zeilen für diese Seiten.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages14-15-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
