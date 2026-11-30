@@ -1342,3 +1342,10 @@ Die offiziellen DE5103-Seiten 44–45 wurden aus dem gesicherten Prospekt geprü
 Die offiziellen DE5103-Seiten 46–47 wurden aus dem gesicherten Prospekt geprüft. **Seite 46** enthält 7 Süßwaren-/Gebäckkarten: K-Winter Edition Weihnachtsmann 200 g/1,39 €; Smarties/KitKat Weihnachtsmann 56–85 g/1,79 €; Milka Feine Kugeln 81–90 g/1,99 €; Ferrero Rocher Golden Stars 80,5 g/3,99 €; Milka Weihnachtsmischung 121 g/2,69 €; Hanuta Minis 200 g/2,79 €; Weiss Fidelis Lebkuchen 200 g/1,69 €. Das Artefakt führt auf Seite 46 nur Varta Knopfzellen (Nonfood). **Seite 47** enthält 12 Foodkarten: Lindt Weihnachtsnüsse/-mandeln, Merci Lovelies, Kinder Mix, Ferrero Stern/Küsschen/Mon Chéri/Raffaello/Rocher, K-Classic Mini-Schokoriegel, K-Classic Choc it!, Lorenz Saltletts, Bodeta gebrannte Erdnüsse, Weiss weiche Lebkuchen, Böhme Fruchtkaramellen, K-Winter Schoko-Lolli und Tafeläpfel. Das Artefakt liefert 0 Karten.
 
 **Paketbefund:** 19 sichtbare Foodkarten, 0 Parserzuordnungen, eine zusätzliche Nonfood-Zeile auf Seite 46. Kaufland DE5103 bleibt incomplete.
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 48–49 (2026-11-30)
+
+Die offiziellen DE5103-Seiten 48–49 wurden aus dem gesicherten Prospekt geprüft. **Seite 48** enthält ausschließlich Blumen/Pflanzen und Dekoration; keine Lebensmittelkarte ist sichtbar und das Artefakt liefert 4 Süßwarenkarten von Seite 46. **Seite 49** enthält 7 Fleisch-/Fischkarten: K-Purland grobe Bratwurst 400 g/1,69 €; Schweinenacken/-kamm XXL je kg/4,99 €; Schäufele je kg/6,99 €; Schinkenbraten je kg/4,49 €; Schlemmerbraten je kg/6,79 €; Hähnchen-Minutenschnitzel 400 g/3,99 €; K-Blue Bay Schollenfilet 250 g/4,99 €. Das Artefakt führt unter sourcePageNumber=49 drei Süßwarenkarten von Seite 47 (Kinder Mix, K-Classic Choc it!, Bodeta Erdnüsse).
+
+**Paketbefund:** 7 sichtbare Foodkarten, 0 korrekt zugeordnet, 7 zusätzliche/falsch gebundene Artefaktzeilen (4 auf Seite 48, 3 auf Seite 49). Kaufland DE5103 bleibt incomplete.
