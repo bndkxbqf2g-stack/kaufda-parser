@@ -1028,3 +1028,11 @@ Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https:/
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Kompakter Detailbeleg: `/tmp/lidl-pages40-41-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Lidl-Seiten 42–43 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles Lidl-KW49-PDF, Zielausgabe ab 30.11.2026 ([Prospekt](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ)). Seiten 42–43 enthalten ausschließlich Lidl-Fotoservice, Gutscheine, Kleidung und Online-/Rückgabebedingungen; unabhängiger Food-Sollwert 0. Das Artefakt liefert 0 Karten. Die 13 sichtbaren Nonfood-/Servicebereiche werden nicht in den Food-Kartendenominator aufgenommen; Lidl bleibt wegen anderer offener Foodseiten, unbekannter Layouts und Kartenbindungen unvollständig.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Kompakter Detailbeleg: `/tmp/lidl-pages42-43-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
