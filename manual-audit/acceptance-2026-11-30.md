@@ -3582,3 +3582,8 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 4: acht Foodka
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages4-5-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Abdeckungsstand nach Seitenpaketen
+
+Die unabhängigen Pakete decken den offiziellen ALDI-Prospekt Seite 1 bis Seite 34 ab. Die Seitenabdeckung ist damit dokumentiert; die Kartenabnahme ist weiterhin nicht vollständig, weil konkrete Foodkarten fehlen oder Preis-/Produktbindungen nur needs-review sind. Diese Korrektur ersetzt keine Einzelbefunde und ändert keine Parserdaten.

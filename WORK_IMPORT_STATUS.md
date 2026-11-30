@@ -1340,3 +1340,8 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 4 enthält ach
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages4-5-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Korrektur der ALDI-Abdeckungszusammenfassung
+
+Die frühere Kurzzeile, nach der nur Seite 4 manuell vollständig abgeglichen sei, ist veraltet. Die Abnahmepakete dokumentieren inzwischen die offiziellen ALDI-Seiten 1–34 seitenweise. Das ist ein Seitenabgleich, keine vollständige Kartenfreigabe: offene bzw. nicht preis-/produktbelegbare Karten bleiben needs-review, insbesondere Seite 3 („TAGES-FRISCHER PREIS“ ohne Zahl), Seite 5 (zwei fehlende Karten), Seiten 6–10 und 22–23.
