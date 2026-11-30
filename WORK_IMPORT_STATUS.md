@@ -803,3 +803,8 @@ Die offizielle Netto-Seite 7 enthält genau eine Foodkarte: Clementinen aus Grie
 ### Netto Thüngersheim – Seite 8 Fleisch-/Geflügelabgleich (2026-11-30)
 
 Die offizielle Netto-Seite 8 wurde unabhängig gerendert. Acht Foodkarten sind eindeutig: Saftbraten vom Jungbullen ca. 1 kg/1,29 € pro 100 g; Mais-Hähnchen ganz ca. 1,4 kg/4,29 € pro kg; Hähnchen-Innenfilet 800 g/6,99 €; Entrecôte vom Jungbullen ca. 300 g/2,19 € pro 100 g; Hähnchen-Oberkeulensteaks 400 g/2,99 €; Rinder-Hackfleisch 1 kg/9,49 €; Bayerische Putenschnitzel 500 g/4,79 €; Schweine-Schnitzel paniert 900 g/5,99 €. Das Artefakt liefert 0/8 belastbare Seitenbindungen; Netto bleibt `incomplete`.
+
+
+### Netto Thüngersheim – Seite 9 Wurst-/Feinkost- und PAYBACK-Abgleich (2026-11-30)
+
+Die offizielle Netto-Seite 9 wurde unabhängig gerendert. Acht Foodkarten sind eindeutig: Original österreichische Wurstspezialitäten 80 g/1,49 €; Schwarzwälder Schinken 2×100 g/1,99 €; Gutfried Geflügel-Fleischwurst 400 g/2,99 €; Südtiroler Markenspeck 400 g/5,99 € mit 100 Extra-Punkten; Tulip Frühstücksfleisch 340 g/2,19 € mit 20 Extra-Punkten; Bockwurst 2×200 g/2,49 €; Schinkenwürfel 2×125 g oder 3×50 g/1,79 €; XXL Schweine- oder Hähnchenschnitzel 250 g/2,69 €. Die 100-/20-Punkteangaben sind produktspezifische PAYBACK-Vorteile und werden getrennt vom Preis geführt. Das Artefakt liefert 0/8 belastbare Seitenbindungen; Netto bleibt `incomplete`.

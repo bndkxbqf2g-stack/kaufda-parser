@@ -2636,3 +2636,8 @@ Soll 1 Foodkarte, Parser mit belastbarem Seitenbeleg 0, fehlend 1. Packungsgrö�
 ### Netto Thüngersheim – Seite 8 vollständige Fleisch-/Geflügelfelder (2026-11-30)
 
 Soll: 8 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 8 offen/fehlend. Grundpreise je 100 g/kg und Packungspreise wurden getrennt erfasst; keine Karte wird ohne Seitenbindung freigegeben. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
+
+
+### Netto Thüngersheim – Seite 9 vollständige PAYBACK-Felder (2026-11-30)
+
+Soll: 8 Foodkarten, 0 Parserkarten mit belastbarem Seitenbeleg, 8 offen/fehlend. Südtiroler Markenspeck und Tulip Frühstücksfleisch erhalten getrennte PAYBACK-Punktefelder; keine Punkte werden automatisch vom Produktpreis abgezogen. Abnahmekriterium nicht erreicht; Netto bleibt `needs-review`/ `incomplete`.
