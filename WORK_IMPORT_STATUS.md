@@ -865,3 +865,8 @@ Fünf von zehn offiziellen Karten sind im Artefakt vorhanden; Thomy Les Sauces, 
 ### EDEKA Zellingen – Kartenpaket 71–80 unabhängig abgeglichen (2026-11-30)
 
 Sechs von zehn offiziellen Karten sind im Artefakt vorhanden; Glück Fruchtaufstrich, Kölln Haferflocken, Heinz Ketchup/Mayonnaise und Jürgen Langbein Fond fehlen. Wasa und Starbucks bleiben mangels Packungsgröße `needs-review`. Suchard Kakao und Rummo Pasta sind im Original reine PAYBACK-Karten ohne Produktpreis, werden aber beide mit `price=0` und `planningStatus=ready` ausgegeben. Damit ist der gleiche bestätigte PAYBACK-Freigabefehler in vier Karten belegt; kein Punkteangebot darf als 0 € erscheinen.
+
+
+### EDEKA Zellingen – Kartenpaket 81–90 unabhängig abgeglichen (2026-11-30)
+
+Nur zwei von zehn offiziellen Karten sind im Artefakt vorhanden. Nutella 450 g/2,69 € stimmt vollständig. Ponti Essigspezialitäten/Zero Olio ist im Original eine preisfreie Aktionskarte, wird aber als `price=0` und `planningStatus=ready` ausgegeben: bestätigter Freigabefehler außerhalb der PAYBACK-Karten. Die übrigen acht Karten sind preisfreie Aktions-, Marken- oder Punkteflächen und werden nicht als Food-Preisangebote übernommen. Der Markt bleibt unvollständig.

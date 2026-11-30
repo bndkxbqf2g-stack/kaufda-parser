@@ -2749,3 +2749,16 @@ Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7
 | Suchard Kakao 500 g, PAYBACK 60 Punkte; Rummo Pasta 500 g, PAYBACK 25 Punkte | 2/2 vorhanden, aber fälschlich `price=0` und `planningStatus=ready` trotz preisfreier Punktekarte |
 
 Paketbefund: 6/10 vorhanden, 4 fehlend. Vier bestätigte PAYBACK-Preisfehler sind jetzt dokumentiert (Landliebe, Oryza, Suchard, Rummo); Punkteaktionen müssen ohne Preis separat modelliert werden.
+
+
+### EDEKA Zellingen – Kartenpaket 81–90 unabhängig abgeglichen (2026-11-30)
+
+Quelle: offizielle EDEKA-Trabold-HTML, SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`; Vergleich mit Marktartefakt [15319188715](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15319188715).
+
+| Sollkarte | Artefaktbefund |
+|---|---|
+| Ferrero nutella 450 g/2,69 € | vorhanden, Produkt/Preis/Packung/Gültigkeit passend |
+| Ponti Essigspezialitäten/Zero Olio (preisfreie Aktion) | vorhanden, aber fälschlich `price=0`, `planningStatus=ready`; nicht als Angebot freigabefähig |
+| Maggi Terrine; Mutti zweimal; Dr. Oetker Paradies Creme 0,79 €; Schwartau The Jam; 30 % Dr. Schär; Alpro Meal To Go PAYBACK 50 Punkte; Ferrero Gesamtsortiment | 0/8 vorhanden; preisfreie Aktions-/Punkteflächen werden nicht als Produktpreis gewertet |
+
+Paketbefund: 2/10 technisch vorhanden, 8 fehlend; ein bestätigter 0-€-Freigabefehler bei einer preisfreien Aktion. Kein Feed-Publish.
