@@ -1750,3 +1750,11 @@ Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea148
 
 - Seite 50 enthält ausschließlich Elektro-/Haushaltsgeräte (Hemdenbügler, Fleckenreiniger, Akku-Staubsauger und weitere Staubsauger). Seite 51 enthält ausschließlich Geräte und Nonfood (Raclette, Mini-Gefrierschrank, Espresso-/Kaffeevollautomaten, Sous-vide-Stick und Coca-Cola-Kühltonne).
 - Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Die Kaffeemaschinen und die Kühltonne sind Geräte, keine Lebensmittelkarten.
+
+
+### Lidl Zellingen – PDF-Seiten 52–53 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 52/53 SHA-256 `c53f9cfd9e25d7b983c932076f1ddbd394df0e1de4105ac5ac1a389a5b411639` bzw. `0f91d779cec6bef3c0b5052aa975dba292f70bd525023fa7850b86f92f2055e6`.
+
+- Seite 52 enthält ausschließlich Beleuchtungs-/Nonfoodkarten (LED-Leuchtpanel, LED-Schienenleuchte/Deckenspot, LED-Tisch-/Klemmleuchte und LED-Solar-Strahler). Seite 53 enthält ausschließlich weitere Beleuchtungs-/Nonfoodkarten (LED-Wand-/Deckenleuchte, LED-Deckenleuchte, OSRAM LED-Lampen, LIVARNO LED-Filamentlampen und LED-Röhren-Stehleuchte).
+- Keine Lebensmittel- oder Getränkekarten sichtbar; das Parserartefakt liefert auf beiden Seiten 0 Foodkarten. Lidl-Plus-/Nonfood-Bedingungen bleiben außerhalb des Lebensmittelfeeds.
