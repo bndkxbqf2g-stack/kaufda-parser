@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aldiViewerPageRoute, collectAldiOfficialProspect, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
+import { aldiViewerPageRoute, collectAldiOfficialProspect, extractAldiPdfTextRecords, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
 
 test('selects one ALDI Süd official prospect by target ISO week', () => {
   const html = '<a href="https://prospekt.aldi-sued.de/kw48-26-op">Vorwoche</a>'
@@ -125,6 +125,33 @@ test('maps each official product hotspot to its own price, spread page and sourc
   assert.equal(records[0].sourcePage, 'https://prospekt.aldi-sued.de/kw49-26-op/page/4-5');
   assert.equal(records[0].sourcePageNumber, 5);
   assert.equal(records[0].sourceUrl, 'https://prospekt.aldi-sued.de/kw49-26-op/product/7821');
+});
+
+test('extracts missing ALDI PDF text cards conservatively as review-only records', () => {
+  const item = (text, x, y, width = 20, height = 10) => ({ text, x, y, width, height });
+  const page = {
+    pageNumber: 5,
+    pageCount: 34,
+    width: 481.89,
+    height: 850.394,
+    items: [
+      item('HEINZ', 148, 322), item('Tomato Ketchup', 148, 309, 70, 11), item('400-ml-Flasche;', 148, 296, 54),
+      item('1', 157, 207, 18, 48), item('.', 174, 207, 12, 48), item('49', 190, 221, 15, 29),
+      item('DR. OETKER', 381, 780, 36, 9), item('Backmischung', 381, 767, 64, 11), item('je 380- bzw. 430-g-', 381, 744, 64),
+      item('2', 385, 644, 25, 48), item('.', 410, 644, 12, 48), item('00', 426, 659, 18, 29)
+    ]
+  };
+  const records = extractAldiPdfTextRecords(page, {
+    viewerUrl: 'https://prospekt.aldi-sued.de/kw49-26-op',
+    pageValidity: { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: 'Mo. 30.11. – Sa. 5.12.' }
+  });
+  assert.equal(records.length, 2);
+  assert.deepEqual(records.map((record) => [record.name, record.price]).sort(), [
+    ['DR. OETKER Backmischung', 2],
+    ['HEINZ Tomato Ketchup', 1.49]
+  ]);
+  assert.ok(records.every((record) => record.bindingStatus === 'needs-review'));
+  assert.ok(records.every((record) => record.sourcePageNumber === 5));
 });
 
 test('does not combine the eight distinct products on the ALDI page-4 spread', () => {
