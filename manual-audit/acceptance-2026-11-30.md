@@ -3310,3 +3310,12 @@ Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospek
 - Eindeutige Bekleidungs-/Schuhkarten werden ausgeschlossen und nicht als Lebensmittel veröffentlicht. Diese Seiten ersetzen keine Prüfung der offenen Food- und Layoutbereiche.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
 - Detailbeleg lokal: `/tmp/lidl-pages54-55-audit.json`.
+
+
+## Neuer unabhängiger Lidl-Abnahmebeleg, Seiten 56–57 (Freigabe 2026-11-30)
+
+Quelle: offizielles Lidl-KW49-PDF, [Prospektseite](https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ). Die Sollprüfung ergibt 0 Foodkarten und 11 Nonfoodkarten: Weihnachtsdekoration, LED-Lichterkette, künstliche Bäume sowie STRENESSE-Bekleidung. Seite 57 gilt erst ab 03.12. Der Parser liefert 0 Karten; es gibt keine Food-Lücke in diesem Paket.
+
+- Eindeutige Dekorations-/Bekleidungskarten werden ausgeschlossen und nicht als Lebensmittel veröffentlicht. Die Datumsgrenze wird separat berücksichtigt.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; Lidl bleibt unvollständig.
+- Detailbeleg lokal: `/tmp/lidl-pages56-57-audit.json`.
