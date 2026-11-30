@@ -2499,3 +2499,16 @@ Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzbur
 | **Paket** | **14** | **Obst-/Gemüse- und Backwarenkarten vollständig abgegrenzt** | **0** | **14 fehlend** |
 
 Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für diesen Block keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
+
+
+### Kaufland Würzburg-Grombühl DE5103 – PDF-Seiten 22–23 unabhängige Soll-Liste – 2026-11-30
+
+Quelle: offizielle Kaufland-Ausgabe für DE5103/Nürnberger Straße 12, Würzburg-Grombühl, gültig 29.11.–05.12.2026, PDF SHA-256 705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aec2a39c20ff.
+
+| Seite | unabhängige Foodkarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 22 | 6 | Rinderhack 500 g/4,59 €; Schweinerücken/3,49 €/kg; Kasseler/5,49 €/kg; Kaiserbraten/5,99 €/kg; Schweinefilet ca. 800 g/11,19 €; Schweinebauch XXL/4,49 €/kg | 0 | 6 fehlend |
+| 23 | 9 | Rinderfilet ca. 700 g/24,49 €; Hähnchen-Geschnetzeltes 400 g/3,79 €; Rinderbraten/11,99 €/kg; Putenunterkeule 1 kg/3,99 €; Tomahawk/24,99 €/kg; Nestler Hühnchen 500 g/3,49 €; Crunchy Chicken Patties 500 g/3,69 €; Rindergulasch 500 g/6,49 €; Knusper-Backfisch 280 g/2,69 € | 0 | 9 fehlend |
+| **Paket** | **15** | **Packungs- und Kilopreise kartenbezogen** | **0** | **15 fehlend** |
+
+Die unabhängige Soll-Liste stammt aus dem DE5103-Originalprospekt. Das Marktartefakt enthält für Seiten 22–23 keine belastbaren sourcePageNumber-Werte; Kaufland bleibt wegen fehlender Kartenbindung und offener Gesamtseitenabdeckung unvollständig. DE4873 wird nicht als Standortbeleg verwendet.
