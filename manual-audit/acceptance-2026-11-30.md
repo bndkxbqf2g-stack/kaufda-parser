@@ -1399,3 +1399,10 @@ Diese Acceptance-Datei liegt im Branch-Head `0a8751ebf533aabf16d401ea3231a60d1be
 - **Seite 30:** 4 sichtbare Foodkarten – Fleischsalat 200 g/0,99 €; Sahnepudding 500 g/1,39 €; Rinderfond oder Gemüsefond 400 ml/2,29 €; Schottischer Räucherlachs 100 g/3,49 €. Das Artefakt enthält nur Schottischen Räucherlachs; 3 Karten fehlen.
 
 **Paketbefund:** 12 unabhängige Foodkarten, 3 historische Parserkarten vorhanden, 9 bestätigt fehlend. Die vorhandenen Karten sind über KaufDA-Seitenlinks belegbar, bleiben jedoch Teil des historischen Vergleichs und ersetzen keinen neuen Originalkartenlauf. Netto bleibt incomplete.
+
+### Netto Marken-Discount Thüngersheim – unabhängiger Kartenabgleich PDF-Seiten 31–32 (2026-11-30)
+
+- **Seite 31:** 5 sichtbare Vorrats-/Süßwarenkarten – Premium Knusper-Müsli 500 g/3,49 €; Dinkelflocken extra zart 500 g/1,19 €; Nuss-Nougat-Creme 400 g/3,29 €; Chocoluv Schokolade 150 g/2,99 €; Schokolade verschiedene Sorten 90 g/1,49 €. Das Artefakt liefert für Seite 31 keine Karten; 5 fehlen.
+- **Seite 32:** 6 sichtbare Vorratskarten – Mondamin Soßenbinder 250 g/1,29 €; Knorr Feinschmecker Suppe 0,5–0,75 l/1,00 €; Knorr Feinkost-Sauce 250 ml/1,00 €; Pfanni Kartoffel Püree 1,5 Liter/1,49 €; Knorr Pasta Pot 59–82 g/1,00 €; Knorr Salat Krönung 5 × 90 ml/0,79 €. Das Artefakt liefert für Seite 32 keine Karten; 6 fehlen.
+
+**Paketbefund:** 11 unabhängige Foodkarten, 0 historische Parserkarten, 11 bestätigt fehlend. Netto bleibt incomplete; kein neuer Parserlauf.
