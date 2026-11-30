@@ -2106,3 +2106,19 @@ Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5f
 | **Paket** | **34** |  | **0** | **34 fehlend** |
 
 Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. App-Preise und Pfandbedingungen bleiben Bestandteil der jeweiligen Sollkarte; Netto bleibt wegen fehlender Kartenbindung gesperrt.
+
+
+### Netto Thüngersheim – Seiten 36–40 unabhängiger PDF-/Kartenabgleich – 2026-11-30
+
+Quelle: offizielle Netto-PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, gültig 30.11.–05.12.2026.
+
+| Seite | unabhängige Food-/Getränkekarten | sichtbare Sollbeispiele | Parserkarten mit Seitenbeleg | Differenz |
+|---:|---:|---|---:|---:|
+| 36 | 4 | Straight Bourbon 0,7 l/8,99 €, Scotch Whisky 0,7 l/8,29 €, Echter Übersee-Rum 0,7 l/6,99 €, Echter Übersee-Rum 0,7 l/8,49 € | 0 | 4 fehlend |
+| 37 | 6 | Bianco Aperitif 0,75 l/2,99 €, Arktis Vodka 0,5 l/6,49 €, Itarol Aperitivo 0,7 l/4,49 €, Gin 0,7 l/6,49 €, Cream Liqueur 0,7 l/5,49 €, Advocaat 0,7 l/5,79 € | 0 | 6 fehlend |
+| 38 | 6 | Weinbrandbohnen 200 g/2,29 €, Cherry Kiss 165 g/2,19 €, Pfefferminzblätter 300 g/2,99 €, Meeresfrüchte 250 g/2,99 €, Rafiore 150 g/1,99 €, Crunchy Flakes 250 g/2,29 € | 0 | 6 fehlend |
+| 39 | 5 | Schoko-Rosinen 200 g/1,69 €, Schoko-Milch-Riegel 200 g/1,99 €, Schokoladentafel 295–300 g/2,49 €, Schoko-Keks-Riegel 300 g/2,99 €, Pralinenmischung 300 g/5,49 € | 0 | 5 fehlend |
+| 40 | 1 | CoffeeB Balls 4×51–54 g, Mehrfachpreis 4 für 10,00 €; CoffeeB-Kaffeemaschine ist Nonfood | 0 | 1 fehlend |
+| **Paket** | **22** |  | **0** | **22 fehlend** |
+
+Das Marktartefakt [15320052682](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46285594863/artifacts/15320052682) weist weiterhin keine `sourcePageNumber`-Werte aus. Mehrfachpreis und Nonfood-Abgrenzung bleiben explizit dokumentiert; Netto bleibt wegen fehlender Kartenbindung gesperrt.
