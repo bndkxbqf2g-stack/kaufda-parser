@@ -3529,3 +3529,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 14 enthält f�
 - Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg: `/tmp/aldi-pages14-15-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 16–17 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 16 enthält sechs Nonfoodkarten (Warmhalteplatte, Tischdecken/-läufer, Vorratsdosen, Keramik-Utensilien und Citronensäure); Seite 17 enthält sieben Nonfoodkarten (Fondue/Raclette, Küchenhelfer, Getränke-Zubehör, Bräter, Schüsseln und Vakuumierprodukte). Insgesamt 13 Nonfoodkarten, 0 Foodkarten. Der Parser liefert keine Seite-17-Zeile, aber eine unbenannte 4,99-€-Zeile auf Seite 16 mit food-Match „butter“; diese Fehlklassifikation bleibt needs-review und ist nicht abnahmefähig.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen; die false-positive Foodzeile wird nicht ready.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg: `/tmp/aldi-pages16-17-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).

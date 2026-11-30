@@ -1291,3 +1291,11 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 14 enthält f�
 
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen anderer ungeprüfter Foodseiten unvollständig.
 - Kompakter Detailbeleg: `/tmp/aldi-pages14-15-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
+
+
+## ALDI-Seiten 16–17 (unabhängiger Nonfood-Abgleich)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seite 16 enthält sechs Haushalts-/Küchenkarten, Seite 17 sieben weitere Küchen-/Haushaltskarten. Insgesamt sind 13 Nonfoodkarten und 0 Foodkarten sichtbar. Das Artefakt liefert keine Seite-17-Zeile, aber eine falsche Food-Match-Zeile auf Seite 16 (unbenannt, 4,99 €, Klassifikation food wegen „butter“); sie bleibt needs-review und wird nicht als Foodkarte gezählt.
+
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht; ALDI bleibt wegen anderer ungeprüfter Foodseiten unvollständig.
+- Kompakter Detailbeleg: `/tmp/aldi-pages16-17-audit.json` (lokaler Prüfpfad; nicht im öffentlichen Repository).
