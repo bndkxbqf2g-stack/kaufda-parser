@@ -3511,3 +3511,12 @@ Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Die Sollprüfung erg
 - Acht Karten bleiben offen; keine neue Karte wird ready.
 - Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
 - Detailbeleg lokal: `/tmp/aldi-pages8-10-audit.json`.
+
+
+## Neuer unabhängiger ALDI-Abnahmebeleg, Seiten 11–13 (Freigabe 2026-11-30)
+
+Quelle: offizielles ALDI-SÜD-KW49/2026-PDF für Zellingen. Seiten 11–13 enthalten 20 eindeutig erkennbare Nonfoodkarten (Spielzeug, Elektronik und Bekleidung) und keine Foodkarte. Der Parser liefert 0 Zeilen; es gibt in diesem Paket keine Food-Lücke.
+
+- Eindeutige Nonfoodkarten werden ausgeschlossen und nicht planungsbereit.
+- Kein Parser geändert, kein all-check gestartet, kein Feed erzeugt oder veröffentlicht.
+- Detailbeleg lokal: `/tmp/aldi-pages11-13-audit.json`.
