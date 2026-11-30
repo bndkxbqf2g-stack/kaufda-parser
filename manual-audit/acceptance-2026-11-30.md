@@ -1609,3 +1609,13 @@ Unabhängige Originalquelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256
 Aktueller EDEKA-Artefaktstand (lokale Belege, nicht als unabhängige Soll-Liste): `/tmp/acceptance-edeka.json` meldet 248 erkannte Karten, 121 Foodkarten und `targetPageCount=0`; `/tmp/edeka-official-check.json` meldet ebenfalls 248 Karten, aber 100 Foodkarten, 117 unsichere Karten und `targetPageCount=0`. Die ältere Datei `/tmp/edeka-artifact/Edeka-Zellingen.json` behauptet dagegen 42/42 Seiten und `completenessStatus=complete`, stammt aber aus einem anderen/älteren Lauf und ist kein unabhängiger Originalabgleich.
 
 Damit ist EDEKA technisch extrahiert, aber fachlich nicht abgenommen: Es fehlt eine unveränderte Originalausgabe mit vollständiger Seitenliste und unabhängiger Karten-Soll-Liste. Die widersprüchlichen Food-Zählungen und die fehlende Seitenabdeckung bleiben `needs-review`; keine Vollständigkeit und kein Feed-Publish.
+
+
+### Lidl Zellingen – PDF-Seiten 20–21 (unabhängiger Layout-Abgleich)
+
+Quelle: offizielles Lidl-PDF `lidl-2026-11-30.pdf`, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`; gerenderte Seiten 20/21 SHA-256 `f2036b580edd4a8885b675a4985396e61fe5f36e7471ae9cb3a8c336420fa0a7` bzw. `2ebe980782bd94e1aba062c5af26b3b5adc03e05141bda1bf7934e3aec66d2d5`.
+
+- Seite 20 enthält acht sichtbare Lebensmittel-/Getränkekarten: Milka MMMAX (135/138 g, 1,99 €), Tillman’s Toasty (280 g, 2,79 €), Aoste Stickado/Longhetti (60/65/70/90 g, 1,79 €), Butaris Butterschmalz (250 g, 2,99 €), Jameson Irish Whiskey (0,7 l, 14,99 €), Chivas Regal (0,7 l, 0,7 l, 19,99 €), Cimarosa Sauvignon Blanc (0,75 l, 3,39 €) und Ben Bracken Single Malt (0,7 l, 13,99 €). Die Gültigkeits-/Aktionshinweise sind derselben Seite zugeordnet; Varianten- und Mehrfachhinweise bleiben kartenbezogen.
+- Seite 21 enthält keine Lebensmittel- oder Getränkekarte. Sichtbar sind Lidl-Plus-/Shell-, Handball- und Punkte-/Partnerhinweise; diese sind keine Produktkarten.
+- Im geprüften Lidl-Artefakt sind auf Seite 20 nur Butaris (250 g, 2,99 €) vorhanden; sieben Karten fehlen. Seite 21 enthält 0 Parserkarten, passend zur unabhängigen Soll-Liste.
+- Ergebnis: Seite 20 1/8 erkannt, 7 fehlend; Seite 21 0/0. Das Layout bleibt global unvollständig; keine Karte wird automatisch auf `ready` heraufgestuft.

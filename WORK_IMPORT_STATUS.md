@@ -280,3 +280,8 @@ Acceptance-Commit: `60704bd10cf74a4863a05300aa551cbb1fff9dd0`.
 Unabhängiger Originalabgleich des gesicherten ALDI-KW49-Belegs: Seite 1 enthält keine Angebotskarten. Seite 24 enthält neun sichtbare Lebensmittelkarten (Müller Froop, Ferrero Milch-Schnitte, Président Camembert, Dr. Oetker Löffelglück, Landreude Advents-Eier, Steinhaus Braten-Aufschnitt, Weihenstephan Joghurt, Cheestrings und Jacobs Ganze Bohnen), der sichtbare Datumsanker lautet jedoch nur „ab Fr. 27.11.“; ein Enddatum für die Zielwoche 30.11.–05.12. ist nicht belegt. Daher bleiben diese Karten zeitlich `needs-review` und werden nicht planungsbereit freigegeben. Das geprüfte ALDI-Artefakt liefert für sourcePageNumber=24 keine Karten. Seite 1 ist fachlich leer. Die übrigen ALDI-Seiten sind separat abgeglichen; eine vollständige Fünf-Markt-Abnahme fehlt weiterhin.
 
 Beleg: Acceptance-Abschnitt „ALDI SÜD Zellingen – unabhängiger Kartenabgleich PDF-Seiten 1 und 24 (2026-11-30)“ auf demselben Branch. Kein Parsercode, kein Feed und kein all-check wurde durch diesen Dokumentationsschritt geändert.
+
+
+### Lidl Zellingen – Seiten 20–21 geprüft
+
+Unabhängiger Originalabgleich des offiziellen Lidl-PDF: Seite 20 enthält 8 Food-/Getränkekarten, der Parser bindet dort nur Butaris (2,99 €) korrekt; 7 Karten fehlen. Seite 21 enthält ausschließlich Partner-/Lidl-Plus-/Punktehinweise und 0 Foodkarten; das Artefakt liefert dort 0 Karten. Renderbelege: Seite 20 `f2036b580edd4a8885b675a4985396e61fe5f36e7471ae9cb3a8c336420fa0a7`, Seite 21 `2ebe980782bd94e1aba062c5af26b3b5adc03e05141bda1bf7934e3aec66d2d5`. Lidl bleibt wegen weiterer unbekannter Layoutseiten `incomplete`.
