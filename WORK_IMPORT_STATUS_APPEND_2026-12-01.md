@@ -47,3 +47,11 @@ Kein all-check, kein Merge und kein Feed-Publish.
 
 - Offizielles PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, Seiten 4–7 unabhängig inventarisiert: 16 Foodkarten (Seite 4 sieben Obstkarten, Seite 5 sieben Gemüse-/Frischekarten, Seite 6 Grapefruit 3er-Netz, Seite 7 Clementinen 2,3-kg-Steige). Ereignis: [Netto-Seiten 4–7](manual-audit/events/2026-12-01-netto-pages4-7-independent-cards.json).
 - Kein aktuelles Netto-Marktartefakt für den Parserabgleich verfügbar; 0 neue `ready`-Angebote und keine Vollständigkeitsbehauptung. Netto bleibt `incomplete`.
+
+
+## Aktueller Head und CI – 2026-12-01
+
+- PR-Head: `e1e93b178e67b88306230f39327da3195cb707c9`, Draft, nicht mergebar.
+- Doku-/Testlauf [#46614841660](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46614841660) erfolgreich; er prüft nur den Dokumentationscommit, nicht die fachliche Marktvollständigkeit.
+- Netto-Ereignisse für PDF-Seiten 1–3 und 4–7 sind append-only vorhanden. Ein aktuelles Netto-Marktartefakt für den Kartenabgleich fehlt.
+- Keine Änderung an Parser- oder Sicherheitsregeln; kein All-check, kein Merge und kein Feed-Publish.
