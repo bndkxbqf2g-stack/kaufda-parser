@@ -362,10 +362,14 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   // smaller cards). Build the stable column axis from all price anchors and
   // align each row to that axis instead of rejecting the whole page merely
   // because its row counts differ.
-  // Build the column axis from recurring row positions. A single wide/top
-  // card can have a price center between the regular columns and must not
-  // create a phantom fourth column.
-  const columnCenters = clusterValues(rowGroups.flatMap((row) => row.xClusters), page.width * 0.14);
+  // Build the column axis from the densest recurring row. Sparse edge rows
+  // can legitimately use a different within-cell center and must not create
+  // a phantom fourth column (e.g. the nine-card ice-cream page 38 layout).
+  const maxRowWidth = Math.max(...rowGroups.map((row) => row.xClusters.length));
+  const axisValues = rowGroups
+    .filter((row) => row.xClusters.length === maxRowWidth)
+    .flatMap((row) => row.xClusters);
+  const columnCenters = clusterValues(axisValues, page.width * 0.10);
   const columnCount = columnCenters.length;
   if (columnCount < 2 || columnCount > 4) {
     return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };

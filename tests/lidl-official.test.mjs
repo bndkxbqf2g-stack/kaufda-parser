@@ -377,6 +377,25 @@ test('erkennt ein stabiles Zwei-zu-Drei-Raster trotz ausgelassener Spalte', () =
   assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
 });
 
+test('ordnet sparse Randzeilen an die wiederkehrende Drei-Spaltenachse zu', () => {
+  const items = [
+    { text: '1.59*', x: 155, y: 40, width: 54, height: 40 },
+    { text: '2.49*', x: 368, y: 40, width: 56, height: 40 },
+    { text: '2.29*', x: 78, y: 220, width: 58, height: 40 },
+    { text: '1.49*', x: 372, y: 220, width: 53, height: 40 },
+    { text: '2.49*', x: 75, y: 395, width: 56, height: 40 },
+    { text: '2.49*', x: 229, y: 395, width: 56, height: 40 },
+    { text: '2.22*', x: 365, y: 395, width: 57, height: 40 },
+    { text: '1.59*', x: 227, y: 570, width: 53, height: 40 },
+    { text: '2.49*', x: 368, y: 570, width: 56, height: 40 }
+  ];
+  const result = extractLidlPageCards({ pageNumber: 38, width: 468, height: 794, items }, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, 9);
+  assert.equal(result.unmatchedPrices.length, 0);
+  assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
+});
+
 test('ordnet einen isolierten oberen Preisanker der wiederkehrenden Lidl-Spaltenachse zu', () => {
   const items = [
     { text: '1.39*', x: 205, y: 40, width: 55, height: 32 },
