@@ -1,0 +1,60 @@
+{
+  "eventId": "lidl-ci-failure-diagnosis-2026-12-01",
+  "recordedAt": "2026-12-01T08:12:00Z",
+  "branch": "codex/offer-feed-unified",
+  "failedRuns": [
+    {
+      "runId": 46591696355,
+      "head": "26f7597a06f6e49432f9fd5f872710cadce0379a",
+      "cause": "SyntaxError: duplicate declaration completeRows in src/lidl-official.mjs",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46591696355"
+    },
+    {
+      "runId": 46592163313,
+      "head": "e107503bb1080997230b96a895a5e319fbb3667d",
+      "cause": "npm test: two Lidl regressions failed (9.- normalization and single stable 3-card row)",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46592163313"
+    },
+    {
+      "runId": 46593618956,
+      "head": "b766b215a849daa0fba10fed654dae12139eea38",
+      "cause": "sparse-row guard initially changed expected unknown-layout regression",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46593618956"
+    }
+  ],
+  "fixes": [
+    "e107503bb1080997230b96a895a5e319fbb3667d removed the duplicate declaration.",
+    "2a0374207204bf0cdb7f535424f914694fb4f603 normalized 9.- prices and added sparse single-row support.",
+    "649c62992e7aec7b717b42f293b189453296987a preserved the sparse hero unknown-layout guard.",
+    "4447ece061d597ef4b926493cf4464d4c32bfe8f inferred columns from recurring row geometry.",
+    "f190a433a9edd537276d7cc7902b3708012b0a1a added the isolated-anchor regression."
+  ],
+  "successfulRuns": [
+    {
+      "runId": 46592439824,
+      "head": "2a0374207204bf0cdb7f535424f914694fb4f603",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46592439824"
+    },
+    {
+      "runId": 46593705903,
+      "head": "649c62992e7aec7b717b42f293b189453296987a",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46593705903"
+    },
+    {
+      "runId": 46594070297,
+      "head": "4447ece061d597ef4b926493cf4464d4c32bfe8f",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46594070297"
+    },
+    {
+      "runId": 46594609424,
+      "head": "f190a433a9edd537276d7cc7902b3708012b0a1a",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46594609424"
+    },
+    {
+      "runId": 46595041212,
+      "head": "2227ae6081a194fdd41a9f3d8fe98df564de7517",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46595041212"
+    }
+  ],
+  "decision": "Old failures are superseded; current push Tests run on PR head 2227ae6 is successful. This is not an all-check and does not prove five-market acceptance."
+}
