@@ -266,6 +266,33 @@ test('detects a prospect card grid from price geometry without page-specific coo
   assert.equal(unknown.unmatchedPrices.length, 1);
 });
 
+test('normalisiert Lidl-Preise der Form 9.- ohne Referenzzeilen zu verschlucken', () => {
+  const page = {
+    pageNumber: 30,
+    width: 600,
+    height: 800,
+    items: [
+      { text: 'CHEF SELECT', x: 45, y: 680, width: 120, height: 14 },
+      { text: 'Schweinefilet', x: 45, y: 650, width: 120, height: 14 },
+      { text: 'Je 750 g', x: 45, y: 620, width: 80, height: 12 },
+      { text: '9.-*', x: 60, y: 580, width: 55, height: 32 },
+      { text: 'CHEF SELECT', x: 345, y: 680, width: 120, height: 14 },
+      { text: 'Kartoffelgratin', x: 345, y: 650, width: 120, height: 14 },
+      { text: 'Je 400 g', x: 345, y: 620, width: 80, height: 12 },
+      { text: '2.99*', x: 360, y: 580, width: 55, height: 32 },
+      { text: 'DELUXE', x: 45, y: 280, width: 80, height: 14 },
+      { text: 'Hirschkeule', x: 45, y: 250, width: 100, height: 14 },
+      { text: '16.00*', x: 60, y: 210, width: 55, height: 32 },
+      { text: 'DELUXE', x: 345, y: 280, width: 80, height: 14 },
+      { text: 'Lammfilets', x: 345, y: 250, width: 100, height: 14 },
+      { text: '12.99*', x: 360, y: 210, width: 55, height: 32 }
+    ]
+  };
+  const result = extractLidlPageCards(page, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.find((card) => card.price === 9)?.price, 9);
+});
+
 test('bindet Text aus einer benachbarten Rasterzeile nicht an den falschen Preisanker', () => {
   const items = [];
   const columns = [80, 280, 480];
