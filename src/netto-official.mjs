@@ -33,16 +33,22 @@ function numberValue(value) {
 
 function priceAnchors(page) {
   const items = Array.isArray(page?.items) ? page.items : [];
+  const height = Number(page.height ?? 0);
   const anchors = [];
   for (const item of items) {
     const text = itemText(item);
     const value = numberValue(text);
     if (value == null) continue;
+    const top = itemTop(item, height);
+    const hasUvpLabel = items.some((candidate) => /^uvp$/i.test(itemText(candidate))
+      && Math.abs(itemTop(candidate, height) - top) <= 35
+      && Math.abs(Number(candidate.x ?? 0) - Number(item.x ?? 0)) <= 100);
+    if (hasUvpLabel) continue;
     anchors.push({
       value,
       text,
       x: Number(item.x ?? 0) + Number(item.width ?? 0) / 2,
-      top: itemTop(item, Number(page.height ?? 0)),
+      top,
       item
     });
   }
@@ -53,7 +59,7 @@ function priceAnchors(page) {
     const top = itemTop(item, Number(page.height ?? 0));
     const decimal = items
       .filter((candidate) => /^\d{2}\*?$/.test(itemText(candidate)))
-      .filter((candidate) => Math.abs(itemTop(candidate, Number(page.height ?? 0)) - top) <= 8)
+      .filter((candidate) => Math.abs(itemTop(candidate, Number(page.height ?? 0)) - top) <= 12)
       .filter((candidate) => Number(candidate.x ?? 0) > x)
       .filter((candidate) => Number(candidate.x ?? 0) - x <= Number(page.width ?? 0) * 0.12)
       .sort((a, b) => Number(a.x ?? 0) - Number(b.x ?? 0))[0];
@@ -68,10 +74,21 @@ function priceAnchors(page) {
       item
     });
   }
-  return anchors.sort((a, b) => a.top - b.top || a.x - b.x);
+  return anchors
+    .filter((anchor, index, all) => all.findIndex((other) => Math.abs(other.x - anchor.x) < 8
+      && Math.abs(other.top - anchor.top) < 8
+      && other.value === anchor.value) === index)
+    .sort((a, b) => a.top - b.top || a.x - b.x);
 }
 
-function productAndPack(page, anchor) {
+function genericNettoLine(text) {
+  return /^(?:aktion|angebot|statt(?:\s+.*)?|uvp(?:\s+.*)?|gekühlt[,\s]*|versch\.?\s*(?:sorten)?|sorten|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw\s*\d+)$/i.test(text)
+    || /^(?:–|-)?\s*\d+%/.test(text)
+    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben)/i.test(text)
+    || /^\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(text);
+}
+
+function productAndPack(page, anchor, { restrictX = true } = {}) {
   const items = Array.isArray(page?.items) ? page.items : [];
   const height = Number(page.height ?? 0);
   const width = Number(page.width ?? 0);
@@ -80,21 +97,71 @@ function productAndPack(page, anchor) {
     if (!/[\p{L}]/u.test(text) || /^\d{1,2}[.,]\s*\d{2}/.test(text)) return false;
     const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
     const top = itemTop(item, height);
-    return Math.abs(x - anchor.x) <= width * 0.32 && top >= anchor.top - height * 0.32 && top <= anchor.top + height * 0.28;
+    return (!restrictX || Math.abs(x - anchor.x) <= width * 0.32)
+      && top >= anchor.top - height * 0.32 && top <= anchor.top + height * 0.28;
   });
   const candidates = region.map((item) => ({
     text: itemText(item),
-    distance: Math.abs(itemTop(item, height) - anchor.top)
+    x: Number(item.x ?? 0) + Number(item.width ?? 0) / 2,
+    top: itemTop(item, height)
   })).filter((item) => item.text);
   const packCandidate = candidates
     .filter((item) => /\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(item.text))
-    .sort((a, b) => a.distance - b.distance)[0];
+    .sort((a, b) => Math.abs(a.top - anchor.top) - Math.abs(b.top - anchor.top))[0];
   const pack = packCandidate?.text ?? null;
-  const name = candidates
+  const nameTokens = candidates
     .filter((item) => !/\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(item.text))
-    .filter((item) => !/^(?:aktion|angebot|statt|uvp|gekühlt|versch\.?\s*sorten|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)$/i.test(item.text))
-    .sort((a, b) => a.distance - b.distance)[0]?.text ?? null;
-  return { name, pack };
+    .filter((item) => !genericNettoLine(item.text))
+    .filter((item) => /[\p{L}]/u.test(item.text));
+  const stacks = [];
+  for (const token of nameTokens.sort((a, b) => a.x - b.x || a.top - b.top)) {
+    const stack = stacks.find((candidate) => Math.abs(candidate.x - token.x) <= 8 && Math.abs(token.top - candidate.lastTop) <= 14);
+    if (stack) {
+      stack.tokens.push(token);
+      stack.lastTop = token.top;
+      stack.top = (stack.top + token.top) / 2;
+    } else stacks.push({ x: token.x, top: token.top, lastTop: token.top, tokens: [token] });
+  }
+  const leftOfPrice = stacks.filter((stack) => stack.x <= anchor.x + 20);
+  const ranked = (leftOfPrice.length ? leftOfPrice : stacks)
+    .map((stack) => ({ ...stack, distance: Math.abs(stack.top - anchor.top) * 5 + Math.abs(stack.x - anchor.x) * 0.15 }))
+    .sort((a, b) => a.distance - b.distance);
+  const best = ranked[0];
+  const second = ranked[1];
+  if (!best || (second && second.distance - best.distance < 8)) return { name: null, pack };
+  return { name: best.tokens.sort((a, b) => a.top - b.top).map((token) => token.text).join(' '), pack };
+}
+
+function cardRegionItems(page, region) {
+  const [x0, y0, x1, y1] = Array.isArray(region) ? region : [];
+  if (![x0, y0, x1, y1].every(Number.isFinite)) return [];
+  const height = Number(page.height ?? 0);
+  return (page.items ?? []).filter((item) => {
+    const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
+    const top = itemTop(item, height);
+    return x >= x0 && x <= x1 && top >= y0 && top <= y1;
+  });
+}
+
+function extractNettoCardRegion(page, regionSpec, options) {
+  const regionalPage = { ...page, items: cardRegionItems(page, regionSpec.region) };
+  const anchors = priceAnchors(regionalPage);
+  const anchor = anchors.length === 1 ? anchors[0] : null;
+  const { name, pack } = anchor ? productAndPack(regionalPage, anchor, { restrictX: false }) : { name: null, pack: null };
+  return {
+    cardId: regionSpec.cardId ?? `netto-pdf:${page.pageNumber}:${regionSpec.index ?? 1}`,
+    product: name,
+    packSize: pack,
+    price: anchor?.value ?? null,
+    source: 'netto-official-prospect-pdf',
+    sourcePage: nettoOfficialPageUrl(options.sourceUrl, page.pageNumber),
+    sourcePageNumber: page.pageNumber,
+    sourceId: regionSpec.cardId ?? `pdf-page-${page.pageNumber}-card-${regionSpec.index ?? 1}`,
+    validFrom: options.validFrom ?? null,
+    validUntil: options.validUntil ?? null,
+    bindingStatus: 'needs-review',
+    bindingReason: anchors.length !== 1 ? 'Kartenregion enthält keinen eindeutig einzelnen Aktionspreis.' : (!name || !pack ? 'Produkt- oder Packungsbeleg fehlt innerhalb derselben Kartenregion.' : 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.')
+  };
 }
 
 /**
@@ -102,8 +169,11 @@ function productAndPack(page, anchor) {
  * The page number is trustworthy; spatial product/price association remains
  * needs-review until the caller confirms the complete card region.
  */
-export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFrom = null, validUntil = null } = {}) {
+export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFrom = null, validUntil = null, cardRegions = null } = {}) {
   if (!page || !Number.isInteger(page.pageNumber) || page.pageNumber < 1) return [];
+  if (Array.isArray(cardRegions)) {
+    return cardRegions.map((region, index) => extractNettoCardRegion(page, { ...region, index: index + 1 }, { sourceUrl, validFrom, validUntil }));
+  }
   const pageUrl = nettoOfficialPageUrl(sourceUrl, page.pageNumber);
   return priceAnchors(page).map((anchor, index) => {
     const { name, pack } = productAndPack(page, anchor);
