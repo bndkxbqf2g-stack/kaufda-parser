@@ -1,0 +1,159 @@
+{
+  "eventType": "manual-audit-and-implementation",
+  "eventId": "lidl-pages30-31-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      30,
+      31
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page30": {
+      "foodCards": 7,
+      "cards": [
+        {
+          "product": "CHEF SELECT Schweinefilet",
+          "pack": "ca. 750 g",
+          "price": 9,
+          "conditions": "Im Speckmantel; food"
+        },
+        {
+          "product": "DELUXE MSC Ganzer Hummer",
+          "pack": "325 g",
+          "regularPrice": 9.99,
+          "promoPrice": 8.99,
+          "conditions": "Lidl Plus; food"
+        },
+        {
+          "product": "CHEF SELECT Gänsebrust",
+          "pack": "1 kg",
+          "price": 19.99,
+          "conditions": "food"
+        },
+        {
+          "product": "CHEF SELECT Knusperente",
+          "pack": "550 g",
+          "price": 8.99,
+          "conditions": "food"
+        },
+        {
+          "product": "CHEF SELECT Kartoffelgratin Mozzarella & Tomate",
+          "pack": "400 g",
+          "price": 2.99,
+          "conditions": "food"
+        },
+        {
+          "product": "DELUXE Hirschkeule",
+          "pack": "ca. 800 g–1.8 kg",
+          "price": 16,
+          "conditions": "food"
+        },
+        {
+          "product": "DELUXE Australische Lammfilets",
+          "pack": "400 g",
+          "price": 12.99,
+          "conditions": "food"
+        }
+      ]
+    },
+    "page31": {
+      "foodCards": 9,
+      "cards": [
+        {
+          "product": "Casato dei Medici Riccardi Chianti Classico Riserva DOCG",
+          "pack": "0.75 l",
+          "promoPrice": 5.99,
+          "regularPrice": 9.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "Monasterio de las Viñas Cariñena DO",
+          "pack": "0.75 l",
+          "price": 4.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "Casato dei Medici Riccardi Morellino di Scansano DOCG",
+          "pack": "0.75 l",
+          "promoPrice": 5.99,
+          "regularPrice": 7.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "ARMILAR Portwein Late Bottled Vintage",
+          "pack": "0.75 l",
+          "price": 9.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "CHÂTEAU D’ARSAC Margaux Cru Bourgeois Exceptionnel AOC",
+          "pack": "0.75 l",
+          "promoPrice": 19.99,
+          "regularPrice": 29.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "DELUXE Rheinhessen Wine Lovers Lieblingsmensch Weissburgunder",
+          "pack": "0.75 l",
+          "price": 5.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "Corte alle Mura Chianti DOCG",
+          "pack": "1.5 l",
+          "price": 7.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "Bordeaux Weinkiste",
+          "pack": "3 x 0.75 l",
+          "price": 12.99,
+          "conditions": "online badge; food"
+        },
+        {
+          "product": "Dornfelder QbA / Weissburgunder Sauvignon blanc",
+          "pack": "0.75 l",
+          "price": 3.49,
+          "conditions": "online badge; food"
+        }
+      ]
+    }
+  },
+  "parserComparison": {
+    "currentDetector": {
+      "page30": {
+        "beforePriceNormalization": "7 anchors; 9.-* was ignored; sparse/irregular layout => 0 cards",
+        "afterPriceNormalization": "7 anchors including 9.-*; variable grid => 7 review-only cards"
+      },
+      "page31": {
+        "before": "9 offer anchors plus labeled reference amounts; sparse/irregular layout => 0 cards",
+        "after": "9 offer cards visible as review-only; reference amounts remain excluded by height/label handling"
+      }
+    },
+    "safety": "All cards from variable-row layouts are forced needs-review; no ready promotion is permitted from this detector change."
+  },
+  "code": {
+    "commit": "1dd4745728f483337a4da5b81f0f1fc50f28bacc",
+    "testCommit": "07a50480cfaad4eb0b4ce9e1cc39494eb4ec4f7f",
+    "changes": [
+      "accept Lidl price notation 9.-* as 9.00",
+      "support regular variable-row grids when column spacing remains stable",
+      "retain sparse/uneven hero layouts as unknown"
+    ]
+  },
+  "checks": {
+    "local": "npm test 10/10 files passed; config valid for 5 markets; git diff --check passed",
+    "actions": "No PR-triggered CI run for the current head yet"
+  },
+  "acceptance": "Pages30-31 are independently counted, but product/pack/price/online-condition field binding and complete 78-page Lidl acceptance remain open. No all-check."
+}
