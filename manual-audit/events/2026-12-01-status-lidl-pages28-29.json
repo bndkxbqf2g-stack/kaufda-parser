@@ -1,0 +1,29 @@
+{
+  "eventType": "status-synchronization",
+  "eventId": "status-2026-12-01-lidl-pages28-29",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "head": "a607a0fcae254f3e3881f377f98ff791c41f6669",
+  "draft": true,
+  "mergeable": false,
+  "actions": {
+    "currentHeadPullRequestRuns": [],
+    "note": "No PR-triggered workflow run is associated with the current documentation/code head; prior push/all-check runs are not evidence for this head."
+  },
+  "latestPackage": {
+    "scope": "Lidl official PDF pages 28-29",
+    "sourceSha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "independentCards": 13,
+    "parserCardsAfterFix": 13,
+    "reviewOnlyCards": 13,
+    "unresolved": "Product/pack/price card-boundary verification remains open; page28 historical artifact had 2 missing and 2 binding errors, page29 had 8 missing."
+  },
+  "localChecks": {
+    "npmTest": "10/10 test files passed",
+    "config": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "acceptance": "Five-market acceptance remains incomplete; no all-check, merge, or feed publication."
+}
