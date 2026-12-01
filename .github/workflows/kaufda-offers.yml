@@ -51,9 +51,13 @@ jobs:
     steps:
       - id: selection
         env:
-          RUN_SCOPE: ${{ inputs.scope || 'all-check' }}
+          RUN_SCOPE: ${{ inputs.scope || 'netto' }}
           TARGET_DATE: ${{ inputs.target_date || '' }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "codex/offer-feed-unified" ]; then
+            echo "Manueller Dispatch abgebrochen: nur codex/offer-feed-unified ist als Ref zulässig (erhalten: $GITHUB_REF_NAME)." >&2
+            exit 1
+          fi
           if [ -n "$TARGET_DATE" ]; then
             if ! [[ "$TARGET_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -d "$TARGET_DATE" +%F 2>/dev/null || true)" != "$TARGET_DATE" ]; then
               echo 'target_date muss ein gültiger Kalendertag im Format YYYY-MM-DD sein.' >&2
