@@ -61,3 +61,12 @@ Kein all-check, kein Merge und kein Feed-Publish.
 
 - Offizielles PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`: Seiten 8–9 unabhängig inventarisiert, insgesamt 16 Foodkarten (je acht Fleisch-/Wurstkarten). Südtiroler Markenspeck und Tulip Frühstücksfleisch führen Extra°Punkte als separate Bedingung; sie werden nicht vom Preis abgezogen. Ereignis: [Netto-Seiten 8–9](manual-audit/events/2026-12-01-netto-pages8-9-independent-cards.json).
 - Kein aktuelles Netto-Marktartefakt für den Parserabgleich verfügbar; 0 neue `ready`-Angebote. Netto bleibt `incomplete`.
+
+
+## Netto-Einzellauf Seiten 1–9 – Dispatch-Blocker (2026-12-01)
+
+- Geprüfter PR-Head: `cd9ad57daf5625286b10aa7096ca72aaea0f71e1`, PR #23 Draft/nicht mergebar.
+- Workflow `.github/workflows/kaufda-offers.yml` akzeptiert ausdrücklich `scope=netto` und `target_date=2026-11-30`; der Lauf würde keinen Feed-Zusammenbau und kein Publish auslösen.
+- Der Start wurde nicht durchgeführt, weil in der aktuellen Ausführungsumgebung kein GitHub-App-Secret verfügbar ist. Es fehlen `GITHUB_APP_ID`, `GITHUB_APP_INSTALLATION_ID` und `GITHUB_APP_PRIVATE_KEY`. Keine Secretwerte wurden geloggt.
+- Daher existiert kein gleich-headiges Netto-Marktartefakt für Seiten 1–9. Die erwarteten 47 unabhängigen Food-Angebotsblöcke bleiben ohne Parserabgleich.
+- Ereignis: [Dispatch-Blocker](manual-audit/events/2026-12-01-netto-pages1-9-dispatch-blocked.json). Kein Parsercode, kein All-check, kein Publish und kein Merge.
