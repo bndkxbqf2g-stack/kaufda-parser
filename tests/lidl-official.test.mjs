@@ -377,6 +377,29 @@ test('erkennt ein stabiles Zwei-zu-Drei-Raster trotz ausgelassener Spalte', () =
   assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
 });
 
+test('ordnet einen isolierten oberen Preisanker der wiederkehrenden Lidl-Spaltenachse zu', () => {
+  const items = [
+    { text: '1.39*', x: 205, y: 40, width: 55, height: 32 },
+    { text: '2.99*', x: 70, y: 220, width: 55, height: 32 },
+    { text: '2.22*', x: 250, y: 220, width: 55, height: 32 },
+    { text: '1.29*', x: 430, y: 220, width: 55, height: 32 },
+    { text: '1.49*', x: 70, y: 400, width: 55, height: 32 },
+    { text: '6.99*', x: 250, y: 400, width: 55, height: 32 },
+    { text: '3.29*', x: 430, y: 400, width: 55, height: 32 },
+    { text: '6.49*', x: 70, y: 580, width: 55, height: 32 },
+    { text: '0.89*', x: 250, y: 580, width: 55, height: 32 },
+    { text: '2.49*', x: 430, y: 580, width: 55, height: 32 }
+  ];
+  const result = extractLidlPageCards({ pageNumber: 76, width: 600, height: 800, items }, {
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, 10);
+  assert.equal(result.unmatchedPrices.length, 0);
+  assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
+});
+
 test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {
   const result = extractLidlPage17Cards(page17Golden.page, page17Golden.expectedValidity);
   const cards = new Map(result.cards.map((card) => [card.cardId, card]));
