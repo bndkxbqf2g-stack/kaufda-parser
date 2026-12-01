@@ -185,7 +185,14 @@ function page19LabeledReferencePrice(items) {
  * This deliberately returns review-only candidates; it is not a full-leaflet
  * coverage claim or a generic layout detector.
  */
-function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null, customRegions = null, minimumPriceTextHeight = 15 } = {}) {
+function extractLidlGridCards(page, rows, {
+  validFrom = null,
+  validUntil = null,
+  customRegions = null,
+  minimumPriceTextHeight = 15,
+  rowCenters = null,
+  columnCenters = null
+} = {}) {
   if (!page || !Array.isArray(page.items)
       || !Number.isFinite(page.width) || !Number.isFinite(page.height)) {
     return { cards: [], unmatchedPrices: [] };
@@ -196,14 +203,35 @@ function extractLidlGridCards(page, rows, { validFrom = null, validUntil = null,
       x0: page.width * region.x0,
       x1: page.width * region.x1,
       y0: page.height * region.y0,
-      y1: page.height * region.y1
+      y1: page.height * region.y1,
+      rowIndex: region.rowIndex,
+      columnIndex: region.columnIndex
     }))
     : rows.flatMap((row) => row.columns.map((column) => pageGridRegion(page, page.pageNumber, row, column)));
+  const anchorAware = Array.isArray(rowCenters) && Array.isArray(columnCenters)
+    && regions.every((region) => Number.isInteger(region.rowIndex) && Number.isInteger(region.columnIndex));
   const assignments = new Map(regions.map((region) => [region.id, []]));
   const unmatchedPrices = [];
   for (const item of page.items) {
     const price = page19PriceNumber(item, minimumPriceTextHeight);
-    const region = regions.find((candidate) => itemInRegion(item, candidate));
+    let region = null;
+    if (anchorAware) {
+      const center = itemCenter(item);
+      const columnIndex = columnCenters
+        .map((known, index) => ({ index, distance: Math.abs(center.x - known) }))
+        .sort((a, b) => a.distance - b.distance)[0];
+      if (columnIndex && columnIndex.distance <= page.width * 0.22) {
+        const rowCandidates = rowCenters
+          .map((known, index) => ({ index, delta: center.y - known }))
+          .filter((candidate) => candidate.delta >= -page.height * 0.045)
+          .sort((a, b) => Math.abs(a.delta) - Math.abs(b.delta));
+        const rowIndex = rowCandidates[0]?.index;
+        region = Number.isInteger(rowIndex)
+          ? regions.find((candidate) => candidate.rowIndex === rowIndex && candidate.columnIndex === columnIndex.index) ?? null
+          : null;
+      }
+    }
+    if (!region) region = regions.find((candidate) => itemInRegion(item, candidate));
     if (region) assignments.get(region.id).push(item);
     else if (price != null) unmatchedPrices.push({ text: item.text, x: item.x, y: item.y, reason: `outside-page-${page.pageNumber}-offer-cell` });
   }
@@ -331,13 +359,24 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
       regions.push({
         id: `p${page.pageNumber}-row-${rowGroups.length - rowIndex}-c${columnIndex + 1}`,
         x0: x0 / page.width, x1: x1 / page.width,
-        y0: y0 / page.height, y1: y1 / page.height
+        y0: y0 / page.height, y1: y1 / page.height,
+        rowIndex,
+        columnIndex
       });
     }
   }
   const populatedRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
   const confidence = Math.min(0.99, 0.72 + 0.06 * populatedRows + 0.03 * columnCount);
-  return { status: 'grid-detected', reason: null, regions, confidence, rowCount: rowGroups.length, columnCount };
+  return {
+    status: 'grid-detected',
+    reason: null,
+    regions,
+    confidence,
+    rowCount: rowGroups.length,
+    columnCount,
+    rowCenters: rowGroups.map((row) => row.center),
+    columnCenters
+  };
 }
 
 /** Extract cards only when price-anchor geometry supports a regular grid; unknown pages stay review-only. */
@@ -348,7 +387,15 @@ export function extractLidlPageCards(page, options = {}) {
       .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: layout.reason }));
     return { ...layout, cards: [], unmatchedPrices };
   }
-  return { ...layout, ...extractLidlGridCards(page, [], { ...options, customRegions: layout.regions }) };
+  return {
+    ...layout,
+    ...extractLidlGridCards(page, [], {
+      ...options,
+      customRegions: layout.regions,
+      rowCenters: layout.rowCenters,
+      columnCenters: layout.columnCenters
+    })
+  };
 }
 
 export function extractLidlPage17Cards(page, options = {}) {
