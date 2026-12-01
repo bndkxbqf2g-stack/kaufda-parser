@@ -146,7 +146,7 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   });
 });
 
-test('offizielle ALDI-/EDEKA-Ergebnisse dürfen ohne Kartenabdeckung nicht complete sein', () => {
+test('offizielle ALDI-/EDEKA-/Netto-Ergebnisse dürfen ohne Kartenabdeckung nicht complete sein', () => {
   const document = buildOffersDocument({
     config: mergeConfig(),
     results: [{
@@ -165,6 +165,13 @@ test('offizielle ALDI-/EDEKA-Ergebnisse dürfen ohne Kartenabdeckung nicht compl
   const validation = validateOutputDocument(document, { allowEmptyOffers: true });
   assert.equal(validation.valid, false);
   assert.match(validation.errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
+  const netto = buildOffersDocument({
+    config: mergeConfig(),
+    results: [{ ...document.markets[0], marketKey: 'Netto-Thuengersheim', sourceMode: 'netto-official-prospect', sourceCoverageStatus: 'pages-read-cards-not-verified', completenessStatus: 'complete' }],
+    offers: [],
+    fetchedAt: '2026-11-29T00:00:00.000Z'
+  });
+  assert.match(validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
 });
 
 test('Kaufland erfasst eindeutige Direktlinks aus dem Angebotsraster statt Navigation und Nachbarcontainer', () => {

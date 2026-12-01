@@ -3553,7 +3553,7 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
-    if (['aldi-official-prospect', 'edeka-official-offers'].includes(market?.sourceMode)
+    if (['aldi-official-prospect', 'edeka-official-offers', 'netto-official-prospect'].includes(market?.sourceMode)
         && market?.completenessStatus === 'complete'
         && market?.sourceCoverageStatus !== 'cards-verified') {
       errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) darf ohne belegte Angebotskartenabdeckung nicht complete sein.`);
