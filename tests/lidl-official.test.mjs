@@ -266,6 +266,33 @@ test('detects a prospect card grid from price geometry without page-specific coo
   assert.equal(unknown.unmatchedPrices.length, 1);
 });
 
+test('bindet Text aus einer benachbarten Rasterzeile nicht an den falschen Preisanker', () => {
+  const items = [];
+  const columns = [80, 280, 480];
+  const rows = [80, 280, 500];
+  for (const [rowIndex, y] of rows.entries()) {
+    for (const [columnIndex, x] of columns.entries()) {
+      const price = rowIndex === 0 && columnIndex === 2 ? '5.99*'
+        : rowIndex === 1 && columnIndex === 2 ? '0.89*'
+          : `${rowIndex + columnIndex + 1}.99*`;
+      items.push({ text: price, x, y, width: 52, height: 32 });
+      items.push({ text: 'MILBONA', x: x - 15, y: y + 92, width: 45, height: 10 });
+      items.push({ text: rowIndex === 0 && columnIndex === 2 ? 'Weißkäse' : 'Käse', x: x - 15, y: y + 80, width: 45, height: 10 });
+      items.push({ text: rowIndex === 0 && columnIndex === 2 ? 'Je 1,5 kg' : 'Je 150 g', x: x - 15, y: y + 48, width: 45, height: 8 });
+    }
+  }
+  const result = extractLidlPageCards({ pageNumber: 24, width: 600, height: 800, items });
+  const bottomRight = result.cards.find((card) => card.cardId === 'p24-row-3-c3');
+  const middleRight = result.cards.find((card) => card.cardId === 'p24-row-2-c3');
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(bottomRight?.product, 'MILBONA Weißkäse');
+  assert.equal(bottomRight?.price, 5.99);
+  assert.equal(bottomRight?.packSizeText, 'Je 1,5 kg');
+  assert.equal(middleRight?.product, 'MILBONA Käse');
+  assert.equal(middleRight?.price, 0.89);
+  assert.equal(middleRight?.packSizeText, 'Je 150 g');
+});
+
 test('automatische Erkennung meldet bekannte unregelmäßige Layouts nicht als vollständige Angebotskarten', () => {
   const unknown = extractLidlPageCards(page20Golden.page, page20Golden.expectedValidity);
   assert.equal(unknown.status, 'unknown-layout');
