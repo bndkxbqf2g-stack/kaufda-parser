@@ -411,7 +411,13 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   // Sparse rows are retained only as review-only geometry. A row may
   // contain one wide card or a single price variant, so requiring a complete
   // row would discard otherwise bounded cards. Ambiguous or overlapping rows
-  // still fail closed above.
+  // still fail closed above. A banner with several isolated rows and no
+  // stable middle coverage remains unknown rather than being presented as a
+  // complete page.
+  const sparseRows = rowGroups.filter((row) => row.xClusters.length < 2).length;
+  if (completeRows < 1 && rowGroups.length >= 4 && sparseRows >= 2) {
+    return { status: 'unknown-layout', reason: 'sparse-or-irregular-row-coverage', regions: [], confidence: 0 };
+  }
   const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
   return {
     status: 'grid-detected',
