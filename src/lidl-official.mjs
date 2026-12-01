@@ -362,7 +362,10 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   // smaller cards). Build the stable column axis from all price anchors and
   // align each row to that axis instead of rejecting the whole page merely
   // because its row counts differ.
-  const columnCenters = clusterValues(anchors.map((anchor) => anchor.center.x), page.width * 0.10);
+  // Build the column axis from recurring row positions. A single wide/top
+  // card can have a price center between the regular columns and must not
+  // create a phantom fourth column.
+  const columnCenters = clusterValues(rowGroups.flatMap((row) => row.xClusters), page.width * 0.14);
   const columnCount = columnCenters.length;
   if (columnCount < 2 || columnCount > 4) {
     return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };
