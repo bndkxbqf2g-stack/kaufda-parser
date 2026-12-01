@@ -25,3 +25,11 @@ Remote-Head: 670705ed7a23311e7bdbdfbcc997e2cead389181
 Die Aktualisierung von WORK_IMPORT_STATUS.md wurde wegen GitHub-Risikoablehnung nicht ausgeführt. Der bestehende Inhalt wurde nicht überschrieben oder gekürzt. Diese Datei ist der sichere append-only Nachtrag.
 
 Kein all-check, kein Merge und kein Feed-Publish.
+
+
+## Nachtrag 2026-12-01 – Lidl-Seitenpakete und Statusschutz
+
+- Unabhängig aus dem offiziellen Lidl-PDF (SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`) geprüft: Seiten 39–42 sowie 50, 65–66, 70–71 und 77 enthalten 0 Foodkarten. Details stehen in den verlinkten Ereignissen unter `manual-audit/events/` und in der Abnahmedatei.
+- Tests [#46612659244](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46612659244), [#46613765532](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46613765532) und [#46613920399](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46613920399) waren erfolgreich; sie enthalten keine Marktartefakte und belegen keine Vollständigkeit.
+- Der Vollupdate-Versuch von `WORK_IMPORT_STATUS.md` wurde von GitHub als riskant abgewiesen. Es wurde nichts überschrieben; dieser Nachtrag bleibt append-only.
+- PR #23 bleibt Draft, die vollständige Lidl- und Fünf-Markt-Abnahme ist offen. Kein All-check, kein Merge und kein Feed-Publish.
