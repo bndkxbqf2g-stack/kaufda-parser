@@ -61,3 +61,25 @@ test('Netto official page URL rejects non-HTTPS and invalid pages', () => {
   assert.equal(nettoOfficialPageUrl('https://example.test/prospect', 79), 'https://example.test/prospect#page=79');
 });
 
+test('Netto official explicit card regions keep same-card page bindings fail-closed', () => {
+  const page = fixturePage(79, [
+    { name: 'Dressing', pack: '250 ml', price: 0.79 },
+    { name: 'Beilagensalat', pack: '1 kg', price: 2.29 },
+    { name: 'Salatschale', pack: '300 g', price: 2.29 }
+  ]);
+  const cards = extractNettoOfficialPageCards(page, {
+    sourceUrl: 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371',
+    cardRegions: [
+      { region: [0, 100, 170, 300], cardId: 'netto-p79-dressing' },
+      { region: [170, 100, 350, 300], cardId: 'netto-p79-beilagensalat' },
+      { region: [350, 100, 566, 300], cardId: 'netto-p79-salatschale' }
+    ]
+  });
+  assert.deepEqual(cards.map((card) => [card.product, card.packSize, card.price]), [
+    ['Dressing', '250 ml', 0.79],
+    ['Beilagensalat', '1 kg', 2.29],
+    ['Salatschale', '300 g', 2.29]
+  ]);
+  assert.ok(cards.every((card) => card.sourcePageNumber === 79 && card.bindingStatus === 'needs-review'));
+});
+
