@@ -418,7 +418,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   // stable middle coverage remains unknown rather than being presented as a
   // complete page.
   const sparseRows = rowGroups.filter((row) => row.xClusters.length < 2).length;
-  if (completeRows < 2 && rowGroups.length >= 4 && sparseRows >= 2) {
+  if (completeRows < 2 && rowGroups.length >= 5 && sparseRows >= 2) {
     return { status: 'unknown-layout', reason: 'sparse-or-irregular-row-coverage', regions: [], confidence: 0 };
   }
   const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
