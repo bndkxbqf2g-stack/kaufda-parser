@@ -191,7 +191,8 @@ function extractLidlGridCards(page, rows, {
   customRegions = null,
   minimumPriceTextHeight = 15,
   rowCenters = null,
-  columnCenters = null
+  columnCenters = null,
+  forceReview = false
 } = {}) {
   if (!page || !Array.isArray(page.items)
       || !Number.isFinite(page.width) || !Number.isFinite(page.height)) {
@@ -276,13 +277,14 @@ function extractLidlGridCards(page, rows, {
       validFrom,
       validUntil,
       sourcePageNumber: page.pageNumber,
-      state: product && packSizeText && !ambiguousPackSize && priceResolved && !visualReviewNote ? 'candidate' : 'needs-review',
+      state: !forceReview && product && packSizeText && !ambiguousPackSize && priceResolved && !visualReviewNote ? 'candidate' : 'needs-review',
       reasons: [
         ...(!product ? ['Produktname ließ sich innerhalb der Karte nicht isolieren.'] : []),
         ...(!packSizeText ? ['Packungsangabe fehlt in der Karte.'] : []),
         ...(ambiguousPackSize ? ['Mehrere alternative Packungsgrößen in derselben Karte; Packung bleibt prüfpflichtig.'] : []),
         ...(!priceResolved ? ['Mehrere nicht eindeutig bezeichnete Angebotspreise in derselben Karte.'] : []),
-        ...(visualReviewNote ? [visualReviewNote] : [])
+        ...(visualReviewNote ? [visualReviewNote] : []),
+        ...(forceReview ? ['Variable Spaltenzahl im Raster; Kartenbegrenzung muss visuell bestätigt werden.'] : [])
       ]
     });
   }
@@ -315,21 +317,21 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     row.anchors.push(anchor);
     row.center = row.anchors.reduce((sum, value) => sum + value.center.y, 0) / row.anchors.length;
   }
-  if (rowGroups.length < 2 || rowGroups.some((row) => row.anchors.length < 2)) {
+  if (rowGroups.length < 2 || rowGroups.some((row) => row.anchors.length < 1)) {
     return { status: 'unknown-layout', reason: 'sparse-or-single-row-prices', regions: [], confidence: 0 };
   }
   for (const row of rowGroups) {
     row.xClusters = clusterValues(row.anchors.map((anchor) => anchor.center.x), page.width * 0.10);
   }
-  const columnCount = Math.max(...rowGroups.map((row) => row.xClusters.length));
-  if (columnCount < 2 || columnCount > 4 || rowGroups.some((row) => row.xClusters.length !== columnCount)) {
+  // Rows may legitimately omit a column (for example a wide card beside two
+  // smaller cards). Build the stable column axis from all price anchors and
+  // align each row to that axis instead of rejecting the whole page merely
+  // because its row counts differ.
+  const columnCenters = clusterValues(anchors.map((anchor) => anchor.center.x), page.width * 0.10);
+  const columnCount = columnCenters.length;
+  if (columnCount < 2 || columnCount > 4) {
     return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };
   }
-  const denseRows = rowGroups.filter((row) => row.xClusters.length === columnCount);
-  const columnCenters = Array.from({ length: columnCount }, (_unused, index) => {
-    const values = denseRows.map((row) => row.xClusters[index]);
-    return values.reduce((sum, value) => sum + value, 0) / values.length;
-  });
   const xGaps = columnCenters.slice(1).map((center, index) => center - columnCenters[index]);
   if (xGaps.some((gap) => gap < page.width * 0.16)
       || (xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.75)) {
@@ -365,8 +367,8 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
       });
     }
   }
-  const populatedRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
-  const confidence = Math.min(0.99, 0.72 + 0.06 * populatedRows + 0.03 * columnCount);
+  const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
+  const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
   return {
     status: 'grid-detected',
     reason: null,
@@ -374,6 +376,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     confidence,
     rowCount: rowGroups.length,
     columnCount,
+    variableColumnRows: completeRows !== rowGroups.length,
     rowCenters: rowGroups.map((row) => row.center),
     columnCenters
   };
@@ -393,7 +396,8 @@ export function extractLidlPageCards(page, options = {}) {
       ...options,
       customRegions: layout.regions,
       rowCenters: layout.rowCenters,
-      columnCenters: layout.columnCenters
+      columnCenters: layout.columnCenters,
+      forceReview: layout.variableColumnRows
     })
   };
 }
