@@ -308,7 +308,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   }
   const anchors = page.items.filter((item) => page19PriceNumber(item, minimumPriceTextHeight) != null)
     .map((item) => ({ item, center: itemCenter(item) }));
-  if (anchors.length < 4) return { status: 'unknown-layout', reason: 'too-few-price-anchors', regions: [], confidence: 0 };
+  if (anchors.length < 3) return { status: 'unknown-layout', reason: 'too-few-price-anchors', regions: [], confidence: 0 };
   const rowTolerance = page.height * 0.105;
   const rowGroups = [];
   for (const anchor of [...anchors].sort((a, b) => a.center.y - b.center.y)) {
