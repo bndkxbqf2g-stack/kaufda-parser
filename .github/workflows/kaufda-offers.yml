@@ -23,7 +23,7 @@ on:
           - edeka
           - netto
           - kaufland
-        default: all-check
+        default: netto
         required: true
       target_date:
         description: 'Optionaler Planungstag in Europe/Berlin (YYYY-MM-DD)'
