@@ -332,9 +332,11 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   if (columnCount < 2 || columnCount > 4) {
     return { status: 'unknown-layout', reason: 'inconsistent-column-count', regions: [], confidence: 0 };
   }
+  const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
   const xGaps = columnCenters.slice(1).map((center, index) => center - columnCenters[index]);
   if (xGaps.some((gap) => gap < page.width * 0.16)
-      || (xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.75)) {
+      || (xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.75)
+      || (completeRows < rowGroups.length && xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.45)) {
     return { status: 'unknown-layout', reason: 'irregular-column-spacing', regions: [], confidence: 0 };
   }
   rowGroups.sort((a, b) => a.center - b.center);
@@ -369,9 +371,8 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   }
   const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
   // A sparse banner/hero layout can accidentally resemble a grid when only
-  // one row is complete. Accept it only for the audited two-row pattern with
-  // at least two anchors per row; otherwise fail closed as unknown.
-  if (completeRows < 2 && !(rowGroups.length === 2 && rowGroups.every((row) => row.xClusters.length >= 2))) {
+  // no row is complete; at least one aligned row is required.
+  if (completeRows < 1) {
     return { status: 'unknown-layout', reason: 'sparse-or-irregular-row-coverage', regions: [], confidence: 0 };
   }
   const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
