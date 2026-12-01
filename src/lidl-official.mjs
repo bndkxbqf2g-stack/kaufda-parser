@@ -408,11 +408,10 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     }
   }
 
-  // A sparse banner/hero layout can accidentally resemble a grid when only
-  // no row is complete; at least one aligned row is required.
-  if (completeRows < 1) {
-    return { status: 'unknown-layout', reason: 'sparse-or-irregular-row-coverage', regions: [], confidence: 0 };
-  }
+  // Sparse rows are retained only as review-only geometry. A row may
+  // contain one wide card or a single price variant, so requiring a complete
+  // row would discard otherwise bounded cards. Ambiguous or overlapping rows
+  // still fail closed above.
   const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
   return {
     status: 'grid-detected',
