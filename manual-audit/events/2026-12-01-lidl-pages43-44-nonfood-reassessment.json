@@ -1,0 +1,51 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages43-44-nonfood-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      43,
+      44
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page43": {
+      "foodCards": 0,
+      "nonfoodCards": 13,
+      "description": "Clothing/winter accessories including CRIVIT and LUPILU fleecewear, gloves, caps, scarves and headwear."
+    },
+    "page44": {
+      "foodCards": 0,
+      "nonfoodCards": 4,
+      "description": "SILVERCREST cast-iron cookware, organizer/deck holder and cookware set; eight price/reference anchors belong to four nonfood cards."
+    }
+  },
+  "parserComparison": {
+    "page43": {
+      "expectedFood": 0,
+      "priceAnchors": 13,
+      "status": "nonfood-only"
+    },
+    "page44": {
+      "expectedFood": 0,
+      "priceAnchors": 8,
+      "status": "nonfood-only"
+    },
+    "safety": "Any keyword-only food match on these pages must remain nonfood/review and cannot become ready."
+  },
+  "checks": {
+    "local": "Original text layer reviewed; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "Pages43-44 add no food cards; pagewise nonfood denominator work continues through page71."
+}
