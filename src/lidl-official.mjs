@@ -41,7 +41,7 @@ const LIDL_PAGE_22_REGIONS = [
   { id: 'p22-single-chocolate', x0: 0.42, x1: 0.99, y0: 0.04, y1: 0.25 }
 ];
 const LIDL_PAGE_19_COLUMN_COUNT = 3;
-const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2})\*?$/;
+const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2}|[.,]-)\*?$/;
 const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
 const LIDL_PAGE_19_IGNORED_BRANDS = new Set(['UVP', 'XXL', 'LIDL PLUS']);
 const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|neu|versch\.?|sorten\.?|und|und\s+motive\.?|motive\.?|versch\.? sorten\s+und\s+motive\.?|versch\.? motive\.?|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
@@ -92,7 +92,8 @@ function isLidlPlusPriceForCondition(priceItem, condition, region) {
 function page19PriceNumber(item, minimumHeight = 15) {
   const text = String(item.text ?? '').trim();
   if (!LIDL_PAGE_19_PRICE_RE.test(text) || Number(item.height ?? 0) < minimumHeight) return null;
-  const value = Number(text.replace('*', '').replace(',', '.'));
+  const normalized = text.replace('*', '').replace(/[.,]-$/, '.00').replace(',', '.');
+  const value = Number(normalized);
   return Number.isFinite(value) ? value : null;
 }
 
@@ -317,8 +318,42 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     row.anchors.push(anchor);
     row.center = row.anchors.reduce((sum, value) => sum + value.center.y, 0) / row.anchors.length;
   }
-  if (rowGroups.length < 2 || rowGroups.some((row) => row.anchors.length < 1)) {
+  if (rowGroups.some((row) => row.anchors.length < 1)) {
     return { status: 'unknown-layout', reason: 'sparse-or-single-row-prices', regions: [], confidence: 0 };
+  }
+  // A single, evenly spaced row of three or more price anchors is a valid
+  // card geometry, but remains review-only because no vertical boundaries are
+  // available to prove the full page layout.
+  if (rowGroups.length === 1) {
+    const xClusters = clusterValues(rowGroups[0].anchors.map((anchor) => anchor.center.x), page.width * 0.10);
+    if (xClusters.length < 3) {
+      return { status: 'unknown-layout', reason: 'sparse-or-single-row-prices', regions: [], confidence: 0 };
+    }
+    const gaps = xClusters.slice(1).map((center, index) => center - xClusters[index]);
+    if (gaps.some((gap) => gap < page.width * 0.16)
+        || (gaps.length > 1 && Math.max(...gaps) / Math.min(...gaps) > 1.45)) {
+      return { status: 'unknown-layout', reason: 'irregular-single-row-spacing', regions: [], confidence: 0 };
+    }
+    const regions = xClusters.map((center, columnIndex) => ({
+      id: `p${page.pageNumber}-row-1-c${columnIndex + 1}`,
+      x0: (columnIndex === 0 ? 0 : (xClusters[columnIndex - 1] + center) / 2) / page.width,
+      x1: (columnIndex === xClusters.length - 1 ? page.width : (center + xClusters[columnIndex + 1]) / 2) / page.width,
+      y0: 0,
+      y1: 1,
+      rowIndex: 0,
+      columnIndex
+    }));
+    return {
+      status: 'grid-detected',
+      reason: null,
+      regions,
+      confidence: 0.72,
+      rowCount: 1,
+      columnCount: xClusters.length,
+      variableColumnRows: true,
+      rowCenters: [rowGroups[0].center],
+      columnCenters: xClusters
+    };
   }
   for (const row of rowGroups) {
     row.xClusters = clusterValues(row.anchors.map((anchor) => anchor.center.x), page.width * 0.10);
