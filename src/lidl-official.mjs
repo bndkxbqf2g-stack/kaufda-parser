@@ -369,7 +369,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
       });
     }
   }
-  const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
+
   // A sparse banner/hero layout can accidentally resemble a grid when only
   // no row is complete; at least one aligned row is required.
   if (completeRows < 1) {
