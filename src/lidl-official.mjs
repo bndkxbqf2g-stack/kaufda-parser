@@ -369,10 +369,13 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
   }
   const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
   const xGaps = columnCenters.slice(1).map((center, index) => center - columnCenters[index]);
-  if (xGaps.some((gap) => gap < page.width * 0.16)
-      || (xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.75)
-      || (completeRows < rowGroups.length && xGaps.length > 1 && Math.max(...xGaps) / Math.min(...xGaps) > 1.45)) {
-    return { status: 'unknown-layout', reason: 'irregular-column-spacing', regions: [], confidence: 0 };
+  const irregularColumnSpacing = xGaps.length > 1
+    && Math.max(...xGaps) / Math.min(...xGaps) > 1.45;
+  // Uneven columns are common when a wide card sits beside narrow cards.
+  // Keep the geometry only when columns are still separated; mark the result
+  // review-only instead of rejecting all anchors or binding nearest neighbours.
+  if (xGaps.some((gap) => gap < page.width * 0.16)) {
+    return { status: 'unknown-layout', reason: 'overlapping-column-spacing', regions: [], confidence: 0 };
   }
   rowGroups.sort((a, b) => a.center - b.center);
   const yGaps = rowGroups.slice(1).map((row, index) => row.center - rowGroups[index].center);
@@ -418,7 +421,7 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     confidence,
     rowCount: rowGroups.length,
     columnCount,
-    variableColumnRows: completeRows !== rowGroups.length,
+    variableColumnRows: completeRows !== rowGroups.length || irregularColumnSpacing,
     rowCenters: rowGroups.map((row) => row.center),
     columnCenters
   };
