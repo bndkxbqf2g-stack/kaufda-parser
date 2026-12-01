@@ -1,0 +1,48 @@
+{
+  "eventType": "implementation-audit",
+  "eventId": "lidl-page24-grid-binding-fix-2026-12-01",
+  "recordedAt": "2026-12-01T06:18:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "7f9734caaf7628fd986af08ad851c7c916a857e0",
+  "scope": "Lidl Zellingen PDF page 24 inferred 3x3 grid",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPage": 24
+  },
+  "cause": {
+    "before": "Generic price-row grid used only fixed midpoint regions; titles/pack sizes crossing a row boundary could be assigned to a neighboring price.",
+    "confirmedFailure": "MILBONA Weißkäse was bound to MILBONA Käse price 0.89 EUR / 150 g instead of its own 5.99 EUR / 1.5 kg card."
+  },
+  "change": {
+    "files": [
+      "src/lidl-official.mjs",
+      "tests/lidl-official.test.mjs"
+    ],
+    "approach": "In inferred grids, assign non-price text to the nearest compatible price-anchor row/column in PDF coordinates; text below a row's price is not borrowed from the row above. Unknown or irregular layouts remain review-only.",
+    "regression": "Synthetic 3x3 grid with adjacent row text and prices asserts Weißkäse 5.99 EUR/1.5 kg and neighboring Käse 0.89 EUR/150 g remain separate."
+  },
+  "postFixVerification": {
+    "localExtractorCards": 9,
+    "independentExpectedCards": 9,
+    "missingAtExtractorLevel": 0,
+    "crossRowPriceBindings": 0,
+    "readyCandidates": 7,
+    "needsReview": 2,
+    "reviewReasons": [
+      "Lidl Plus-only price/normal-price ambiguity",
+      "missing pack or multiple price fields"
+    ],
+    "priorWorkflowArtifact": "Run 46285594863 artifact still contains 3 page24 records and targetCardCount=0; it predates this fix and is not a CI proof of the new head"
+  },
+  "tests": {
+    "local": "npm test: 10/10 test files passed",
+    "focused": "node --test tests/lidl-official.test.mjs tests/parser.test.mjs: passed",
+    "config": "node src/cli.mjs validate --config kaufda-parser.config.json: 5 markets valid",
+    "diffCheck": "git diff --check: passed",
+    "githubCi": "no PR-triggered workflow run yet for head 7f9734ca"
+  },
+  "decision": "Fix is bounded and fail-closed. It removes the confirmed cross-row misbinding on page24 but does not establish Lidl or five-market completeness. A fresh workflow run is needed before relying on the fix; no all-check, merge, or publish."
+}
