@@ -33,3 +33,11 @@ Kein all-check, kein Merge und kein Feed-Publish.
 - Tests [#46612659244](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46612659244), [#46613765532](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46613765532) und [#46613920399](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46613920399) waren erfolgreich; sie enthalten keine Marktartefakte und belegen keine Vollständigkeit.
 - Der Vollupdate-Versuch von `WORK_IMPORT_STATUS.md` wurde von GitHub als riskant abgewiesen. Es wurde nichts überschrieben; dieser Nachtrag bleibt append-only.
 - PR #23 bleibt Draft, die vollständige Lidl- und Fünf-Markt-Abnahme ist offen. Kein All-check, kein Merge und kein Feed-Publish.
+
+
+## Netto-Seiten 1–3 – unabhängige Sollkarten (2026-12-01)
+
+- Offizielles PDF für `storeid=4371`, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`, 83 Seiten, Gültigkeit 30.11.–05.12.2026.
+- Unabhängig abgegrenzt: 15 Lebensmittel-/Getränke-Angebotsblöcke auf PDF-Seiten 1–3; zwei PAYBACK-Warengruppenaktionen als separate bedingte Korbaktionen; Persil und Alcojet als Nonfood. Ereignis: [Netto-Seiten-1–3](manual-audit/events/2026-12-01-netto-pages1-3-independent-cards.json).
+- App-/Normalpreispaare und Mehrfachpreisanker mit unklarer räumlicher Bindung bleiben `needs-review`; 0 neue `ready`-Angebote. Aktuelles Netto-Marktartefakt für den Parserabgleich fehlt.
+- Die große Acceptance-Datei wurde für dieses Paket nicht überschrieben; ihr Vollupdate wurde vom GitHub-Risikoschutz abgewiesen. Dieser Nachtrag bleibt append-only.
