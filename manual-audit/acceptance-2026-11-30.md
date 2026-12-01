@@ -3707,3 +3707,12 @@ Quelle: offizieller Lidl-KW49/2026-PDF, 78 Seiten. Die Seiten sind im Prospekt m
 | 73 | METZGERFRISCH Frische Hähnchen-Oberkeulen-Minutensteaks | 360 g | 3,33 € | ab 03.12. |
 
 Ergebnis: 11 bestätigte fehlende Foodkarten für diesen Seitenblock; keine zusätzliche Parserkarte und keine falsche Zuordnung in diesem Artefaktauszug. Die Lidl-Plus-Tomatenpreise bleiben als getrennte bedingte Preise modelliert. Die 52 unbekannten Layoutseiten und der Filialnachweis für Am Güßgraben 2 bleiben unabhängig davon offen.
+
+
+### Lidl – unabhängiger Seitenblock PDF 39–42 (2026-12-01)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`, 78 Seiten. Die unabhängige Textlagenprüfung grenzt vier Seiten ab: Seite 39 ist redaktionell (Energie/jobs.lidl.de) und enthält 0 Karten; Seite 40 enthält drei Pflanzenkarten, Seite 41 sechs weitere Pflanzenkarten und Seite 42 zwei Lidl-Fotos-Gutschein-/Fotoproduktkarten. Alle elf sichtbaren Karten sind eindeutig Nonfood bzw. Service; Food-Sollkarten: 0.
+
+Der erfolgreiche Tests-Lauf [#46612659244](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46612659244) veröffentlichte kein Marktartefakt. Deshalb wird kein Parserkartenabgleich behauptet; unbekannte Layouts bleiben `needs-review` und tragen nicht zur Vollständigkeit bei. Ereignisbeleg: [2026-12-01-lidl-pages39-42-food-boundary.json](./events/2026-12-01-lidl-pages39-42-food-boundary.json), Commit `3b34de92b2b79cee9b696445466fa79f80b6468c`.
+
+Ergebnis dieses Pakets: 0 Foodkarten, 0 neue `ready`-Angebote, keine Änderung an Parser- oder Sicherheitsregeln. Die vollständige Lidl-Kartenabdeckung und die Fünf-Markt-Abnahme bleiben offen.
