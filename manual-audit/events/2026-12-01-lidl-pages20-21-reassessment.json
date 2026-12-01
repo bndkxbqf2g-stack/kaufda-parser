@@ -1,0 +1,104 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages20-21-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T05:58:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "5ab9bc33c04c3bfd004b3ad8c00a95e23bd329ee",
+  "scope": "Lidl Zellingen official PDF pages 20-21",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPages": 78,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentExpected": {
+    "page20": [
+      {
+        "product": "MILKA MMMAX",
+        "pack": "135/138 g je 3er-Pack",
+        "price": "1.99 EUR"
+      },
+      {
+        "product": "TILLMAN'S Toasty",
+        "pack": "280 g",
+        "price": "2.79 EUR"
+      },
+      {
+        "product": "AOSTE Stickado/Longhetti",
+        "pack": "60/65/70/90 g",
+        "price": "1.79 EUR"
+      },
+      {
+        "product": "BUTARIS Das Original Butterschmalz",
+        "pack": "250 g",
+        "price": "2.99 EUR"
+      },
+      {
+        "product": "JAMESON Irish Whiskey",
+        "pack": "0.7 l",
+        "price": "14.99 EUR"
+      },
+      {
+        "product": "CHIVAS REGAL Blended Scotch Whisky",
+        "pack": "0.7 l",
+        "price": "19.99 EUR"
+      },
+      {
+        "product": "CIMAROSA Sauvignon Blanc",
+        "pack": "0.75 l",
+        "price": "3.39 EUR"
+      },
+      {
+        "product": "BEN BRACKEN Speyside Single Malt Scotch Whisky",
+        "pack": "0.7 l",
+        "price": "13.99 EUR"
+      }
+    ],
+    "page21": []
+  },
+  "parserArtifact": {
+    "path": "/tmp/lidl-artifact/parts/Lidl-Zellingen.json",
+    "page20": {
+      "promotedOffers": 1,
+      "records": [
+        {
+          "product": "BUTARIS Das Original Butterschmalz",
+          "pack": "250 g",
+          "price": "2.99 EUR",
+          "sourceId": "p20-row-2-c3",
+          "planningStatus": "needs-review"
+        }
+      ],
+      "reviewRecords": 0
+    },
+    "page21": {
+      "promotedOffers": 0,
+      "reviewRecords": 0
+    }
+  },
+  "reconciliation": {
+    "expectedFoodDrinkCards": 8,
+    "artifactRawRecords": 1,
+    "missingCards": 7,
+    "extraCards": 0,
+    "wrongPriceOrPackBindings": 0,
+    "page21ExpectedFoodDrinkCards": 0,
+    "page21ArtifactRecords": 0,
+    "planningReady": 0,
+    "planningReview": 1,
+    "conclusion": "Seven visible page20 cards are absent from the artifact; the one present card remains needs-review. Page21 has no food/drink card and no artifact record, which agrees."
+  },
+  "interpretation": {
+    "validity": "All page20 cards are dated from Monday 30.11.2026; page21 service/partner promotions are not food cards.",
+    "appOrConditions": "No Lidl Plus price is shown on page20 cards; online/December labels remain card conditions and are not separate products.",
+    "layout": "Page20 is a mixed grid with adjacent food and spirits; nearest-neighbor binding must not be used. The missing seven cards require layout-aware extraction or targeted OCR."
+  },
+  "tests": {
+    "parserCodeChanged": false,
+    "focusedTests": "not rerun for documentation-only package",
+    "priorLocalBaseline": "npm test 10/10; EDEKA/Lidl focused tests passed; config valid; git diff --check passed"
+  },
+  "decision": "No parser change from this evidence alone. Keep Lidl incomplete and all page20 records needs-review; next implementation task is a bounded Lidl mixed-grid card detector regression on page20 before any all-check."
+}
