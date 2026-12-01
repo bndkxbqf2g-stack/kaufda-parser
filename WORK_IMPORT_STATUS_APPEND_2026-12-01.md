@@ -55,3 +55,9 @@ Kein all-check, kein Merge und kein Feed-Publish.
 - Doku-/Testlauf [#46614841660](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46614841660) erfolgreich; er prüft nur den Dokumentationscommit, nicht die fachliche Marktvollständigkeit.
 - Netto-Ereignisse für PDF-Seiten 1–3 und 4–7 sind append-only vorhanden. Ein aktuelles Netto-Marktartefakt für den Kartenabgleich fehlt.
 - Keine Änderung an Parser- oder Sicherheitsregeln; kein All-check, kein Merge und kein Feed-Publish.
+
+
+## Netto-Seiten 8–9 – unabhängige Fleisch-/Wurstkarten (2026-12-01)
+
+- Offizielles PDF, SHA-256 `0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c`: Seiten 8–9 unabhängig inventarisiert, insgesamt 16 Foodkarten (je acht Fleisch-/Wurstkarten). Südtiroler Markenspeck und Tulip Frühstücksfleisch führen Extra°Punkte als separate Bedingung; sie werden nicht vom Preis abgezogen. Ereignis: [Netto-Seiten 8–9](manual-audit/events/2026-12-01-netto-pages8-9-independent-cards.json).
+- Kein aktuelles Netto-Marktartefakt für den Parserabgleich verfügbar; 0 neue `ready`-Angebote. Netto bleibt `incomplete`.
