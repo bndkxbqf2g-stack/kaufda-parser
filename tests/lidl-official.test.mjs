@@ -293,6 +293,29 @@ test('normalisiert Lidl-Preise der Form 9.- ohne Referenzzeilen zu verschlucken'
   assert.equal(result.cards.find((card) => card.price === 9)?.price, 9);
 });
 
+test('erkennt eine einzelne stabile Drei-Karten-Zeile nur als prüfpflichtig', () => {
+  const page = {
+    pageNumber: 36,
+    width: 600,
+    height: 800,
+    items: [
+      { text: 'CHAMPAGNER', x: 45, y: 680, width: 120, height: 14 },
+      { text: '0,75 l', x: 45, y: 650, width: 50, height: 12 },
+      { text: '21.99*', x: 60, y: 580, width: 55, height: 32 },
+      { text: 'ROTWEIN', x: 245, y: 680, width: 120, height: 14 },
+      { text: '0,75 l', x: 245, y: 650, width: 50, height: 12 },
+      { text: '4.99*', x: 260, y: 580, width: 55, height: 32 },
+      { text: 'WEISSWEIN', x: 445, y: 680, width: 120, height: 14 },
+      { text: '0,75 l', x: 445, y: 650, width: 50, height: 12 },
+      { text: '11.99*', x: 460, y: 580, width: 55, height: 32 }
+    ]
+  };
+  const result = extractLidlPageCards(page, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, 3);
+  assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
+});
+
 test('bindet Text aus einer benachbarten Rasterzeile nicht an den falschen Preisanker', () => {
   const items = [];
   const columns = [80, 280, 480];
