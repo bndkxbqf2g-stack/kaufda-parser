@@ -302,7 +302,7 @@ test('automatische Erkennung meldet bekannte unregelmäßige Layouts nicht als v
 
 
 
-test('lässt ein unregelmäßiges Zwei-zu-Drei-Raster vollständig prüfpflichtig', () => {
+test('erkennt ein stabiles Zwei-zu-Drei-Raster trotz ausgelassener Spalte', () => {
   const irregular = {
     pageNumber: 28,
     width: 600,
@@ -321,10 +321,10 @@ test('lässt ein unregelmäßiges Zwei-zu-Drei-Raster vollständig prüfpflichti
     ]
   };
   const result = extractLidlPageCards(irregular, { validFrom: '2026-11-30', validUntil: '2026-12-05' });
-  assert.equal(result.status, 'unknown-layout');
-  assert.equal(result.reason, 'inconsistent-column-count');
-  assert.equal(result.cards.length, 0);
-  assert.equal(result.unmatchedPrices.length, 5);
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, 5);
+  assert.equal(result.unmatchedPrices.length, 0);
+  assert.equal(result.cards.every((card) => card.state === 'needs-review'), true);
 });
 
 test('segments Lidl page 17 cards and keeps app prices, normal prices, and variant packs in their own cells', () => {
