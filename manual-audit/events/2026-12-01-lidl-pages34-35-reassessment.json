@@ -1,0 +1,137 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages34-35-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      34,
+      35
+    ],
+    "validity": {
+      "from": "2026-11-22",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page34": {
+      "foodCards": 6,
+      "cards": [
+        [
+          "Saint-Aygade Coteaux d'Aix en Provence AOP Roséwein",
+          "0.75 l",
+          "6.99",
+          "online"
+        ],
+        [
+          "MEZQUIRIZ Tempranillo Reserva DO",
+          "0.75 l",
+          "5.99",
+          "online"
+        ],
+        [
+          "DIECI.NOVE.DIECI Montepulciano d'Abruzzo DOC",
+          "0.75 l",
+          "4.99",
+          "online"
+        ],
+        [
+          "R de Ruinart Champagner brut",
+          "0.75 l",
+          "55.00",
+          "online; -10 EUR from 65"
+        ],
+        [
+          "Cuvée Prestige Crémant de Bourgogne AOC",
+          "0.75 l",
+          "8.99",
+          "online"
+        ],
+        [
+          "CLOUDY BAY Sauvignon Blanc",
+          "0.75 l",
+          "26.90",
+          "online"
+        ]
+      ]
+    },
+    "page35": {
+      "foodCards": 8,
+      "cards": [
+        [
+          "CITADELLE Gin",
+          "0.7 l",
+          "19.99",
+          "online"
+        ],
+        [
+          "LABEL 5 Blended Scotch Whisky",
+          "1 l",
+          "12.99",
+          "online"
+        ],
+        [
+          "OLD ST. CROIX XO Reserve Superior Cask Rum",
+          "0.7 l",
+          "36.99",
+          "online"
+        ],
+        [
+          "GLENFARCLAS Highland Single Malt Scotch Whisky",
+          "0.7 l",
+          "59.99",
+          "online"
+        ],
+        [
+          "BEN BRACKEN Highland Single Malt Scotch Whisky Peated & Smokey",
+          "0.7 l",
+          "29.99",
+          "online"
+        ],
+        [
+          "BEN BRACKEN Speyside Single Malt Scotch Whisky",
+          "0.7 l",
+          "69.99",
+          "online"
+        ],
+        [
+          "BOTTE DEL CONTI Pecorino Terre d’Abruzzo IGT wine package",
+          "6 x 0.75 l",
+          "32.94",
+          "online; 5.49 each only when buying 6"
+        ],
+        [
+          "DELUXE Premium Sahnelikör Schokolade",
+          "0.7 l",
+          "7.99",
+          "online"
+        ]
+      ]
+    }
+  },
+  "parserComparison": {
+    "page34": {
+      "cards": 6,
+      "unmatchedPriceAnchors": 0,
+      "status": "grid-detected",
+      "states": "review-only due variable row layout"
+    },
+    "page35": {
+      "cards": 8,
+      "unmatchedPriceAnchors": 0,
+      "status": "grid-detected",
+      "states": "review-only due variable row layout"
+    },
+    "risk": "Multi-buy package and paired reference/discount prices require field-level confirmation; no nearest-price promotion."
+  },
+  "checks": {
+    "local": "Current extractor reproduced on official PDF; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "Pages34-35 independently counted; complete Lidl 78-page and five-market acceptance remain open."
+}
