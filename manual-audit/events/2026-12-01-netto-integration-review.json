@@ -1,0 +1,47 @@
+{
+  "event": "netto-integration-review",
+  "recordedAt": "2026-12-01",
+  "branch": "codex/offer-feed-unified",
+  "pr": {
+    "number": 23,
+    "headAtReview": "634964a33a9401e53cf69116e39a743d27b0f9be",
+    "draft": true,
+    "mergeable": false
+  },
+  "source": {
+    "market": "Netto Marken-Discount Thüngersheim",
+    "storeId": "4371",
+    "address": "Am Straßacker 1, 97291 Thüngersheim",
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "pdfPages": 83,
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf"
+  },
+  "independentEvidence": {
+    "evidencePages": 74,
+    "candidateCardEvidenceCount": 419,
+    "fullyManuallyConfirmedPages": 0,
+    "explicitCardRegionPages": [79, 80, 81],
+    "explicitCardCount": 12,
+    "explicitProductPackPricePageMatches": "12/12",
+    "explicitCardsRemain": "needs-review"
+  },
+  "targetedChecks": {
+    "nettoOfficialTests": "passed",
+    "pdfPageCount": "83",
+    "pdfSha256": "matched",
+    "actualPdfRegionExtraction": "12 cards; product 12/12; pack 12/12; price 12/12; all needs-review"
+  },
+  "decision": {
+    "workflowIntegration": "not performed",
+    "reason": "A complete independent page/card target list is missing. Generic nearest-neighbor extraction would create unsupported product/pack/price bindings.",
+    "missing": "independent card regions and card-level product/pack/price/condition evidence for pages 1-78 and any remaining food pages; complete visual confirmation of the 74 evidence pages",
+    "safeNextStep": "obtain or create independently reviewed card-region evidence in bounded page packages, then compare against the existing parser artifact before wiring the official source into the normal workflow"
+  },
+  "gates": {
+    "allCheck": "not started",
+    "merge": "not performed",
+    "feedPublish": "not performed"
+  }
+}
