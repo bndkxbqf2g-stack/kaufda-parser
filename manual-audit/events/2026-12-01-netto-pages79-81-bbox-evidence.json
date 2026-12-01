@@ -1,0 +1,33 @@
+{
+  "event": "netto-pages79-81-bbox-evidence",
+  "recordedAt": "2026-12-01",
+  "source": {
+    "market": "Netto Marken-Discount Thüngersheim",
+    "storeId": "4371",
+    "pdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pdfPages": [79, 80, 81],
+    "pageSizePt": {"width": 566.929, "height": 793.701},
+    "extraction": "pdftotext -bbox-layout from the secured official PDF"
+  },
+  "policy": "The regions are bounded by visible card layout; price and previous-price boxes remain separate. This evidence is independent of the KaufDA tile artifact.",
+  "cards": [
+    {"pdfPage":79,"cardId":"netto-p79-dressing","name":"Dressing","pack":"250 ml","offerPrice":0.79,"previousPrice":0.99,"cardRegion":[0,280,190,760],"nameBBox":[26.9292,707.7951,60.1923,717.6501],"offerPriceBBox":[130.3,703.1,167.2,732.1],"previousPriceBBox":[129.3239,690.7165,171.67,701.6665]},
+    {"pdfPage":79,"cardId":"netto-p79-beilagensalat","name":"Beilagensalat","pack":"1 kg","offerPrice":2.29,"previousPrice":2.49,"cardRegion":[190,280,566,545],"nameBBox":[205.5118,523.5431,257.8621,533.3981],"offerPriceBBox":[488.8,518.9,523.0,547.9],"previousPriceBBox":[487.0251,506.4646,528.3071,517.4146]},
+    {"pdfPage":79,"cardId":"netto-p79-salatschale","name":"Salatschale","pack":"300 g","offerPrice":2.29,"previousPrice":2.79,"cardRegion":[190,545,566,760],"nameBBox":[205.5118,706.8777,250.2247,716.7327],"offerPriceBBox":[488.8,703.1,523.0,732.1],"previousPriceBBox":[487.6467,690.7165,527.69,701.6665]},
+    {"pdfPage":80,"cardId":"netto-p80-quarkiger-genuss","name":"Quarkiger Genuss","pack":"500 g","offerPrice":1.49,"previousPrice":1.59,"cardRegion":[0,110,340,270],"nameBBox":[24.0945,145.0391,63.0933,164.8941],"offerPriceBBox":[310.1,150.4,338.8,179.4],"previousPriceBBox":[307.0355,137.9606,345.46,148.9106]},
+    {"pdfPage":80,"cardId":"netto-p80-brotaufstrich","name":"Brotaufstrich","pack":"150 g","offerPrice":1.19,"previousPrice":1.39,"cardRegion":[340,110,566,270],"nameBBox":[381.2599,163.5392,431.0218,173.3942],"offerPriceBBox":[491.0,150.4,515.1,179.4],"previousPriceBBox":[485.6371,137.9606,524.03,148.9106]},
+    {"pdfPage":80,"cardId":"netto-p80-flammkuchenteig","name":"Flammkuchenteig","pack":"280 g","offerPrice":0.99,"previousPrice":1.39,"cardRegion":[0,270,340,485],"nameBBox":[24.0945,338.3738,91.4091,348.2288],"offerPriceBBox":[305.4,334.6,343.8,363.6],"previousPriceBBox":[307.9,322.2,345.6,333.1]},
+    {"pdfPage":80,"cardId":"netto-p80-hummus","name":"Hummus","pack":"200 g","offerPrice":0.79,"previousPrice":0.99,"cardRegion":[340,270,566,485],"nameBBox":[381.3669,347.7911,414.7965,357.6461],"offerPriceBBox":[484.7,334.6,521.6,363.6],"previousPriceBBox":[483.7617,322.2,526.11,333.2]},
+    {"pdfPage":80,"cardId":"netto-p80-tortelloni","name":"Frische Tortelloni","pack":"400 g","offerPrice":1.69,"previousPrice":1.89,"cardRegion":[0,485,190,760],"nameBBox":[24.0945,698.3777,89.0,708.2327],"offerPriceBBox":[131.7,703.1,163.6,732.1],"previousPriceBBox":[128.4648,690.7165,166.87,701.67]},
+    {"pdfPage":80,"cardId":"netto-p80-gnocchi","name":"Gnocchi","pack":"600 g","offerPrice":1.49,"previousPrice":1.99,"cardRegion":[190,485,370,760],"nameBBox":[202.6772,698.3777,233.9891,708.2327],"offerPriceBBox":[310.1,703.1,325.5,732.1],"previousPriceBBox":[307.0745,690.7165,345.42,701.67]},
+    {"pdfPage":80,"cardId":"netto-p80-fleischsalat","name":"Delikatess Fleischsalat","pack":"400 g","offerPrice":1.49,"previousPrice":1.65,"cardRegion":[370,485,566,620],"nameBBox":[381.2598,512.6257,426.6054,532.4807],"offerPriceBBox":[488.7,518.9,517.4,547.9],"previousPriceBBox":[485.6547,506.4646,524.01,517.41]},
+    {"pdfPage":80,"cardId":"netto-p80-sandwich","name":"Doppel Sandwich","pack":"185 g","offerPrice":1.79,"previousPrice":1.99,"cardRegion":[370,620,566,760],"nameBBox":[381.2598,679.8777,418.356,699.7327],"offerPriceBBox":[489.9,703.1,516.2,732.1],"previousPriceBBox":[485.6571,690.7165,524.0,701.67]},
+    {"pdfPage":81,"cardId":"netto-p81-xox-pommes","name":"XOX Pommes","pack":"125 g","offerPrice":1.79,"previousPrice":1.99,"cardRegion":[0,560,566,760],"nameBBox":[26.9292,700.2203,128.2079,719.9303],"offerPriceBBox":[433.3,651.0,481.8,744.1],"previousPriceBBox":[476.79,725.9,543.48,745.82]}
+  ],
+  "expectedCardCount": 12,
+  "parserIntegration": {
+    "status": "not-integrated",
+    "requiredNextStep": "Use these page/card regions as a source-specific binding stage; emit sourcePageNumber 79, 80 or 81 and a stable cardId only after same-card product, pack and price match.",
+    "failClosed": true
+  }
+}
