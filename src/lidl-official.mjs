@@ -368,6 +368,12 @@ export function inferLidlLayoutRegions(page, { minimumPriceTextHeight = 15 } = {
     }
   }
   const completeRows = rowGroups.filter((row) => row.xClusters.length === columnCount).length;
+  // A sparse banner/hero layout can accidentally resemble a grid when only
+  // one row is complete. Accept it only for the audited two-row pattern with
+  // at least two anchors per row; otherwise fail closed as unknown.
+  if (completeRows < 2 && !(rowGroups.length === 2 && rowGroups.every((row) => row.xClusters.length >= 2))) {
+    return { status: 'unknown-layout', reason: 'sparse-or-irregular-row-coverage', regions: [], confidence: 0 };
+  }
   const confidence = Math.min(0.99, 0.66 + 0.06 * completeRows + 0.03 * columnCount);
   return {
     status: 'grid-detected',
