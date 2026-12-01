@@ -1,3 +1,24 @@
+import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
+
+const NETTO_PDF_HOSTS = new Set(['view.publitas.com', 'publitas.com']);
+const NETTO_VIEWER_HOST = 'wochenprospekt.netto-online.de';
+
+export function isNettoOfficialPdfUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && NETTO_PDF_HOSTS.has(url.hostname.toLowerCase()) && /\/pdfs\/[^/]+\.pdf$/i.test(url.pathname);
+  } catch { return false; }
+}
+
+export function isNettoOfficialViewerUrl(value, storeId = null) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== NETTO_VIEWER_HOST || !/^\/[^/]+\/page\/\d+$/i.test(url.pathname)) return false;
+    const actualStoreId = url.searchParams.get('storeid');
+    return /^\d+$/.test(actualStoreId ?? '') && (storeId == null || actualStoreId === String(storeId));
+  } catch { return false; }
+}
+
 /**
  * Conservative helpers for binding an official Netto PDF observation to its
  * physical page.  This module deliberately does not publish offers: cards
@@ -191,5 +212,27 @@ export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFro
       bindingStatus: 'needs-review'
     };
   });
+}
+
+/** Read the verified official PDF; unsegmented anchors stay review-only. */
+export async function collectNettoOfficialProspect({
+  pdfUrl, viewerUrl, storeId, expectedAddress = null, validFrom = null, validUntil = null,
+  fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
+  cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
+} = {}) {
+  if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
+  if (!isNettoOfficialViewerUrl(viewerUrl, storeId)) throw new Error('Netto-Viewer-URL oder storeid ist nicht freigegeben.');
+  const startedAt = Date.now();
+  const download = await fetchProspectPdf(pdfUrl, { fetchImpl, allowUrl: isNettoOfficialPdfUrl, cacheDir });
+  const extractionStartedAt = Date.now();
+  const pages = await pdfReader(download.bytes);
+  const cards = pages.flatMap((page) => extractNettoOfficialPageCards(page, { sourceUrl: viewerUrl, validFrom, validUntil }));
+  return {
+    status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, storeId: String(storeId), expectedAddress,
+    visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,
+    pagesRead: pages.length, cards, cardCoverageStatus: 'unverified', sourceCoverageStatus: 'pages-read-cards-not-verified',
+    pdfSha256: download.sha256, pdfCacheHit: download.cacheHit, pdfExtractionMs: Date.now() - extractionStartedAt,
+    retrievalMs: download.elapsedMs, totalMs: Date.now() - startedAt
+  };
 }
 

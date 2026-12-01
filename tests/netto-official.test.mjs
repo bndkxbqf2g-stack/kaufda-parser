@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractNettoOfficialPageCards, nettoOfficialPageUrl } from '../src/netto-official.mjs';
+import { collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
 
 function fixturePage(pageNumber, cards) {
   const items = [];
@@ -59,6 +59,22 @@ test('Netto official page URL rejects non-HTTPS and invalid pages', () => {
   assert.equal(nettoOfficialPageUrl('http://example.test/prospect', 79), null);
   assert.equal(nettoOfficialPageUrl('https://example.test/prospect', 0), null);
   assert.equal(nettoOfficialPageUrl('https://example.test/prospect', 79), 'https://example.test/prospect#page=79');
+});
+
+test('Netto official collector preserves store, PDF hash and physical page bindings review-only', async () => {
+  const pdfUrl = 'https://view.publitas.com/100989/3576546/pdfs/test.pdf';
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
+  assert.equal(isNettoOfficialPdfUrl(pdfUrl), true);
+  assert.equal(isNettoOfficialViewerUrl(viewerUrl, '4371'), true);
+  const page = fixturePage(79, [{ name: 'Milch', pack: '1 l', price: 0.66 }]);
+  const result = await collectNettoOfficialProspect({ pdfUrl, viewerUrl, storeId: '4371', expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', validFrom: '2026-11-30', validUntil: '2026-12-05', fetchImpl: async (url) => ({ ok: true, status: 200, url, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer }), pdfReader: async () => [page] });
+  assert.equal(result.locationStatus, 'matched');
+  assert.equal(result.storeId, '4371');
+  assert.equal(result.pagesRead, 1);
+  assert.equal(result.cards[0].sourcePageNumber, 79);
+  assert.equal(result.cards[0].bindingStatus, 'needs-review');
+  assert.equal(result.cardCoverageStatus, 'unverified');
+  assert.match(result.pdfSha256, /^[0-9a-f]{64}$/);
 });
 
 test('Netto official explicit card regions keep same-card page bindings fail-closed', () => {

@@ -19,6 +19,7 @@ import {
   isLidlOfficialUrl,
   isLidlProspectIndexUrl
 } from './lidl-official.mjs';
+import { collectNettoOfficialProspect, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl } from './netto-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2775,6 +2776,37 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
+async function scanNettoOfficialProspect(market, config, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectNettoOfficialProspect({ pdfUrl: market.officialProspectPdfUrl, viewerUrl: market.officialViewerUrl, storeId: market.officialStoreId, expectedAddress: market.officialAddress, validFrom: market.officialValidFrom ?? null, validUntil: market.officialValidUntil ?? null });
+  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString()));
+  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({ ...offer, marketLocationStatus: collected.locationStatus, status: 'needs-review', reviewStatus: 'needs-review', planningStatus: 'needs-review' }));
+  const reviewItems = assessments.flatMap((item) => [
+    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
+    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  ]);
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
+  return {
+    sourceMode: 'netto-official-prospect', sourceUrl: collected.viewerUrl, officialIssueUrl: collected.viewerUrl,
+    sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
+    expectedPageCount: collected.pagesExpected, loadedPageCount: collected.pagesRead, expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected, loadedCardCount: collected.cards.length, targetReached: false,
+    collectionMode: 'official-prospect', offerCategory: null, offerCategoryStatus: 'not-attempted', categoryScoped: false,
+    locationStatus: collected.locationStatus, visibleLocation: collected.visibleAddress, expectedLocation: market.officialAddress,
+    completenessStatus: 'incomplete', recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: assessments.filter((item) => item.classification?.label === 'food').length, uncertainCount,
+    rejectedCount: nonfoodCount, unrecognizedCount, reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    cardCountsByPdfPage: collected.cards.reduce((counts, card) => { counts[card.sourcePageNumber] = (counts[card.sourcePageNumber] ?? 0) + 1; return counts; }, {}),
+    offers, reviewItems: reviewItems.slice(0, config.maxReviewItems), pdfSha256: collected.pdfSha256,
+    timings: { sourceAndPdfMs: collected.retrievalMs, pdfCacheHit: collected.pdfCacheHit, pdfExtractionMs: collected.pdfExtractionMs, totalSourceMs: collected.totalMs, ocrMs: 0 },
+    warnings: [`Offizieller Netto-Prospekt gelesen: ${collected.pagesRead}/${collected.pagesExpected} Seiten; ${collected.cards.length} räumliche Preisanker.`, 'Kartenabdeckung und Produkt-/Packungsbindung sind aus der PDF-Textextraktion allein nicht vollständig belegt; alle Karten bleiben needs-review.'],
+    errors: [], finishedAt: new Date().toISOString(), startedAt
+  };
+}
+
 async function scanKauflandOfficialIndex(market, config, planningDate) {
   const collected = await collectKauflandOfficialProspect({
     viewerUrl: market.officialViewerUrl,
@@ -3089,7 +3121,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
   const needsBrowser = selectedMarkets.some((market) => market.fallbackSource === 'kaufda'
-    || !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect'].includes(market.sourceMode));
+    || !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect', 'netto-official-prospect'].includes(market.sourceMode));
   const browser = needsBrowser ? await chromium.launch({
     headless: !headed,
     ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
@@ -3170,6 +3202,24 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'lidl-official-prospect') {
         try { Object.assign(result, await scanLidlOfficialProspect(market, config, planningDate)); }
         catch (error) { result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
+      }
+      if (market.sourceMode === 'netto-official-prospect') {
+        try {
+          const scan = await scanNettoOfficialProspect(market, config, planningDate);
+          Object.assign(result, await fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl: market.officialProspectPdfUrl }));
+        } catch (error) {
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, { sourceProvenance: { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus } }, warnings: [`Offizielle Netto-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])], errors: fallback.errors ?? [] });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle Netto-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
+        }
         result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
       }
       if (!market.url) {
@@ -3439,10 +3489,12 @@ export function validateConfig(configInput) {
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
     const isEdeka = market.key === 'Edeka-Zellingen';
     const isLidl = market.key === 'Lidl-Zellingen';
+    const isNetto = market.key === 'Netto-Thuengersheim';
     if (market.sourceMode && !((market.sourceMode === 'aldi-official-prospect' && isAldiSued)
         || (market.sourceMode === 'edeka-official-offers' && isEdeka)
         || (market.sourceMode === 'kaufland-official-index' && isKaufland)
-        || (market.sourceMode === 'lidl-official-prospect' && isLidl))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+        || (market.sourceMode === 'lidl-official-prospect' && isLidl)
+        || (market.sourceMode === 'netto-official-prospect' && isNetto))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
     if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
     if (market.sourceMode === 'edeka-official-offers' && (!isEdekaOfficialUrl(market.officialMarketUrl)
         || !/^\d{6,8}$/.test(String(market.officialStoreId ?? '')) || !market.officialAddress)) {
@@ -3461,6 +3513,11 @@ export function validateConfig(configInput) {
     if (market.sourceMode === 'lidl-official-prospect' && (!isLidlProspectIndexUrl(market.officialProspectUrl)
         || !isLidlOfficialUrl(market.officialStoreUrl) || !market.officialAddress)) {
       errors.push(`markets[${index}] benötigt für lidl-official-prospect offizielle Prospekt-/Filial-URLs und eine Filialadresse`);
+    }
+    if (market.sourceMode === 'netto-official-prospect' && (!isNettoOfficialPdfUrl(market.officialProspectPdfUrl)
+        || !isNettoOfficialViewerUrl(market.officialViewerUrl, market.officialStoreId)
+        || String(market.officialStoreId) !== '4371' || !/Am Straßacker 1/i.test(String(market.officialAddress ?? '')))) {
+      errors.push(`markets[${index}] benötigt für netto-official-prospect die freigegebene PDF-/Viewer-Quelle und Filiale 4371`);
     }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);

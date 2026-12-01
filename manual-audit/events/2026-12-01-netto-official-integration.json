@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "kaufda-audit-event/v1",
+  "event": "netto-official-integration",
+  "recordedAt": "2026-12-01",
+  "market": "Netto Marken-Discount Thüngersheim",
+  "scope": "official PDF collector and normal parser dispatch",
+  "source": {
+    "storeId": "4371",
+    "address": "Am Straßacker 1, 97291 Thüngersheim",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "pdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pageCount": 83
+  },
+  "method": { "textExtraction": "shared PDF.js text extraction before OCR", "cardBinding": "spatial price anchors; no explicit card regions supplied", "independentSoll": "manual-audit/netto-2026-11-30-independent.json and existing page append files" },
+  "result": { "pagesRead": 83, "spatialPriceAnchors": 534, "cardCoverageStatus": "unverified", "locationStatus": "matched from configured official viewer storeid=4371; PDF itself has no separate store marker", "planningStatus": "all emitted candidates remain needs-review", "decision": "Netto official source is integrated into the normal parser dispatch, but the market remains incomplete until page/card regions and the independent Soll list are reconciled." },
+  "checks": { "npmTest": "10/10 test files passed", "configValidation": "valid for 5 markets", "gitDiffCheck": "passed" },
+  "remainingBlocker": "534 text-derived anchors are not a complete visual card denominator; no ready offer or completeness claim is allowed."
+}
