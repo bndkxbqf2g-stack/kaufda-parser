@@ -3716,3 +3716,12 @@ Quelle: offizielles Lidl-KW49/2026-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c69
 Der erfolgreiche Tests-Lauf [#46612659244](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46612659244) veröffentlichte kein Marktartefakt. Deshalb wird kein Parserkartenabgleich behauptet; unbekannte Layouts bleiben `needs-review` und tragen nicht zur Vollständigkeit bei. Ereignisbeleg: [2026-12-01-lidl-pages39-42-food-boundary.json](./events/2026-12-01-lidl-pages39-42-food-boundary.json), Commit `3b34de92b2b79cee9b696445466fa79f80b6468c`.
 
 Ergebnis dieses Pakets: 0 Foodkarten, 0 neue `ready`-Angebote, keine Änderung an Parser- oder Sicherheitsregeln. Die vollständige Lidl-Kartenabdeckung und die Fünf-Markt-Abnahme bleiben offen.
+
+
+### Lidl – unabhängige Nonfood-Abgrenzung PDF-Seiten 50, 65–66, 70–71 und 77 (2026-12-01)
+
+Quelle: offizielles Lidl-KW49/2026-PDF, SHA-256 `f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5`. Die geprüften Seiten enthalten keine Lebensmittelkarten: Seite 50 vier Elektronik-/Haushaltskarten; Seite 65 zwei Gutschein-/Telekomaktionen; Seite 66 vier Matratzen-/Haushaltskarten; Seiten 70–71 sieben Reiseangebote sowie Reise-/Tropical-Islands-/Lidl-Fotos-Angebote; Seite 77 eine redaktionelle Spendeninformation. Food-Sollkarten: 0 für alle sechs Seiten.
+
+Der erfolgreiche Tests-Lauf [#46612659244](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46612659244) und der nachfolgende Dokumentationslauf lieferten kein Marktartefakt. Deshalb wird kein Parserabgleich behauptet; diese Seiten dürfen nicht als Beleg für vollständige Lidl-Abdeckung dienen. Ereignisbeleg: [2026-12-01-lidl-pages50-65-66-70-71-77-food-boundary.json](./events/2026-12-01-lidl-pages50-65-66-70-71-77-food-boundary.json), Commit `d9fe8023ea88a73d7f7a2a86baea0efb27c744ac`.
+
+Ergebnis: 0 Foodkarten, 0 neue `ready`-Angebote. Die unabhängige Lidl-Vollabnahme und der Gesamtfeed bleiben offen.
