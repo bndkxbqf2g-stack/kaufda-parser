@@ -1,0 +1,78 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages26-27-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T06:24:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "de66042ef521f2416b877e074cdb15ef015e3d1e",
+  "scope": "Lidl Zellingen official PDF pages 26-27",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPages": 78,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentExpected": {
+    "page26": {
+      "foodCards": 8,
+      "cards": [
+        "FAVORINA Gefüllte Feine Kugeln 1 kg / 6.99 EUR",
+        "FAVORINA Schoko-Geld 150 g / 1.99 EUR",
+        "FAVORINA Weihnachtsfiguren 125 g / 1.99 EUR",
+        "FAVORINA Weihnachtsfiguren 100 g / 1.69 EUR",
+        "FAVORINA Weihnachtsfiguren 59.5/62.5 g / 1.49 EUR",
+        "FAVORINA Lübecker Edelmarzipan Weihnachtsmänner/Edelnougat Schneemänner 100 g / 1.99 EUR",
+        "FAVORINA Mini Lebkuchen-Männchen 200 g / 1.99 EUR",
+        "FAVORINA Zuckerstangen 144 g / 0.99 EUR"
+      ]
+    },
+    "page27": {
+      "foodOrMixedCards": 7,
+      "nonfoodCards": 1,
+      "foodOrMixed": [
+        "XMAS Lollies 60 g / 1.99 EUR (food)",
+        "FAVORINA Musikdose gefüllt mit Plätzchen 150 g / 7.99 EUR (food gift)",
+        "FAVORINA Plüschfigur Wichtel mit Fruchtgummi 50 g / 4.99 EUR (mixed)",
+        "FAVORINA Stricksocke gefüllt mit Fruchtgummi und Schokolade 160 g / 4.99 EUR (mixed)",
+        "FAVORINA Jute-Nikolaus-Sack 170 g / 4.99 EUR (contents/food status needs-review)",
+        "FAVORINA Weihnachtsmix mit Plüschfigur 129 g / 5.99 EUR (mixed)",
+        "FAVORINA Sprechende Plüschfigur mit Fruchtgummi 50 g / 11.99 EUR (mixed)"
+      ],
+      "nonfood": [
+        "Weihnachtsbaumkugel 1 Stück / 1.59 EUR"
+      ]
+    }
+  },
+  "parserArtifact": {
+    "path": "/tmp/lidl-artifact/parts/Lidl-Zellingen.json",
+    "page26": {
+      "promotedOffers": 0,
+      "reviewRecords": 0
+    },
+    "page27": {
+      "promotedOffers": 0,
+      "reviewRecords": 0
+    }
+  },
+  "reconciliation": {
+    "expectedFoodOrMixedCards": 15,
+    "expectedNonfoodCards": 1,
+    "artifactFoodOrMixedRecords": 0,
+    "artifactNonfoodRecords": 0,
+    "missingFoodOrMixedCards": 15,
+    "wrongPriceOrPackBindings": 0,
+    "planningReady": 0,
+    "planningReview": 0,
+    "conclusion": "Pages 26-27 contain 15 food-containing or mixed cards, all absent from the artifact; one pure nonfood card is also absent. Mixed gift cards remain needs-review and must not be promoted by name matching alone."
+  },
+  "interpretation": {
+    "layout": "Both pages have irregular multi-row gift/confectionery layouts; generic detector returns unknown-layout with 8 unmatched price anchors per page.",
+    "safety": "No parser change is justified solely by absence; page27 mixed cards require explicit food/nonfood review."
+  },
+  "tests": {
+    "parserCodeChanged": false,
+    "priorLocalBaseline": "npm test 10/10; focused Lidl/parser tests passed; config valid; git diff --check passed"
+  },
+  "decision": "Lidl remains incomplete. Next bounded work is to extend the generic detector only if card geometry can be proven; otherwise retain unknown-layout/review-only and do not use these pages for ready output."
+}
