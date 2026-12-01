@@ -1,0 +1,36 @@
+{
+  "event": "pr23-head-verification",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": {
+    "number": 23,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/pull/23",
+    "draft": true,
+    "mergeable": false,
+    "head": "177f611e5ba7ef6f2c845cfba5913fcf3dbfee13"
+  },
+  "supersededHead": {
+    "sha": "670705ed7a23311e7bdbdfbcc997e2cead389181",
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/commit/670705ed7a23311e7bdbdfbcc997e2cead389181",
+    "role": "older documentation commit; not current PR head"
+  },
+  "ci": {
+    "currentHeadPrTriggeredRuns": [],
+    "historicalRunsRemainHistorical": true,
+    "noCurrentHeadCiClaim": true
+  },
+  "acceptance": {
+    "fullFiveMarketIndependentEvidence": false,
+    "allCheckAllowed": false,
+    "feedPublishAllowed": false
+  },
+  "independentWork": {
+    "nettoOfficialPilot": {
+      "source": "storeid=4371, PDF SHA-256 0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+      "pages": [79, 80, 81],
+      "productPackPricePageMatches": "12/12",
+      "status": "needs-review; not integrated into normal workflow"
+    }
+  }
+}
