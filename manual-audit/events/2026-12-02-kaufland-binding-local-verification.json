@@ -1,0 +1,24 @@
+{
+  "eventType": "kaufland-binding-verification",
+  "recordedAt": "2026-12-02T10:20:00Z",
+  "branch": "codex/offer-feed-unified",
+  "testedHead": "72c2b78a2353f31c31cf6dba5745490c4502e82d",
+  "scope": "src/kaufland-official.mjs and tests/kaufland-official.test.mjs",
+  "result": {
+    "npmTest": {"passed": 166, "failed": 0},
+    "configValidation": "passed",
+    "gitDiffCheck": "passed"
+  },
+  "evidence": [
+    "PROMOTION pages remain separate from physical PDF pages",
+    "viewerPageNumber, viewerPageUrl and pdfPageNumber are preserved",
+    "DE5103 location and DE4873 review-only behavior remain fail-closed",
+    "ambiguous prices remain needs-review"
+  ],
+  "change": "No parser change; existing implementation and regressions were verified.",
+  "acceptance": {
+    "kaufland": "incomplete",
+    "allCheckAllowed": false,
+    "reason": "Independent full card reconciliation and remaining physical-page coverage are still open."
+  }
+}
