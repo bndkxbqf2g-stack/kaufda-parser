@@ -1510,3 +1510,8 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 ### Head-Synchronisierung nach Statusanhang – 2026-12-02
 
 Der vorstehende Abnahmeabschnitt wurde auf dem zuvor geprüften Head 64d3511caa638c2895ca13ce39e1704f139c3890 angehängt. Der daraus entstandene aktuelle Branch-/PR-Head ist 0de513a4a3625f1f562dd6ed11d0b40ae13428f2. Dies ist weiterhin ein reiner Dokumentationsstand; es gibt keinen neuen fachlichen Lauf auf diesem Head.
+
+
+### Kaufland-Seitenbindung: gezielte Verifikation – 2026-12-02
+
+Der bestehende Fix in `src/kaufland-official.mjs` trennt Viewer-Seite, Viewer-URL und physische PDF-Seite auch bei eingefügten PROMOTION-Seiten. Die Regressionen für Seitenoffsets, Preisregionen, DE5103-Standortprüfung und DE4873-Review-only wurden im aktuellen Branchstand ausgeführt: npm test 166/166 bestanden, Konfigurationsprüfung bestanden, git diff --check bestanden. Es wurde kein Parsercode geändert. Kaufland bleibt wegen des offenen vollständigen Kartenabgleichs `incomplete`; all-check, Merge und Publish bleiben gesperrt. Ereignis: `manual-audit/events/2026-12-02-kaufland-binding-local-verification.json` (Commit `3c0b48619bf81148a2d4222f987e6889f10a0583`).
