@@ -1469,3 +1469,9 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 - Der Parserwert `netto-official-prospect` ist jetzt im Schema zugelassen. Unbekannte Werte bleiben abgewiesen; die Parserausgabe wurde nicht geändert. Regression prüft den gültigen Wert und weist `netto-official-pdf` zurück.
 - Frischer Checkout auf PR-Head `941664348717efeb9778cac7b57419cc9ce2a577`: `npm ci` (task-lokaler Cache), `npm test` 166/166, Konfigurationsprüfung und `git diff --check` erfolgreich.
 - Kein neuer Workflow-Dispatch, kein all-check, kein Merge und kein Publish. Die vollständige Fünf-Markt-Abnahme bleibt offen. Beleg: [Event](manual-audit/events/2026-12-02-netto-source-mode-schema-validation.json).
+
+## 2026-12-02 EDEKA-Denominator-Korrektur
+
+- Der unveränderte offizielle HTML-Snapshot für Markt 023738 (SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`) enthält unabhängig nachgezählt 248 eindeutige Angebotskarten: 244 kategorisierte Karten plus 4 NATIONAL-Highlights; 744 Tracking-Vorkommen entsprechen je drei Vorkommen pro Karte. 11 `load-more`-Container verbergen nur bereits eingebettete DOM-Karten; kein weiterer Pagination-/Netzwerkbestand wurde gefunden.
+- Damit ist der Gesamtkartendenominator der offiziellen HTML-Ausgabe belegt, nicht jedoch ein physischer Prospektseiten-Denominator. Parser 248/248 bestätigt nur die technische Spiegelung. Nur 5 Karten sind vollständig mit Produkt, Packung, Preis und Bedingungen unabhängig belegt; 41 Karten sind ohne direkten Zahlenpreis bzw. bedingt.
+- EDEKA bleibt deshalb für die Fünf-Markt-Abnahme `incomplete`; die kartenweise Feld-, Food- und Bedingungsprüfung ist offen. Beleg: [Denominator-Verifikation](manual-audit/events/2026-12-01-edeka-denominator-verification.json).
