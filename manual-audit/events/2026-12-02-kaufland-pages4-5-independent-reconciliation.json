@@ -1,0 +1,46 @@
+{
+  "eventType": "kaufland-independent-card-reconciliation",
+  "recordedAt": "2026-12-02T11:05:00Z",
+  "pullRequest": 23,
+  "branch": "codex/offer-feed-unified",
+  "currentHeadAtReview": "171d7acdc305eb4d58b83ba1c159a5291805a482",
+  "market": "Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl",
+  "store": "DE5103",
+  "source": {
+    "type": "official-kaufland-prospect",
+    "physicalPdfPages": [4, 5],
+    "prospectPageCount": 57,
+    "viewer": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103"
+  },
+  "artifact": {
+    "run": 46304199701,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701,
+    "head": "not exposed by the available artifact metadata; no newer run was started",
+    "status": "historical artifact reference"
+  },
+  "independentSoll": {
+    "page4": 5,
+    "page5": 4,
+    "total": 9,
+    "nonfoodNeighbors": 5
+  },
+  "comparison": {
+    "artifactFoodCards": 0,
+    "correctReady": 0,
+    "missing": 9,
+    "additionalFoodCards": 0,
+    "wrongBindings": 0,
+    "details": [
+      "Page 4: Trolli, Knoppers, Ferrero Küsschen, Ferrero Collection, Gerolsteiner fehlen; Finish/Fairy/Schauma sind Nonfood.",
+      "Page 5: Mönchshof, Veltins, Freixenet und Lillet fehlen; Lenor/Ariel sind Nonfood."
+    ]
+  },
+  "decision": {
+    "parserChange": false,
+    "status": "incomplete",
+    "reason": "No concrete parser error can be isolated from this zero-card historical artifact; missing run-head metadata prevents claiming a new-code verification.",
+    "allCheckAllowed": false,
+    "mergeAllowed": false,
+    "publishAllowed": false
+  }
+}
