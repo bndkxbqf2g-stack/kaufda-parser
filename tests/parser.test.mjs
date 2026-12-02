@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,6 +42,10 @@ import {
 import { extractTesseractLines, fetchTrustedImage, matchImageProductName, originalImageUrl } from '../src/image-ocr.mjs';
 import { parseCliArgs } from '../src/cli-args.mjs';
 
+const schema = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas', 'vorratskompass-offers-v1.schema.json'), 'utf8'));
+const schemaValidator = new Ajv2020({ allErrors: true, strict: false });
+addFormats(schemaValidator);
+const validateSchema = schemaValidator.compile(schema);
 const fixturePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'kaufda-visible-cards.json');
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
 const kauflandGridFixturePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'kaufda-kaufland-offer-grid.json');
@@ -172,13 +178,13 @@ test('offizielle ALDI-/EDEKA-/Netto-Ergebnisse dürfen ohne Kartenabdeckung nich
     fetchedAt: '2026-11-29T00:00:00.000Z'
   });
   assert.match(validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
-  const validNettoErrors = validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' ');
-  assert.doesNotMatch(validNettoErrors, /sourceMode/);
+  assert.equal(validateSchema(netto), true);
   const invalidNetto = {
     ...netto,
     markets: netto.markets.map((market) => ({ ...market, sourceMode: 'netto-official-pdf' }))
   };
-  assert.match(validateOutputDocument(invalidNetto, { allowEmptyOffers: true }).errors.join(' '), /sourceMode/);
+  assert.equal(validateSchema(invalidNetto), false);
+  assert.ok(validateSchema.errors.some((error) => error.instancePath === '/markets/0/sourceMode'));
 });
 
 test('Kaufland erfasst eindeutige Direktlinks aus dem Angebotsraster statt Navigation und Nachbarcontainer', () => {
