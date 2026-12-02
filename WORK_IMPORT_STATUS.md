@@ -1475,3 +1475,8 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 - Der unveränderte offizielle HTML-Snapshot für Markt 023738 (SHA-256 `6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed`) enthält unabhängig nachgezählt 248 eindeutige Angebotskarten: 244 kategorisierte Karten plus 4 NATIONAL-Highlights; 744 Tracking-Vorkommen entsprechen je drei Vorkommen pro Karte. 11 `load-more`-Container verbergen nur bereits eingebettete DOM-Karten; kein weiterer Pagination-/Netzwerkbestand wurde gefunden.
 - Damit ist der Gesamtkartendenominator der offiziellen HTML-Ausgabe belegt, nicht jedoch ein physischer Prospektseiten-Denominator. Parser 248/248 bestätigt nur die technische Spiegelung. Nur 5 Karten sind vollständig mit Produkt, Packung, Preis und Bedingungen unabhängig belegt; 41 Karten sind ohne direkten Zahlenpreis bzw. bedingt.
 - EDEKA bleibt deshalb für die Fünf-Markt-Abnahme `incomplete`; die kartenweise Feld-, Food- und Bedingungsprüfung ist offen. Beleg: [Denominator-Verifikation](manual-audit/events/2026-12-01-edeka-denominator-verification.json).
+
+## 2026-12-02 EDEKA-Begriffsabgleich
+
+- Die Abnahmedatei verwendet „248/248 unabhängig geprüft“ für Anchor-/Kategorieabdeckung. Das darf nicht als vollständige Feldprüfung gelesen werden: Das maßgebliche Verifikationsereignis bestätigt nur 5 vollständig belegte Karten; 41 Karten sind ohne direkten Zahlenpreis bzw. bedingt, weitere Karten sind nicht vollständig feldbelegt.
+- Der offizielle HTML-Gesamtkartendenominator 248 ist belegt, ein physischer Seiten-Denominator und der vollständige Produkt-/Packungs-/Preis-/Bedingungs-/Food-Abgleich jedoch nicht. EDEKA bleibt `incomplete`. Beleg: [Event](manual-audit/events/2026-12-02-edeka-anchor-field-wording.json).
