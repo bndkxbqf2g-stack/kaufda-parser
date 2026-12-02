@@ -1462,3 +1462,10 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Der PDF-Fallback erkennt jetzt auch Preise als einzelnes Texttoken (z. B. `6.99*`). Regression ergänzt; lokale Tests 9/9, Konfiguration und Diff-Prüfung erfolgreich.
 - Auf ALDI-Seite 24 (Gültigkeit erst ab 04.12.) entstehen dennoch räumlich mehrdeutige Kandidaten. Sie bleiben `needs-review`; es erfolgt keine planungsbereite Freigabe und kein Vollständigkeitsnachweis. Beleg: [Event](manual-audit/events/2026-11-30-aldi-page24-combined-price-layout.json).
+
+## 2026-12-02 Netto-sourceMode-Schemafix
+
+- Run [#46845054008](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46845054008) lief auf dem damaligen Code-Head `1a81d1b1dbfc6a02175a21caf1121e595808bbe9` mit `scope=netto` und `target_date=2026-11-30`; der Netto-Markt wurde erzeugt, die Prüfung scheiterte am Schema-Enum für `/markets/0/sourceMode`.
+- Der Parserwert `netto-official-prospect` ist jetzt im Schema zugelassen. Unbekannte Werte bleiben abgewiesen; die Parserausgabe wurde nicht geändert. Regression prüft den gültigen Wert und weist `netto-official-pdf` zurück.
+- Frischer Checkout auf PR-Head `941664348717efeb9778cac7b57419cc9ce2a577`: `npm ci` (task-lokaler Cache), `npm test` 166/166, Konfigurationsprüfung und `git diff --check` erfolgreich.
+- Kein neuer Workflow-Dispatch, kein all-check, kein Merge und kein Publish. Die vollständige Fünf-Markt-Abnahme bleibt offen. Beleg: [Event](manual-audit/events/2026-12-02-netto-source-mode-schema-validation.json).
