@@ -1480,3 +1480,9 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Die Abnahmedatei verwendet „248/248 unabhängig geprüft“ für Anchor-/Kategorieabdeckung. Das darf nicht als vollständige Feldprüfung gelesen werden: Das maßgebliche Verifikationsereignis bestätigt nur 5 vollständig belegte Karten; 41 Karten sind ohne direkten Zahlenpreis bzw. bedingt, weitere Karten sind nicht vollständig feldbelegt.
 - Der offizielle HTML-Gesamtkartendenominator 248 ist belegt, ein physischer Seiten-Denominator und der vollständige Produkt-/Packungs-/Preis-/Bedingungs-/Food-Abgleich jedoch nicht. EDEKA bleibt `incomplete`. Beleg: [Event](manual-audit/events/2026-12-02-edeka-anchor-field-wording.json).
+
+## 2026-12-02 Netto-Einzellauf: externer Dispatch-Blocker
+
+- Der aktuelle PR-Head ist `a2dcca632f08419344e29a8906f229f0e5b54f80`. Der vorgesehene Netto-Dispatch (`scope=netto`, `target_date=2026-11-30`, Ref `codex/offer-feed-unified`) wurde nicht gestartet, weil die erreichbare Actions-Oberfläche eine GitHub-Anmeldung verlangt und keine authentifizierte CLI/Dispatcher-Sitzung verfügbar war.
+- Kein Token oder Secret wurde erzeugt oder ausgegeben. Kein All-check, Merge oder Publish. Beleg: [Event](manual-audit/events/2026-12-02-netto-dispatch-auth-block.json).
+- Der bestehende Netto-Nachweis bleibt unverändert; für die Schema-Korrektur fehlt ein aktuelles Marktartefakt auf dem aktuellen Head.
