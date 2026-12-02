@@ -1486,3 +1486,9 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 - Der aktuelle PR-Head ist `a2dcca632f08419344e29a8906f229f0e5b54f80`. Der vorgesehene Netto-Dispatch (`scope=netto`, `target_date=2026-11-30`, Ref `codex/offer-feed-unified`) wurde nicht gestartet, weil die erreichbare Actions-Oberfläche eine GitHub-Anmeldung verlangt und keine authentifizierte CLI/Dispatcher-Sitzung verfügbar war.
 - Kein Token oder Secret wurde erzeugt oder ausgegeben. Kein All-check, Merge oder Publish. Beleg: [Event](manual-audit/events/2026-12-02-netto-dispatch-auth-block.json).
 - Der bestehende Netto-Nachweis bleibt unverändert; für die Schema-Korrektur fehlt ein aktuelles Marktartefakt auf dem aktuellen Head.
+
+## 2026-12-02 Netto-Run 133
+
+- Der aktuelle Netto-Einzellauf [#133](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46853558314) lief erfolgreich auf Head `d3d094c59dbea2bc69962cf4fc66d15210e7a757`, Ref `codex/offer-feed-unified`, `scope=netto`, Zieltag `2026-11-30`. Artefakt: `market-Netto-Thuengersheim`, ID `15588819149`, Digest `sha256:534dee12a2ae6740c7d990fa90472f14361fcdcea112e7dfddef8f73408e7e98`.
+- Der gültige `sourceMode=netto-official-prospect` wird akzeptiert; Standort `storeid=4371` ist matched. 83/83 PDF-Seiten wurden gelesen, aber `targetCardCount=0`, `loadedCardCount=534`, `recognizedOfferCount=0`, `reviewItemsTruncated=true`, `sourceCoverageStatus=pages-read-cards-not-verified` und `completenessStatus=incomplete`. Es gibt keine planungsbereiten Netto-Angebote.
+- Der technische Schemafehler ist damit live behoben. Die fachliche Netto-Kartenabnahme bleibt wegen fehlender unabhängiger Kartenbindung und gekürzter Reviewliste gesperrt. Beleg: [Event](manual-audit/events/2026-12-02-netto-run133-validation.json).
