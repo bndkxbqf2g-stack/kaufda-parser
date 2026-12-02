@@ -58,7 +58,7 @@
         "properties": {
           "marketKey": { "type": ["string", "null"] },
           "collectionMode": { "enum": ["tiles", "prospect", "official-prospect", "official-offers"] },
-          "sourceMode": { "enum": ["kaufda", "kaufda-fallback", "aldi-official-prospect", "edeka-official-offers", "kaufland-official-index", "lidl-official-prospect"] },
+          "sourceMode": { "enum": ["kaufda", "kaufda-fallback", "aldi-official-prospect", "edeka-official-offers", "kaufland-official-index", "lidl-official-prospect", "netto-official-prospect"] },
           "sourceStatus": { "enum": ["not-attempted", "available", "fallback", "not-available", "incomplete", "failed"] },
           "expectedPageCount": { "type": ["integer", "null"], "minimum": 1 },
           "loadedPageCount": { "type": "integer", "minimum": 0 },
