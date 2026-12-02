@@ -1,0 +1,29 @@
+{
+  "eventType": "pr23-acceptance-gate-review",
+  "recordedAt": "2026-12-02T10:00:00Z",
+  "pullRequest": 23,
+  "branch": "codex/offer-feed-unified",
+  "head": "64d3511caa638c2895ca13ce39e1704f139c3890",
+  "draft": true,
+  "mergeable": false,
+  "ci": {
+    "runsOnCurrentHead": [],
+    "note": "The current head is documentation-only; no PR workflow run is attributed to this exact head."
+  },
+  "latestTechnicalEvidence": {
+    "nettoRun": 46853558314,
+    "head": "d3d094c59dbea2bc69962cf4fc66d15210e7a757",
+    "artifactId": 15588819149,
+    "result": "success",
+    "completenessStatus": "incomplete",
+    "targetCardCount": 0,
+    "reviewItemsTruncated": true
+  },
+  "acceptance": {
+    "status": "blocked",
+    "reason": "Independent full card reconciliations remain open for all five markets; the successful Netto schema/run verification is not a completeness proof.",
+    "allCheckAllowed": false,
+    "mergeAllowed": false,
+    "publishAllowed": false
+  }
+}
