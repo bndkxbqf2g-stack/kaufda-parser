@@ -1497,3 +1497,11 @@ Der offizielle Lidl-KW49/2026-Prospekt weist auf PDF-Seiten 72–73 elf Lebensmi
 
 - Das historische Originalquellenmanifest bezeichnet EDEKA noch als `blocked`, weil es zum Erstellungszeitpunkt keinen Denominator belegte. Die spätere unveränderte HTML-Prüfung belegt inzwischen 248 eindeutige Kartenanker.
 - Das Manifest wird nicht umgeschrieben. Maßgeblich ist die spätere Korrektur: HTML-Kartendenominator belegt, physischer Prospektseiten-Denominator und vollständiger Feldabgleich weiterhin offen. Beleg: [Event](manual-audit/events/2026-12-02-edeka-manifest-status-reconciliation.json).
+
+
+### Aktuelle PR-/Abnahmeprüfung – 2026-12-02
+
+- PR #23 bleibt Draft und nicht mergebar. Der aktuelle Dokumentations-Head ist 64d3511caa638c2895ca13ce39e1704f139c3890; für diesen Head ist kein eigener PR-Workflow-Lauf belegt.
+- Der jüngste technische Netto-Nachweis ist Run #46853558314 (https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46853558314) auf Code-Head d3d094c59dbea2bc69962cf4fc66d15210e7a757, Artefakt 15588819149. Er bestätigt Quelle, Filiale und Schema (netto-official-prospect, 83/83 Seiten), aber nicht die Kartenabdeckung: targetCardCount=0, loadedCardCount=534, reviewItemsTruncated=true, completenessStatus=incomplete.
+- Der vollständige Fünf-Markt-Abgleich bleibt offen. Kein neuer all-check, kein Merge und kein Feed-Publish.
+- Dieser Abschnitt ist append-only; der vollständige bisherige Statusinhalt bleibt unverändert erhalten. Ereignisbeleg: manual-audit/events/2026-12-02-pr23-head-and-acceptance-gate.json, Commit 48b23dc625419b75131072487c70d3c6ec227701.
