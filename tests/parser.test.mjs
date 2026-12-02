@@ -172,6 +172,13 @@ test('offizielle ALDI-/EDEKA-/Netto-Ergebnisse dürfen ohne Kartenabdeckung nich
     fetchedAt: '2026-11-29T00:00:00.000Z'
   });
   assert.match(validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
+  const validNettoErrors = validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' ');
+  assert.doesNotMatch(validNettoErrors, /sourceMode/);
+  const invalidNetto = {
+    ...netto,
+    markets: netto.markets.map((market) => ({ ...market, sourceMode: 'netto-official-pdf' }))
+  };
+  assert.match(validateOutputDocument(invalidNetto, { allowEmptyOffers: true }).errors.join(' '), /sourceMode/);
 });
 
 test('Kaufland erfasst eindeutige Direktlinks aus dem Angebotsraster statt Navigation und Nachbarcontainer', () => {
