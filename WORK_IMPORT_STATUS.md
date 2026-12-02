@@ -1515,3 +1515,8 @@ Der vorstehende Abnahmeabschnitt wurde auf dem zuvor geprüften Head 64d3511caa6
 ### Kaufland-Seitenbindung: gezielte Verifikation – 2026-12-02
 
 Der bestehende Fix in `src/kaufland-official.mjs` trennt Viewer-Seite, Viewer-URL und physische PDF-Seite auch bei eingefügten PROMOTION-Seiten. Die Regressionen für Seitenoffsets, Preisregionen, DE5103-Standortprüfung und DE4873-Review-only wurden im aktuellen Branchstand ausgeführt: npm test 166/166 bestanden, Konfigurationsprüfung bestanden, git diff --check bestanden. Es wurde kein Parsercode geändert. Kaufland bleibt wegen des offenen vollständigen Kartenabgleichs `incomplete`; all-check, Merge und Publish bleiben gesperrt. Ereignis: `manual-audit/events/2026-12-02-kaufland-binding-local-verification.json` (Commit `3c0b48619bf81148a2d4222f987e6889f10a0583`).
+
+
+### Kaufland DE5103 – unabhängiger Kartenabgleich PDF-Seiten 2–3 – 2026-12-02
+
+Der offizielle DE5103-Prospekt wurde unabhängig auf den physischen PDF-Seiten 2–3 abgeglichen. Soll: 9 Karten auf Seite 2 und 8 Karten auf Seite 3, insgesamt 17 Foodkarten. Gegen das dokumentierte Marktartefakt aus Run #46304199701 (Artefakt 15327630847) ergibt sich: Seite 2 = 0 Karten, Seite 3 = 1 Karte (OATLY). Damit sind 16 Karten fehlend. Die OATLY-Karte ist wegen der sichtbaren Kombination aus 2,55 € regulär, 1,79 € Aktion und 1,66 € XTRA ohne eindeutige räumliche Bedingungsbindung `needs-review`; 0/17 sind planungsbereit. DE4873-Detail-URLs werden nicht als Standortnachweis verwendet. Kein Parserfix ist belegt; der Fail-closed-Preisguard bleibt unverändert. Ereignis: `manual-audit/events/2026-12-02-kaufland-pages2-3-independent-reconciliation.json`. Kaufland bleibt `incomplete`; kein all-check, Merge oder Publish.
