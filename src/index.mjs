@@ -204,6 +204,14 @@ function isAllowedPublishedSourceUrl(value, marketKey) {
       return false;
     }
   }
+  if (marketKey === 'Netto-Thuengersheim') {
+    if (!isNettoOfficialViewerUrl(value, '4371')) return false;
+    try {
+      return /^#page=[1-9]\d*$/.test(new URL(value).hash);
+    } catch {
+      return false;
+    }
+  }
   if (marketKey !== 'Aldi-Sued-Zellingen') return false;
   try {
     const url = new URL(value);

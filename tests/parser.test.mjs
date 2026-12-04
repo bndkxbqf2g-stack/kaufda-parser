@@ -2235,6 +2235,35 @@ test('Ausgabevertrag lehnt falsche Versionen und inkonsistente Summen ab', () =>
   assert.match(invalid.errors.join(' '), /foodOfferCount/);
 });
 
+test('Netto-Veröffentlichungsquelle erlaubt nur die offizielle Filiale und einen gültigen PDF-Seitenanker', () => {
+  const netto = {
+    key: 'Netto-Thuengersheim', label: 'Netto Thüngersheim', store: 'Netto Marken-Discount',
+    requirePackForPlanning: true, requireFoodConfidenceForPlanning: true
+  };
+  const config = mergeConfig({ markets: [netto] });
+  const sourceUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371#page=10';
+  const offer = {
+    ...normalizeOffer({ ...fixture.cards[0], sourceUrl }, netto, config),
+    marketLocationStatus: 'matched', status: 'needs-review', planningStatus: 'needs-review'
+  };
+  const document = buildOffersDocument({
+    config,
+    results: [{ market: netto.label, marketKey: netto.key, store: netto.store, locationStatus: 'matched', completenessStatus: 'incomplete', errors: [], offers: [offer], reviewItems: [] }],
+    offers: [offer], fetchedAt: fixture.capturedAt
+  });
+  assert.equal(validateOutputDocument(document).valid, true);
+
+  for (const invalidSource of [
+    sourceUrl.replace('storeid=4371', 'storeid=9999'),
+    sourceUrl.replace('#page=10', '#page=0'),
+    sourceUrl.replace('#page=10', '#page=10&redirect=https://example.com'),
+    sourceUrl.replace('https://', 'http://')
+  ]) {
+    const invalid = { ...document, offers: [{ ...document.offers[0], sourceUrl: invalidSource }] };
+    assert.match(validateOutputDocument(invalid).errors.join(' '), /sourceUrl ist für Markt Netto-Thuengersheim nicht freigegeben/);
+  }
+});
+
 test('Teilfeed mit komplett ausgefallenem Markt wird nicht veröffentlicht', () => {
   const offer = { ...normalizeOffer(fixture.cards[0], market, mergeConfig()), marketLocationStatus: 'matched' };
   const document = buildOffersDocument({

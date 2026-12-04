@@ -127,7 +127,7 @@
           "unitPrice": { "type": ["number", "null"], "minimum": 0 },
           "unitPriceUnit": { "type": ["string", "null"] },
           "unitPriceText": { "type": ["string", "null"] },
-          "sourceUrl": { "type": "string", "pattern": "^https://(?:(?:www\\.)?kaufda\\.de|(?:www\\.)?aldi-sued\\.de|prospekt\\.aldi-sued\\.de|(?:www\\.)?edeka\\.de|(?:www\\.)?lidl\\.de|leaflets\\.kaufland\\.com|filiale\\.kaufland\\.de)/" },
+          "sourceUrl": { "type": "string", "pattern": "^https://(?:(?:www\\.)?kaufda\\.de|(?:www\\.)?aldi-sued\\.de|prospekt\\.aldi-sued\\.de|(?:www\\.)?edeka\\.de|(?:www\\.)?lidl\\.de|leaflets\\.kaufland\\.com|filiale\\.kaufland\\.de|wochenprospekt\\.netto-online\\.de)/" },
           "sourcePage": { "type": ["string", "null"], "format": "uri" },
           "sourcePageNumber": { "type": ["integer", "null"], "minimum": 1 },
           "source": { "type": ["string", "null"] },

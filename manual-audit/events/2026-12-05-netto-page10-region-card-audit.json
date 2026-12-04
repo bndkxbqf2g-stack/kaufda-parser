@@ -48,6 +48,28 @@
     "publish": "skipped",
     "scopeNote": "This run used the base commit before the page-10 changes recorded in this event; it is baseline evidence, not validation of the new code."
   },
+  "fiveMarketRunOnPage10Change": {
+    "runId": 47449185674,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47449185674",
+    "headSha": "19bf72c7606849db4717e553706b3be6f6524c7f",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "status": "completed-with-failure",
+    "testAndConfigValidation": "passed",
+    "marketJobs": {
+      "Lidl-Zellingen": "passed",
+      "Aldi-Sued-Zellingen": "passed",
+      "Edeka-Zellingen": "passed",
+      "Kaufland-Wuerzburg": "passed",
+      "Netto-Thuengersheim": "extraction completed; market verification failed"
+    },
+    "failure": "The published-output URL allowlist did not include the official Netto viewer host used by the new physical page anchors. The Netto field output was generated, but verify rejected its sourceUrl values.",
+    "verifyFeed": "skipped because the Netto market job failed",
+    "publish": "skipped",
+    "correctionInWorktree": "Added the official Netto viewer domain to the JSON schema and a market-specific semantic rule requiring storeid=4371 and a positive #page=N anchor. Added allow/deny regression cases.",
+    "postCorrectionVerification": "local full suite 172/172 passed under Node 24; five-market config valid; git diff --check passed",
+    "scopeNote": "The allowlist correction is not part of this run; a new all-check on the next commit is required."
+  },
   "coverage": {
     "nettoAuditedPages": [10, 79, 80, 81],
     "nettoPageCount": 83,
@@ -55,5 +77,5 @@
     "fiveMarketCompleteness": "incomplete",
     "note": "This page-level correction is not a full prospect or market-completeness proof. The remaining Netto pages and all-market independent field reconciliation are open."
   },
-  "followup": "Run a nonpublishing all-check on codex/offer-feed-unified after including this change, then independently reconcile each market's full current prospect."
+  "followup": "Run a nonpublishing all-check on codex/offer-feed-unified after including the URL allowlist correction, then independently reconcile each market's full current prospect."
 }
