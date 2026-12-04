@@ -2797,8 +2797,25 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
 async function scanNettoOfficialProspect(market, config, planningDate) {
   const startedAt = Date.now();
   const collected = await collectNettoOfficialProspect({ pdfUrl: market.officialProspectPdfUrl, viewerUrl: market.officialViewerUrl, storeId: market.officialStoreId, expectedAddress: market.officialAddress, validFrom: market.officialValidFrom ?? null, validUntil: market.officialValidUntil ?? null });
-  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString()));
-  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({ ...offer, marketLocationStatus: collected.locationStatus, status: 'needs-review', reviewStatus: 'needs-review', planningStatus: 'needs-review' }));
+  const assessedCards = collected.cards.map((raw) => {
+    const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
+    return { raw, assessment };
+  });
+  const assessments = assessedCards.map(({ assessment }) => assessment);
+  const offers = assessedCards.flatMap(({ raw, assessment }) => {
+    if (!assessment.offer) return [];
+    const independentlyVerified = raw.bindingStatus === 'verified'
+      && assessment.offer.status === 'verified'
+      && assessment.offer.planningStatus === 'ready'
+      && collected.locationStatus === 'matched';
+    return [{
+      ...assessment.offer,
+      marketLocationStatus: collected.locationStatus,
+      status: independentlyVerified ? 'verified' : 'needs-review',
+      reviewStatus: independentlyVerified ? 'ready' : 'needs-review',
+      planningStatus: independentlyVerified ? 'ready' : 'needs-review'
+    }];
+  });
   const reviewItems = assessments.flatMap((item) => [
     ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
     ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
@@ -2820,7 +2837,10 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
     cardCountsByPdfPage: collected.cards.reduce((counts, card) => { counts[card.sourcePageNumber] = (counts[card.sourcePageNumber] ?? 0) + 1; return counts; }, {}),
     offers, reviewItems: reviewItems.slice(0, config.maxReviewItems), pdfSha256: collected.pdfSha256,
     timings: { sourceAndPdfMs: collected.retrievalMs, pdfCacheHit: collected.pdfCacheHit, pdfExtractionMs: collected.pdfExtractionMs, totalSourceMs: collected.totalMs, ocrMs: 0 },
-    warnings: [`Offizieller Netto-Prospekt gelesen: ${collected.pagesRead}/${collected.pagesExpected} Seiten; ${collected.cards.length} räumliche Preisanker.`, 'Kartenabdeckung und Produkt-/Packungsbindung sind aus der PDF-Textextraktion allein nicht vollständig belegt; alle Karten bleiben needs-review.'],
+    warnings: [
+      `Offizieller Netto-Prospekt gelesen: ${collected.pagesRead}/${collected.pagesExpected} Seiten; ${collected.cards.length} räumliche Preisanker.`,
+      `${collected.cards.filter((card) => card.bindingStatus === 'verified').length} Karten auf unabhängig abgeglichenen Seiten sind einzeln belegt; alle übrigen Karten bleiben needs-review und die Gesamtmarktabdeckung bleibt unvollständig.`
+    ],
     errors: [], finishedAt: new Date().toISOString(), startedAt
   };
 }

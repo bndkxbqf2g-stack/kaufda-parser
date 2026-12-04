@@ -31,6 +31,28 @@ function observedPage(pageNumber, cards) {
   return page;
 }
 
+function nettoPage10RegionFixture() {
+  const page = { pageNumber: 10, width: 566.929, height: 793.701, items: [] };
+  const add = (text, x, top, width = 64, height = 9) => page.items.push({
+    text, x, y: page.height - top - height, width, height
+  });
+  const cards = [
+    { name: ['Hähnchen-', 'Minutensteaks'], pack: '400 g', price: '4.99', unitPrice: '(12.48 / kg)', description: 'in Tomate-Paprika-Pfeffer-Marinade', region: [365, 30, 566, 320], nameX: 380, nameTop: 180, packTop: 220, priceX: 500, priceTop: 260, cardId: 'netto-p10-haehnchen-minutensteaks' },
+    { name: ['Schweine-Nackensteaks'], pack: '600 g', price: '4.49', unitPrice: '(7.48 / kg)', description: 'versch. mariniert', region: [365, 315, 566, 565], nameX: 380, nameTop: 420, packTop: 455, priceX: 500, priceTop: 510, cardId: 'netto-p10-schweine-nackensteaks' },
+    { name: ['Schnittbrötchen'], pack: 'Stück', price: '0.19', region: [0, 565, 210, 758], nameX: 20, nameTop: 650, packTop: 692, priceX: 150, priceTop: 710, cardId: 'netto-p10-schnittbroetchen', includeUnitOnlyPiece: true },
+    { name: ['Bratwurst', 'gebrüht'], pack: '540 g', price: '3.79', unitPrice: '(7.02 / kg)', region: [210, 565, 370, 758], nameX: 225, nameTop: 650, packTop: 692, priceX: 320, priceTop: 710, cardId: 'netto-p10-bratwurst-gebrueht' },
+    { name: ['Geflügelbratwurst'], pack: '400 g', price: '3.69', unitPrice: '(9.23 / kg)', region: [370, 565, 566, 758], nameX: 390, nameTop: 650, packTop: 692, priceX: 500, priceTop: 710, cardId: 'netto-p10-gefluegelbratwurst' }
+  ];
+  for (const card of cards) {
+    card.name.forEach((line, index) => add(line, card.nameX, card.nameTop + index * 10));
+    add(card.pack, card.nameX, card.packTop, 42, 8);
+    add('Dauertiefpreis', card.priceX, card.priceTop - 14, 54, 8);
+    if (card.unitPrice) add(card.unitPrice, card.nameX, card.packTop + 10, 52, 8);
+    add(`${card.price}*`, card.priceX, card.priceTop, 35, 22);
+  }
+  return { page, cards };
+}
+
 test('Netto official page candidates preserve physical page and review-only binding', () => {
   const pages = [
     fixturePage(79, [
@@ -142,6 +164,50 @@ test('Netto official explicit card regions keep same-card page bindings fail-clo
     ['Salatschale', '300 g', 2.29]
   ]);
   assert.ok(cards.every((card) => card.sourcePageNumber === 79 && card.bindingStatus === 'needs-review'));
+});
+
+test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {
+  const { page, cards: fixtureCards } = nettoPage10RegionFixture();
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
+  const regions = fixtureCards.map(({ region, cardId, includeUnitOnlyPiece }) => ({
+    region, cardId, includeUnitOnlyPiece, ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true,
+    productDescription: fixtureCards.find((candidate) => candidate.cardId === cardId)?.description ?? null
+  }));
+  const extracted = extractNettoOfficialPageCards(page, { sourceUrl: viewerUrl, cardRegions: regions });
+  assert.deepEqual(extracted.map(({ cardId, product, productDescription, packSize, price, priceLabel, unitPriceText }) => [cardId, product, productDescription, packSize, price, priceLabel, unitPriceText]), [
+    ['netto-p10-haehnchen-minutensteaks', 'Hähnchen-Minutensteaks', 'in Tomate-Paprika-Pfeffer-Marinade', '400 g', 4.99, 'Dauertiefpreis', '(12.48 / kg)'],
+    ['netto-p10-schweine-nackensteaks', 'Schweine-Nackensteaks', 'versch. mariniert', '600 g', 4.49, 'Dauertiefpreis', '(7.48 / kg)'],
+    ['netto-p10-schnittbroetchen', 'Schnittbrötchen', null, 'Stück', 0.19, 'Dauertiefpreis', null],
+    ['netto-p10-bratwurst-gebrueht', 'Bratwurst gebrüht', null, '540 g', 3.79, 'Dauertiefpreis', '(7.02 / kg)'],
+    ['netto-p10-gefluegelbratwurst', 'Geflügelbratwurst', null, '400 g', 3.69, 'Dauertiefpreis', '(9.23 / kg)']
+  ]);
+
+  const pdfSha256 = '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c';
+  const verified = applyNettoVerifiedPageAudit(extracted, { pdfSha256, viewerUrl, storeId: '4371' });
+  assert.ok(verified.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(extracted.every((card) => card.bindingStatus === 'needs-review'));
+
+  const changedPack = extracted.map((card, index) => index === 2 ? { ...card, packSize: '2 Stück' } : card);
+  assert.ok(applyNettoVerifiedPageAudit(changedPack, { pdfSha256, viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(extracted, { pdfSha256: 'different-pdf', viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(extracted, { pdfSha256, viewerUrl, storeId: 'other' }).every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = {
+    key: 'Netto-Thuengersheim', label: 'Netto Thüngersheim', store: 'Netto Marken-Discount',
+    requirePackForPlanning: true, requireFoodConfidenceForPlanning: true, inferPackFromBareStueck: true
+  };
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
+  const assessments = verified.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, validFrom: '2026-11-30', validUntil: '2026-12-05', imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
+  assert.ok(assessments.every((assessment) => assessment.offer?.planningStatus === 'ready'));
+  assert.equal(assessments[2].offer.pack, '1 Stück');
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.priceLabel), ['Dauertiefpreis', 'Dauertiefpreis', 'Dauertiefpreis', 'Dauertiefpreis', 'Dauertiefpreis']);
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.unitPriceText), ['(12.48 / kg)', '(7.48 / kg)', null, '(7.02 / kg)', '(9.23 / kg)']);
+
+  const unfilteredRegion = extractNettoOfficialPageCards(page, {
+    sourceUrl: viewerUrl,
+    cardRegions: [{ region: fixtureCards[2].region, cardId: fixtureCards[2].cardId, includeUnitOnlyPiece: true }]
+  });
+  assert.equal(unfilteredRegion[0].product, 'Dauertiefpreis');
 });
 
 test('Netto binds product, pack and split price tokens by observed PDF row instead of page-wide proximity', () => {

@@ -1,0 +1,59 @@
+{
+  "eventType": "netto-page-region-card-audit",
+  "eventId": "2026-12-05-netto-page10-region-card-audit",
+  "recordedAt": "2026-12-05",
+  "market": "Netto-Thuengersheim",
+  "source": {
+    "type": "official-prospect-pdf",
+    "url": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "storeId": "4371",
+    "pdfPage": 10,
+    "pageCount": 83,
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c"
+  },
+  "independentAudit": {
+    "method": "Official page visual inspection reconciled with PDF text positions and exact product, pack, price, price-label, and unit-price tuples.",
+    "cardsExpected": 5,
+    "cardsMatched": 5,
+    "cards": [
+      { "product": "Hähnchen-Minutensteaks", "description": "in Tomate-Paprika-Pfeffer-Marinade", "pack": "400 g", "price": "4.99", "priceLabel": "Dauertiefpreis", "unitPrice": "12.48 €/kg" },
+      { "product": "Schweine-Nackensteaks", "description": "versch. mariniert", "pack": "600 g", "price": "4.49", "priceLabel": "Dauertiefpreis", "unitPrice": "7.48 €/kg" },
+      { "product": "Schnittbrötchen", "pack": "1 Stück", "price": "0.19", "priceLabel": "Dauertiefpreis", "unitPrice": null },
+      { "product": "Bratwurst gebrüht", "pack": "540 g", "price": "3.79", "priceLabel": "Dauertiefpreis", "unitPrice": "7.02 €/kg" },
+      { "product": "Geflügelbratwurst", "pack": "400 g", "price": "3.69", "priceLabel": "Dauertiefpreis", "unitPrice": "9.23 €/kg" }
+    ],
+    "before": "The unscoped extraction fully bound only 1 of these 5 cards; neighboring Dauerpreis labels were misread as products or the chicken product name was missing.",
+    "after": "The exact hash-, store-, viewer-, page-, and region-bound audit yields all 5 exact field tuples. Changed or mismatched tuples remain review-only."
+  },
+  "verification": {
+    "targetedTests": "8/8 passed under Node 24",
+    "fullTestSuite": "171/171 passed under Node 24",
+    "config": "5 configured markets valid",
+    "diffCheck": "passed",
+    "localFiveMarketEndToEnd": "blocked before parsing: Chromium dependency libatk-1.0.so.0 is missing in this execution environment",
+    "NettoDirectPdfCheck": "83 pages extracted; 17 card-bound offers across pages 10 and 79-81; page 10 has 5/5 audited card tuples",
+    "publication": "not performed"
+  },
+  "baselineFiveMarketRun": {
+    "runId": 47441277703,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47441277703",
+    "headSha": "b41b48e01b72cddc75bf460c38ab76e07ff941c8",
+    "headBranch": "codex/offer-feed-unified",
+    "observedAt": "2026-12-04T22:48:00Z",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "all five parse jobs succeeded; verify-feed succeeded",
+    "marketCompleteness": "all five markets reported incomplete",
+    "publish": "skipped",
+    "scopeNote": "This run used the base commit before the page-10 changes recorded in this event; it is baseline evidence, not validation of the new code."
+  },
+  "coverage": {
+    "nettoAuditedPages": [10, 79, 80, 81],
+    "nettoPageCount": 83,
+    "nettoCompleteness": "incomplete",
+    "fiveMarketCompleteness": "incomplete",
+    "note": "This page-level correction is not a full prospect or market-completeness proof. The remaining Netto pages and all-market independent field reconciliation are open."
+  },
+  "followup": "Run a nonpublishing all-check on codex/offer-feed-unified after including this change, then independently reconcile each market's full current prospect."
+}
