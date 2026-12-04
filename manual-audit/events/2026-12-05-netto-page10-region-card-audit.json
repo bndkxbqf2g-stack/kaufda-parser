@@ -99,6 +99,49 @@
     },
     "scopeNote": "This run confirms the page-source allowlist fix. Artifact inspection found that the verified page-10 Schnittbrötchen still lacks normalized pack `1 Stück`; the following config correction is not in this run."
   },
+  "pieceNormalizationRun": {
+    "runId": 47450413720,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47450413720",
+    "headSha": "db3de0d2e6fa23c84457f65ae207f2584d829e6c",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "conclusion": "success",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "all five passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "summary": {
+      "loadedCardCount": 1811,
+      "foodOfferCount": 491,
+      "planningReadyOfferCount": 245,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete"
+    },
+    "netto": {
+      "loadedPageCount": 83,
+      "expectedPageCount": 83,
+      "loadedCardCount": 534,
+      "foodOfferCount": 41,
+      "planningReadyOfferCount": 17,
+      "planningReviewOfferCount": 24,
+      "sourceCoverageStatus": "pages-read-cards-not-verified",
+      "completenessStatus": "incomplete"
+    },
+    "page10Schnittbroetchen": {
+      "sourceId": "netto-p10-schnittbroetchen",
+      "product": "Schnittbrötchen",
+      "pack": "1 Stück",
+      "price": 0.19,
+      "status": "verified",
+      "planningStatus": "ready",
+      "sourcePageNumber": 10
+    },
+    "artifactIds": {
+      "netto": 15902456914,
+      "verifiedMarketFeed": 15902591521
+    },
+    "scopeNote": "The bare-Stück normalization is confirmed for the audited Netto page-10 card. This is not a full Netto prospect or five-market acceptance: all five markets remain incomplete. No feed was published."
+  },
   "coverage": {
     "nettoAuditedPages": [10, 79, 80, 81],
     "nettoPageCount": 83,
