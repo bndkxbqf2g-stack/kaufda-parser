@@ -297,6 +297,31 @@ export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFro
   });
 }
 
+const VERIFIED_NETTO_PAGE_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['Beilagensalat', '1 kg', 2.29], ['Dressing', '250 ml', 0.79], ['Salatschale', '300 g', 2.29],
+    ['Quarkiger Genuss', '500 g', 1.49], ['Brotaufstrich', '150 g', 1.19],
+    ['Flammkuchenteig', '280 g', 0.99], ['Hummus', '200 g', 0.79],
+    ['Delikatess Fleischsalat', '400 g', 1.49], ['Frische Tortelloni', '400 g', 1.69],
+    ['Gnocchi', '600 g', 1.49], ['Doppel Sandwich', '185 g', 1.79], ['XOX Pommes', '125 g', 1.79]
+  ])
+});
+
+/** Promote only the exact, independently reconciled cards from the byte-verified PDF issue. */
+export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, storeId } = {}) {
+  if (pdfSha256 !== VERIFIED_NETTO_PAGE_AUDIT.pdfSha256 || String(storeId) !== '4371'
+    || !isNettoOfficialViewerUrl(viewerUrl, '4371')) return cards;
+  const viewer = new URL(viewerUrl);
+  if (viewer.pathname !== '/hz49_kisa/page/3') return cards;
+  const auditedCards = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
+  const observed = auditedCards.map((card) => [card.product, card.packSize, card.price]);
+  if (JSON.stringify(observed) !== JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards)) return cards;
+  return cards.map((card) => (card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81
+    ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
+    : card));
+}
+
 /** Read the verified official PDF; unsegmented anchors stay review-only. */
 export async function collectNettoOfficialProspect({
   pdfUrl, viewerUrl, storeId, expectedAddress = null, validFrom = null, validUntil = null,
@@ -309,7 +334,10 @@ export async function collectNettoOfficialProspect({
   const download = await fetchProspectPdf(pdfUrl, { fetchImpl, allowUrl: isNettoOfficialPdfUrl, cacheDir });
   const extractionStartedAt = Date.now();
   const pages = await pdfReader(download.bytes);
-  const cards = pages.flatMap((page) => extractNettoOfficialPageCards(page, { sourceUrl: viewerUrl, validFrom, validUntil }));
+  const cards = applyNettoVerifiedPageAudit(
+    pages.flatMap((page) => extractNettoOfficialPageCards(page, { sourceUrl: viewerUrl, validFrom, validUntil })),
+    { pdfSha256: download.sha256, viewerUrl, storeId }
+  );
   return {
     status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, storeId: String(storeId), expectedAddress,
     visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,

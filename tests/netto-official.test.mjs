@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
+import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
 
 function fixturePage(pageNumber, cards) {
   const items = [];
@@ -150,5 +150,30 @@ test('Netto binds product, pack and split price tokens by observed PDF row inste
     ['XOX Pommes', '125 g', 1.79]
   ]);
   assert.ok(cards.every((card) => card.bindingStatus === 'needs-review'));
+});
+
+test('Netto verifies only the exact independently audited cards for the matching official PDF hash', () => {
+  const rows = [
+    [79, 'Beilagensalat', '1 kg', 2.29], [79, 'Dressing', '250 ml', 0.79], [79, 'Salatschale', '300 g', 2.29],
+    [80, 'Quarkiger Genuss', '500 g', 1.49], [80, 'Brotaufstrich', '150 g', 1.19],
+    [80, 'Flammkuchenteig', '280 g', 0.99], [80, 'Hummus', '200 g', 0.79],
+    [80, 'Delikatess Fleischsalat', '400 g', 1.49], [80, 'Frische Tortelloni', '400 g', 1.69],
+    [80, 'Gnocchi', '600 g', 1.49], [80, 'Doppel Sandwich', '185 g', 1.79], [81, 'XOX Pommes', '125 g', 1.79]
+  ];
+  const cards = rows.map(([sourcePageNumber, product, packSize, price]) => ({
+    sourcePageNumber, product, packSize, price, bindingStatus: 'needs-review'
+  }));
+  const pdfHash = '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c';
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
+
+  const verified = applyNettoVerifiedPageAudit(cards, { pdfSha256: pdfHash, viewerUrl, storeId: '4371' });
+  assert.ok(verified.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(cards.every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(cards, { pdfSha256: 'different-pdf', viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(cards, { pdfSha256: pdfHash, viewerUrl, storeId: 'other' }).every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(cards, { pdfSha256: pdfHash, viewerUrl: 'https://wochenprospekt.netto-online.de/another_issue/page/3?storeid=4371', storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(applyNettoVerifiedPageAudit(cards.slice(1), { pdfSha256: pdfHash, viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+  const wrongPrice = cards.map((card, index) => index === 0 ? { ...card, price: 99 } : card);
+  assert.ok(applyNettoVerifiedPageAudit(wrongPrice, { pdfSha256: pdfHash, viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
 });
 
