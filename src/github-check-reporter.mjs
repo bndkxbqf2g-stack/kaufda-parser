@@ -1,4 +1,4 @@
-import { GITHUB_API } from './github-app-dispatcher.mjs';
+const GITHUB_API = 'https://api.github.com';
 
 const VALID_CONCLUSIONS = new Set([
   'action_required', 'cancelled', 'failure', 'neutral',
