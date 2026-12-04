@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
+import { assessOffer, mergeConfig } from '../src/index.mjs';
 
 function fixturePage(pageNumber, cards) {
   const items = [];
@@ -92,6 +93,35 @@ test('Netto official collector preserves store, PDF hash and physical page bindi
   assert.match(result.pdfSha256, /^[0-9a-f]{64}$/);
 });
 
+test('Netto PDF candidates use the common assessment field names and become recognized offers', () => {
+  const page = fixturePage(79, [{ name: 'Milch', pack: '1 l', price: 1.09 }]);
+  const [raw] = extractNettoOfficialPageCards(page, {
+    sourceUrl: 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371',
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  });
+  assert.equal(raw.name, 'Milch');
+  assert.equal(raw.product, 'Milch');
+  assert.equal(raw.packSizeText, '1 l');
+  assert.equal(raw.packSize, '1 l');
+
+  const market = {
+    key: 'Netto-Thuengersheim',
+    label: 'Netto Thüngersheim',
+    store: 'Netto',
+    requirePackForPlanning: true,
+    requireFoodConfidenceForPlanning: true
+  };
+  const result = assessOffer({ ...raw, imageProductStatus: 'not-required' }, market,
+    mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' }),
+    '2026-12-04T10:00:00.000Z');
+  assert.equal(result.recognized, true);
+  assert.equal(result.offer?.product, 'Milch');
+  assert.equal(result.offer?.packSize, '1 l');
+  assert.equal(result.offer?.price, 1.09);
+  assert.equal(result.offer?.planningStatus, 'needs-review');
+});
+
 test('Netto official explicit card regions keep same-card page bindings fail-closed', () => {
   const page = fixturePage(79, [
     { name: 'Dressing', pack: '250 ml', price: 0.79 },
@@ -161,7 +191,12 @@ test('Netto verifies only the exact independently audited cards for the matching
     [80, 'Gnocchi', '600 g', 1.49], [80, 'Doppel Sandwich', '185 g', 1.79], [81, 'XOX Pommes', '125 g', 1.79]
   ];
   const cards = rows.map(([sourcePageNumber, product, packSize, price]) => ({
-    sourcePageNumber, product, packSize, price, bindingStatus: 'needs-review'
+    sourcePageNumber, name: product, product, packSizeText: packSize, packSize, price,
+    source: 'netto-official-prospect-pdf',
+    sourceUrl: 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371',
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05',
+    bindingStatus: 'needs-review'
   }));
   const pdfHash = '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c';
   const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
@@ -175,5 +210,22 @@ test('Netto verifies only the exact independently audited cards for the matching
   assert.ok(applyNettoVerifiedPageAudit(cards.slice(1), { pdfSha256: pdfHash, viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
   const wrongPrice = cards.map((card, index) => index === 0 ? { ...card, price: 99 } : card);
   assert.ok(applyNettoVerifiedPageAudit(wrongPrice, { pdfSha256: pdfHash, viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = {
+    key: 'Netto-Thuengersheim',
+    label: 'Netto Thüngersheim',
+    store: 'Netto Marken-Discount',
+    requirePackForPlanning: true,
+    requireFoodConfidenceForPlanning: true
+  };
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
+  const assessments = verified.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
+  assert.ok(assessments.every((assessment) => assessment.recognized));
+  assert.ok(assessments.every((assessment) => assessment.offer?.classification.label === 'food'));
+  assert.ok(assessments.every((assessment) => assessment.offer?.planningStatus === 'ready'));
+
+  const unverifiedDressing = assessOffer({ ...cards[1], imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z');
+  assert.equal(unverifiedDressing.classification.label, 'uncertain');
+  assert.equal(unverifiedDressing.offer, undefined);
 });
 

@@ -1396,6 +1396,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...productNonFoodMatches,
     ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
   ];
+  const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
+    && raw.source === 'netto-official-prospect-pdf'
+    && raw.bindingStatus === 'verified';
   const classification = marketNonFoodOverrideMatches.length
     ? {
       label: 'nonfood',
@@ -1403,6 +1406,13 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
       matches: marketNonFoodOverrideMatches
     }
+    : independentlyVerifiedNettoFoodCard
+      ? {
+        label: 'food',
+        confidence: 'high',
+        reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
+        matches: ['independently-verified-netto-card']
+      }
     : classifyFood(name ?? '', text, {
     ...config,
     excludeTerms: uniqueStrings([

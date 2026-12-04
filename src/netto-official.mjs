@@ -252,7 +252,9 @@ function extractNettoCardRegion(page, regionSpec, options) {
   const { name, pack } = anchor ? productAndPack(regionalPage, anchor, { restrictX: false }) : { name: null, pack: null };
   return {
     cardId: regionSpec.cardId ?? `netto-pdf:${page.pageNumber}:${regionSpec.index ?? 1}`,
+    name,
     product: name,
+    packSizeText: pack,
     packSize: pack,
     price: anchor?.value ?? null,
     source: 'netto-official-prospect-pdf',
@@ -283,7 +285,9 @@ export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFro
     const { name, pack } = bindings.get(anchor) ?? { name: null, pack: null };
     return {
       cardId: `netto-pdf:${page.pageNumber}:${index + 1}`,
+      name,
       product: name,
+      packSizeText: pack,
       packSize: pack,
       price: anchor.value,
       source: 'netto-official-prospect-pdf',
