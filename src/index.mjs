@@ -54,7 +54,7 @@ export const DEFAULT_EXCLUDE_TERMS = [
   'gusseisen', 'brotbacktopf', 'topf', 'besteck', 'badematte', 'pyjama',
   'pantoffeln', 'decke', 'kissen', 'keksdose', 'bausatz', 'soundbox',
   'toaster', 'wasserkocher', 'kaffeemaschine', 'kaffeevollautomat',
-  'kaffeepadmaschine', 'kapselmaschine', 'espressoautomat', 'standmixer'
+  'kaffeepadmaschine', 'kapselmaschine', 'espressoautomat', 'standmixer', 'kochtopf'
 ];
 
 export const DEFAULT_FOOD_TERMS = [
@@ -71,7 +71,7 @@ export const DEFAULT_FOOD_TERMS = [
   'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
   'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
   'babybel', 'gnocchi', 'spezi',
-  'grünkohl', 'champignon', 'sahne', 'toffifee', 'caffè'
+  'grünkohl', 'rosenkohl', 'eintopf', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
 
 const FOOD_TERM_INFLECTIONS = {
@@ -264,6 +264,9 @@ function termsFound(text, terms = [], inflections = {}) {
   const tokens = lowered.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return uniqueStrings(terms).filter((term) => {
     const candidate = term.toLocaleLowerCase('de-DE');
+    // „Topf“ bezeichnet eigenständig Kochgeschirr; als Wortende kommt es aber
+    // auch in „Eintopf“ vor. Den kurzen Begriff daher nicht als Suffix werten.
+    if (candidate === 'topf') return tokens.some((token) => token === candidate || token.startsWith(candidate));
     if (candidate.includes(' ') || candidate.includes('-')) return lowered.includes(candidate);
     const suffixes = inflections[candidate] ?? [];
     if (suffixes.some((suffix) => tokens.some((token) => token.endsWith(`${candidate}${suffix}`)))) return true;

@@ -1,0 +1,37 @@
+{
+  "eventType": "parser-classification-fix",
+  "eventId": "2026-12-04-edeka-classification-false-negatives",
+  "recordedAt": "2026-12-04T22:39:17Z",
+  "market": "Edeka-Zellingen",
+  "source": {
+    "type": "official-edeka-offers",
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "workflowRunId": 47437726061,
+    "artifact": "market-Edeka-Zellingen"
+  },
+  "findings": [
+    {
+      "product": "Erasco Eintopf",
+      "previousClassification": "uncertain",
+      "cause": "The nonfood term `topf` matched the suffix of `Eintopf`, conflicting with visible food terms.",
+      "correction": "The standalone cookware term no longer matches word suffixes; `Eintopf` is an explicit food term."
+    },
+    {
+      "product": "Rosenkohl",
+      "previousClassification": "uncertain",
+      "cause": "The product name had no matching food term despite a visible official offer name and 750 g pack description.",
+      "correction": "Added the unambiguous food term `rosenkohl`."
+    }
+  ],
+  "verification": {
+    "tests": "npm test: 170/170 passed",
+    "config": "5 configured markets valid",
+    "diffCheck": "passed"
+  },
+  "coverage": {
+    "sourceCoverageStatus": "offers-read-not-verified",
+    "marketCompleteness": "incomplete",
+    "note": "This classification correction does not establish full EDEKA card coverage or change the market completeness status."
+  },
+  "publication": "not performed"
+}

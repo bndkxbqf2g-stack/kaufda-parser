@@ -1471,6 +1471,10 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.equal(classifyFood('Schwein').label, 'uncertain');
   assert.equal(classifyFood('Rotwein').label, 'nonfood');
   assert.equal(classifyFood('Schweinefleisch').label, 'food');
+  assert.equal(classifyFood('Erasco Eintopf').label, 'food');
+  assert.equal(classifyFood('Rosenkohl', '750 g Netz').label, 'food');
+  assert.equal(classifyFood('Topf').label, 'nonfood');
+  assert.equal(classifyFood('Kochtopf').label, 'nonfood');
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('reis'), false);
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('eis'), false);
   for (const [name, context] of [
