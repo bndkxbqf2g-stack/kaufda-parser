@@ -104,8 +104,9 @@ function priceAnchors(page) {
 
 function genericNettoLine(text) {
   return /^(?:aktion|angebot|statt(?:\s+.*)?|uvp(?:\s+.*)?|gekühlt[,\s]*|versch\.?\s*(?:sorten)?|sorten|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw\s*\d+)$/i.test(text)
+    || /^gekühlt[,\s]+versch\.?\s*sorten$/i.test(text)
     || /^(?:–|-)?\s*\d+%/.test(text)
-    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben)/i.test(text)
+    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben|\*?erhältlich\s+bei\s+netto|\(nicht\s+in\s+allen\s+sorten\))/i.test(text)
     || /^\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(text);
 }
 
@@ -153,6 +154,86 @@ function productAndPack(page, anchor, { restrictX = true } = {}) {
   return { name: best.tokens.sort((a, b) => a.top - b.top).map((token) => token.text).join(' '), pack };
 }
 
+function isUnitPriceLine(text) {
+  return /^\(?\s*\d+(?:[,.]\d+)?\s*\/\s*(?:kg|g|l|ml|cl)\s*\)?$/i.test(text);
+}
+
+function groupPriceRows(anchors, tolerance = 24) {
+  const rows = [];
+  for (const anchor of [...anchors].sort((a, b) => a.top - b.top || a.x - b.x)) {
+    let row = rows.find((candidate) => Math.abs(candidate.top - anchor.top) <= tolerance);
+    if (!row) {
+      row = { top: anchor.top, anchors: [] };
+      rows.push(row);
+    }
+    row.anchors.push(anchor);
+    row.top = row.anchors.reduce((sum, item) => sum + item.top, 0) / row.anchors.length;
+  }
+  return rows;
+}
+
+function productBlocksForRow(page, row) {
+  const height = Number(page.height ?? 0);
+  const items = (page.items ?? []).map((item) => ({
+    item,
+    text: itemText(item),
+    x: Number(item.x ?? 0),
+    top: itemTop(item, height)
+  })).filter(({ text, top }) => {
+    if (!/[\p{L}]/u.test(text) || genericNettoLine(text) || isUnitPriceLine(text)) return false;
+    if (/\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(text)) return false;
+    return Math.abs(top - row.top) <= 70;
+  }).sort((a, b) => a.x - b.x || a.top - b.top);
+
+  const blocks = [];
+  for (const token of items) {
+    let block = blocks.find((candidate) => Math.abs(candidate.x - token.x) <= 18
+      && Math.abs(token.top - candidate.lastTop) <= 18);
+    if (!block) {
+      block = { x: token.x, lastTop: token.top, tokens: [] };
+      blocks.push(block);
+    }
+    block.tokens.push(token);
+    block.lastTop = token.top;
+  }
+  return blocks.map((block) => {
+    const nameTokens = block.tokens.sort((a, b) => a.top - b.top);
+    const packCandidates = (page.items ?? []).map((item) => ({
+      text: itemText(item),
+      x: Number(item.x ?? 0),
+      top: itemTop(item, height)
+    })).filter((candidate) => {
+      if (!/\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(candidate.text) || isUnitPriceLine(candidate.text)) return false;
+      return Math.abs(candidate.x - block.x) <= 24 && Math.abs(candidate.top - row.top) <= 105;
+    }).sort((a, b) => Math.abs(a.x - block.x) - Math.abs(b.x - block.x)
+      || Math.abs(a.top - row.top) - Math.abs(b.top - row.top));
+    return {
+      x: block.x,
+      top: nameTokens[0]?.top ?? row.top,
+      name: nameTokens.map((token) => token.text).join(' '),
+      pack: packCandidates[0]?.text ?? null
+    };
+  }).sort((a, b) => a.x - b.x || a.top - b.top);
+}
+
+function bindNettoPageCards(page, anchors) {
+  const bound = new Map();
+  for (const row of groupPriceRows(anchors)) {
+    const products = productBlocksForRow(page, row);
+    const sortedAnchors = [...row.anchors].sort((a, b) => a.x - b.x);
+    // A row with a different number of product blocks and price anchors is
+    // ambiguous. Keep it review-only instead of shifting neighboring cards.
+    if (products.length !== sortedAnchors.length) {
+      for (const anchor of sortedAnchors) bound.set(anchor, { name: null, pack: null });
+      continue;
+    }
+    sortedAnchors.forEach((anchor, index) => {
+      bound.set(anchor, { name: products[index].name, pack: products[index].pack });
+    });
+  }
+  return bound;
+}
+
 function cardRegionItems(page, region) {
   const [x0, y0, x1, y1] = Array.isArray(region) ? region : [];
   if (![x0, y0, x1, y1].every(Number.isFinite)) return [];
@@ -196,8 +277,10 @@ export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFro
     return cardRegions.map((region, index) => extractNettoCardRegion(page, { ...region, index: index + 1 }, { sourceUrl, validFrom, validUntil }));
   }
   const pageUrl = nettoOfficialPageUrl(sourceUrl, page.pageNumber);
-  return priceAnchors(page).map((anchor, index) => {
-    const { name, pack } = productAndPack(page, anchor);
+  const anchors = priceAnchors(page);
+  const bindings = bindNettoPageCards(page, anchors);
+  return anchors.map((anchor, index) => {
+    const { name, pack } = bindings.get(anchor) ?? { name: null, pack: null };
     return {
       cardId: `netto-pdf:${page.pageNumber}:${index + 1}`,
       product: name,

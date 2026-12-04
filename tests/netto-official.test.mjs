@@ -15,6 +15,21 @@ function fixturePage(pageNumber, cards) {
   return { pageNumber, width: 566.929, height: 793.701, items };
 }
 
+function observedPage(pageNumber, cards) {
+  const page = { pageNumber, width: 566.929, height: 793.701, items: [] };
+  const add = (text, x, top, width = 32, height = 9) => page.items.push({
+    text, x, y: page.height - top - height, width, height
+  });
+  for (const card of cards) {
+    card.nameLines.forEach((line, index) => add(line, card.nameX, card.nameTop + index * 10, 70, 9));
+    add(card.pack, card.nameX, card.packTop, 38, 7.5);
+    const [integer, decimal] = card.price.match(/^(\d+\.)(\d{2})$/).slice(1);
+    add(integer, card.priceX, card.priceTop, 26, 26.5);
+    add(decimal, card.priceX + 21.1, card.priceTop + 4, 17, 15.37);
+  }
+  return page;
+}
+
 test('Netto official page candidates preserve physical page and review-only binding', () => {
   const pages = [
     fixturePage(79, [
@@ -97,5 +112,43 @@ test('Netto official explicit card regions keep same-card page bindings fail-clo
     ['Salatschale', '300 g', 2.29]
   ]);
   assert.ok(cards.every((card) => card.sourcePageNumber === 79 && card.bindingStatus === 'needs-review'));
+});
+
+test('Netto binds product, pack and split price tokens by observed PDF row instead of page-wide proximity', () => {
+  const pages = [
+    observedPage(79, [
+      { nameLines: ['Dressing'], nameX: 26.9, nameTop: 706.76, pack: '250 ml', packTop: 736.59, price: '0.79', priceX: 130.28, priceTop: 700.07 },
+      { nameLines: ['Salatschale'], nameX: 205.5, nameTop: 705.84, pack: '300 g', packTop: 727.18, price: '2.29', priceX: 488.75, priceTop: 700.07 },
+      { nameLines: ['Beilagensalat'], nameX: 205.5, nameTop: 522.51, pack: '1 kg', packTop: 552.34, price: '2.29', priceX: 488.75, priceTop: 515.81 }
+    ]),
+    observedPage(80, [
+      { nameLines: ['Quarkiger', 'Genuss'], nameX: 24.09, nameTop: 144, pack: '500 g', packTop: 183.84, price: '1.49', priceX: 310.15, priceTop: 147.31 },
+      { nameLines: ['Brotaufstrich'], nameX: 381.26, nameTop: 162.5, pack: '150 g', packTop: 183.84, price: '1.19', priceX: 491.01, priceTop: 147.31 },
+      { nameLines: ['Flammkuchenteig'], nameX: 24.09, nameTop: 337.34, pack: '280 g', packTop: 358.67, price: '0.99', priceX: 305.37, priceTop: 331.52 },
+      { nameLines: ['Hummus'], nameX: 381.37, nameTop: 346.76, pack: '200 g', packTop: 368.09, price: '0.79', priceX: 484.72, priceTop: 331.56 },
+      { nameLines: ['Delikatess', 'Fleischsalat'], nameX: 381.26, nameTop: 512.17, pack: '400 g', packTop: 542.93, price: '1.49', priceX: 488.73, priceTop: 515.81 },
+      { nameLines: ['Frische Tortelloni'], nameX: 24.09, nameTop: 697.34, pack: '400 g', packTop: 727.18, price: '1.69', priceX: 131.69, priceTop: 700.07 },
+      { nameLines: ['Gnocchi'], nameX: 202.68, nameTop: 697.34, pack: '600 g', packTop: 727.18, price: '1.49', priceX: 310.15, priceTop: 700.07 },
+      { nameLines: ['Doppel', 'Sandwich'], nameX: 381.26, nameTop: 678.84, pack: '185 g', packTop: 727.18, price: '1.79', priceX: 489.89, priceTop: 700.07 }
+    ]),
+    observedPage(81, [
+      { nameLines: ['XOX Pommes'], nameX: 26.93, nameTop: 698, pack: '125 g', packTop: 732, price: '1.79', priceX: 433, priceTop: 641 }
+    ])
+  ];
+  const cards = pages.flatMap((page) => extractNettoOfficialPageCards(page, {
+    sourceUrl: 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371',
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  }));
+
+  assert.deepEqual(cards.map(({ product, packSize, price }) => [product, packSize, price]), [
+    ['Beilagensalat', '1 kg', 2.29], ['Dressing', '250 ml', 0.79], ['Salatschale', '300 g', 2.29],
+    ['Quarkiger Genuss', '500 g', 1.49], ['Brotaufstrich', '150 g', 1.19],
+    ['Flammkuchenteig', '280 g', 0.99], ['Hummus', '200 g', 0.79],
+    ['Delikatess Fleischsalat', '400 g', 1.49], ['Frische Tortelloni', '400 g', 1.69],
+    ['Gnocchi', '600 g', 1.49], ['Doppel Sandwich', '185 g', 1.79],
+    ['XOX Pommes', '125 g', 1.79]
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'needs-review'));
 });
 
