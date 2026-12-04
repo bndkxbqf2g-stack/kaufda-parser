@@ -195,6 +195,7 @@
       "officialAddress": "Netto Marken-Discount, Am Straßacker 1, 97291 Thüngersheim",
       "officialValidFrom": "2026-11-30",
       "officialValidUntil": "2026-12-05",
+      "inferPackFromBareStueck": true,
       "location": {
         "city": "Thüngersheim",
         "zip": "97291",

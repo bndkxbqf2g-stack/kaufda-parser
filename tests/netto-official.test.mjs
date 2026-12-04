@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
 import { assessOffer, mergeConfig } from '../src/index.mjs';
 
@@ -192,10 +193,9 @@ test('Netto page 10 verifies only the five exact cards from the matching audited
   assert.ok(applyNettoVerifiedPageAudit(extracted, { pdfSha256: 'different-pdf', viewerUrl, storeId: '4371' }).every((card) => card.bindingStatus === 'needs-review'));
   assert.ok(applyNettoVerifiedPageAudit(extracted, { pdfSha256, viewerUrl, storeId: 'other' }).every((card) => card.bindingStatus === 'needs-review'));
 
-  const market = {
-    key: 'Netto-Thuengersheim', label: 'Netto Thüngersheim', store: 'Netto Marken-Discount',
-    requirePackForPlanning: true, requireFoodConfidenceForPlanning: true, inferPackFromBareStueck: true
-  };
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  assert.equal(market.inferPackFromBareStueck, true);
   const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
   const assessments = verified.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, validFrom: '2026-11-30', validUntil: '2026-12-05', imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
   assert.ok(assessments.every((assessment) => assessment.offer?.planningStatus === 'ready'));

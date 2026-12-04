@@ -70,6 +70,35 @@
     "postCorrectionVerification": "local full suite 172/172 passed under Node 24; five-market config valid; git diff --check passed",
     "scopeNote": "The allowlist correction is not part of this run; a new all-check on the next commit is required."
   },
+  "correctedFiveMarketRun": {
+    "runId": 47449776326,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47449776326",
+    "headSha": "c8fbbd05f4c1302bec150de52366df0fa0e02fbc",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "conclusion": "success",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "all five passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "summary": {
+      "loadedCardCount": 1811,
+      "foodOfferCount": 491,
+      "planningReadyOfferCount": 244,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete"
+    },
+    "netto": {
+      "loadedPageCount": 83,
+      "expectedPageCount": 83,
+      "loadedCardCount": 534,
+      "foodOfferCount": 41,
+      "planningReadyOfferCount": 16,
+      "sourceCoverageStatus": "pages-read-cards-not-verified",
+      "completenessStatus": "incomplete"
+    },
+    "scopeNote": "This run confirms the page-source allowlist fix. Artifact inspection found that the verified page-10 Schnittbrötchen still lacks normalized pack `1 Stück`; the following config correction is not in this run."
+  },
   "coverage": {
     "nettoAuditedPages": [10, 79, 80, 81],
     "nettoPageCount": 83,
@@ -77,5 +106,5 @@
     "fiveMarketCompleteness": "incomplete",
     "note": "This page-level correction is not a full prospect or market-completeness proof. The remaining Netto pages and all-market independent field reconciliation are open."
   },
-  "followup": "Run a nonpublishing all-check on codex/offer-feed-unified after including the URL allowlist correction, then independently reconcile each market's full current prospect."
+  "followup": "Run a nonpublishing all-check after the explicit Netto bare-Stück normalization change, then continue the independent card audit for all five prospects."
 }
