@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { runStatus, runDoctor, runDocsVerify, runAppendStatus, runAllCheck, runCiDiagnose, runAuditPage } from '../src/workflow-cli.mjs';
 
-const root = path.resolve(new URL('../', import.meta.url).pathname);
+const root = fileURLToPath(new URL('../', import.meta.url));
 async function cli(fn, options = {}) {
   const lines = [];
   const original = console.log;

@@ -54,6 +54,11 @@ function parseTargetDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : null;
 }
 
+function parsePromotionExpirationDate(value) {
+  const match = String(value ?? '').match(/^(\d{4}-\d{2}-\d{2})(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/);
+  return match ? parseTargetDate(match[1]) : null;
+}
+
 function readOfferEvent(attribute) {
   try {
     const event = JSON.parse(decodeHtml(attribute));
@@ -101,6 +106,15 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
     const name = String(event.promotion_item_name ?? '').trim();
     const rawAmount = event.promotion_item_price;
     const amount = rawAmount == null || rawAmount === '' ? null : Number(rawAmount);
+    const hasPromotionExpiration = Object.hasOwn(event, 'promotion_item_expiration_date');
+    const eventValidUntil = hasPromotionExpiration
+      ? parsePromotionExpirationDate(event.promotion_item_expiration_date)
+      : validUntil;
+    if (!eventValidUntil || eventValidUntil < validFrom) {
+      byPromotion.set(id, { invalid: true, name: name || null });
+      continue;
+    }
+    const promotionValidUntil = eventValidUntil < validUntil ? eventValidUntil : validUntil;
     if (!name) {
       byPromotion.set(id, { invalid: true, name: name || null });
       continue;
@@ -121,7 +135,7 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       priceBlocks,
       price: Number.isFinite(amount) && amount >= 0 ? amount : null,
       productDescription: text.split('\n').filter((line) => line && !line.includes(name)).slice(-1)[0] ?? null,
-      validity: { status: 'complete', validFrom, validUntil, text: `${validFrom}–${validUntil}` },
+      validity: { status: 'complete', validFrom, validUntil: promotionValidUntil, text: `${validFrom}–${promotionValidUntil}` },
       promotionId: id,
       includedProductIds: Array.isArray(event.promotion_item_included_products) ? event.promotion_item_included_products : [],
       sourceCategory: event.promotion_item_category ?? null,

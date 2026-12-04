@@ -1,0 +1,48 @@
+{
+  "type": "parser-failure-investigation",
+  "date": "2026-12-04",
+  "workflow": {
+    "runId": 47277507478,
+    "runNumber": 135,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47277507478",
+    "event": "schedule",
+    "checkedOutRef": "main",
+    "checkedOutSha": "52a851d3623f1bdc67c9964136bf296920ab29ce"
+  },
+  "pullRequest": {
+    "number": 23,
+    "ref": "codex/offer-feed-unified",
+    "headSha": "c040b53c88dd18bba21145bd505c5f5b1b35f728"
+  },
+  "observations": {
+    "testAndConfigValidation": "passed",
+    "marketJobs": {
+      "Lidl-Zellingen": "failed",
+      "Aldi-Sued-Zellingen": "failed",
+      "Edeka-Zellingen": "failed",
+      "Netto-Thuengersheim": "failed",
+      "Kaufland-Wuerzburg": "failed"
+    },
+    "reportedFailure": "Keine sichtbaren Angebotskarten erkannt; KaufDA-Struktur oder Einstiegsseite möglicherweise geändert.",
+    "feedVerification": "skipped",
+    "publish": "skipped",
+    "workflowArtifacts": [],
+    "logLimitation": "The scheduled run executed the main-branch workflow, which did not preserve the per-market stdout/stderr diagnostic files available in the PR workflow draft. The surfaced validation message did not include sourceProvenance errors."
+  },
+  "conclusion": "The run proves that every market failed closed, but it does not identify whether each official source, KaufDA fallback, or both failed. A new diagnostic capture on the reviewed PR head is required before claiming that collection is fixed.",
+  "localChanges": [
+    "Full-feed validation now includes stored primary/fallback source errors in failure messages without allowing publication.",
+    "EDEKA offer cards now use the evidenced promotion_item_expiration_date, capped at the issue end; malformed or contradictory dates invalidate the card."
+  ],
+  "verification": {
+    "targetedTests": "passed: 92/92",
+    "fullTestSuite": "passed: 167/167",
+    "configValidation": "passed: 5 markets",
+    "diffCheck": "passed",
+    "liveParserRun": "not started"
+  },
+  "evidence": [
+    "manual-audit/edeka-official-anchors-acceptance.md",
+    "manual-audit/edeka-official-anchor-list-2026-11-30.json"
+  ]
+}

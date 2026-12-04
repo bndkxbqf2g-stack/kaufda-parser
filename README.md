@@ -158,6 +158,8 @@ Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `ede
 
 Die Gesamtfeedprüfung verlangt jeden konfigurierten Markt genau einmal, einen bestätigten Standort und mindestens eine erkannte Karte mit Produkt und Preis pro Markt. Eine ausgewiesene Kartenzielzahl muss erreicht sein. Planungsbereite Angebote müssen zum Markt passen und am Prüftag gültig sein, soweit ein Gültigkeitszeitraum sichtbar ist. Eine reine Prospektseitenzahl wird weiterhin getrennt dokumentiert.
 
+Bei fehlgeschlagenen Märkten enthält die Verify-Fehlermeldung zusätzlich die gespeicherten Fehler der Primär- und Fallbackquelle. So bleibt erkennbar, ob etwa die offizielle Quelle oder die KaufDA-Erfassung ausgefallen ist; die zusätzliche Diagnose gibt keinen fehlgeschlagenen Feed frei.
+
 Die PWA kann den öffentlichen Rohfeed später ohne eigenen Server beziehen:
 
 ```text

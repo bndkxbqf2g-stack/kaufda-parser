@@ -10,20 +10,25 @@ const marketUrl = 'https://www.edeka.de/maerkte/023738/';
 const offersUrl = 'https://www.edeka.de/maerkte/023738/angebote/';
 const address = 'EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen';
 
-function page({ storeId = '023738', shownAddress = address, validFrom = '30.11.2026', validUntil = '05.12.2026' } = {}) {
+function page({
+  storeId = '023738', shownAddress = address, validFrom = '30.11.2026', validUntil = '05.12.2026',
+  promotionId = '16197900', itemName = 'Müllermilch', itemPrice = 0.59,
+  itemExpiration = '2026-12-05T00:00:00Z', includeExpiration = true, includedProductIds = ['42448853']
+} = {}) {
   const event = ['show_promotion', {
-    promotion_id: '16197900',
-    promotion_item_name: 'Müllermilch',
-    promotion_item_price: 0.59,
-    promotion_item_expiration_date: '2026-12-05T00:00:00Z',
-    promotion_item_included_products: ['42448853'],
+    promotion_id: promotionId,
+    promotion_item_name: itemName,
+    promotion_item_price: itemPrice,
+    promotion_item_expiration_date: itemExpiration,
+    promotion_item_included_products: includedProductIds,
     promotion_item_category: 'Sonstiges',
     promotion_variant: 'NATIONAL'
   }];
+  if (!includeExpiration) delete event[1].promotion_item_expiration_date;
   const encoded = JSON.stringify(event).replaceAll('"', '&quot;');
   return `<h2>Angebote der Woche</h2><p>Gültig vom <strong>${validFrom}</strong> bis zum <strong>${validUntil}</strong>.</p>
     <p>Marktadresse: <a href="/maerkte/${storeId}/">${shownAddress}</a></p>
-    <article data-tracking-event="${encoded}"><a href="#angebot-product-1">Müllermilch</a>
+    <article data-tracking-event="${encoded}"><a href="#angebot-product-1">${itemName}</a>
       <span class="sr-only">App Preis von 0.59€</span><span class="sr-only">Festpreis von 0.69€</span>
       <span class="sr-only">Rabattierter Preis von 0.69€</span>
       <p>verschiedene Sorten, 400 ml</p></article>`;
@@ -57,6 +62,56 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(assessment.loyaltyPrice, 0.59);
   assert.equal(assessment.loyaltyProgram, 'EDEKA App');
   assert.equal(assessment.planningStatus, 'ready');
+});
+
+test('übernimmt frühe Kartenenden, begrenzt sie auf die Ausgabe und prüft abgelaufene Karten', () => {
+  const promotions = [
+    { promotionId: '16196818', itemName: 'EDEKA Bio Clementinen', itemPrice: 1.49, itemExpiration: '2026-11-30T00:00:00Z', expectedValidUntil: '2026-11-30' },
+    { promotionId: '16195253', itemName: 'Fürst von Metternich Sekt', itemPrice: 4.79, itemExpiration: '2026-11-30T00:00:00Z', includedProductIds: ['4003310112001'], expectedValidUntil: '2026-11-30' },
+    { promotionId: '16195557', itemName: 'nur mit der App 33% Rabatt', itemPrice: null, itemExpiration: '2026-12-02T00:00:00Z', includedProductIds: ['7622400011498'], expectedValidUntil: '2026-12-02' }
+  ];
+  for (const promotion of promotions) {
+    const result = parseEdekaOfficialOfferPage(page(promotion), {
+      storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+    });
+    assert.equal(result.validUntil, '2026-12-05');
+    assert.equal(result.cards[0].promotionId, promotion.promotionId);
+    assert.equal(result.cards[0].validity.validUntil, promotion.expectedValidUntil);
+  }
+
+  const afterExpiry = parseEdekaOfficialOfferPage(page({
+    promotionId: '16196818', itemName: 'EDEKA Bio Clementinen', itemPrice: 1.49,
+    itemExpiration: '2026-11-30T00:00:00Z'
+  }), { storeId: '023738', expectedAddress: address, targetDate: '2026-12-01', marketUrl, offersUrl });
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-12-01', categoryScopeActive: false });
+  const expired = assessOffer(afterExpiry.cards[0], market, config, '2026-11-30T12:00:00.000Z');
+  assert.notEqual(expired.offer?.planningStatus, 'ready');
+
+  const neighbor = parseEdekaOfficialOfferPage(page({
+    promotionId: '16197900', itemName: 'Müllermilch', itemPrice: 0.59,
+    itemExpiration: '2026-12-05T00:00:00Z'
+  }), { storeId: '023738', expectedAddress: address, targetDate: '2026-12-01', marketUrl, offersUrl });
+  assert.equal(neighbor.cards[0].validity.validUntil, '2026-12-05');
+  assert.equal(assessOffer(neighbor.cards[0], market, config, '2026-11-30T12:00:00.000Z').offer?.planningStatus, 'ready');
+
+  for (const invalidExpiration of ['2026-12-05Tnot-a-time', '2026-11-29T00:00:00Z']) {
+    const invalid = parseEdekaOfficialOfferPage(page({ itemExpiration: invalidExpiration }), {
+      storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+    });
+    assert.equal(invalid.cards.length, 0);
+    assert.equal(invalid.invalidCardCount, 1);
+  }
+  const laterThanIssue = parseEdekaOfficialOfferPage(page({ itemExpiration: '2026-12-06T00:00:00Z' }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(laterThanIssue.cards[0].validity.validUntil, '2026-12-05');
+  const missingExpiration = parseEdekaOfficialOfferPage(page({ includeExpiration: false }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(missingExpiration.cards[0].validity.validUntil, '2026-12-05');
 });
 
 test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume getrennt', () => {

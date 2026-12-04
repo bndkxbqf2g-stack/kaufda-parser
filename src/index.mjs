@@ -3553,13 +3553,22 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
+    const sourceErrors = ['primary', 'fallback'].flatMap((key) => {
+      const source = market?.sourceProvenance?.[key];
+      if (source?.status !== 'failed' || !source.error) return [];
+      const detail = normalizeText(source.error)
+        .replace(/(https?:\/\/[^?\s]+)\?[^\s]*/giu, '$1?[redacted]')
+        .replace(/\b(access[-_]?token|api[-_]?key|token|secret|password|authorization|signature)\b\s*[:=]\s*[^&,;\s]+/giu, '$1=[redacted]')
+        .slice(0, 400);
+      return detail ? [`${source.sourceMode ?? key}: ${detail}`] : [];
+    });
     if (['aldi-official-prospect', 'edeka-official-offers', 'netto-official-prospect'].includes(market?.sourceMode)
         && market?.completenessStatus === 'complete'
         && market?.sourceCoverageStatus !== 'cards-verified') {
       errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) darf ohne belegte Angebotskartenabdeckung nicht complete sein.`);
     }
     if (market?.completenessStatus === 'failed' || marketErrors.length > 0) {
-      const detail = marketErrors.length ? ` ${marketErrors.join(' ')}` : '';
+      const detail = [...marketErrors, ...sourceErrors].length ? ` ${[...marketErrors, ...sourceErrors].join(' ')}` : '';
       errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) ist fehlgeschlagen; ein Teilfeed darf nicht veröffentlicht werden.${detail}`);
     }
   });

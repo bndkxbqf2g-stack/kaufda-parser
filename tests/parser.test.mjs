@@ -2305,6 +2305,19 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   assert.match(errorsFor([{ ...result, loadedCardCount: 0 }]), /Kartenziel/);
   assert.match(errorsFor([{ ...result, expectedCountKind: 'prospect-pages' }]), /targetReached benötigt eine sichtbare Kartenzahl/);
   assert.match(errorsFor([result], [{ ...offer, store: 'Netto' }]), /passt nicht zum zugeordneten Markt/);
+  const failedResult = {
+    ...result,
+    completenessStatus: 'failed',
+    errors: ['Keine sichtbaren Angebotskarten erkannt.'],
+    sourceProvenance: {
+      primary: { sourceMode: 'edeka-official-offers', status: 'failed', error: 'HTTP 503 https://edeka.de/offers?api_key=private-value' },
+      fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: 'Kein sichtbarer Angebotsreiter' }
+    }
+  };
+  const failureDetails = errorsFor([failedResult]);
+  assert.match(failureDetails, /edeka-official-offers: HTTP 503 https:\/\/edeka\.de\/offers\?\[redacted\]/);
+  assert.doesNotMatch(failureDetails, /private-value/);
+  assert.match(failureDetails, /kaufda-fallback: Kein sichtbarer Angebotsreiter/);
 });
 
 test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify erhalten', () => {
