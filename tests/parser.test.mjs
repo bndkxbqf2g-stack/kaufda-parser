@@ -1475,6 +1475,18 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.equal(classifyFood('Rosenkohl', '750 g Netz').label, 'food');
   assert.equal(classifyFood('Topf').label, 'nonfood');
   assert.equal(classifyFood('Kochtopf').label, 'nonfood');
+  assert.equal(classifyFood('Forelle', 'geräuchert, 100 g').label, 'food');
+  assert.equal(classifyFood('Sherrymatjes', 'zarte Matjesfilets, 100 g').label, 'food');
+  assert.equal(classifyFood('Belgische Leberpasteten-Trio', 'Ente, Gans und Trüffel, 100 g').label, 'food');
+  assert.equal(classifyFood('Weißwürstchen', '100 g').label, 'food');
+  assert.equal(classifyFood('Bayerische Leberknödel', '100 g').label, 'food');
+  assert.equal(classifyFood('Bauernschätze Bierbeißer', '100 g').label, 'food');
+  assert.equal(classifyFood('Bier').label, 'nonfood');
+  assert.equal(classifyFood('Bille High Protein Chicken Barren', '100 g').label, 'food');
+  assert.equal(classifyFood('Heinz Tomato Ketchup', '800 ml Flasche').label, 'food');
+  assert.equal(classifyFood('Meggle Baguette', '160 g Packung').label, 'food');
+  assert.equal(classifyFood('Maggi Saucy Noodles').label, 'food');
+  assert.equal(classifyFood('Frozen Ice Dessert', '75 g Packung').label, 'food');
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('reis'), false);
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('eis'), false);
   for (const [name, context] of [

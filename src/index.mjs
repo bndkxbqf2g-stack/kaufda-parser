@@ -71,7 +71,9 @@ export const DEFAULT_FOOD_TERMS = [
   'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
   'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
   'babybel', 'gnocchi', 'spezi',
-  'grünkohl', 'rosenkohl', 'eintopf', 'champignon', 'sahne', 'toffifee', 'caffè'
+  'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete',
+  'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
+  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
 
 const FOOD_TERM_INFLECTIONS = {
@@ -82,7 +84,8 @@ const FOOD_TERM_INFLECTIONS = {
   zitrone: ['n'],
   kartoffel: ['n'],
   kiwi: ['s'],
-  champignon: ['s']
+  champignon: ['s'],
+  leberpastete: ['n']
 };
 
 export const DEFAULT_NON_FOOD_TERMS = [
@@ -267,6 +270,8 @@ function termsFound(text, terms = [], inflections = {}) {
     // „Topf“ bezeichnet eigenständig Kochgeschirr; als Wortende kommt es aber
     // auch in „Eintopf“ vor. Den kurzen Begriff daher nicht als Suffix werten.
     if (candidate === 'topf') return tokens.some((token) => token === candidate || token.startsWith(candidate));
+    // „Bier“ ist ein Nonfood-Merkmal, außer im Lebensmittelkompositum „Bierbeißer“.
+    if (candidate === 'bier') return tokens.some((token) => token === candidate || (token.startsWith(candidate) && token !== 'bierbeißer'));
     if (candidate.includes(' ') || candidate.includes('-')) return lowered.includes(candidate);
     const suffixes = inflections[candidate] ?? [];
     if (suffixes.some((suffix) => tokens.some((token) => token.endsWith(`${candidate}${suffix}`)))) return true;
