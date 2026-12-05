@@ -30,6 +30,7 @@
     "cardCount": 5,
     "foodCardCount": 2,
     "nonfoodCardCount": 3,
+    "manualReferenceDenominator": "Page 5 adds 2 expected food cards; the prospect-level manual reference denominator becomes 6 pages / 42 expected food cards.",
     "unmatchedPriceCount": 0,
     "alestoOfferPrice": 1.49,
     "alestoReferencePrice": null,
@@ -41,7 +42,7 @@
     "fullTestSuite": "187/187 passed under Node 24.22.2",
     "marketConfig": "5 markets valid",
     "diffCheck": "passed",
-    "allCheckAfterThisChange": "not yet run; changes are local and uncommitted"
+    "allCheckAfterLatestClassificationAndDenominatorChange": "not yet run"
   },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,

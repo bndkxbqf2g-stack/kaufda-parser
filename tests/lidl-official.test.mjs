@@ -594,7 +594,7 @@ test('segments all food cards on pages 72–73 of the exact current Lidl prospec
   }
 });
 
-test('segments and binds all five offer cards on page 5 of the exact current Lidl prospect', () => {
+test('segments, binds and classifies all five offer cards on page 5 of the exact current Lidl prospect', async () => {
   assert.equal(currentLidlPage5.sourcePdfSha256, currentLidlPages72And73.sourcePdfSha256);
   assert.equal(currentLidlPage5.page.pageNumber, 5);
   const result = extractLidlPage5Cards(currentLidlPage5.page, {
@@ -620,6 +620,24 @@ test('segments and binds all five offer cards on page 5 of the exact current Lid
   assert.equal(walnuts.referencePrice, null, 'the crossed-out 2.49 has no explicit reference-price label');
   assert.ok(walnuts.text.includes('2.49'), 'the additional printed value remains in the source evidence');
   assert.ok(walnuts.reasons.some((reason) => reason.includes('kein Referenzpreis')));
+
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const assessments = result.cards.map((card) => assessOffer({
+    ...card,
+    name: card.product,
+    text: card.text,
+    price: card.price,
+    priceText: card.priceText,
+    packSizeText: card.packSizeText,
+    source: 'lidl-official-prospect',
+    sourcePageNumber: card.sourcePageNumber,
+    validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil }
+  }, market, { ...config, targetDate: '2026-12-05', categoryScopeActive: false }, '2026-12-05T00:00:00Z'));
+  assert.equal(assessments.filter((item) => item.classification.label === 'food').length, 2);
+  assert.equal(assessments.filter((item) => item.classification.label === 'nonfood').length, 3);
+  const classificationByCard = new Map(result.cards.map((card, index) => [card.cardId, assessments[index].classification.label]));
+  assert.equal(classificationByCard.get('p5-milka-weihnachtsmann'), 'food');
 });
 
 test('page 5 manual Lidl card parsing fails closed for an unverified PDF version', () => {

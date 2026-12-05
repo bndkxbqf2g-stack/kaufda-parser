@@ -3077,7 +3077,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     };
   }
   const available = collected.status === 'available';
-  const referenceCounts = new Map([[17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
+  const referenceCounts = new Map([[5, 2], [17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
   const segmentedPages = available ? collected.pages.map((page) => {
     const options = {
       validFrom: collected.metadata.validFrom,

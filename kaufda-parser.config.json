@@ -39,6 +39,7 @@
       "inferPackFromJeStueck": true,
       "requirePackForPlanning": true,
       "foodTerms": [
+        "Milka",
         "avocado",
         "cannoli",
         "cappuccino",
@@ -56,7 +57,7 @@
         "tiramisu",
         "zucchini"
       ],
-      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel"],
+      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel", "Mixbecher", "Raclette-Grill", "Boots"],
       "excludeTermsToIgnore": ["wein", "sekt", "bier", "spirituose"],
       "location": {
         "city": "Zellingen",
