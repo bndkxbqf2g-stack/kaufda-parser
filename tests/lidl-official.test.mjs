@@ -572,6 +572,24 @@ test('segments all food cards on pages 72–73 of the exact current Lidl prospec
   assert.equal(assessment.offer.fieldStatus.packSize, 'ambiguous');
   assert.equal(assessment.offer.unitPrice, 21.99);
   assert.equal(assessment.offer.planningStatus, 'needs-review');
+
+  for (const cardId of ['p73-cevapcici', 'p73-cordon-bleu', 'p73-schweinegeschnetzeltes']) {
+    const card = cards.find((candidate) => candidate.cardId === cardId);
+    const classified = assessOffer({
+      ...card,
+      name: card.product,
+      priceText: card.priceText,
+      packSizeText: card.packSizeText,
+      unitPriceText: card.unitPriceText,
+      validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil },
+      source: 'lidl-official-prospect',
+      sourceUrl: `${currentLidlPages72And73.sourceIssueUrl}#page=73`,
+      sourcePage: `${currentLidlPages72And73.sourceIssueUrl}#page=73`,
+      cardId: card.cardId
+    }, market, { ...config, targetDate: '2026-12-05', categoryScopeActive: false }, '2026-12-05T00:00:00Z');
+    assert.equal(classified.classification.label, 'food', `${cardId} should be retained as food`);
+    assert.ok(classified.offer, `${cardId} should produce an offer record`);
+  }
 });
 
 test('unknown Lidl PDF versions fail closed for the manually audited pages 72–73', () => {

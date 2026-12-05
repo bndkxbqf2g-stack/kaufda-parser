@@ -1,0 +1,44 @@
+{
+  "eventType": "parser-classification-fix",
+  "eventId": "2026-12-05-lidl-page73-classification-false-negatives",
+  "recordedAt": "2026-12-05T01:47:27Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "sourceEvidence": {
+    "eventId": "2026-12-05-lidl-pages72-73-current-prospect-audit",
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageNumber": 73,
+    "independentlyVerifiedCards": [
+      { "product": "Cevapcici", "price": 6.99, "pack": "Je 800 g" },
+      { "product": "Cordon-Bleu-Schnitte", "price": 6.99, "pack": "Je 1 kg" },
+      { "product": "Frisches Schweinegeschnetzeltes", "price": 4.99, "pack": "Je 800 g" }
+    ]
+  },
+  "beforeCorrection": {
+    "page73ExpectedFoodCards": 7,
+    "page73OfferRecords": 4,
+    "missingOfferRecords": [
+      { "product": "Cevapcici", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" },
+      { "product": "Cordon-Bleu-Schnitte", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" },
+      { "product": "Frisches Schweinegeschnetzeltes", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" }
+    ]
+  },
+  "change": {
+    "foodTermsAdded": ["cevapcici", "cordon-bleu", "geschnetzeltes"],
+    "test": "The three exact source-confirmed page-73 cards are assessed end-to-end and must classify as food and produce offer records."
+  },
+  "localVerification": {
+    "targetedLidlTests": "27/27 passed",
+    "fullTestSuite": "184/184 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "followupAllCheck": null,
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "The local correction addresses three false-negative classifications. Five-market workflow output and independent market acceptance remain unverified; this does not establish complete Lidl or five-market coverage."
+}
