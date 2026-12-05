@@ -1053,14 +1053,24 @@ function parseLidlAlternativePackSize(value) {
   const normalized = normalizeText(value);
   if (!normalized) return null;
 
-  const slashAlternative = normalized.match(/\b(\d+(?:[,.]\d+)?)\s*(?:(kg|g|l|ml|cl|stück|stk\.?)\s*)?\/\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl|stück|stk\.?)\b/i);
+  const quantityUnit = '(?:kg|g|l|ml|cl|stück|stk\\.?)';
+  const slashAlternative = normalized.match(new RegExp(
+    `\\b((?:\\d+(?:[,.]\\d+)?(?:\\s*${quantityUnit})?\\s*\\/\\s*)+\\d+(?:[,.]\\d+)?(?:\\s*${quantityUnit})?)\\s*(${quantityUnit})\\b`,
+    'i'
+  ));
   if (slashAlternative) {
-    const unit = slashAlternative[4].replace('.', '').toLocaleLowerCase('de-DE');
-    const leftUnit = slashAlternative[2]?.replace('.', '').toLocaleLowerCase('de-DE');
-    const variants = [slashAlternative[1], slashAlternative[3]].map(parseGermanNumber);
-    if ((!leftUnit || leftUnit === unit) && variants.every(Number.isFinite) && variants[0] !== variants[1]) {
+    const unit = slashAlternative[2].replace('.', '').toLocaleLowerCase('de-DE');
+    const explicitUnits = [...slashAlternative[1].matchAll(new RegExp(`\\b${quantityUnit}\\b`, 'gi'))]
+      .map((match) => match[0].replace('.', '').toLocaleLowerCase('de-DE'));
+    const rawVariants = [...slashAlternative[1].matchAll(/\d+(?:[,.]\d+)?/g)]
+      .map((match) => match[0]);
+    const variants = rawVariants.map(parseGermanNumber);
+    if (explicitUnits.every((candidate) => candidate === unit)
+      && variants.length > 1
+      && variants.every(Number.isFinite)
+      && new Set(variants).size > 1) {
       return {
-        text: `${slashAlternative[1]}/${slashAlternative[3]} ${unit}`,
+        text: `${rawVariants.join('/')} ${unit}`,
         value: null,
         unit,
         count: null,

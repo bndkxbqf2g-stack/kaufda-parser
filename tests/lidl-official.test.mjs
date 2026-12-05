@@ -247,6 +247,11 @@ test('classifies all 40 current Lidl food and beverage cards on pages 17–22', 
   const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
   const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
   const classificationConfig = { ...config, targetDate: '2026-12-05', categoryScopeActive: false };
+  const expectedVariantPacks = new Map([
+    ['MILKA Tafelschokolade', '250/275/276/300 g'],
+    ['ALESTO Nüsse/Früchte', '100/80/125 g'],
+    ['AOSTE Stickado/ Longhetti', '60/65/70/90 g']
+  ]);
   let foodCount = 0;
   let nonFoodCount = 0;
 
@@ -279,6 +284,17 @@ test('classifies all 40 current Lidl food and beverage cards on pages 17–22', 
       }, market, classificationConfig, '2026-12-05T00:00:00Z');
       assert.equal(assessment.classification.label, 'food', expected.cardId);
       assert.ok(assessment.offer, `${expected.cardId} must produce an offer record`);
+      assert.equal(assessment.offer.product, expected.product, expected.cardId);
+      assert.equal(assessment.offer.price, expected.price, expected.cardId);
+      assert.equal(assessment.offer.validFrom, '2026-11-30', expected.cardId);
+      assert.equal(assessment.offer.validUntil, '2026-12-05', expected.cardId);
+      const expectedPack = expectedVariantPacks.get(expected.product);
+      if (expectedPack) {
+        assert.equal(assessment.offer.pack, expectedPack, expected.cardId);
+        assert.equal(assessment.offer.packSizeValue, null, expected.cardId);
+        assert.equal(assessment.offer.fieldStatus.packSize, 'ambiguous', expected.cardId);
+        assert.equal(assessment.offer.planningStatus, 'needs-review', expected.cardId);
+      }
       foodCount += 1;
     }
 

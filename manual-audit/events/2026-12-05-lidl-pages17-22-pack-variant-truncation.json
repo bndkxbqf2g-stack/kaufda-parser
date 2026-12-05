@@ -1,0 +1,49 @@
+{
+  "eventType": "parser-pack-size-fix",
+  "eventId": "2026-12-05-lidl-pages17-22-pack-variant-truncation",
+  "recordedAt": "2026-12-05T03:51:40Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "taskBranch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "sourceEvidence": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pages": [17, 18, 20],
+    "cards": [
+      { "page": 17, "product": "MILKA Tafelschokolade", "officialPack": "Je 250/275/276/300 g", "previousOutputPack": "276/300 g" },
+      { "page": 18, "product": "ALESTO Nüsse/Früchte", "officialPack": "Je 100/80/125 g", "previousOutputPack": "80/125 g" },
+      { "page": 20, "product": "AOSTE Stickado/ Longhetti", "officialPack": "Je 60/65/70/90 g", "previousOutputPack": "70/90 g" }
+    ],
+    "observedInRun": {
+      "runId": 47474907335,
+      "headSha": "c5fd176593dd0fcb2ca87c1ef0925e81eebb330f",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47474907335",
+      "scope": "all-check"
+    }
+  },
+  "change": {
+    "behavior": "Lidl pack parsing retains every slash-separated visible size in a multi-variant list, leaves the numeric pack value null, and keeps the offer review-only.",
+    "files": [
+      "src/index.mjs",
+      "tests/lidl-official.test.mjs"
+    ]
+  },
+  "localVerification": {
+    "runtime": "Node 24.22.2",
+    "focusedRegressionTests": "2/2 passed",
+    "fullTestSuite": "190/190 passed",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "followupAllCheck": {
+    "status": "pending",
+    "requiredScope": "all-check",
+    "requiredTargetDate": "2026-12-05",
+    "publish": false
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "The audit found truncated visible pack-variant lists in three current Lidl cards. Local parsing and regressions now preserve the full lists as ambiguous review-only values; the five-market follow-up run is pending."
+}
