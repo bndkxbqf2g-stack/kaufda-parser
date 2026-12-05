@@ -35,16 +35,17 @@
     "wrongPdfBehavior": "Different PDF hash leaves all 23 generic anchors review-only and does not apply the page-specific cards."
   },
   "verification": {
-    "targetedTest": "pending",
-    "fullTestSuite": "pending",
-    "fiveMarketAllCheck": "pending on updated code head",
+    "targetedTest": "page-3 extraction and pack-size assertions passed",
+    "fullTestSuite": "193/193 passed under Node 24.22.2",
+    "configurationValidation": "valid for five markets",
+    "fiveMarketAllCheck": "47486231403 passed on 23ea5e43b21f5cd8c7ef3c65cb05f24086ac23ec; publish skipped",
     "feedPublished": false,
     "mergeOrDeploymentPerformed": false
   },
   "coverage": {
-    "page3": "Nine visible price tiers independently reconciled; exact page-specific extraction is regression-tested locally.",
+    "page3": "All nine visible price tiers independently reconcile with the actual five-market output, including exact per-item pack sizes and separate minimum quantities.",
     "nettoProspect": "incomplete; remaining pages and cards need independent acceptance",
-    "fiveMarketAcceptance": "open; a new nonpublishing run on the updated code head is pending"
+    "fiveMarketAcceptance": "open; all five markets remain incomplete in run 47486231403"
   },
-  "decision": "Page 3 has nine visible quantity-tier offers across three food promotions. Eight tiers require a minimum purchase greater than one and therefore remain needs-review; only the first Schloss Bier tier is planning-ready. This page-level result does not establish full Netto or five-market completeness."
+  "decision": "Page 3 has nine visible quantity-tier offers across three food promotions, and all extracted product, pack, price, unit-price, condition and validity fields match the official page. Eight tiers require a minimum purchase greater than one and therefore remain needs-review; only the first Schloss Bier tier is planning-ready. This page-level result does not establish full Netto or five-market completeness."
 }

@@ -48,7 +48,7 @@
     "workflowTestsAndConfig": "passed",
     "feedPublished": false,
     "mergeOrDeploymentPerformed": false,
-    "followupAfterPackSizeFix": "pending"
+    "followupAfterPackSizeFix": "successful; see event 2026-12-05-netto-page3-followup-allcheck-47486231403"
   },
-  "decision": "The nonpublishing run passed technically and emitted all nine page-3 tiers, but four tier cards incorrectly multiplied the visible single-item pack by the minimum purchase count. The parser correction must be verified by a new all-check before page 3 can be accepted. All five markets remain incomplete."
+  "decision": "The nonpublishing run passed technically and emitted all nine page-3 tiers, but four tier cards incorrectly multiplied the visible single-item pack by the minimum purchase count. This was corrected and verified by follow-up all-check 47486231403; page-level acceptance is recorded there. All five markets remain incomplete."
 }
