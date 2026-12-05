@@ -1,0 +1,85 @@
+{
+  "eventType": "parser-classification-fix",
+  "eventId": "2026-12-05-edeka-official-category-classification",
+  "recordedAt": "2026-12-05T00:39:00Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "codeCommit": "5218db361c15c0238f585bd075a88875447523a8",
+  "market": "Edeka-Zellingen",
+  "source": {
+    "type": "official-edeka-offers-html",
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "capturedAt": "2026-12-05T00:27:32Z",
+    "sha256": "a97aec748b4047bd933911927c71a750f4e8a53312552016faff48f707780599",
+    "bytes": 1944856,
+    "independentUniquePromotionCount": 233,
+    "categoryCounts": {
+      "Sonstiges": 8,
+      "Obst & Gemüse": 26,
+      "Molkerei & Käse": 26,
+      "Grundnahrung": 32,
+      "Tiefkühl": 12,
+      "Fisch & Meeresfrüchte": 3,
+      "Fleisch & Wurst": 37,
+      "Getränke": 39,
+      "Knabbern & Naschen": 35,
+      "Drogerie": 11,
+      "Tiernahrung": 4
+    }
+  },
+  "change": {
+    "behavior": "For EDEKA only, exact official food groups may resolve a lexical uncertain classification when there is no nonfood or conflict evidence. Tiernahrung is marked nonfood. Mixed groups such as produce, drinks, drugstore and Sonstiges stay evidence-based and unmapped.",
+    "regressionExamples": [
+      "miree Frischkäsezubereitung / Molkerei & Käse",
+      "Kölln Blütenzarte flocken oder Kernige / Grundnahrung",
+      "McCain Frites / Tiefkühl",
+      "Nordsee Auswahl / Fisch & Meeresfrüchte",
+      "Irisches falsches Filet / Fleisch & Wurst",
+      "DeBeukelaer Prinzen Rolle / Knabbern & Naschen"
+    ],
+    "safetyExamples": [
+      "Nordmanntanne remains nonfood in Obst & Gemüse",
+      "Freche Freunde Bio Früchte Quetschmus remains uncertain in Drogerie",
+      "Underberg Kräuter-Bitter remains uncertain in Getränke",
+      "Tierfutter remains nonfood in Tiernahrung"
+    ]
+  },
+  "verification": {
+    "targetedEdekaTests": "13/13 passed",
+    "fullTestSuite": "177/177 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "followupWorkflow": {
+    "runId": 47455768774,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47455768774",
+    "headSha": "5218db361c15c0238f585bd075a88875447523a8",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "edeka": {
+      "expectedCardCount": 233,
+      "loadedCardCount": 233,
+      "targetReached": true,
+      "recognizedOfferCount": 215,
+      "foodOfferCount": 173,
+      "uncertainCount": 12,
+      "rejectedCount": 33,
+      "unrecognizedCount": 18,
+      "sourceCoverageStatus": "offers-read-not-verified",
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1811,
+      "foodOfferCount": 527,
+      "planningReadyOfferCount": 269,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete",
+      "planningCompletenessStatus": "partial"
+    }
+  },
+  "decision": "The classification fix adds 36 EDEKA food offers to the verified all-check output and reduces lexical uncertainty. It does not establish full EDEKA field/card acceptance or complete any market; publication remains skipped."
+}
