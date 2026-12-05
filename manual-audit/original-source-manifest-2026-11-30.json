@@ -1,0 +1,61 @@
+{
+  "retrievedAt": "2026-11-29T22:46:00Z",
+  "note": "Originale wurden lokal außerhalb des öffentlichen Repositories gesichert. Nur URL, Hash und Seitenzahl werden versioniert; die Dateien sind keine privaten Sitzungsdaten.",
+  "sources": [
+    {
+      "market": "ALDI SÜD Zellingen",
+      "source": "official-prospect",
+      "url": "https://view.publitas.com/73714/3552532/pdfs/10a962c6-a18c-43f6-8b8f-cf65105aa923.pdf",
+      "viewerUrl": "https://prospekt.aldi-sued.de/kw49-26-op-mp",
+      "localArtifact": "/tmp/prospect_sources/aldi-2026-11-30.pdf.actual",
+      "sha256": "cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef",
+      "pageCount": 34,
+      "status": "secured",
+      "independentCardList": "partial: page 4 only; remaining pages require card-boundary review"
+    },
+    {
+      "market": "Lidl Zellingen",
+      "source": "official-prospect",
+      "url": "https://assets.leaflets.schwarz/leaflets/pdfs/01a216f1-9cd1-7c44-8578-8c3f225ff220/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf",
+      "viewerUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+      "localArtifact": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+      "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+      "pageCount": 78,
+      "status": "secured",
+      "independentCardList": "partial: page 19 and reference pages; 52 unknown layouts remain needs-review"
+    },
+    {
+      "market": "Kaufland Würzburg-Grombühl",
+      "source": "official-prospect-DE5103",
+      "url": "https://assets.leaflets.schwarz/leaflets/pdfs/01a211a4-5d55-79e3-8d73-f7de6c99a281/Prospekt-29-11-2026-05-12-2026-00.pdf",
+      "viewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
+      "localArtifact": "/tmp/prospect_sources/kaufland-5103.pdf.actual",
+      "sha256": "705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f",
+      "pageCount": 57,
+      "status": "secured",
+      "independentCardList": "partial: page 1; DE4873 product links remain review-only"
+    },
+    {
+      "market": "EDEKA Zellingen",
+      "source": "official-offers",
+      "url": "https://www.edeka.de/maerkte/023738/angebote/",
+      "status": "structured offers only",
+      "independentCardList": "blocked: official source exposes cards but no prospect pages or complete page/card denominator"
+    },
+    {
+      "market": "Netto Marken-Discount Thüngersheim",
+      "source": "official-prospect-pdf",
+      "url": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+      "status": "secured",
+      "independentCardList": "evidence inventory secured: 83/83 pages, 419 spatial price-anchor candidates; product/pack/price-role associations remain needs-review pending visual card confirmation",
+      "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+      "storeId": "4371",
+      "storeAddress": "Am Straßacker 1, 97291 Thüngersheim",
+      "validFrom": "2026-11-30",
+      "validUntil": "2026-12-05",
+      "localArtifact": "/tmp/netto-hz49_kisa.pdf",
+      "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+      "pageCount": 83
+    }
+  ]
+}

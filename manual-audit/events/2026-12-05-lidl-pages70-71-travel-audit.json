@@ -1,0 +1,69 @@
+{
+  "eventType": "current-prospect-empty-page-audit",
+  "eventId": "2026-12-05-lidl-pages70-71-travel-audit",
+  "recordedAt": "2026-12-05T02:07:56Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageCount": 79
+  },
+  "method": [
+    "Verified the downloaded official PDF bytes against the SHA-256 from the current prospect report.",
+    "Rendered PDF pages 70 and 71 and reviewed the full page images.",
+    "Compared the visible page content with the PDF text items and coordinates."
+  ],
+  "auditedPages": [
+    {
+      "pdfPage": 70,
+      "visibleContent": "Lidl Reisen & Experiences: travel offers for Turkey, Polish Baltic coast, Egypt, Iceland, Tirol, Crete, and an eastern Mediterranean cruise.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 71,
+      "visibleContent": "Travel offers for Calabria, Mallorca, Vietnam and the USA; Tropical Islands day tickets; Lidl Photos calendar promotion; general travel-booking advertisement.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    }
+  ],
+  "sourceVersionGuard": "Only apply these exclusions when the prospect PDF SHA-256 exactly matches the source hash above; other versions remain unknown-layout.",
+  "verification": {
+    "localTargetedTest": "28/28 passed under Node 24.22.2",
+    "fullTestSuite": "185/185 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "followupAllCheck": {
+      "runId": 47465878255,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47465878255",
+      "headSha": "c712b573e19a810bf87b5775662d169c5334ba26",
+      "scope": "all-check",
+      "targetDate": "2026-12-05",
+      "testAndConfigValidation": "passed",
+      "fiveMarketJobs": "passed",
+      "verifyFeed": "passed",
+      "publish": "skipped",
+      "lidl": {
+        "loadedPages": 79,
+        "auditedEmptyPageCount": 4,
+        "unknownLayoutPageCount": 13,
+        "completenessStatus": "incomplete"
+      },
+      "allMarkets": {
+        "loadedCardCount": 1815,
+        "foodOfferCount": 535,
+        "planningReadyOfferCount": 267,
+        "incompleteMarketCount": 5,
+        "completenessStatus": "incomplete",
+        "planningCompletenessStatus": "partial"
+      }
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "Pages 70 and 71 contain travel, leisure, and photo-service promotions, not food offer cards, for this exact PDF version. This resolves two unknown layouts only and does not establish full Lidl or five-market prospect coverage."
+}

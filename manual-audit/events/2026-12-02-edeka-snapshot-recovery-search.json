@@ -1,0 +1,25 @@
+{
+  "eventType": "edeka-snapshot-recovery-search",
+  "recordedAt": "2026-12-02T13:05:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "5d8ab8226a993ce6a872aec1fea3f76b3baabd3d",
+  "requiredSha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed",
+  "checked": [
+    "all reachable Git branches and commits",
+    "all local Git mirror blobs, including large blobs",
+    "GitHub code search for the SHA and EDEKA snapshot terms",
+    "GitHub Actions artifacts referenced by the documented runs",
+    "local workspace and temporary HTML/snapshot files"
+  ],
+  "found": {
+    "exactHashMatch": false,
+    "candidateLiveSha256": "a58067a8136a853f8fb0d7a1775ce61b1e07ff441ad6394ab6ad6e22fa449426",
+    "candidateLiveIsAcceptable": false
+  },
+  "decision": {
+    "edeka": "blocked",
+    "parserChange": false,
+    "allCheckAllowed": false,
+    "nextRequiredInput": "restore the original HTML snapshot or provide an authenticated blob with the required SHA and provenance"
+  }
+}

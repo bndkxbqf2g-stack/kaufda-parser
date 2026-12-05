@@ -1,0 +1,78 @@
+{
+  "eventType": "current-prospect-card-audit",
+  "eventId": "2026-12-05-lidl-page5-current-prospect-audit",
+  "recordedAt": "2026-12-05T06:10:00Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pdfPage": 5,
+    "pageCount": 79
+  },
+  "method": [
+    "Checked page 5's official PDF text layer and item coordinates from the exact-hash-verified 79-page prospect.",
+    "Compared the five printed offer blocks and their text/price anchors with the current page rendering in the preceding audit pass.",
+    "Added a source-version-guarded page-specific extractor and regression coverage for all five visible cards."
+  ],
+  "independentSoll": [
+    { "cardId": "p5-twister-mixbecher", "product": "TURBO-TWISTER Mixbecher", "pack": "per piece; capacity ca. 650 ml", "actionPrice": 7.99, "referencePrice": { "label": "UVP", "value": 14.99 }, "classification": "nonfood" },
+    { "cardId": "p5-alesto-walnusskerne", "product": "ALESTO Walnusskerne Naturbelassen", "pack": "200 g", "actionPrice": 1.49, "additionalPrintedValue": 2.49, "additionalValueSemantics": "crossed out visually; no explicit reference-price label", "classification": "food" },
+    { "cardId": "p5-milka-weihnachtsmann", "product": "MILKA Weihnachtsmann", "pack": "45 g", "actionPrice": 0.99, "referencePrice": { "label": "UVP", "value": 1.89 }, "conditionalPrice": { "label": "Lidl Plus", "value": 0.85 }, "classification": "food" },
+    { "cardId": "p5-silvercrest-raclette", "product": "SILVERCREST Raclette-Grill", "pack": "per piece", "actionPrice": 14.99, "referencePrice": { "label": "Letzter Preis auf lidl.de zum Drucktermin", "value": 24.99 }, "classification": "nonfood" },
+    { "cardId": "p5-esmara-boots", "product": "ESMARA Boots", "pack": "per pair", "actionPrice": 9.99, "referencePrice": { "label": "Letzter Preis auf lidl.de zum Drucktermin", "value": 16.99 }, "classification": "nonfood" }
+  ],
+  "validity": "2026-11-30..2026-12-05",
+  "parserResult": {
+    "cardCount": 5,
+    "foodCardCount": 2,
+    "nonfoodCardCount": 3,
+    "manualReferenceDenominator": "Page 5 adds 2 expected food cards; the prospect-level manual reference denominator becomes 6 pages / 42 expected food cards.",
+    "unmatchedPriceCount": 0,
+    "alestoOfferPrice": 1.49,
+    "alestoReferencePrice": null,
+    "alestoStatus": "needs-review",
+    "reason": "The crossed-out 2.49 value is preserved in card evidence but withheld as a reference price because it has no explicit label."
+  },
+  "verification": {
+    "targetedLidlTests": "30/30 passed under Node 24.22.2",
+    "fullTestSuite": "187/187 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "allCheckAfterLatestClassificationAndDenominatorChange": {
+      "runId": 47469594909,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47469594909",
+      "headSha": "7cd9e0d7c7beceda45b3539fced500d2fe6b0d1c",
+      "scope": "all-check",
+      "targetDate": "2026-12-05",
+      "testAndConfigValidation": "passed",
+      "fiveMarketJobs": "passed",
+      "verifyFeed": "passed",
+      "publish": "skipped",
+      "lidl": {
+        "loadedPages": 79,
+        "loadedCards": 392,
+        "manualReferencePages": 6,
+        "manualReferenceExpectedFoodCards": 42,
+        "manualReferenceRecognizedFoodCards": 20,
+        "auditedEmptyPages": 14,
+        "unknownLayoutPages": [2, 3],
+        "completenessStatus": "incomplete"
+      },
+      "allMarkets": {
+        "loadedCardCount": 1820,
+        "foodOfferCount": 539,
+        "planningReadyOfferCount": 267,
+        "incompleteMarketCount": 5,
+        "completenessStatus": "incomplete",
+        "planningCompletenessStatus": "partial"
+      }
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "All five page 5 cards now have source-bound product, price, pack, and validity fields. The Alesto card remains review-only due to the unlabeled crossed-out value. This page-specific result does not establish full Lidl or five-market completeness."
+}

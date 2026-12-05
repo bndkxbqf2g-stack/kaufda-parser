@@ -1,0 +1,25 @@
+{
+  "type": "workflow-dispatch-guard",
+  "recordedAt": "2026-12-02T00:00:00Z",
+  "branch": "codex/offer-feed-unified",
+  "pr": 23,
+  "head": "b9b552538aa10a3036f69506529153a2aed51318",
+  "changes": [
+    "workflow_dispatch auf anderem Ref bricht vor Marktjobs mit klarer Fehlermeldung ab",
+    "manueller Standardumfang netto",
+    "scope=netto selektiert ausschließlich Netto-Thuengersheim und setzt assemble_feed=false/publish=false"
+  ],
+  "validation": {
+    "yamlParse": "ok",
+    "staticGuards": "ok",
+    "parserTests": "not-run-on-current-remote-head",
+    "dispatch": "not-started",
+    "dispatchBlocker": "GitHub-App-Secrets/Dispatcher in dieser Ausführungsumgebung nicht verfügbar"
+  },
+  "priorRunIgnored": {
+    "id": 46624471145,
+    "ref": "main",
+    "sha": "52a851d3623f1bdc67c9964136bf296920ab29ce"
+  },
+  "acceptance": "Kein Marktartefakt und keine Fünf-Markt-Abnahme aus diesem Ereignis ableitbar."
+}

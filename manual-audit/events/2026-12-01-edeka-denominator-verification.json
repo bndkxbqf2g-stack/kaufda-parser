@@ -1,0 +1,67 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "edeka-denominator-verification-2026-12-01",
+  "recordedAt": "2026-12-01T05:50:39Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "0110f21f51fe3cd4fc6d17939055e2644beecc6c",
+  "scope": "EDEKA Markt 023738 / EDEKA Frischemarkt Trabold, Würzburger Straße 100, Zellingen",
+  "source": {
+    "type": "official-edeka-html-snapshot",
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "sha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed",
+    "bytes": 2064559,
+    "validity": "2026-11-30/2026-12-05",
+    "replacement": "none; exact manifest snapshot reused"
+  },
+  "method": {
+    "extraction": "HTML article/data-tracking-event parse; promotion_id deduplication; category and load-more DOM grouping",
+    "pagination": "No page/offset/next-page/pagination/load-more network endpoint or URL parameter found in snapshot",
+    "loadMore": "11 category <load-more data-max-items=8> containers; all child cards are present in the captured DOM; 76 marked initially visible and 168 marked hidden by UI only",
+    "duplicateCheck": "744 promotion_id occurrences in tracking attributes = 3 per card; 248 unique IDs; no duplicate card IDs",
+    "invalidCheck": "253 article nodes total; 248 have promotion_id/name/category/expiry and count as offer cards; 5 are non-offer/layout nodes, including one leaflet_type=Blätterkatalog node without promotion_id"
+  },
+  "recount": {
+    "uniquePromotionIds": 248,
+    "trackingOccurrences": 744,
+    "categoryGroups": {
+      "Obst & Gemüse": 25,
+      "Molkerei & Käse": 26,
+      "Grundnahrung": 40,
+      "Tiefkühl": 15,
+      "Fisch & Meeresfrüchte": 4,
+      "Fleisch & Wurst": 31,
+      "Getränke": 39,
+      "Knabbern & Naschen": 39,
+      "Drogerie": 17,
+      "Tiernahrung": 4,
+      "Sonstiges": 4
+    },
+    "categorizedCards": 244,
+    "nationalHighlightCards": 4,
+    "totalCards": "244 categorized + 4 NATIONAL highlights = 248",
+    "variants": {
+      "WITH PRICE": 202,
+      "LABEL_ONLY": 22,
+      "LOYALITY_PROMOTION": 20,
+      "NATIONAL": 4
+    },
+    "directPriceCards": 207,
+    "noDirectPriceCards": 41,
+    "parserCards": 248,
+    "fullyFieldVerifiedCards": 5
+  },
+  "interpretation": {
+    "independentSourceDenominator": "belegt für den unveränderten offiziellen HTML-Snapshot: alle 248 offer cards are embedded in the DOM, grouped and deduplicated; UI load-more hides cards but does not fetch another page",
+    "physicalProspectPageDenominator": "nicht belegt; HTML source has no physical prospect-page/card-region denominator",
+    "parserVsSource": "248 parser cards mirror 248 source anchors technically; this does not prove all 248 product/pack/price/conditions/food fields are independently verified",
+    "fullyFieldVerified": "5 cards only; the remaining cards require separate field-level review, including 41 cards without a direct numeric price because they are LABEL_ONLY or conditional LOYALITY_PROMOTION entries"
+  },
+  "chronology": {
+    "priorEventCommit": "0110f21f51fe3cd4fc6d17939055e2644beecc6c",
+    "priorCommitCreatedAt": "2026-12-01T05:35:10Z",
+    "priorEventRecordedAt": "2026-12-01T06:10:00Z",
+    "discrepancy": "recordedAt is 34m50s later than the containing commit timestamp; the prior event's declared timestamp is therefore not a reliable commit-time proof",
+    "authoritativeOrder": "GitHub commit timestamp and parent/Head are authoritative; this event is a correction/verification and does not rewrite the prior event"
+  },
+  "decision": "Independent total card denominator for the official HTML source is BELEGT (248 cards for this captured issue). A physical prospect-page denominator is not available. The card-wise product, pack, price, conditions and food-classification reconciliation remains separately open; EDEKA is not complete and cannot authorize all-check."
+}

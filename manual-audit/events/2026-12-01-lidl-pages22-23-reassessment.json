@@ -1,0 +1,92 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages22-23-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T06:02:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "9b431062836fa525782c43954596b4efc85226e4",
+  "scope": "Lidl Zellingen official PDF pages 22-23",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPages": 78,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentExpected": {
+    "page22": [
+      {
+        "product": "FIN CARRÉ Tafelschokolade",
+        "pack": "100 g",
+        "price": "0.65 EUR"
+      }
+    ],
+    "page23": [
+      {
+        "product": "FIN CARRÉ Tafelschokolade Nuss",
+        "pack": "100 g",
+        "price": "0.99 EUR"
+      },
+      {
+        "product": "FIN CARRÉ Tafelschokolade Nusskracher",
+        "pack": "100 g",
+        "price": "0.99 EUR"
+      },
+      {
+        "product": "FIN CARRÉ Tafelschokolade",
+        "pack": "100 g",
+        "price": "0.75 EUR"
+      },
+      {
+        "product": "FIN CARRÉ Edel Tafelschokolade",
+        "pack": "200 g",
+        "price": "1.69 EUR",
+        "conditions": "Lidl Plus; normal 1.99 EUR"
+      },
+      {
+        "product": "FIN CARRÉ Tafelschokolade",
+        "pack": "100 g",
+        "price": "0.75 EUR"
+      }
+    ]
+  },
+  "parserArtifact": {
+    "path": "/tmp/lidl-artifact/parts/Lidl-Zellingen.json",
+    "page22": {
+      "promotedOffers": 1,
+      "records": [
+        {
+          "product": "FIN CARRÉ Tafelschokolade",
+          "pack": "100 g",
+          "price": "0.65 EUR",
+          "sourceId": "p22-single-chocolate",
+          "planningStatus": "needs-review"
+        }
+      ]
+    },
+    "page23": {
+      "promotedOffers": 0,
+      "reviewRecords": 0
+    }
+  },
+  "reconciliation": {
+    "expectedCards": 6,
+    "artifactRawRecords": 1,
+    "missingCards": 5,
+    "extraCards": 0,
+    "wrongPriceOrPackBindings": 0,
+    "planningReady": 0,
+    "planningReview": 1,
+    "conclusion": "Page22 is fully represented as one review-only card. All five page23 cards are absent from the artifact; no page23 record exists."
+  },
+  "interpretation": {
+    "validity": "All six cards are valid from 2026-11-30 to 2026-12-05.",
+    "conditions": "The page23 Edel Tafelschokolade Lidl Plus price is conditional and remains tied to the same card; no nearest-neighbor binding is allowed.",
+    "layout": "Page23 is a five-card chocolate grid with adjacent prices; a layout-aware card detector is required."
+  },
+  "tests": {
+    "parserCodeChanged": false,
+    "priorLocalBaseline": "npm test 10/10; focused Lidl/parser tests passed; config valid; git diff --check passed"
+  },
+  "decision": "No parser change from this evidence alone. Keep Lidl incomplete and page23 cards needs-review/missing; next implementation task is bounded mixed-grid extraction with a regression for page23."
+}

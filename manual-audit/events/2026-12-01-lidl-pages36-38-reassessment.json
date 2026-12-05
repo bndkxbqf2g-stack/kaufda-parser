@@ -1,0 +1,161 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages36-38-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      36,
+      37,
+      38
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page36": {
+      "foodCards": 3,
+      "cards": [
+        [
+          "COMTE DE SENNEVAL Champagner",
+          "0.75 l",
+          "21.99",
+          "online"
+        ],
+        [
+          "FELIX SOLIS Viña Albali Gran Selección DO Valdepeñas",
+          "0.75 l",
+          "4.99",
+          "online"
+        ],
+        [
+          "François Dubessy Pouilly-Fumé AOC",
+          "0.75 l",
+          "11.99",
+          "online"
+        ]
+      ]
+    },
+    "page37": {
+      "foodCards": 4,
+      "cards": [
+        [
+          "Barista Pinotage Western Cape",
+          "0.75 l",
+          "7.99",
+          "online"
+        ],
+        [
+          "CAVE ST. PIERRE Fendant du Valais AOC",
+          "0.75 l",
+          "11.99",
+          "online"
+        ],
+        [
+          "Tokaji Amethyst Szamorodni",
+          "0.5 l",
+          "5.59",
+          "online"
+        ],
+        [
+          "HEINEKEN 5 Liter Bierfass",
+          "5 l",
+          "12.99",
+          "online"
+        ]
+      ]
+    },
+    "page38": {
+      "foodCards": 9,
+      "cards": [
+        [
+          "BON GELATI Hörnchen",
+          "720 ml",
+          "1.59",
+          "food"
+        ],
+        [
+          "BON GELATI Waffel-Sandwich-Eis",
+          "720 ml",
+          "1.59",
+          "food"
+        ],
+        [
+          "GELATELLI Protein Ice Bar",
+          "350 ml",
+          "2.49",
+          "food"
+        ],
+        [
+          "BON GELATI Stielies Mini",
+          "600 ml",
+          "2.49",
+          "food"
+        ],
+        [
+          "BON GELATI Stielies",
+          "500 ml",
+          "2.22",
+          "Lidl Plus"
+        ],
+        [
+          "GELATELLI Premium Eisbecher",
+          "500 ml",
+          "2.29",
+          "food"
+        ],
+        [
+          "GELATELLI Dessertgenuss Eis",
+          "3er-Pack, 510 ml je",
+          "1.49",
+          "Lidl Plus"
+        ],
+        [
+          "BON GELATI Eiscreme",
+          "1 l",
+          "1.59",
+          "food"
+        ],
+        [
+          "BON GELATI Eis Bourbon Vanille",
+          "2.5 l",
+          "2.49",
+          "Lidl Plus"
+        ]
+      ]
+    }
+  },
+  "parserComparison": {
+    "page36": {
+      "status": "unknown-layout",
+      "reason": "too-few-price-anchors",
+      "cards": 0,
+      "unmatchedPriceAnchors": 3
+    },
+    "page37": {
+      "status": "grid-detected",
+      "cards": 4,
+      "unmatchedPriceAnchors": 0,
+      "allStates": "needs-review"
+    },
+    "page38": {
+      "status": "unknown-layout",
+      "reason": "irregular-column-spacing",
+      "cards": 0,
+      "unmatchedPriceAnchors": 9
+    },
+    "safety": "No card from these pages was promoted to ready; pages36 and 38 remain explicit coverage gaps."
+  },
+  "checks": {
+    "local": "Current extractor reproduced on official PDF; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "Lidl remains incomplete; page39 onward nonfood-heavy pages still require denominator/food exclusion evidence, while pages36/38 need bounded layout handling."
+}

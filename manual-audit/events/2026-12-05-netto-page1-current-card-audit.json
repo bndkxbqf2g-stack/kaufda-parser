@@ -1,0 +1,49 @@
+{
+  "eventType": "netto-page-region-card-audit",
+  "eventId": "2026-12-05-netto-page1-current-card-audit",
+  "recordedAt": "2026-12-05",
+  "market": "Netto-Thuengersheim",
+  "source": {
+    "type": "official-prospect-pdf",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "storeId": "4371",
+    "pdfPage": 1,
+    "pageCount": 83,
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c"
+  },
+  "independentAudit": {
+    "method": "Official page visually inspected and reconciled with the source PDF text positions; the parser output was not used as the expected card list.",
+    "foodCardsExpected": 7,
+    "foodCardsBound": 7,
+    "nonfoodCardsExcluded": ["Persil Waschmittel"],
+    "cards": [
+      { "product": "Hähnchen-Brustfilet", "description": "mager", "pack": "1 kg", "price": 7.99, "previousPrice": 9.99 },
+      { "product": "Milka Weihnachtsmann", "description": "versch. Sorten", "pack": "45 g", "price": 0.95, "appPrice": 0.85, "unitPrices": [21.11, 18.89] },
+      { "product": "Jacobs Krönung", "description": "Kaffee gemahlen oder ganze Bohnen, versch. Sorten", "pack": "500 g", "price": 5.49, "appPrice": 4.49, "unitPrices": [10.98, 8.98] },
+      { "product": "Kiwi grün", "description": "Griechenland/Italien, Kl. I", "pack": "Stück", "price": 0.12 },
+      { "product": "Milram Käsescheiben", "description": "gekühlt, versch. Sorten", "packText": "125 g – 150 g", "packStatus": "ambiguous", "price": 1.29, "appPrice": 1.11, "unitPriceText": "8.60 – 10.32 €/kg", "appUnitPriceText": "7.40 – 8.88 €/kg" },
+      { "product": "Hasseröder Premium Pils", "pack": "2 x 20 x 0,5 l", "price": 15.77, "previousPrice": 35.98, "conditions": { "minimumPurchaseQuantity": 2, "minimumPurchaseUnit": "Kiste", "maximumPurchaseText": "max. 4 Kisten" }, "planningStatus": "needs-review" },
+      { "product": "Toffifee", "description": "versch. Sorten", "pack": "125 g", "price": 0.88 }
+    ]
+  },
+  "parserCorrection": {
+    "before": "Repeated-unit pack ranges such as 125 g – 150 g could be reduced to a fixed pack size. An offer carrying minimumPurchaseQuantity > 1 could also remain planning-ready.",
+    "after": "Repeated-unit ranges stay ambiguous with both variants preserved. Any recorded minimum purchase quantity greater than one blocks planning-ready status, matching the output validator. Exact page-1 regions are hash-, store-, viewer-, and page-bound; other PDF versions stay review-only.",
+    "tests": {
+      "targetedParserAndNetto": "94/94 passed",
+      "fullSuite": "191/191 passed under Node 24.22.2",
+      "config": "5 configured markets valid",
+      "docsVerify": "passed",
+      "diffCheck": "passed"
+    }
+  },
+  "coverage": {
+    "page1": "7/7 food cards matched from the actual 83-page PDF; every extracted card is hash-bound and field-matched",
+    "nettoProspect": "incomplete; remaining pages and cards need independent acceptance",
+    "fiveMarketAcceptance": "open; no current all-market run on this uncommitted change"
+  },
+  "publication": "not performed",
+  "mergeOrDeployment": "not performed"
+}

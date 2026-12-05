@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "kaufda-audit-event/v1",
+  "event": "netto-completeness-guard",
+  "recordedAt": "2026-12-01",
+  "market": "Netto Marken-Discount Thüngersheim",
+  "change": "validateOutputDocument now rejects netto-official-prospect completenessStatus=complete unless sourceCoverageStatus=cards-verified.",
+  "evidence": {
+    "officialPdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pagesRead": 83,
+    "cardCoverageStatus": "unverified"
+  },
+  "checks": { "npmTest": "10/10 test files passed", "configValidation": "valid for 5 markets", "gitDiffCheck": "passed" },
+  "decision": "Netto remains incomplete and cannot be published; no card is promoted to ready by this guard."
+}

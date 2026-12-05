@@ -1,0 +1,71 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages39-40-nonfood-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      39,
+      40
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page39": {
+      "foodCards": 0,
+      "nonfoodCards": 0,
+      "description": "Recruiting/editorial page; no offer cards or prices."
+    },
+    "page40": {
+      "foodCards": 0,
+      "nonfoodCards": 3,
+      "cards": [
+        [
+          "Amaryllis im Wachsfuss",
+          "1 Stück",
+          "3.99",
+          "Lidl Plus; nonfood"
+        ],
+        [
+          "Mini-Weihnachtsstern",
+          "1 Topf",
+          "0.99",
+          "nonfood"
+        ],
+        [
+          "Schmetterlingsorchidee",
+          "1 Topf",
+          "6.99",
+          "nonfood"
+        ]
+      ]
+    }
+  },
+  "parserComparison": {
+    "page39": {
+      "expectedFood": 0,
+      "priceAnchors": 0,
+      "status": "no-offer-page"
+    },
+    "page40": {
+      "expectedFood": 0,
+      "expectedNonfood": 3,
+      "priceAnchors": 4,
+      "status": "not used for food feed"
+    },
+    "note": "The fourth visible price is the nonfood Amaryllis reference/regular price; it must not enter the food offer denominator."
+  },
+  "checks": {
+    "local": "Original text/rendered pages reviewed; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "These pages provide nonfood denominator evidence only; remaining pages39-71 require the same pagewise classification before Lidl completeness can be claimed."
+}

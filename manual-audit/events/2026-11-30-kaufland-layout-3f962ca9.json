@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "event": "kaufland-page-2-3-layout-refinement",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "codeCommit": "3f962ca939bb177402067305b476ddfe0ba32d96",
+  "source": {
+    "market": "Kaufland Würzburg-Grombühl",
+    "storeId": "DE5103",
+    "address": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
+    "pdfSha256": "705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f",
+    "pagesChecked": [
+      2,
+      3
+    ],
+    "viewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103"
+  },
+  "independentSoll": {
+    "page2": 9,
+    "page3": 8,
+    "total": 17
+  },
+  "parserComparison": {
+    "page2": {
+      "linkedCards": 8,
+      "pricedCards": 8,
+      "priceOrPackMismatches": 0,
+      "missingLinkedSollCards": 1,
+      "missing": [
+        "FERDI FUCHS Mini-Würstchen; offizieller Linkanker fehlt"
+      ]
+    },
+    "page3": {
+      "linkedCards": 8,
+      "pricedCards": 4,
+      "reviewOnlyCards": 4,
+      "review": [
+        "FROSTA, PHILADELPHIA, OATLY und ORO DI PARMA wegen uneindeutiger XTRA-/Mehrfachpreise"
+      ]
+    }
+  },
+  "change": "Kartenregionen berücksichtigen Produktbild, Nachbarkarten und kompakte Preisbereiche; bare Prozentmarker werden nicht als XTRA-Preis interpretiert. Unklare Mehrfachpreise bleiben needs-review.",
+  "tests": {
+    "kauflandTests": "11/11 passed",
+    "fullTestFiles": "9/9 passed",
+    "configValidation": "passed",
+    "docsVerify": "passed",
+    "diffCheck": "passed"
+  },
+  "actions": {
+    "ciForCodeCommit": "not yet available",
+    "allCheckStarted": false
+  },
+  "openAcceptance": "Kaufland remains incomplete: 1 missing product-link anchor on page 2 and 4 page-3 cards review-only; full five-market independent acceptance remains open. No merge or feed publish."
+}

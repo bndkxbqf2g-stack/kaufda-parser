@@ -1,0 +1,138 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages32-33-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      32,
+      33
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page32": {
+      "foodCards": 8,
+      "cards": [
+        [
+          "DELUXE Original Französische Käseplatte",
+          "300 g",
+          "5.99"
+        ],
+        [
+          "DELUXE Cheddar",
+          "200 g",
+          "2.69"
+        ],
+        [
+          "DELUXE Steirische Käsespezialitäten",
+          "250/275 g",
+          "3.49"
+        ],
+        [
+          "DELUXE Käsespezialitäten",
+          "180/200 g",
+          "3.99"
+        ],
+        [
+          "MILBONA Camembert Creme",
+          "150 g",
+          "2.29"
+        ],
+        [
+          "DULANO SELECTION Entenbrust/Schweinefilet",
+          "80/100 g",
+          "1.99"
+        ],
+        [
+          "DELUXE Kochschinken",
+          "120 g",
+          "1.99"
+        ],
+        [
+          "DELUXE Gourmet Salami",
+          "250 g",
+          "4.99"
+        ]
+      ]
+    },
+    "page33": {
+      "foodCards": 9,
+      "cards": [
+        [
+          "MILBONA Dessert Spezialitäten",
+          "500 g",
+          "2.99"
+        ],
+        [
+          "MILBONA Mousse au Chocolat",
+          "350 g",
+          "3.49"
+        ],
+        [
+          "DELUXE Schokoladenküchlein",
+          "2x90 g",
+          "1.99"
+        ],
+        [
+          "DELUXE Weicher Torrone",
+          "100 g",
+          "1.99"
+        ],
+        [
+          "ANDALÖ Sanddornlikör",
+          "0.7 l",
+          "9.99"
+        ],
+        [
+          "DELUXE Krokant",
+          "140 g",
+          "2.49"
+        ],
+        [
+          "DELUXE Gefriergetrocknete Früchte",
+          "100 g",
+          "2.79"
+        ],
+        [
+          "J.D. GROSS Schokolierte Früchte",
+          "200 g",
+          "2.99"
+        ],
+        [
+          "DELUXE Mini Sahne Dessert",
+          "124 g",
+          "4.99"
+        ]
+      ]
+    }
+  },
+  "parserComparison": {
+    "page32": {
+      "cards": 8,
+      "unmatchedPriceAnchors": 0,
+      "status": "grid-detected",
+      "states": "all needs-review because variable row columns"
+    },
+    "page33": {
+      "cards": 9,
+      "unmatchedPriceAnchors": 0,
+      "status": "grid-detected",
+      "states": "all needs-review because variable row columns"
+    },
+    "discrepancies": "No card count discrepancy was observed in the current local extractor; field-level product/pack/price binding is not independently verified for every card."
+  },
+  "checks": {
+    "local": "Current extractor reproduced on the official PDF; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "Pages32-33 are counted independently, but the full Lidl 78-page card reconciliation and field-level evidence remain open."
+}

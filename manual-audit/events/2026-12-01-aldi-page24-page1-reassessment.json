@@ -1,0 +1,67 @@
+{
+  "event": "aldi-page24-page1-reassessment",
+  "recordedAt": "2026-12-01",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "f3c1be5cb88bcd5f7ad7b0803efe5ffa47c24bda",
+  "source": {
+    "market": "ALDI SÜD Zellingen",
+    "pdfUrl": "https://prospekt.aldi-sued.de/kw49-26-op-mp",
+    "pdfSha256": "cc032ef5e2a9db6bab2a294ce2df0c262f4657024495bfdad32c2db6bffecdef",
+    "pageCount": 34,
+    "targetDate": "2026-11-30"
+  },
+  "page24": {
+    "validity": "ab 2026-12-04; outside target_date 2026-11-30",
+    "independentCards": [
+      {"product":"KÄFER Schweinebraten vom Nacken","pack":"500-g-Packung","price":5.49,"status":"food"},
+      {"product":"LE GUSTO Wintergewürz","pack":"52/53/55-g-Keramiktopf","price":3.99,"status":"food"},
+      {"product":"LE GUSTO Gewürzmühle","pack":"38/80/160-g-Mühle","price":5.99,"status":"food"},
+      {"product":"PENFOLDS Koonunga Hill","pack":"0.75-l-Flasche","price":9.99,"status":"alcohol; not automatically ready"},
+      {"product":"KÄFER Entenkeulen","pack":"650-g-Packung; 2 Stück","price":9.99,"status":"food"},
+      {"product":"2025 Côtes du Roussillon Villages AOP","pack":"0.75-l-Flasche","price":6.99,"status":"alcohol; not automatically ready"},
+      {"product":"LYTTOS natives Olivenöl extra","pack":"500-ml-Flasche","price":7.49,"status":"food"},
+      {"product":"Spirituosen-Sammelfeld","pack":"0.75-l-Flasche","price":7.99,"status":"alcohol; not automatically ready"},
+      {"product":"Geldermann Les Premiers Rosé","pack":"0.75-l-Flasche","price":7.99,"status":"alcohol; not automatically ready"},
+      {"product":"MEINE METZGEREI Spießbraten","pack":"variable Gewichte; Beispiel 1000 g","price":6.99,"status":"food; variable pack"}
+    ],
+    "artifactOffers": [
+      "KÄFER Schweinebraten vom Nacken",
+      "LE GUSTO Gewürzmühle",
+      "KÄFER Entenkeulen",
+      "LYTTOS natives Olivenöl extra"
+    ],
+    "artifactReviewOnly": [
+      "LE GUSTO Wintergewürz (product field unresolved)",
+      "MEINE METZGEREI Spießbraten (product field unresolved)"
+    ],
+    "artifactMissingCards": [
+      "PENFOLDS Koonunga Hill",
+      "2025 Côtes du Roussillon Villages AOP",
+      "Spirituosen-Sammelfeld",
+      "Geldermann Les Premiers Rosé"
+    ],
+    "metricCorrection": "10 independent cards; 6 raw artifact records (4 offers + 2 review-only); 4 cards absent. The historical shorthand 4 artifact/6 missing counted offers only and must not be read as six fully absent cards.",
+    "planningDecision": "No page-24 card is ready for target_date 2026-11-30 because validity starts 2026-12-04; ambiguous packs and alcohol remain needs-review."
+  },
+  "page1": {
+    "independentEvidence": [
+      {"area":"left","product":"GOURMET FINEST CUISINE Pesto","pack":"visible jar; exact pack not independently resolved here","price":1.19,"validity":"30.11.–05.12.2026","status":"food"},
+      {"area":"bottom-left","product":"mixed wine/food promotional area (Foglia Primitivo and Gourmet Krustenperle visible)","price":2.99,"status":"mixed; needs-review"},
+      {"area":"bottom-right","product":"mixed LE GUSTO spice mill and MILSANI Raclette area","price":2.19,"status":"multi-product; needs-review"},
+      {"area":"center","product":"AMBIANO Fondue/Raclette","price":14.99,"status":"nonfood; excluded"},
+      {"area":"bottom-center","product":"Sensorik-Farbmatten","price":8.99,"status":"nonfood; excluded"}
+    ],
+    "parserArtifact": "no sourcePageNumber=1 card found",
+    "decision": "No page-1 card is promoted. The two mixed promotional areas remain unresolved; no parser correction is justified by this evidence alone."
+  },
+  "checks": {
+    "targetedTests": "tests/aldi-official.test.mjs and tests/parser.test.mjs passed",
+    "configValidation": "5 markets valid",
+    "gitDiffCheck": "passed"
+  },
+  "gates": {
+    "allCheck": "not started",
+    "merge": "not performed",
+    "feedPublish": "not performed"
+  }
+}

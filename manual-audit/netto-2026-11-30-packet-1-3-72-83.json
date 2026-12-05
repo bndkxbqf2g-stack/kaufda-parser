@@ -1,0 +1,1509 @@
+{
+  "version": 1,
+  "event": "netto-bounded-packet",
+  "source": {
+    "market": "Netto Marken-Discount Thüngersheim",
+    "storeId": "4371",
+    "storeAddress": "Am Straßacker 1, 97291 Thüngersheim",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "pdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "pageCount": 83,
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c"
+  },
+  "method": {
+    "textExtraction": "pdftotext -bbox-layout from original PDF",
+    "independentOfParser": true,
+    "associationPolicy": "Only raw page evidence and candidate strings are retained. No single product, pack size, normal price or action price is selected when neighboring cards or price roles are ambiguous; unresolved records remain needs-review."
+  },
+  "summary": {
+    "selectedPages": [
+      1,
+      2,
+      3,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83
+    ],
+    "pageCount": 15,
+    "candidateCardEvidenceCount": 52,
+    "status": "needs-review",
+    "independence": "original-PDF-text-and-bbox-inventory; not a visual confirmation"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "section": "Knüller der Woche",
+      "visibleCardEvidenceCount": 9,
+      "classificationScope": "food-candidate",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "7. 99 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            151.8,
+            221.4,
+            198.3,
+            261.9
+          ],
+          "productCandidates": [
+            "Hähnchen-Brustfilet",
+            "Milka Weihnachtsmann",
+            "unverpackt"
+          ],
+          "packSizeCandidates": [
+            "versch. Sorten 45 g"
+          ],
+          "evidenceLines": [
+            "XXL",
+            "Hähnchen-Brustfilet",
+            "Milka Weihnachtsmann",
+            "unverpackt",
+            "versch. Sorten 45 g"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "0. 12 0.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            149.1,
+            400.4,
+            262.3,
+            446.9
+          ],
+          "productCandidates": [
+            "Milram Käsescheiben",
+            "unverpackt",
+            "(21.11 / kg) (App: 18.89 / kg)"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 125 g – 150 g",
+            "versch. Sorten 45 g"
+          ],
+          "evidenceLines": [
+            "Milram Käsescheiben",
+            "unverpackt",
+            "(21.11 / kg) (App: 18.89 / kg)",
+            "gekühlt, versch. Sorten 125 g – 150 g",
+            "versch. Sorten 45 g"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "0.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            302.9,
+            375.2,
+            341.9,
+            419
+          ],
+          "productCandidates": [
+            "Milka Weihnachtsmann",
+            "(21.11 / kg) (App: 18.89 / kg)",
+            "(10.98 / kg) (App: 8.98 / kg)"
+          ],
+          "packSizeCandidates": [
+            "versch. Sorten 45 g"
+          ],
+          "evidenceLines": [
+            "+APP",
+            "Milka Weihnachtsmann",
+            "(21.11 / kg) (App: 18.89 / kg)",
+            "(10.98 / kg) (App: 8.98 / kg)",
+            "versch. Sorten 45 g"
+          ]
+        },
+        {
+          "card": 4,
+          "priceText": "5. 49 * 4. 49 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            396.2,
+            375.2,
+            532.1,
+            441
+          ],
+          "productCandidates": [
+            "(10.98 / kg) (App: 8.98 / kg)",
+            "Hasseröder Premium Pils",
+            "Abgabe nur in haushaltsüblichen Mengen"
+          ],
+          "packSizeCandidates": [
+            "Kaffee gemahlen oder ganze Bohnen, versch. Sorten 500 g"
+          ],
+          "evidenceLines": [
+            "(10.98 / kg) (App: 8.98 / kg)",
+            "+APP",
+            "Hasseröder Premium Pils",
+            "Kaffee gemahlen oder ganze Bohnen, versch. Sorten 500 g",
+            "Abgabe nur in haushaltsüblichen Mengen"
+          ]
+        },
+        {
+          "card": 5,
+          "priceText": "15. 77",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.1,
+            523.3,
+            542.3,
+            563.8
+          ],
+          "productCandidates": [
+            "2 für",
+            "Abgabe nur in haushaltsüblichen Mengen",
+            "Einzelkisten- preis: 17.99",
+            "Hasseröder Premium Pils"
+          ],
+          "packSizeCandidates": [
+            "2 x 20 x 0,5 Liter zzgl. Pfand 3.10 pro Kiste"
+          ],
+          "evidenceLines": [
+            "2 für",
+            "Abgabe nur in haushaltsüblichen Mengen",
+            "Einzelkisten- preis: 17.99",
+            "2 x 20 x 0,5 Liter zzgl. Pfand 3.10 pro Kiste",
+            "Hasseröder Premium Pils"
+          ]
+        },
+        {
+          "card": 6,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            167,
+            543.7,
+            182.1,
+            572.2
+          ],
+          "productCandidates": [
+            "(8.60 – 10.32 / kg) (App: 7.40 – 8.88 / kg)",
+            "Persil Wasch- mittel",
+            "Milram Käsescheiben"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 125 g – 150 g"
+          ],
+          "evidenceLines": [
+            "+APP",
+            "(8.60 – 10.32 / kg) (App: 7.40 – 8.88 / kg)",
+            "gekühlt, versch. Sorten 125 g – 150 g",
+            "Persil Wasch- mittel",
+            "Milram Käsescheiben"
+          ]
+        },
+        {
+          "card": 7,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            110,
+            560.9,
+            123.6,
+            586.6
+          ],
+          "productCandidates": [
+            "(8.60 – 10.32 / kg) (App: 7.40 – 8.88 / kg)",
+            "Persil Wasch- mittel",
+            "Milram Käsescheiben"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 125 g – 150 g"
+          ],
+          "evidenceLines": [
+            "(8.60 – 10.32 / kg) (App: 7.40 – 8.88 / kg)",
+            "gekühlt, versch. Sorten 125 g – 150 g",
+            "Persil Wasch- mittel",
+            "+APP",
+            "Milram Käsescheiben"
+          ]
+        },
+        {
+          "card": 8,
+          "priceText": "14.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            142.2,
+            738.1,
+            184.8,
+            778.6
+          ],
+          "productCandidates": [
+            "mit",
+            "ohne PAYBACK",
+            "versch. Sorten 76 WL – 100 WL",
+            "Persil Wasch- mittel",
+            "Preisknüller Exklusiv nur mit"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "mit",
+            "ohne PAYBACK",
+            "versch. Sorten 76 WL – 100 WL",
+            "Persil Wasch- mittel",
+            "Preisknüller Exklusiv nur mit"
+          ]
+        },
+        {
+          "card": 9,
+          "priceText": "0. 88 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            486,
+            738.1,
+            544.3,
+            778.6
+          ],
+          "productCandidates": [
+            "Toffifee",
+            "Abgabe nur in haushaltsüblichen Mengen",
+            "2 für"
+          ],
+          "packSizeCandidates": [
+            "max. Abgabemenge 4 Stück",
+            "versch. Sorten 125 g"
+          ],
+          "evidenceLines": [
+            "max. Abgabemenge 4 Stück",
+            "versch. Sorten 125 g",
+            "Toffifee",
+            "Abgabe nur in haushaltsüblichen Mengen",
+            "2 für"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "section": "Knüller 2",
+      "visibleCardEvidenceCount": 7,
+      "classificationScope": "food-candidate",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1. 69",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            448.1,
+            233.5,
+            473.4,
+            259.2
+          ],
+          "productCandidates": [
+            "Der irre App-Preis."
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "+APP",
+            "Der irre App-Preis."
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "1. 99 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            315.1,
+            525.2,
+            358.2,
+            565.7
+          ],
+          "productCandidates": [
+            "Knorr Fix",
+            "Dr. Oetker Pizza – Die Ofenfrische",
+            "Artikel % statt"
+          ],
+          "packSizeCandidates": [
+            "tiefgekühlt, versch. Sorten 390 g – 410 g",
+            "versch. Sorten 32 g – 100 g"
+          ],
+          "evidenceLines": [
+            "tiefgekühlt, versch. Sorten 390 g – 410 g",
+            "versch. Sorten 32 g – 100 g",
+            "Knorr Fix",
+            "Dr. Oetker Pizza – Die Ofenfrische",
+            "Artikel % statt"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "0. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.5,
+            346.6,
+            541.9,
+            387.1
+          ],
+          "productCandidates": [
+            "Rotkäppchen Sekt oder alkoholfrei",
+            "Dr. Oetker Pizza – Die Ofenfrische",
+            "Knorr Fix"
+          ],
+          "packSizeCandidates": [
+            "versch. Sorten 32 g – 100 g"
+          ],
+          "evidenceLines": [
+            "+APP",
+            "Rotkäppchen Sekt oder alkoholfrei",
+            "versch. Sorten 32 g – 100 g",
+            "Dr. Oetker Pizza – Die Ofenfrische",
+            "Knorr Fix"
+          ]
+        },
+        {
+          "card": 4,
+          "priceText": "1. 29",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            500.9,
+            216.3,
+            528.1,
+            244.8
+          ],
+          "productCandidates": [
+            "Der irre App-Preis."
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "+APP",
+            "Der irre App-Preis."
+          ]
+        },
+        {
+          "card": 5,
+          "priceText": "0. 44 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            483.2,
+            525.2,
+            544.1,
+            565.7
+          ],
+          "productCandidates": [
+            "Rotkäppchen Sekt oder alkoholfrei",
+            "Knorr Fix"
+          ],
+          "packSizeCandidates": [
+            "versch. Sorten 32 g – 100 g",
+            "versch. Sorten 0,2 Liter",
+            "tiefgekühlt, versch. Sorten 390 g – 410 g"
+          ],
+          "evidenceLines": [
+            "Rotkäppchen Sekt oder alkoholfrei",
+            "versch. Sorten 32 g – 100 g",
+            "versch. Sorten 0,2 Liter",
+            "Knorr Fix",
+            "tiefgekühlt, versch. Sorten 390 g – 410 g"
+          ]
+        },
+        {
+          "card": 6,
+          "priceText": "4. 49",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            311.2,
+            703.8,
+            362,
+            744.3
+          ],
+          "productCandidates": [
+            "Artikel % statt",
+            "Alcojet Tauschzy- linder oder CQC Tausch- zylinder"
+          ],
+          "packSizeCandidates": [
+            "Preis 4.49 blau / 25 5.99 (10.56 425 g / kg) 5.99 pink / 25 7.99 (14.09 425 g / kg)",
+            "• reicht für bis zu 60 Liter sprudelndes Wasser • 425g CO²",
+            "versch. Sorten 32 g – 100 g"
+          ],
+          "evidenceLines": [
+            "Preis 4.49 blau / 25 5.99 (10.56 425 g / kg) 5.99 pink / 25 7.99 (14.09 425 g / kg)",
+            "Artikel % statt",
+            "Alcojet Tauschzy- linder oder CQC Tausch- zylinder",
+            "• reicht für bis zu 60 Liter sprudelndes Wasser • 425g CO²",
+            "versch. Sorten 32 g – 100 g"
+          ]
+        },
+        {
+          "card": 7,
+          "priceText": "0. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.5,
+            703.8,
+            541.9,
+            744.3
+          ],
+          "productCandidates": [
+            "Rotkäppchen Sekt oder alkoholfrei"
+          ],
+          "packSizeCandidates": [
+            "versch. Sorten 0,2 Liter",
+            "Preis 4.49 blau / 25 5.99 (10.56 425 g / kg) 5.99 pink / 25 7.99 (14.09 425 g / kg)",
+            "versch. Sorten 32 g – 100 g"
+          ],
+          "evidenceLines": [
+            "versch. Sorten 0,2 Liter",
+            "Rotkäppchen Sekt oder alkoholfrei",
+            "Preis 4.49 blau / 25 5.99 (10.56 425 g / kg) 5.99 pink / 25 7.99 (14.09 425 g / kg)",
+            "versch. Sorten 32 g – 100 g"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "section": "Highlight der Woche",
+      "visibleCardEvidenceCount": 9,
+      "classificationScope": "food-candidate",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "2.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            170.2,
+            216.2,
+            200.7,
+            256.7
+          ],
+          "productCandidates": [
+            "BIS ZU"
+          ],
+          "packSizeCandidates": [
+            "beim Kauf von 6 Packungen",
+            "ab 2 Packs (0.76 / l) ab 3 Packs (0.73 / l)",
+            "versch. Sorten 6 x 0,5 Liter zzgl. Pfand 1.50 pro Six-Pack",
+            "Ab 3 Six-Packs bleibt der Einzelpreis gleich."
+          ],
+          "evidenceLines": [
+            "BIS ZU",
+            "beim Kauf von 6 Packungen",
+            "ab 2 Packs (0.76 / l) ab 3 Packs (0.73 / l)",
+            "versch. Sorten 6 x 0,5 Liter zzgl. Pfand 1.50 pro Six-Pack",
+            "Ab 3 Six-Packs bleibt der Einzelpreis gleich."
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "2.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            326.9,
+            215.1,
+            357.4,
+            255.7
+          ],
+          "productCandidates": [
+            "BIS ZU",
+            "BIS ZU"
+          ],
+          "packSizeCandidates": [
+            "ab 2 Six-Packs je",
+            "beim Kauf von 6 Packungen",
+            "ab 4 Packungen je"
+          ],
+          "evidenceLines": [
+            "ab 2 Six-Packs je",
+            "BIS ZU",
+            "beim Kauf von 6 Packungen",
+            "ab 4 Packungen je",
+            "BIS ZU"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "2.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            487.2,
+            215.1,
+            517.6,
+            255.7
+          ],
+          "productCandidates": [
+            "BIS ZU",
+            "BIS ZU"
+          ],
+          "packSizeCandidates": [
+            "ab 3 Six-Packs je",
+            "ab 6 Packungen je",
+            "ab 2 Six-Packs je"
+          ],
+          "evidenceLines": [
+            "ab 3 Six-Packs je",
+            "BIS ZU",
+            "ab 6 Packungen je",
+            "ab 2 Six-Packs je",
+            "BIS ZU"
+          ]
+        },
+        {
+          "card": 4,
+          "priceText": "1. 69 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            172.9,
+            454.6,
+            216.9,
+            495.1
+          ],
+          "productCandidates": [
+            "beim Kauf von 6 Dosen"
+          ],
+          "packSizeCandidates": [
+            "ab 2 Packungen je",
+            "ab 4 Packungen",
+            "ab 6 Packungen",
+            "Ab 6 Packungen bleibt der Einzelpreis gleich."
+          ],
+          "evidenceLines": [
+            "ab 2 Packungen je",
+            "beim Kauf von 6 Dosen",
+            "ab 4 Packungen",
+            "ab 6 Packungen",
+            "Ab 6 Packungen bleibt der Einzelpreis gleich."
+          ]
+        },
+        {
+          "card": 5,
+          "priceText": "1. 49 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            328.6,
+            434,
+            372.9,
+            474.5
+          ],
+          "productCandidates": [
+            "ab 4 Dosen je",
+            "beim Kauf von 6 Dosen"
+          ],
+          "packSizeCandidates": [
+            "ab 4 Packungen je",
+            "ab 2 Packungen je",
+            "ab 6 Packungen je"
+          ],
+          "evidenceLines": [
+            "ab 4 Packungen je",
+            "ab 2 Packungen je",
+            "ab 6 Packungen je",
+            "ab 4 Dosen je",
+            "beim Kauf von 6 Dosen"
+          ]
+        },
+        {
+          "card": 6,
+          "priceText": "1. 11 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            492.1,
+            434,
+            524.7,
+            474.5
+          ],
+          "productCandidates": [
+            "ab 6 Dosen je"
+          ],
+          "packSizeCandidates": [
+            "ab 6 Packungen je",
+            "ab 4 Packungen je",
+            "ab 3 Six-Packs je"
+          ],
+          "evidenceLines": [
+            "ab 6 Packungen je",
+            "ab 4 Packungen je",
+            "ab 6 Dosen je",
+            "ab 3 Six-Packs je"
+          ]
+        },
+        {
+          "card": 7,
+          "priceText": "1. 59 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            173.3,
+            698.7,
+            216.5,
+            739.2
+          ],
+          "productCandidates": [
+            "ab 2 Dosen je",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein.",
+            "ab 2 Dosen (4.48 / l) ab 4 Dosen (4.20 / l) ab 6 Dosen (3.92 / l)",
+            "Ab 6 Dosen bleibt der Einzelpreis gleich."
+          ],
+          "packSizeCandidates": [
+            "taurin & koffein- haltig, versch. Sorten 0,355 Liter zzgl. Pfand 0.25 je Dose Einzelpreis: 1.99"
+          ],
+          "evidenceLines": [
+            "ab 2 Dosen je",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein.",
+            "ab 2 Dosen (4.48 / l) ab 4 Dosen (4.20 / l) ab 6 Dosen (3.92 / l)",
+            "Ab 6 Dosen bleibt der Einzelpreis gleich.",
+            "taurin & koffein- haltig, versch. Sorten 0,355 Liter zzgl. Pfand 0.25 je Dose Einzelpreis: 1.99"
+          ]
+        },
+        {
+          "card": 8,
+          "priceText": "1. 49 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            328.6,
+            677.8,
+            372.9,
+            718.3
+          ],
+          "productCandidates": [
+            "ab 4 Dosen je",
+            "ab 2 Dosen je",
+            "ab 6 Dosen je",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein."
+          ],
+          "packSizeCandidates": [
+            "ab 4 Packungen je"
+          ],
+          "evidenceLines": [
+            "ab 4 Dosen je",
+            "ab 2 Dosen je",
+            "ab 6 Dosen je",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein.",
+            "ab 4 Packungen je"
+          ]
+        },
+        {
+          "card": 9,
+          "priceText": "1. 39 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            486.7,
+            677.8,
+            530,
+            718.3
+          ],
+          "productCandidates": [
+            "ab 6 Dosen je",
+            "ab 4 Dosen je"
+          ],
+          "packSizeCandidates": [
+            "ab 6 Packungen je"
+          ],
+          "evidenceLines": [
+            "ab 6 Dosen je",
+            "ab 4 Dosen je",
+            "ab 6 Packungen je"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 72,
+      "section": "Noch mehr °punkten",
+      "visibleCardEvidenceCount": 0,
+      "classificationScope": "mixed-or-unknown",
+      "cards": []
+    },
+    {
+      "page": 73,
+      "section": "50FACH °P",
+      "visibleCardEvidenceCount": 0,
+      "classificationScope": "mixed-or-unknown",
+      "cards": []
+    },
+    {
+      "page": 74,
+      "section": "Technik für dein Zuhause:",
+      "visibleCardEvidenceCount": 1,
+      "classificationScope": "nonfood-or-service",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "99. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            468.3,
+            706.9,
+            545.7,
+            748.3
+          ],
+          "productCandidates": [
+            "Online- Kracher",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online- Kracher",
+            "nur online"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 75,
+      "section": "nur",
+      "visibleCardEvidenceCount": 3,
+      "classificationScope": "nonfood-or-service",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "59.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            466.4,
+            367.4,
+            521.4,
+            408.9
+          ],
+          "productCandidates": [
+            "Online- Kracher",
+            "weitere Multimedia Artikel online!",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online- Kracher",
+            "weitere Multimedia Artikel online!",
+            "nur online"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "Entdecke über 12.000",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            303.4,
+            438,
+            539.9,
+            462
+          ],
+          "productCandidates": [
+            "weitere Multimedia Artikel online!",
+            "15,6\" Full-HD IPS, matt: scharfes Bild, weniger Spiegelungen",
+            "Online- Kracher",
+            "nur online",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "weitere Multimedia Artikel online!",
+            "15,6\" Full-HD IPS, matt: scharfes Bild, weniger Spiegelungen",
+            "Online- Kracher",
+            "nur online",
+            "nur online"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "284. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            172.5,
+            706.1,
+            275,
+            747.6
+          ],
+          "productCandidates": [
+            "Online-Kracher",
+            "Notebook V15D-6500Y-8256D",
+            "nur online",
+            "15,6\" Full-HD IPS, matt: scharfes Bild, weniger Spiegelungen"
+          ],
+          "packSizeCandidates": [
+            "Windows 11 Home vorinstalliert: sofort startklar viele Anschlüsse + USB-C/USB-PD laden: USB-A, HDMI, Micro-SD, USB-C Speicher: 8 GB RAM, 256GB SSD"
+          ],
+          "evidenceLines": [
+            "Online-Kracher",
+            "Windows 11 Home vorinstalliert: sofort startklar viele Anschlüsse + USB-C/USB-PD laden: USB-A, HDMI, Micro-SD, USB-C Speicher: 8 GB RAM, 256GB SSD",
+            "Notebook V15D-6500Y-8256D",
+            "nur online",
+            "15,6\" Full-HD IPS, matt: scharfes Bild, weniger Spiegelungen"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 76,
+      "section": "Wohnartikel für dein Zuhause:",
+      "visibleCardEvidenceCount": 3,
+      "classificationScope": "nonfood-or-service",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "999.–",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            427.8,
+            355.5,
+            540,
+            408.9
+          ],
+          "productCandidates": [
+            "Online- Kracher",
+            "nur online",
+            "ohne Elektro-Geräte",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online- Kracher",
+            "nur online",
+            "ohne Elektro-Geräte",
+            "nur online"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "549. –",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            193.4,
+            707,
+            277.8,
+            747.6
+          ],
+          "productCandidates": [
+            "Online- Kracher",
+            "Kücheninsel Carbona",
+            "mehr Arbeitsfläche & Stauraum in der Küche, Soft-Close-Schubladen / Tür für mehr Komfort",
+            "viel Stauraum mit 5 Türen & 5 Schubladen, Soft-Close für leises, komfortables Schließen",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online- Kracher",
+            "Kücheninsel Carbona",
+            "mehr Arbeitsfläche & Stauraum in der Küche, Soft-Close-Schubladen / Tür für mehr Komfort",
+            "viel Stauraum mit 5 Türen & 5 Schubladen, Soft-Close für leises, komfortables Schließen",
+            "nur online"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "329. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            448.1,
+            706.9,
+            545.7,
+            747.6
+          ],
+          "productCandidates": [
+            "Online-Kracher",
+            "mehr Arbeitsfläche & Stauraum in der Küche, Soft-Close-Schubladen / Tür für mehr Komfort",
+            "nur online",
+            "Kücheninsel Carbona"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online-Kracher",
+            "mehr Arbeitsfläche & Stauraum in der Küche, Soft-Close-Schubladen / Tür für mehr Komfort",
+            "nur online",
+            "Kücheninsel Carbona"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 77,
+      "section": "Maße: ca.",
+      "visibleCardEvidenceCount": 3,
+      "classificationScope": "nonfood-or-service",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "289. 99 *",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            172,
+            368.2,
+            275,
+            408.9
+          ],
+          "productCandidates": [
+            "Online-Kracher",
+            "Bett Annika 2 in 1",
+            "als Etagenbett oder zwei Einzelbetten nutzbar, aus massivem Kiefernholz, Leiter rechts oder links montierbar",
+            "viel Stauraum mit 3 Schubladen, inkl. rollbarer Nachtkommode, ideal für Kinder-, Gäste- und kleine Zimmer",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online-Kracher",
+            "Bett Annika 2 in 1",
+            "als Etagenbett oder zwei Einzelbetten nutzbar, aus massivem Kiefernholz, Leiter rechts oder links montierbar",
+            "viel Stauraum mit 3 Schubladen, inkl. rollbarer Nachtkommode, ideal für Kinder-, Gäste- und kleine Zimmer",
+            "nur online"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "289.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            444.9,
+            368.2,
+            522.8,
+            408.8
+          ],
+          "productCandidates": [
+            "Online-Kracher",
+            "als Etagenbett oder zwei Einzelbetten nutzbar, aus massivem Kiefernholz, Leiter rechts oder links montierbar",
+            "auf die Probierbox",
+            "netto-vorteile.de",
+            "nur online"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online-Kracher",
+            "als Etagenbett oder zwei Einzelbetten nutzbar, aus massivem Kiefernholz, Leiter rechts oder links montierbar",
+            "auf die Probierbox",
+            "netto-vorteile.de",
+            "nur online"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "149. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            188.5,
+            706.9,
+            278.3,
+            747.6
+          ],
+          "productCandidates": [
+            "Online-Kracher",
+            "ideal für Kinder-, Gäste- & kleine Zimmer, auch als Sofabett nutzbar, Massivholz in zeitlosem Weiß",
+            "nur online",
+            "Tagesbett Sintro",
+            "netto-vorteile.de"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Online-Kracher",
+            "ideal für Kinder-, Gäste- & kleine Zimmer, auch als Sofabett nutzbar, Massivholz in zeitlosem Weiß",
+            "nur online",
+            "Tagesbett Sintro",
+            "netto-vorteile.de"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 78,
+      "section": "Artikel neu entdecken",
+      "visibleCardEvidenceCount": 2,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "0.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            414,
+            316.2,
+            496.1,
+            409.3
+          ],
+          "productCandidates": [
+            "Preis 0.07 / m 0.05 / m 0.08 / m 0.12 / m 0.02 / m 0.40 / m 0.50 / m",
+            "Artikel Multispule 4x 3,5m Mega-Eiknäuel Metallic 20m Mega-Eiknäuel Stern 12m Gedrehte Kordel 8m Cordonnet Zer Set je 20m Multispule Geschenkband je 2,5 m Multispule Geschenkband je 2 m",
+            "im extra Aufsteller beim Nonfood-Bereich"
+          ],
+          "packSizeCandidates": [
+            "Handwärmer: ca. 9 x 5 cm"
+          ],
+          "evidenceLines": [
+            "Aktion",
+            "Preis 0.07 / m 0.05 / m 0.08 / m 0.12 / m 0.02 / m 0.40 / m 0.50 / m",
+            "Artikel Multispule 4x 3,5m Mega-Eiknäuel Metallic 20m Mega-Eiknäuel Stern 12m Gedrehte Kordel 8m Cordonnet Zer Set je 20m Multispule Geschenkband je 2,5 m Multispule Geschenkband je 2 m",
+            "im extra Aufsteller beim Nonfood-Bereich",
+            "Handwärmer: ca. 9 x 5 cm"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            429.5,
+            651.3,
+            478,
+            744.4
+          ],
+          "productCandidates": [],
+          "packSizeCandidates": [
+            "Handwärmer: ca. 9 x 5 cm"
+          ],
+          "evidenceLines": [
+            "Aktion",
+            "Handwärmer: ca. 9 x 5 cm"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 79,
+      "section": "PREIS-SENKUNG",
+      "visibleCardEvidenceCount": 4,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1.100",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            408.5,
+            169.5,
+            515.5,
+            219.8
+          ],
+          "productCandidates": [
+            "Seit Jahresanfang",
+            "über ARTIKEL dauerhaft gesenkt.",
+            "PREIS-SENKUNG",
+            "beim 8-fach Preis-Sieger"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Seit Jahresanfang",
+            "über ARTIKEL dauerhaft gesenkt.",
+            "PREIS-SENKUNG",
+            "beim 8-fach Preis-Sieger"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "2. 29",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.8,
+            518.9,
+            523,
+            547.9
+          ],
+          "productCandidates": [
+            "statt 2.49",
+            "statt 2.79",
+            "über ARTIKEL dauerhaft gesenkt."
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "statt 2.49",
+            "statt 2.79",
+            "über ARTIKEL dauerhaft gesenkt."
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "0. 79",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            130.3,
+            703.1,
+            167.2,
+            732.1
+          ],
+          "productCandidates": [
+            "statt 0.99",
+            "Salatschale",
+            "Dressing"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 300 g",
+            "gekühlt, versch. Sorten 250 ml (3.16 / l)"
+          ],
+          "evidenceLines": [
+            "statt 0.99",
+            "Salatschale",
+            "gekühlt, versch. Sorten 300 g",
+            "gekühlt, versch. Sorten 250 ml (3.16 / l)",
+            "Dressing"
+          ]
+        },
+        {
+          "card": 4,
+          "priceText": "2. 29",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.8,
+            703.1,
+            523,
+            732.1
+          ],
+          "productCandidates": [
+            "statt 2.79",
+            "statt 2.49"
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "statt 2.79",
+            "statt 2.49"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 80,
+      "section": "–6%                                      –14%",
+      "visibleCardEvidenceCount": 8,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1. 49",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            310.1,
+            150.4,
+            338.8,
+            179.4
+          ],
+          "productCandidates": [
+            "statt 1.59",
+            "Brotaufstrich",
+            "statt 1.39",
+            "statt 1.39"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)"
+          ],
+          "evidenceLines": [
+            "statt 1.59",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)",
+            "Brotaufstrich",
+            "statt 1.39",
+            "statt 1.39"
+          ]
+        },
+        {
+          "card": 2,
+          "priceText": "0. 99",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            305.4,
+            334.6,
+            343.8,
+            363.6
+          ],
+          "productCandidates": [
+            "statt 1.39",
+            "Hummus",
+            "statt 1.59"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)"
+          ],
+          "evidenceLines": [
+            "statt 1.39",
+            "Hummus",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)",
+            "statt 1.59",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)"
+          ]
+        },
+        {
+          "card": 3,
+          "priceText": "1. 19",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            491,
+            150.4,
+            515.1,
+            179.4
+          ],
+          "productCandidates": [
+            "statt 1.39",
+            "Brotaufstrich",
+            "statt 0.99"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)"
+          ],
+          "evidenceLines": [
+            "statt 1.39",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)",
+            "Brotaufstrich",
+            "statt 0.99",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)"
+          ]
+        },
+        {
+          "card": 4,
+          "priceText": "0. 79",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            484.7,
+            334.6,
+            521.6,
+            363.6
+          ],
+          "productCandidates": [
+            "statt 0.99",
+            "Hummus",
+            "statt 1.65"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)"
+          ],
+          "evidenceLines": [
+            "statt 0.99",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)",
+            "Hummus",
+            "statt 1.65",
+            "gekühlt, versch. Sorten 150 g (7.93 / kg)"
+          ]
+        },
+        {
+          "card": 5,
+          "priceText": "1. 49",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            488.7,
+            518.9,
+            517.4,
+            547.9
+          ],
+          "productCandidates": [
+            "statt 1.65",
+            "Delikatess Fleischsalat",
+            "statt 1.99"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, 400 g",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)"
+          ],
+          "evidenceLines": [
+            "statt 1.65",
+            "Delikatess Fleischsalat",
+            "gekühlt, 400 g",
+            "statt 1.99",
+            "gekühlt, versch. Sorten 200 g (3.95 / kg)"
+          ]
+        },
+        {
+          "card": 6,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            131.7,
+            703.1,
+            147.1,
+            732.1
+          ],
+          "productCandidates": [
+            "statt 1.89",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein.",
+            "Frische Tortelloni",
+            "Gnocchi"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 600 g"
+          ],
+          "evidenceLines": [
+            "statt 1.89",
+            "*Erhältlich bei Netto City (nicht in allen Sorten). Die abgebildeten Artikel können wegen des begrenzten Angebots schon am ersten Tag ausverkauft sein.",
+            "Frische Tortelloni",
+            "Gnocchi",
+            "gekühlt, versch. Sorten 600 g"
+          ]
+        },
+        {
+          "card": 7,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            310.1,
+            703.1,
+            325.5,
+            732.1
+          ],
+          "productCandidates": [
+            "statt 1.99",
+            "Doppel Sandwich",
+            "Gnocchi"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 185 g",
+            "gekühlt, versch. Sorten 600 g"
+          ],
+          "evidenceLines": [
+            "statt 1.99",
+            "gekühlt, versch. Sorten 185 g",
+            "gekühlt, versch. Sorten 600 g",
+            "Doppel Sandwich",
+            "Gnocchi"
+          ]
+        },
+        {
+          "card": 8,
+          "priceText": "1. 79",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            489.9,
+            703.1,
+            516.2,
+            732.1
+          ],
+          "productCandidates": [
+            "statt 1.99",
+            "Doppel Sandwich",
+            "statt 1.65",
+            "statt 1.99"
+          ],
+          "packSizeCandidates": [
+            "gekühlt, versch. Sorten 185 g"
+          ],
+          "evidenceLines": [
+            "statt 1.99",
+            "Doppel Sandwich",
+            "gekühlt, versch. Sorten 185 g",
+            "statt 1.65",
+            "statt 1.99"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 81,
+      "section": "Jede Woche neu entdecken",
+      "visibleCardEvidenceCount": 1,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            433.3,
+            651,
+            481.8,
+            744.1
+          ],
+          "productCandidates": [],
+          "packSizeCandidates": [],
+          "evidenceLines": []
+        }
+      ]
+    },
+    {
+      "page": 82,
+      "section": "Jede Woche neu entdecken",
+      "visibleCardEvidenceCount": 1,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            423.1,
+            651.5,
+            471.6,
+            744.6
+          ],
+          "productCandidates": [],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Aktion"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 83,
+      "section": "Jede Woche neu entdecken",
+      "visibleCardEvidenceCount": 1,
+      "classificationScope": "mixed-or-unknown",
+      "cards": [
+        {
+          "card": 1,
+          "priceText": "1.",
+          "priceRole": "unresolved",
+          "reviewStatus": "needs-review",
+          "bbox": [
+            418.9,
+            652.1,
+            467.4,
+            745.2
+          ],
+          "productCandidates": [
+            "Passende Geschenkverpackung für jeden Anlass, moderne Geschenktüten in vielen Designs und Größen."
+          ],
+          "packSizeCandidates": [],
+          "evidenceLines": [
+            "Aktion",
+            "Passende Geschenkverpackung für jeden Anlass, moderne Geschenktüten in vielen Designs und Größen."
+          ]
+        }
+      ]
+    }
+  ]
+}

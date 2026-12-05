@@ -1,0 +1,51 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages45-46-nonfood-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": [
+      45,
+      46
+    ],
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    }
+  },
+  "independentSoll": {
+    "page45": {
+      "foodCards": 0,
+      "nonfoodCards": 8,
+      "description": "SILVERCREST/SILIT cookware and kitchen utensils: premium stainless pot, bamboo cover plate, cookware set, wok pan, pressure cooker, anti-stick pan variants and premium pan."
+    },
+    "page46": {
+      "foodCards": 0,
+      "nonfoodCards": 5,
+      "description": "SILVERCREST raclette grill, mobile hood, food storage boxes, wine rack and antibacterial cutting board."
+    }
+  },
+  "parserComparison": {
+    "page45": {
+      "expectedFood": 0,
+      "priceAnchors": 15,
+      "status": "nonfood-only"
+    },
+    "page46": {
+      "expectedFood": 0,
+      "priceAnchors": 9,
+      "status": "nonfood-only"
+    },
+    "note": "Multiple UVP/last-price anchors are conditions/references; none are food offers."
+  },
+  "checks": {
+    "local": "Original rendered pages and text layer reviewed; no code change in this package",
+    "actions": "No PR-triggered CI run for current head",
+    "allCheck": "not started"
+  },
+  "acceptance": "Pages45-46 add no food cards. Remaining nonfood pages47-71 still require pagewise audit before Lidl denominator is complete."
+}

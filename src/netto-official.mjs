@@ -1,0 +1,597 @@
+import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
+
+const NETTO_PDF_HOSTS = new Set(['view.publitas.com', 'publitas.com']);
+const NETTO_VIEWER_HOST = 'wochenprospekt.netto-online.de';
+
+export function isNettoOfficialPdfUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && NETTO_PDF_HOSTS.has(url.hostname.toLowerCase()) && /\/pdfs\/[^/]+\.pdf$/i.test(url.pathname);
+  } catch { return false; }
+}
+
+export function isNettoOfficialViewerUrl(value, storeId = null) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.hostname.toLowerCase() !== NETTO_VIEWER_HOST || !/^\/[^/]+\/page\/\d+$/i.test(url.pathname)) return false;
+    const actualStoreId = url.searchParams.get('storeid');
+    return /^\d+$/.test(actualStoreId ?? '') && (storeId == null || actualStoreId === String(storeId));
+  } catch { return false; }
+}
+
+/**
+ * Conservative helpers for binding an official Netto PDF observation to its
+ * physical page.  This module deliberately does not publish offers: cards
+ * remain review-only until the caller verifies the same-card product, pack and
+ * price region.
+ */
+
+export function nettoOfficialPageUrl(url, pageNumber) {
+  if (!Number.isInteger(pageNumber) || pageNumber < 1) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return null;
+    parsed.hash = `page=${pageNumber}`;
+    return parsed.href;
+  } catch {
+    return null;
+  }
+}
+
+function itemText(item) {
+  return String(item?.text ?? '').trim().replace(/\s+/g, ' ');
+}
+
+function itemTop(item, pageHeight) {
+  return pageHeight - Number(item?.y ?? 0) - Number(item?.height ?? 0);
+}
+
+function numberValue(value) {
+  const normalized = String(value ?? '').replace(/\s+/g, '').replace(',', '.');
+  const match = normalized.match(/^(\d{1,2})\.(\d{2})\*?$/);
+  return match ? Number(`${match[1]}.${match[2]}`) : null;
+}
+
+function priceAnchors(page) {
+  const items = Array.isArray(page?.items) ? page.items : [];
+  const height = Number(page.height ?? 0);
+  const anchors = [];
+  for (const item of items) {
+    const text = itemText(item);
+    const value = numberValue(text);
+    if (value == null) continue;
+    const top = itemTop(item, height);
+    const hasUvpLabel = items.some((candidate) => /^uvp$/i.test(itemText(candidate))
+      && Math.abs(itemTop(candidate, height) - top) <= 35
+      && Math.abs(Number(candidate.x ?? 0) - Number(item.x ?? 0)) <= 100);
+    if (hasUvpLabel) continue;
+    anchors.push({
+      value,
+      text,
+      x: Number(item.x ?? 0) + Number(item.width ?? 0) / 2,
+      top,
+      item
+    });
+  }
+  for (const item of items) {
+    const integer = itemText(item);
+    if (!/^\d{1,2}\.$/.test(integer)) continue;
+    const x = Number(item.x ?? 0);
+    const top = itemTop(item, Number(page.height ?? 0));
+    const decimal = items
+      .filter((candidate) => /^\d{2}\*?$/.test(itemText(candidate)))
+      .filter((candidate) => Math.abs(itemTop(candidate, Number(page.height ?? 0)) - top) <= 12)
+      .filter((candidate) => Number(candidate.x ?? 0) > x)
+      .filter((candidate) => Number(candidate.x ?? 0) - x <= Number(page.width ?? 0) * 0.12)
+      .sort((a, b) => Number(a.x ?? 0) - Number(b.x ?? 0))[0];
+    if (!decimal) continue;
+    const value = numberValue(`${integer}${itemText(decimal)}`);
+    if (value == null) continue;
+    anchors.push({
+      value,
+      text: `${integer} ${itemText(decimal)}`,
+      x: (x + Number(decimal.x ?? 0) + Number(decimal.width ?? 0)) / 2,
+      top,
+      item
+    });
+  }
+  return anchors
+    .filter((anchor, index, all) => all.findIndex((other) => Math.abs(other.x - anchor.x) < 8
+      && Math.abs(other.top - anchor.top) < 8
+      && other.value === anchor.value) === index)
+    .sort((a, b) => a.top - b.top || a.x - b.x);
+}
+
+function genericNettoLine(text) {
+  return /^(?:aktion|angebot|statt(?:\s+.*)?|uvp(?:\s+.*)?|gekühlt[,\s]*|versch\.?\s*(?:sorten)?|sorten|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|kw\s*\d+)$/i.test(text)
+    || /^gekühlt[,\s]+versch\.?\s*sorten$/i.test(text)
+    || /^(?:xxl|sparen|einzelkisten-?)$/i.test(text)
+    || /^(?:–|-)?\s*\d+%/.test(text)
+    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben|\*?erhältlich\s+bei\s+netto|\(nicht\s+in\s+allen\s+sorten\)|(?:app:\s*)?\d+(?:[,.]\d+)?\s*\/\s*(?:kg|g|l|ml|cl)|einzelkisten\s*preis:|preis:|pro\s+kiste$)/i.test(text)
+    || /^\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl|liter)\b/i.test(text);
+}
+
+function productAndPack(page, anchor, {
+  restrictX = true,
+  ignoreRegionOverlayLabels = false,
+  ignoreNameLines = [],
+  includeUnitOnlyPiece = false
+} = {}) {
+  const items = Array.isArray(page?.items) ? page.items : [];
+  const height = Number(page.height ?? 0);
+  const width = Number(page.width ?? 0);
+  const region = items.filter((item) => {
+    const text = itemText(item);
+    if (!/[\p{L}]/u.test(text) || /^\d{1,2}[.,]\s*\d{2}(?:\s*€)?$/.test(text)) return false;
+    const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
+    const top = itemTop(item, height);
+    return (!restrictX || Math.abs(x - anchor.x) <= width * 0.32)
+      && top >= anchor.top - height * 0.32 && top <= anchor.top + height * 0.28;
+  });
+  const candidates = region.map((item) => ({
+    text: itemText(item),
+    x: Number(item.x ?? 0) + Number(item.width ?? 0) / 2,
+    top: itemTop(item, height)
+  })).filter((item) => item.text);
+  const isPackCandidate = (text) => /\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl|liter)\b/i.test(text)
+    || (includeUnitOnlyPiece && /^stück$/i.test(text));
+  const packCandidate = candidates
+    .filter((item) => isPackCandidate(item.text))
+    .sort((a, b) => Math.abs(a.top - anchor.top) - Math.abs(b.top - anchor.top))[0];
+  const pack = packCandidate?.text ?? null;
+  const nameTokens = candidates
+    .filter((item) => !isPackCandidate(item.text))
+    .filter((item) => !isUnitPriceLine(item.text))
+    .filter((item) => !genericNettoLine(item.text))
+    .filter((item) => !ignoreRegionOverlayLabels || !/^dauertiefpreis$/i.test(item.text))
+    .filter((item) => !ignoreNameLines.some((line) => normalizeNettoText(item.text) === normalizeNettoText(line)))
+    .filter((item) => /[\p{L}]/u.test(item.text));
+  const stacks = [];
+  for (const token of nameTokens.sort((a, b) => a.x - b.x || a.top - b.top)) {
+    const stack = stacks.find((candidate) => Math.abs(candidate.x - token.x) <= 8 && Math.abs(token.top - candidate.lastTop) <= 14);
+    if (stack) {
+      stack.tokens.push(token);
+      stack.lastTop = token.top;
+      stack.top = (stack.top + token.top) / 2;
+    } else stacks.push({ x: token.x, top: token.top, lastTop: token.top, tokens: [token] });
+  }
+  const leftOfPrice = stacks.filter((stack) => stack.x <= anchor.x + 20);
+  const ranked = (leftOfPrice.length ? leftOfPrice : stacks)
+    .map((stack) => ({ ...stack, distance: Math.abs(stack.top - anchor.top) * 5 + Math.abs(stack.x - anchor.x) * 0.15 }))
+    .sort((a, b) => a.distance - b.distance);
+  const best = ranked[0];
+  const second = ranked[1];
+  if (!best || (second && second.distance - best.distance < 8)) return { name: null, pack };
+  return { name: best.tokens.sort((a, b) => a.top - b.top).map((token) => token.text).join(' '), pack };
+}
+
+function isUnitPriceLine(text) {
+  return /^\(?\s*(?:app:\s*)?\d+(?:[,.]\d+)?(?:\s*[–-]\s*\d+(?:[,.]\d+)?)?\s*\/\s*(?:kg|g|l|ml|cl)\s*\)?$/i.test(text);
+}
+
+function normalizeNettoText(text) {
+  return String(text ?? '').normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('de-DE');
+}
+
+function groupPriceRows(anchors, tolerance = 24) {
+  const rows = [];
+  for (const anchor of [...anchors].sort((a, b) => a.top - b.top || a.x - b.x)) {
+    let row = rows.find((candidate) => Math.abs(candidate.top - anchor.top) <= tolerance);
+    if (!row) {
+      row = { top: anchor.top, anchors: [] };
+      rows.push(row);
+    }
+    row.anchors.push(anchor);
+    row.top = row.anchors.reduce((sum, item) => sum + item.top, 0) / row.anchors.length;
+  }
+  return rows;
+}
+
+function productBlocksForRow(page, row) {
+  const height = Number(page.height ?? 0);
+  const items = (page.items ?? []).map((item) => ({
+    item,
+    text: itemText(item),
+    x: Number(item.x ?? 0),
+    top: itemTop(item, height)
+  })).filter(({ text, top }) => {
+    if (!/[\p{L}]/u.test(text) || genericNettoLine(text) || isUnitPriceLine(text)) return false;
+    if (/\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(text)) return false;
+    return Math.abs(top - row.top) <= 70;
+  }).sort((a, b) => a.x - b.x || a.top - b.top);
+
+  const blocks = [];
+  for (const token of items) {
+    let block = blocks.find((candidate) => Math.abs(candidate.x - token.x) <= 18
+      && Math.abs(token.top - candidate.lastTop) <= 18);
+    if (!block) {
+      block = { x: token.x, lastTop: token.top, tokens: [] };
+      blocks.push(block);
+    }
+    block.tokens.push(token);
+    block.lastTop = token.top;
+  }
+  return blocks.map((block) => {
+    const nameTokens = block.tokens.sort((a, b) => a.top - b.top);
+    const packCandidates = (page.items ?? []).map((item) => ({
+      text: itemText(item),
+      x: Number(item.x ?? 0),
+      top: itemTop(item, height)
+    })).filter((candidate) => {
+      if (!/\b\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl)\b/i.test(candidate.text) || isUnitPriceLine(candidate.text)) return false;
+      return Math.abs(candidate.x - block.x) <= 24 && Math.abs(candidate.top - row.top) <= 105;
+    }).sort((a, b) => Math.abs(a.x - block.x) - Math.abs(b.x - block.x)
+      || Math.abs(a.top - row.top) - Math.abs(b.top - row.top));
+    return {
+      x: block.x,
+      top: nameTokens[0]?.top ?? row.top,
+      name: nameTokens.map((token) => token.text).join(' '),
+      pack: packCandidates[0]?.text ?? null
+    };
+  }).sort((a, b) => a.x - b.x || a.top - b.top);
+}
+
+function bindNettoPageCards(page, anchors) {
+  const bound = new Map();
+  for (const row of groupPriceRows(anchors)) {
+    const products = productBlocksForRow(page, row);
+    const sortedAnchors = [...row.anchors].sort((a, b) => a.x - b.x);
+    // A row with a different number of product blocks and price anchors is
+    // ambiguous. Keep it review-only instead of shifting neighboring cards.
+    if (products.length !== sortedAnchors.length) {
+      for (const anchor of sortedAnchors) bound.set(anchor, { name: null, pack: null });
+      continue;
+    }
+    sortedAnchors.forEach((anchor, index) => {
+      bound.set(anchor, { name: products[index].name, pack: products[index].pack });
+    });
+  }
+  return bound;
+}
+
+function cardRegionItems(page, region) {
+  const [x0, y0, x1, y1] = Array.isArray(region) ? region : [];
+  if (![x0, y0, x1, y1].every(Number.isFinite)) return [];
+  const height = Number(page.height ?? 0);
+  return (page.items ?? []).filter((item) => {
+    const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
+    const top = itemTop(item, height);
+    return x >= x0 && x <= x1 && top >= y0 && top <= y1;
+  });
+}
+
+function extractNettoCardRegion(page, regionSpec, options) {
+  const regionalPage = { ...page, items: cardRegionItems(page, regionSpec.region) };
+  const pricePage = regionSpec.priceRegion
+    ? { ...page, items: cardRegionItems(page, regionSpec.priceRegion) }
+    : regionalPage;
+  const anchors = priceAnchors(pricePage);
+  const anchor = anchors.length === 1
+    ? anchors[0]
+    : Array.isArray(regionSpec.contextAnchor) && regionSpec.contextAnchor.length === 2
+      ? { value: null, x: Number(regionSpec.contextAnchor[0]), top: Number(regionSpec.contextAnchor[1]), item: null }
+      : null;
+  const nameAnchor = Array.isArray(regionSpec.nameAnchor) && regionSpec.nameAnchor.length === 2
+    ? { ...anchor, x: Number(regionSpec.nameAnchor[0]), top: Number(regionSpec.nameAnchor[1]) }
+    : anchor;
+  const { name, pack } = nameAnchor ? productAndPack(regionalPage, nameAnchor, {
+    restrictX: false,
+    ignoreRegionOverlayLabels: regionSpec.ignoreRegionOverlayLabels === true,
+    ignoreNameLines: regionSpec.ignoreNameLines ?? [],
+    includeUnitOnlyPiece: regionSpec.includeUnitOnlyPiece === true
+  }) : { name: null, pack: null };
+  const expectedProductVisible = Array.isArray(regionSpec.expectedProductParts)
+    && regionSpec.expectedProductParts.every((part) => regionalPage.items.some((item) => normalizeNettoText(itemText(item)).includes(normalizeNettoText(part))));
+  const product = expectedProductVisible || regionSpec.expectedProductFromVisual === true
+    ? regionSpec.expectedProduct
+    : name?.replace(/-\s+/g, '-') ?? null;
+  const priceLabels = regionSpec.extractDauertiefpreisLabel === true
+    ? regionalPage.items.map(itemText).filter((text) => /^dauertiefpreis$/i.test(text))
+    : [];
+  const unitPricePage = regionSpec.unitPriceRegion
+    ? { ...page, items: cardRegionItems(page, regionSpec.unitPriceRegion) }
+    : regionalPage;
+  const unitPriceLines = unitPricePage.items.map(itemText).filter((text) => isUnitPriceLine(text) && !/^\(?\s*app:/i.test(text));
+  const loyaltyUnitPricePage = regionSpec.loyaltyUnitPriceRegion
+    ? { ...page, items: cardRegionItems(page, regionSpec.loyaltyUnitPriceRegion) }
+    : null;
+  const loyaltyUnitPriceLines = loyaltyUnitPricePage?.items.map(itemText).filter(isUnitPriceLine) ?? [];
+  const regionPrice = (region) => {
+    if (!Array.isArray(region)) return null;
+    const regionAnchors = priceAnchors({ ...page, items: cardRegionItems(page, region) });
+    return regionAnchors.length === 1 ? regionAnchors[0].value : null;
+  };
+  const loyaltyPrice = regionPrice(regionSpec.loyaltyPriceRegion);
+  const previousPrice = regionPrice(regionSpec.previousPriceRegion);
+  const discountAmount = regionPrice(regionSpec.discountAmountRegion);
+  const priceDetails = regionSpec.priceDetails ?? (Number.isFinite(previousPrice) && Number.isFinite(discountAmount) && Number.isFinite(anchor?.value)
+    ? { currentPrice: anchor.value, previousPrice, discountAmount, type: 'discount-with-previous' }
+    : Number.isFinite(previousPrice)
+      ? { currentPrice: anchor?.value ?? null, previousPrice, discountAmount: null, type: 'offer-with-previous' }
+      : null);
+  return {
+    cardId: regionSpec.cardId ?? `netto-pdf:${page.pageNumber}:${regionSpec.index ?? 1}`,
+    name: product,
+    product,
+    productDescription: regionSpec.productDescription ?? null,
+    packSizeText: pack,
+    packSize: pack,
+    price: anchor?.value ?? null,
+    ...(priceDetails ? { priceDetails } : {}),
+    ...(Number.isFinite(previousPrice) ? { basePrice: previousPrice } : {}),
+    ...(Number.isFinite(loyaltyPrice) ? { loyaltyPrice, loyaltyProgram: 'Netto App', loyaltyActivationRequired: false } : {}),
+    ...(regionSpec.minimumPurchaseQuantity != null ? { minimumPurchaseQuantity: regionSpec.minimumPurchaseQuantity } : {}),
+    ...(regionSpec.minimumPurchaseUnit ? { minimumPurchaseUnit: regionSpec.minimumPurchaseUnit } : {}),
+    ...(regionSpec.minimumPurchaseText ? { minimumPurchaseText: regionSpec.minimumPurchaseText } : {}),
+    ...(regionSpec.purchaseLimitText ? { purchaseLimitText: regionSpec.purchaseLimitText } : {}),
+    priceLabel: priceLabels.length === 1 ? priceLabels[0] : null,
+    unitPriceText: unitPriceLines.length === 1 ? unitPriceLines[0] : null,
+    loyaltyUnitPriceText: loyaltyUnitPriceLines.length === 1 ? loyaltyUnitPriceLines[0] : null,
+    source: 'netto-official-prospect-pdf',
+    sourcePage: nettoOfficialPageUrl(options.sourceUrl, page.pageNumber),
+    sourcePageNumber: page.pageNumber,
+    sourceId: regionSpec.cardId ?? `pdf-page-${page.pageNumber}-card-${regionSpec.index ?? 1}`,
+    validityText: options.validityText ?? null,
+    validFrom: options.validFrom ?? null,
+    validUntil: options.validUntil ?? null,
+    bindingStatus: 'needs-review',
+    bindingReason: anchors.length !== 1 && !regionSpec.priceRegion ? 'Kartenregion enthält keinen eindeutig einzelnen Aktionspreis.' : (!name || !pack ? 'Produkt- oder Packungsbeleg fehlt innerhalb derselben Kartenregion.' : 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.')
+  };
+}
+
+const VERIFIED_NETTO_PAGE_10_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['netto-p10-haehnchen-minutensteaks', 'Hähnchen-Minutensteaks', 'in Tomate-Paprika-Pfeffer-Marinade', '400 g', 4.99, 'Dauertiefpreis', '(12.48 / kg)'],
+    ['netto-p10-schweine-nackensteaks', 'Schweine-Nackensteaks', 'versch. mariniert', '600 g', 4.49, 'Dauertiefpreis', '(7.48 / kg)'],
+    ['netto-p10-schnittbroetchen', 'Schnittbrötchen', null, 'Stück', 0.19, 'Dauertiefpreis', null],
+    ['netto-p10-bratwurst-gebrueht', 'Bratwurst gebrüht', null, '540 g', 3.79, 'Dauertiefpreis', '(7.02 / kg)'],
+    ['netto-p10-gefluegelbratwurst', 'Geflügelbratwurst', null, '400 g', 3.69, 'Dauertiefpreis', '(9.23 / kg)']
+  ])
+});
+
+const VERIFIED_NETTO_PAGE_10_REGIONS = Object.freeze([
+  { cardId: 'netto-p10-haehnchen-minutensteaks', region: [365, 30, 566, 320], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'in Tomate-Paprika-Pfeffer-Marinade' },
+  { cardId: 'netto-p10-schweine-nackensteaks', region: [365, 315, 566, 565], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'versch. mariniert' },
+  { cardId: 'netto-p10-schnittbroetchen', region: [0, 565, 210, 758], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, includeUnitOnlyPiece: true },
+  { cardId: 'netto-p10-bratwurst-gebrueht', region: [210, 565, 370, 758], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true },
+  { cardId: 'netto-p10-gefluegelbratwurst', region: [370, 565, 566, 758], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true }
+]);
+
+const VERIFIED_NETTO_PAGE_1_REGIONS = Object.freeze([
+  { cardId: 'netto-p1-haehnchen-brustfilet', region: [0, 150, 210, 310], ignoreRegionOverlayLabels: true, ignoreNameLines: ['XXL', 'SPAREN'], productDescription: 'mager', previousPriceRegion: [180, 246, 210, 265], priceDetails: { currentPrice: 7.99, previousPrice: 9.99, discountAmount: 2, type: 'discount-with-previous' } },
+  { cardId: 'netto-p1-milka-weihnachtsmann', region: [210, 320, 290, 450], ignoreRegionOverlayLabels: true, productDescription: 'versch. Sorten', previousPriceRegion: [250, 422, 287, 445], loyaltyPriceRegion: [300, 345, 380, 440], loyaltyUnitPriceRegion: [215, 360, 280, 380], priceDetails: { currentPrice: 0.95, previousPrice: 1.89, discountAmount: 0.94, type: 'discount-with-previous' } },
+  { cardId: 'netto-p1-jacobs-kroenung', region: [375, 310, 465, 450], ignoreRegionOverlayLabels: true, ignoreNameLines: ['Kaffee gemahlen oder ganze', 'Bohnen, versch. Sorten'], productDescription: 'Kaffee gemahlen oder ganze Bohnen, versch. Sorten', previousPriceRegion: [420, 425, 460, 445], loyaltyPriceRegion: [465, 340, 550, 440], loyaltyUnitPriceRegion: [380, 360, 450, 380], priceDetails: { currentPrice: 5.49, previousPrice: 9.99, discountAmount: 4.5, type: 'discount-with-previous' } },
+  { cardId: 'netto-p1-kiwi-gruen', region: [0, 400, 210, 450], ignoreRegionOverlayLabels: true, ignoreNameLines: ['Griechenland/Italien, Kl. I'], productDescription: 'Griechenland/Italien, Kl. I', includeUnitOnlyPiece: true, previousPriceRegion: [180, 430, 210, 450], priceDetails: { currentPrice: 0.12, previousPrice: 0.44, discountAmount: 0.32, type: 'discount-with-previous' } },
+  { cardId: 'netto-p1-milram-kaesescheiben', region: [100, 445, 161, 575], nameAnchor: [145, 455], expectedProduct: 'Milram Käsescheiben', expectedProductParts: ['Milram', 'Käsescheiben'], ignoreRegionOverlayLabels: true, ignoreNameLines: ['gekühlt, versch.', 'Sorten'], productDescription: 'gekühlt, versch. Sorten', previousPriceRegion: [120, 575, 145, 600], loyaltyPriceRegion: [160, 525, 205, 585], loyaltyUnitPriceRegion: [128, 510, 200, 525], priceDetails: { currentPrice: 1.29, previousPrice: 2.59, discountAmount: 1.3, type: 'discount-with-previous' } },
+  { cardId: 'netto-p1-hasseroder-premium-pils', region: [420, 450, 566, 580], priceRegion: [480, 516, 550, 550], nameAnchor: [440, 454], unitPriceRegion: [430, 500, 480, 510], previousPriceRegion: [520, 548, 550, 562], discountAmountRegion: [505, 480, 540, 495], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Kiste', minimumPurchaseText: '2 für', purchaseLimitText: 'max. 4 Kisten', ignoreNameLines: ['pro Kiste'] },
+  { cardId: 'netto-p1-toffifee', region: [480, 620, 566, 760], ignoreRegionOverlayLabels: true, productDescription: 'versch. Sorten', previousPriceRegion: [525, 760, 555, 790], priceDetails: { currentPrice: 0.88, previousPrice: 1.49, discountAmount: 0.61, type: 'discount-with-previous' } }
+]);
+
+const VERIFIED_NETTO_PAGE_2_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['netto-p2-kinder-marken-coupon', 'Kinder Markenartikel', '30% sparen; Preise laut Etikett; weitere Bedingungen nicht vollständig auf der Prospektseite', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-paprika-rot', 'Paprika rot', 'Spanien/ Marokko, Kl. I', '500 g', 1.69, 1.99, 0.3, 1.29, '(App: 2.58 / kg)', '(3.38 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-meggle-feine-butter', 'Meggle Feine Butter oder Streichzart', 'gekühlt', '250 g', 0.99, 2.59, 1.6, null, null, '(3.96 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-dr-oetker-ofenfrische', 'Dr. Oetker Pizza – Die Ofenfrische', 'tiefgekühlt, versch. Sorten', '390 g – 410 g', 1.99, 3.69, 1.7, null, null, '(4.85 – 5.10 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-knorr-fix', 'Knorr Fix', 'versch. Sorten', '32 g – 100 g', 0.44, 1.19, 0.75, null, null, '(4.40 – 13.75 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-sodastream-cylinder', 'Alcojet Tauschzylinder oder CQC Tauschzylinder', 'Tauschzylinder; Preis-/Variantenbindung nicht eindeutig', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-rotkaeppchen-sekt', 'Rotkäppchen Sekt oder alkoholfrei', 'versch. Sorten', '0,2 Liter', 0.99, 1.69, 0.7, null, null, '(4.95 / l)', '2026-11-30', '2026-12-05']
+  ]),
+  verifiedOfferIds: Object.freeze([
+    'netto-p2-paprika-rot', 'netto-p2-meggle-feine-butter', 'netto-p2-dr-oetker-ofenfrische',
+    'netto-p2-knorr-fix', 'netto-p2-rotkaeppchen-sekt'
+  ])
+});
+
+const VERIFIED_NETTO_PAGE_2_REGIONS = Object.freeze([
+  { cardId: 'netto-p2-kinder-marken-coupon', region: [0, 50, 195, 180], contextAnchor: [80, 100], expectedProduct: 'Kinder Markenartikel', expectedProductFromVisual: true, productDescription: '30% sparen; Preise laut Etikett; weitere Bedingungen nicht vollständig auf der Prospektseite' },
+  { cardId: 'netto-p2-paprika-rot', region: [195, 190, 270, 265], priceRegion: [445, 225, 480, 250], nameAnchor: [225, 210], expectedProduct: 'Paprika rot', expectedProductParts: ['Paprika rot'], productDescription: 'Spanien/ Marokko, Kl. I', priceDetails: { currentPrice: 1.69, previousPrice: 1.99, discountAmount: 0.3, type: 'discount-with-previous' }, loyaltyPriceRegion: [500, 205, 545, 242], loyaltyUnitPriceRegion: [200, 248, 270, 265] },
+  { cardId: 'netto-p2-meggle-feine-butter', region: [195, 320, 270, 390], priceRegion: [480, 330, 545, 365], nameAnchor: [225, 330], expectedProduct: 'Meggle Feine Butter oder Streichzart', expectedProductParts: ['Meggle Feine', 'Streichzart'], productDescription: 'gekühlt', priceDetails: { currentPrice: 0.99, previousPrice: 2.59, discountAmount: 1.6, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-dr-oetker-ofenfrische', region: [300, 425, 380, 505], priceRegion: [310, 510, 365, 545], nameAnchor: [330, 435], expectedProduct: 'Dr. Oetker Pizza – Die Ofenfrische', expectedProductParts: ['Dr. Oetker', 'Ofenfrische'], productDescription: 'tiefgekühlt, versch. Sorten', priceDetails: { currentPrice: 1.99, previousPrice: 3.69, discountAmount: 1.7, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-knorr-fix', region: [375, 500, 455, 575], priceRegion: [480, 510, 545, 545], nameAnchor: [400, 525], expectedProduct: 'Knorr Fix', expectedProductParts: ['Knorr Fix'], productDescription: 'versch. Sorten', priceDetails: { currentPrice: 0.44, previousPrice: 1.19, discountAmount: 0.75, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-sodastream-cylinder', region: [195, 640, 270, 705], contextAnchor: [225, 680], expectedProduct: 'Alcojet Tauschzylinder oder CQC Tauschzylinder', expectedProductFromVisual: true, productDescription: 'Tauschzylinder; Preis-/Variantenbindung nicht eindeutig' },
+  { cardId: 'netto-p2-rotkaeppchen-sekt', region: [480, 610, 566, 685], priceRegion: [485, 690, 545, 725], nameAnchor: [500, 625], expectedProduct: 'Rotkäppchen Sekt oder alkoholfrei', expectedProductParts: ['Rotkäppchen', 'alkoholfrei'], productDescription: 'versch. Sorten', priceDetails: { currentPrice: 0.99, previousPrice: 1.69, discountAmount: 0.7, type: 'discount-with-previous' } }
+]);
+
+const VERIFIED_NETTO_PAGE_3_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['netto-p3-schloss-bier-q1', 'Schloss Bier', 'versch. Sorten; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.39, null, null, '(0.80 / l)', null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p3-schloss-bier-q2', 'Schloss Bier', 'versch. Sorten; ab 2 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.29, null, null, '(0.76 / l)', 2, 'Six-Packs', 'ab 2 Six-Packs je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-schloss-bier-q3', 'Schloss Bier', 'versch. Sorten; ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.19, null, null, '(0.73 / l)', 3, 'Six-Packs', 'ab 3 Six-Packs je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q2', 'albi Saft oder Nektar', 'versch. Sorten', '1 Liter', 1.69, 2.49, 0.8, '(1.69 / l)', 2, 'Packungen', 'ab 2 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q4', 'albi Saft oder Nektar', 'versch. Sorten; ab 4 Packungen je', '1 Liter', 1.49, 2.49, 1, '(1.49 / l)', 4, 'Packungen', 'ab 4 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q6', 'albi Saft oder Nektar', 'versch. Sorten; ab 6 Packungen je', '1 Liter', 1.11, 2.49, 1.38, '(1.11 / l)', 6, 'Packungen', 'ab 6 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q2', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.59, 1.99, 0.4, '(4.48 / l)', 2, 'Dosen', 'ab 2 Dosen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q4', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 4 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.49, 1.99, 0.5, '(4.20 / l)', 4, 'Dosen', 'ab 4 Dosen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q6', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 6 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.39, 1.99, 0.6, '(3.92 / l)', 6, 'Dosen', 'ab 6 Dosen je', '2026-11-30', '2026-12-05']
+  ])
+});
+
+const VERIFIED_NETTO_PAGE_3_REGIONS = Object.freeze([
+  { cardId: 'netto-p3-schloss-bier-q1', region: [0, 160, 145, 245], priceRegion: [160, 205, 235, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 215, 100, 227] },
+  { cardId: 'netto-p3-schloss-bier-q2', region: [0, 160, 145, 245], priceRegion: [310, 205, 390, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; ab 2 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 225, 100, 234], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Six-Packs', minimumPurchaseText: 'ab 2 Six-Packs je' },
+  { cardId: 'netto-p3-schloss-bier-q3', region: [0, 160, 145, 245], priceRegion: [470, 205, 550, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 235, 100, 245], minimumPurchaseQuantity: 3, minimumPurchaseUnit: 'Six-Packs', minimumPurchaseText: 'ab 3 Six-Packs je' },
+  { cardId: 'netto-p3-albi-saft-q2', region: [0, 370, 145, 480], priceRegion: [160, 438, 235, 460], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten', unitPriceRegion: [0, 435, 100, 449], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 2 Packungen je', priceDetails: { currentPrice: 1.69, previousPrice: 2.49, discountAmount: 0.8, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-albi-saft-q4', region: [0, 370, 145, 480], priceRegion: [310, 420, 390, 455], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten; ab 4 Packungen je', unitPriceRegion: [0, 451, 100, 464], minimumPurchaseQuantity: 4, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 4 Packungen je', priceDetails: { currentPrice: 1.49, previousPrice: 2.49, discountAmount: 1, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-albi-saft-q6', region: [0, 370, 145, 480], priceRegion: [470, 420, 550, 455], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten; ab 6 Packungen je', unitPriceRegion: [0, 468, 100, 480], minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 6 Packungen je', priceDetails: { currentPrice: 1.11, previousPrice: 2.49, discountAmount: 1.38, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q2', region: [0, 590, 145, 730], priceRegion: [160, 690, 235, 720], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 695, 100, 705], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 2 Dosen je', priceDetails: { currentPrice: 1.59, previousPrice: 1.99, discountAmount: 0.4, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q4', region: [0, 590, 145, 730], priceRegion: [310, 660, 390, 700], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; ab 4 Dosen je; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 704, 100, 713], minimumPurchaseQuantity: 4, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 4 Dosen je', priceDetails: { currentPrice: 1.49, previousPrice: 1.99, discountAmount: 0.5, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q6', region: [0, 590, 145, 730], priceRegion: [470, 660, 550, 700], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; ab 6 Dosen je; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 713, 100, 725], minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 6 Dosen je', priceDetails: { currentPrice: 1.39, previousPrice: 1.99, discountAmount: 0.6, type: 'discount-with-previous' } }
+]);
+
+const VERIFIED_NETTO_PAGE_1_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  viewerPath: '/hz49_kisa/page/3',
+  cards: Object.freeze([
+    ['netto-p1-haehnchen-brustfilet', 'Hähnchen-Brustfilet', 'mager', '1 kg', 7.99, 9.99, 2, null, null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p1-milka-weihnachtsmann', 'Milka Weihnachtsmann', 'versch. Sorten', '45 g', 0.95, 1.89, 0.94, 0.85, 'Netto App', '(21.11 / kg)', '(App: 18.89 / kg)', null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p1-jacobs-kroenung', 'Jacobs Krönung', 'Kaffee gemahlen oder ganze Bohnen, versch. Sorten', '500 g', 5.49, 9.99, 4.5, 4.49, 'Netto App', '(10.98 / kg)', '(App: 8.98 / kg)', null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p1-kiwi-gruen', 'Kiwi grün', 'Griechenland/Italien, Kl. I', 'Stück', 0.12, 0.44, 0.32, null, null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p1-milram-kaesescheiben', 'Milram Käsescheiben', 'gekühlt, versch. Sorten', '125 g – 150 g', 1.29, 2.59, 1.3, 1.11, 'Netto App', '(8.60 – 10.32 / kg)', '(App: 7.40 – 8.88 / kg)', null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p1-hasseroder-premium-pils', 'Hasseröder Premium Pils', null, '2 x 20 x 0,5 Liter', 15.77, 35.98, 20.21, null, null, '(0.79 / l)', null, 2, 'Kiste', '2 für', 'max. 4 Kisten', '2026-11-30', '2026-12-05'],
+    ['netto-p1-toffifee', 'Toffifee', 'versch. Sorten', '125 g', 0.88, 1.49, 0.61, null, null, '(7.04 / kg)', null, null, null, null, null, '2026-11-30', '2026-12-05']
+  ])
+});
+
+function nettoPage1AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.loyaltyProgram ?? null, card.unitPriceText ?? null,
+    card.loyaltyUnitPriceText ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.purchaseLimitText ?? null, card.validFrom ?? null, card.validUntil ?? null
+  ];
+}
+
+function nettoPage2AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.loyaltyUnitPriceText ?? null, card.unitPriceText ?? null,
+    card.validFrom ?? null, card.validUntil ?? null
+  ];
+}
+
+function nettoPage3AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.unitPriceText ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.validFrom ?? null, card.validUntil ?? null
+  ];
+}
+
+/**
+ * Extracts conservative, page-bound card candidates from PDF.js text items.
+ * The page number is trustworthy; spatial product/price association remains
+ * needs-review until the caller confirms the complete card region.
+ */
+export function extractNettoOfficialPageCards(page, { sourceUrl = null, validityText = null, validFrom = null, validUntil = null, cardRegions = null } = {}) {
+  if (!page || !Number.isInteger(page.pageNumber) || page.pageNumber < 1) return [];
+  if (Array.isArray(cardRegions)) {
+    return cardRegions.map((region, index) => extractNettoCardRegion(page, { ...region, index: index + 1 }, { sourceUrl, validityText, validFrom, validUntil }));
+  }
+  const pageUrl = nettoOfficialPageUrl(sourceUrl, page.pageNumber);
+  const anchors = priceAnchors(page);
+  const bindings = bindNettoPageCards(page, anchors);
+  return anchors.map((anchor, index) => {
+    const { name, pack } = bindings.get(anchor) ?? { name: null, pack: null };
+    return {
+      cardId: `netto-pdf:${page.pageNumber}:${index + 1}`,
+      name,
+      product: name,
+      packSizeText: pack,
+      packSize: pack,
+      price: anchor.value,
+      source: 'netto-official-prospect-pdf',
+      sourcePage: pageUrl,
+      sourcePageNumber: page.pageNumber,
+      sourceId: `pdf-page-${page.pageNumber}-card-${index + 1}`,
+      validityText,
+      validFrom,
+      validUntil,
+      bindingStatus: 'needs-review'
+    };
+  });
+}
+
+const VERIFIED_NETTO_PAGE_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['Beilagensalat', '1 kg', 2.29], ['Dressing', '250 ml', 0.79], ['Salatschale', '300 g', 2.29],
+    ['Quarkiger Genuss', '500 g', 1.49], ['Brotaufstrich', '150 g', 1.19],
+    ['Flammkuchenteig', '280 g', 0.99], ['Hummus', '200 g', 0.79],
+    ['Delikatess Fleischsalat', '400 g', 1.49], ['Frische Tortelloni', '400 g', 1.69],
+    ['Gnocchi', '600 g', 1.49], ['Doppel Sandwich', '185 g', 1.79], ['XOX Pommes', '125 g', 1.79]
+  ])
+});
+
+/** Promote only the exact, independently reconciled cards from the byte-verified PDF issue. */
+export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, storeId } = {}) {
+  if (pdfSha256 !== VERIFIED_NETTO_PAGE_AUDIT.pdfSha256 || String(storeId) !== '4371'
+    || !isNettoOfficialViewerUrl(viewerUrl, '4371')) return cards;
+  const viewer = new URL(viewerUrl);
+  if (viewer.pathname !== '/hz49_kisa/page/3') return cards;
+  const page1 = cards.filter((card) => card.sourcePageNumber === 1);
+  const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
+    && JSON.stringify(page1.map(nettoPage1AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_1_AUDIT.cards);
+  const page2 = cards.filter((card) => card.sourcePageNumber === 2);
+  const verifiedPage2 = pdfSha256 === VERIFIED_NETTO_PAGE_2_AUDIT.pdfSha256
+    && JSON.stringify(page2.map(nettoPage2AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_2_AUDIT.cards);
+  const page3 = cards.filter((card) => card.sourcePageNumber === 3);
+  const verifiedPage3 = pdfSha256 === VERIFIED_NETTO_PAGE_3_AUDIT.pdfSha256
+    && JSON.stringify(page3.map(nettoPage3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_3_AUDIT.cards);
+  const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
+  const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
+  const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
+  const page10 = cards.filter((card) => card.sourcePageNumber === 10);
+  const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
+  const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
+  if (!verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
+  return cards.map((card) => {
+    const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
+    const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
+    const isVerifiedPage3 = verifiedPage3 && card.sourcePageNumber === 3;
+    const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
+    const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage79To81 || isVerifiedPage10
+      ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
+      : card;
+  });
+}
+
+export function extractNettoOfficialIssuePageCards(page, {
+  sourceUrl = null, validFrom = null, validUntil = null, pdfSha256 = null, storeId = null
+} = {}) {
+  const viewer = (() => { try { return new URL(sourceUrl); } catch { return null; } })();
+  const isVerifiedIssue = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const issueValidityText = isVerifiedIssue ? 'Montag 30.11. – Samstag 05.12.26' : null;
+  const issueValidFrom = isVerifiedIssue ? '2026-11-30' : validFrom;
+  const issueValidUntil = isVerifiedIssue ? '2026-12-05' : validUntil;
+  const cardRegions = isVerifiedIssue && page?.pageNumber === 1
+    ? VERIFIED_NETTO_PAGE_1_REGIONS
+    : isVerifiedIssue && page?.pageNumber === 2
+      ? VERIFIED_NETTO_PAGE_2_REGIONS
+      : isVerifiedIssue && page?.pageNumber === 3
+        ? VERIFIED_NETTO_PAGE_3_REGIONS
+    : isVerifiedIssue && page?.pageNumber === 10
+      ? VERIFIED_NETTO_PAGE_10_REGIONS
+      : null;
+  const candidates = extractNettoOfficialPageCards(page, { sourceUrl, validityText: issueValidityText, validFrom: issueValidFrom, validUntil: issueValidUntil, cardRegions });
+  return applyNettoVerifiedPageAudit(candidates, { pdfSha256, viewerUrl: sourceUrl, storeId });
+}
+
+/** Read the verified official PDF; unsegmented anchors stay review-only. */
+export async function collectNettoOfficialProspect({
+  pdfUrl, viewerUrl, storeId, expectedAddress = null, validFrom = null, validUntil = null,
+  fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
+  cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
+} = {}) {
+  if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
+  if (!isNettoOfficialViewerUrl(viewerUrl, storeId)) throw new Error('Netto-Viewer-URL oder storeid ist nicht freigegeben.');
+  const startedAt = Date.now();
+  const download = await fetchProspectPdf(pdfUrl, { fetchImpl, allowUrl: isNettoOfficialPdfUrl, cacheDir });
+  const extractionStartedAt = Date.now();
+  const pages = await pdfReader(download.bytes);
+  const cards = pages.flatMap((page) => extractNettoOfficialIssuePageCards(page, {
+    sourceUrl: viewerUrl, validFrom, validUntil, pdfSha256: download.sha256, storeId
+  }));
+  return {
+    status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, storeId: String(storeId), expectedAddress,
+    visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,
+    pagesRead: pages.length, cards, cardCoverageStatus: 'unverified', sourceCoverageStatus: 'pages-read-cards-not-verified',
+    pdfSha256: download.sha256, pdfCacheHit: download.cacheHit, pdfExtractionMs: Date.now() - extractionStartedAt,
+    retrievalMs: download.elapsedMs, totalMs: Date.now() - startedAt
+  };
+}
+

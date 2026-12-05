@@ -31,40 +31,173 @@
       "key": "Lidl-Zellingen",
       "label": "Lidl Zellingen",
       "store": "Lidl",
+      "sourceMode": "lidl-official-prospect",
+      "officialProspectUrl": "https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE",
+      "officialStoreUrl": "https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/",
+      "officialAddress": "Am Güßgraben 2, 97225 Zellingen",
       "inferPackUnitFromUnitPrice": true,
       "inferPackFromJeStueck": true,
       "requirePackForPlanning": true,
       "foodTerms": [
-        "avocado", "cannoli", "cappuccino", "eiscreme", "entenbrust",
-        "erdnuss", "garnelen", "gulasch", "hirschbraten", "nutella", "rapsöl",
-        "räucherlachs", "romatomaten", "spitzkohl", "tiramisu", "zucchini"
+        "Milka",
+        "avocado",
+        "cannoli",
+        "cappuccino",
+        "antipasti",
+        "hering",
+        "chester",
+        "kekse",
+        "sanella",
+        "rum",
+        "whisky",
+        "whiskey",
+        "smarties",
+        "kitkat",
+        "ferrero",
+        "celebrations",
+        "hanuta",
+        "fruchtgummi",
+        "nüsse",
+        "glühwein",
+        "toasty",
+        "stickado",
+        "longhetti",
+        "weißwein",
+        "eiscreme",
+        "entenbrust",
+        "erdnuss",
+        "garnelen",
+        "gulasch",
+        "hirschbraten",
+        "nutella",
+        "rapsöl",
+        "räucherlachs",
+        "romatomaten",
+        "spitzkohl",
+        "tiramisu",
+        "zucchini"
       ],
-      "location": { "city": "Zellingen", "zip": "97225", "lat": 49.9016992, "lng": 9.812895 },
+      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel", "Mixbecher", "Raclette-Grill", "Boots"],
+      "excludeTermsToIgnore": ["wein", "sekt", "bier", "spirituose"],
+      "location": {
+        "city": "Zellingen",
+        "zip": "97225",
+        "lat": 49.9016992,
+        "lng": 9.812895
+      },
       "url": "https://www.kaufda.de/search?query=Lidl&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
-      "productGroups": ["food"]
+      "productGroups": [
+        "food"
+      ]
     },
     {
       "key": "Aldi-Sued-Zellingen",
       "label": "ALDI SÜD Zellingen",
       "store": "ALDI SÜD",
       "interpretationProfile": "aldi-sued-v1",
-      "location": { "city": "Zellingen", "zip": "97225", "lat": 49.9016992, "lng": 9.812895 },
+      "location": {
+        "city": "Zellingen",
+        "zip": "97225",
+        "lat": 49.9016992,
+        "lng": 9.812895
+      },
+      "sourceMode": "aldi-official-prospect",
+      "officialProspectUrl": "https://www.aldi-sued.de/prospekte",
+      "fallbackSource": "kaufda",
+      "requireCompleteValidityForPlanning": true,
       "url": "https://www.kaufda.de/search?query=ALDI+SÜD&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
-      "productGroups": ["food"],
-      "nonFoodTerms": ["Spirituosen", "Champagner", "Rioja", "Crianza", "DOCa"]
+      "productGroups": [
+        "food"
+      ],
+      "nonFoodTerms": [
+        "Spirituosen",
+        "Champagner",
+        "Rioja",
+        "Crianza",
+        "DOCa"
+      ]
     },
     {
       "key": "Edeka-Zellingen",
       "label": "EDEKA Zellingen",
       "store": "EDEKA",
-      "location": { "city": "Zellingen", "zip": "97225", "lat": 49.9016992, "lng": 9.812895 },
+      "sourceMode": "edeka-official-offers",
+      "officialMarketUrl": "https://www.edeka.de/maerkte/023738/",
+      "officialStoreId": "023738",
+      "officialAddress": "EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen",
+      "fallbackSource": "kaufda",
+      "location": {
+        "city": "Zellingen",
+        "zip": "97225",
+        "lat": 49.9016992,
+        "lng": 9.812895
+      },
       "url": "https://www.kaufda.de/search?query=EDEKA&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
-      "productGroups": ["food"],
-      "foodTerms": ["Ananas", "Kohlrabi", "Papaya", "Laugenbrezel", "Schnitzel", "Weingummi", "Bierwurst"],
-      "nonFoodTerms": ["Küchentücher"],
-      "excludeTermsToIgnore": ["Wein", "Bier"],
-      "nonFoodProductTerms": ["Rotling", "Scheurebe", "Silvaner", "Primitivo", "Dornfelder", "Aperitivo", "Wein", "Rotwein", "Ortswein", "Glühwein", "Weißwein", "Weisswein", "Weinbrand", "Bier", "Bockbier", "Pils", "Pilsener", "Beer", "Lager Beer", "Sekt", "Likör", "Spirituose", "Schnaps", "Whisky", "Whiskey", "Vodka", "Wodka", "Gin"],
-      "nonFoodDescriptionTerms": ["Rotwein", "Ortswein", "Glühwein", "Weißwein", "Weisswein", "Weinbrand", "Bockbier", "Pils", "Pilsener", "Beer", "Lager Beer"],
+      "productGroups": [
+        "food"
+      ],
+      "foodTerms": [
+        "Ananas",
+        "Kohlrabi",
+        "Papaya",
+        "Laugenbrezel",
+        "Schnitzel",
+        "Weingummi",
+        "Bierwurst"
+      ],
+      "nonFoodTerms": [
+        "Küchentücher"
+      ],
+      "excludeTermsToIgnore": [
+        "Wein",
+        "Bier"
+      ],
+      "nonFoodProductTerms": [
+        "Rotling",
+        "Scheurebe",
+        "Silvaner",
+        "Primitivo",
+        "Dornfelder",
+        "Aperitivo",
+        "Wein",
+        "Rotwein",
+        "Ortswein",
+        "Glühwein",
+        "Weißwein",
+        "Weisswein",
+        "Weinbrand",
+        "Bier",
+        "Bockbier",
+        "Pils",
+        "Pilsener",
+        "Beer",
+        "Lager Beer",
+        "Sekt",
+        "Likör",
+        "Spirituose",
+        "Schnaps",
+        "Whisky",
+        "Whiskey",
+        "Vodka",
+        "Wodka",
+        "Gin",
+        "Nordmanntanne",
+        "Weihnachtsbaum",
+        "Weihnachtsstern"
+      ],
+      "nonFoodDescriptionTerms": [
+        "Rotwein",
+        "Ortswein",
+        "Glühwein",
+        "Weißwein",
+        "Weisswein",
+        "Weinbrand",
+        "Bockbier",
+        "Pils",
+        "Pilsener",
+        "Beer",
+        "Lager Beer"
+      ],
       "rejectExplicitAlcoholEvidence": true,
       "requirePackForPlanning": true,
       "requireFoodConfidenceForPlanning": true,
@@ -75,38 +208,95 @@
       "key": "Netto-Thuengersheim",
       "label": "Netto Thüngersheim",
       "store": "Netto Marken-Discount",
-      "location": { "city": "Thüngersheim", "zip": "97291", "lat": 49.882042399999996, "lng": 9.843200099999999 },
+      "sourceMode": "netto-official-prospect",
+      "fallbackSource": "kaufda",
+      "officialViewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+      "officialProspectPdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+      "officialStoreId": "4371",
+      "officialAddress": "Netto Marken-Discount, Am Straßacker 1, 97291 Thüngersheim",
+      "officialValidFrom": "2026-11-30",
+      "officialValidUntil": "2026-12-05",
+      "inferPackFromBareStueck": true,
+      "location": {
+        "city": "Thüngersheim",
+        "zip": "97291",
+        "lat": 49.882042399999996,
+        "lng": 9.843200099999999
+      },
       "url": "https://www.kaufda.de/search?query=Netto%20Marken-Discount&lat=49.882042399999996&lng=9.843200099999999&zip=97291&city=Th%C3%BCngersheim",
-      "productGroups": ["food"],
+      "productGroups": [
+        "food"
+      ],
       "sourceNote": "Öffentliche KaufDA-Suche; der sichtbare Standort muss je Lauf geprüft werden."
     },
     {
       "key": "Kaufland-Wuerzburg",
-      "label": "Kaufland Würzburg",
+      "label": "Kaufland Würzburg-Grombühl",
       "store": "Kaufland",
+    "sourceMode": "kaufland-official-index",
       "collectionMode": "tiles",
       "interpretationProfile": "kaufland-v1",
-      "location": { "city": "Würzburg" },
-      "url": "https://www.kaufda.de/search?query=Kaufland&lat=49.9016992&lng=9.812895&city=Zellingen&zip=97225",
-      "productGroups": ["food"],
+      "location": {
+        "city": "Würzburg",
+        "zip": "97076",
+        "street": "Nürnberger Straße",
+        "streetNumber": "12",
+        "district": "Grombühl"
+      },
+      "url": "https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076",
+    "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
+    "officialFlyerIdentifier": "DE_de_KDZ1_5103_D49",
+    "officialStoreUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+    "officialStoreId": "5103",
+    "officialAddress": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
+      "productGroups": [
+        "food"
+      ],
       "requirePackForPlanning": true,
       "requireFoodConfidenceForPlanning": true,
-      "sourceNote": "Bezugsquelle für die sichtbare Kaufland-Filiale im Würzburger Raum; Distanz und Adresse bleiben Laufdaten."
+      "sourceNote": "Ziel ist ausschließlich Nürnberger Straße 12, 97076 Würzburg-Grombühl. Würzburg-Lengfeld ist ein falsches Ziel und darf nicht als Ersatz übernommen werden."
     }
   ],
   "foodOnly": true,
   "excludeTerms": [
-    "LED", "Arznei", "Shampoo", "Waschmittel", "Tierfutter", "Spielzeug",
-    "Werkzeug", "Pflanze", "Wein", "Bier", "Sekt", "Spirituose",
-    "Duftkerze", "Geschirr", "Porzellan", "Pullover", "Tischleuchte"
+    "LED",
+    "Arznei",
+    "Shampoo",
+    "Waschmittel",
+    "Tierfutter",
+    "Spielzeug",
+    "Werkzeug",
+    "Pflanze",
+    "Wein",
+    "Bier",
+    "Sekt",
+    "Spirituose",
+    "Duftkerze",
+    "Geschirr",
+    "Porzellan",
+    "Pullover",
+    "Tischleuchte"
   ],
   "classification": {
-    "foodTerms": ["Salat-Mix", "Haferdrink", "Kokosjoghurt", "Prodomo"],
-    "nonFoodTerms": ["Kindergeschirr", "Serviergeschirr", "Motiv-Keramik", "Akku-Push"],
-    "uncertainTerms": ["Herzerwärmer", "Geschenkset"]
+    "foodTerms": [
+      "Salat-Mix",
+      "Haferdrink",
+      "Kokosjoghurt",
+      "Prodomo"
+    ],
+    "nonFoodTerms": [
+      "Kindergeschirr",
+      "Serviergeschirr",
+      "Motiv-Keramik",
+      "Akku-Push"
+    ],
+    "uncertainTerms": [
+      "Herzerwärmer",
+      "Geschenkset"
+    ]
   },
   "maxPrice": null,
-  "maxReviewItems": 30,
+  "maxReviewItems": 50,
   "scroll": {
     "delayMs": 850,
     "stepPx": 640,

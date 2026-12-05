@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "event": "aldi-pdf-text-fallback-scan",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "path": "/tmp/prospect_sources/aldi-2026-11-30.pdf.actual",
+    "pageCount": 34,
+    "independentSoll": "manual-audit/aldi-pages4-5-audit.json"
+  },
+  "scan": {
+    "totalPriceRegions": 156,
+    "namedRegions": 129,
+    "namedWithPack": 74,
+    "pagesWithCandidates": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      17,
+      18,
+      19,
+      27,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "findings": [
+    "Page 5 recovers Heinz Tomato Ketchup and Dr. Oetker Backmischung as review-only candidates.",
+    "Some regions have generic/header or clear non-food names (for example KÜHLUNG, HOME CREATION, MULTINORM); they are not planning-ready and require classification/independent card review.",
+    "This scan is diagnostic only and does not prove complete ALDI card coverage."
+  ],
+  "status": "incomplete",
+  "nextBoundedTask": "Review fallback candidate noise against independent ALDI page packets before any feed acceptance.",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

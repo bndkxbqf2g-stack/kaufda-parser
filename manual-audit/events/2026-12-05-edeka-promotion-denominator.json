@@ -1,0 +1,45 @@
+{
+  "eventType": "five-market-all-check",
+  "eventId": "2026-12-05-edeka-promotion-denominator-run-47453076475",
+  "recordedAt": "2026-12-05T00:18:31Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "headSha": "75869af5d82c377ef4e294bda940534c859b23a4",
+  "run": {
+    "id": 47453076475,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47453076475",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "conclusion": "success",
+    "testAndConfigValidation": "passed",
+    "marketJobs": "5/5 passed",
+    "verifyFeed": "passed",
+    "publish": "skipped"
+  },
+  "edeka": {
+    "marketKey": "Edeka-Zellingen",
+    "sourceMode": "edeka-official-offers",
+    "sourceCoverageStatus": "offers-read-not-verified",
+    "expectedCountKind": "cards",
+    "expectedCardCount": 233,
+    "loadedCardCount": 233,
+    "targetReached": true,
+    "recognizedOfferCount": 215,
+    "foodOfferCount": 137,
+    "unrecognizedCount": 18,
+    "reviewItemCount": 85,
+    "completenessStatus": "incomplete",
+    "interpretation": "The source-native unique-promotion denominator is met. This proves extraction count only; it does not independently verify every card's product, package, price, conditions, validity or food classification."
+  },
+  "allMarkets": {
+    "marketCount": 5,
+    "loadedCardCount": 1811,
+    "foodOfferCount": 491,
+    "planningReadyOfferCount": 245,
+    "incompleteMarketCount": 5,
+    "completenessStatus": "incomplete",
+    "planningCompletenessStatus": "partial"
+  },
+  "publication": "not performed",
+  "nextAction": "Continue independent per-card reconciliation against the official issue. Prioritize unrecognized EDEKA cards and unresolved product, pack, price or condition fields; do not promote the market to complete from denominator equality alone."
+}

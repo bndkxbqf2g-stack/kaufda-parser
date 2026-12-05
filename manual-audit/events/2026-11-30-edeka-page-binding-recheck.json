@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "event": "edeka-physical-page-binding-recheck",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "market": "EDEKA Trabold Zellingen",
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "anchorList": "manual-audit/edeka-official-anchor-list-2026-11-30.json",
+    "expectedAnchors": 248,
+    "pricedAnchors": 207,
+    "unpricedAnchors": 41
+  },
+  "artifact": {
+    "path": "/tmp/acceptance-edeka.json",
+    "recognizedOfferCount": 248,
+    "targetCardCount": 0,
+    "targetPageCount": 0,
+    "loadedCardCount": 248,
+    "completenessStatus": "incomplete"
+  },
+  "comparison": {
+    "anchorCountMatches": true,
+    "physicalPageDenominator": false,
+    "cardToPdfPageMapping": false,
+    "planningReadyCount": 104,
+    "planningReviewCount": 17
+  },
+  "diagnosis": "The official structured source reproduces 248 promotion anchors, but it exposes no physical prospect page/card coordinates. Matching anchor counts is not an independent full-page acceptance.",
+  "status": "incomplete",
+  "nextBoundedTask": "Obtain one official EDEKA leaflet/PDF page packet with stable page/card anchors and compare it to the 248 structured anchors.",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish",
+    "completeness claim"
+  ]
+}

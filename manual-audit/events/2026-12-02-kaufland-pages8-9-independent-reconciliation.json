@@ -1,0 +1,48 @@
+{
+  "eventType": "kaufland-independent-card-reconciliation",
+  "recordedAt": "2026-12-02T11:45:00Z",
+  "pullRequest": 23,
+  "branch": "codex/offer-feed-unified",
+  "currentHeadAtReview": "4905eb4d34e07e6a6c705771036ab6248208b73b",
+  "market": "Kaufland Nürnberger Straße 12, 97076 Würzburg-Grombühl",
+  "store": "DE5103",
+  "source": {
+    "type": "official-kaufland-prospect",
+    "physicalPdfPages": [8, 9],
+    "prospectPageCount": 57,
+    "pdfSha256": "705620daaba7e1c5c4bb83be81c6b91089fd4497e5e72816aecb063a60f2756f",
+    "viewer": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103"
+  },
+  "artifact": {
+    "run": 46304199701,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46304199701",
+    "pageBinding": "no reliable sourcePageNumber values for this block",
+    "head": "not exposed by available artifact metadata"
+  },
+  "independentSoll": {
+    "page8": 7,
+    "page9": 4,
+    "total": 11,
+    "products": [
+      "FOL EPI Käse", "DOVGAN Taschki", "Teekanne Tee", "Reinert Schinken-Nuggetz",
+      "Original Wagner Piccolinis", "Kiwi", "Bitburger",
+      "Toblerone", "Saupiquet Thunfischsalat", "Katjes", "K-Classic Pistazien"
+    ]
+  },
+  "comparison": {
+    "artifactCardsWithPageBinding": 0,
+    "correctReady": 0,
+    "missing": 11,
+    "additionalFoodCards": 0,
+    "wrongBindings": 0,
+    "nonfoodNeighborsExcluded": true
+  },
+  "decision": {
+    "parserChange": false,
+    "status": "incomplete",
+    "reason": "The artifact lacks reliable physical page bindings; no safe card-level correction can be made from this evidence.",
+    "allCheckAllowed": false,
+    "mergeAllowed": false,
+    "publishAllowed": false
+  }
+}

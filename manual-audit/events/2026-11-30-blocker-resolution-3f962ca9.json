@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "event": "blocker-resolution-netto-and-ci",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "codeCommit": "3f962ca939bb177402067305b476ddfe0ba32d96",
+  "documentationHeadBefore": "dd7c4b913122833e2aae022519efccde84573a0b",
+  "netto": {
+    "status": "source-reusable",
+    "storeId": "4371",
+    "address": "Am Straßacker 1, 97291 Thüngersheim",
+    "pdfFiles": [
+      "/tmp/netto-hz49_kisa.pdf",
+      "/tmp/netto-hz49.pdf"
+    ],
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pageCount": 83,
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "evidence": "manual-audit/netto-2026-11-30-independent.json; official store HTML and manifest"
+  },
+  "ci": {
+    "workflow": "Tests",
+    "codeRun": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46509991417",
+    "codeRunHead": "3f962ca939bb177402067305b476ddfe0ba32d96",
+    "documentationRun": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46510053387",
+    "documentationRunHead": "dd7c4b913122833e2aae022519efccde84573a0b",
+    "conclusion": "both completed/success; push-triggered, not pull_request",
+    "diagnosticCorrection": "The commit workflow-runs wrapper filters pull_request events and therefore returned empty; no restart or artificial commit was needed."
+  },
+  "nextStep": "Continue independent Netto PDF page/card binding. Keep full five-market acceptance incomplete; no all-check, merge, or publish."
+}

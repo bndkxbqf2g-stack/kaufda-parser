@@ -1,0 +1,86 @@
+{
+  "event": "netto-independent-pages-79-83-card-list",
+  "recordedAt": "2026-12-01",
+  "source": {
+    "market": "Netto Marken-Discount Thüngersheim",
+    "storeId": "4371",
+    "storeAddress": "Am Straßacker 1, 97291 Thüngersheim",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "pdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "pageCount": 83,
+    "pdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c"
+  },
+  "method": {
+    "independentOfParser": true,
+    "evidence": "pdftotext -raw and rendered original PDF pages 79-83",
+    "policy": "Only visible same-card text is recorded. No product, price or pack is inferred from a neighboring card."
+  },
+  "pages": [
+    {
+      "pdfPage": 79,
+      "expectedFoodCards": 3,
+      "cards": [
+        {"name": "Dressing", "pack": "250 ml", "normalPrice": 0.99, "offerPrice": 0.79, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Salatschale", "pack": "300 g", "normalPrice": 2.79, "offerPrice": 2.29, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Beilagensalat", "pack": "1 kg", "normalPrice": 2.49, "offerPrice": 2.29, "validity": "2026-11-30/2026-12-05", "status": "food"}
+      ]
+    },
+    {
+      "pdfPage": 80,
+      "expectedFoodCards": 8,
+      "cards": [
+        {"name": "Quarkiger Genuss", "pack": "500 g", "normalPrice": 1.59, "offerPrice": 1.49, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Brotaufstrich", "pack": "150 g", "normalPrice": 1.39, "offerPrice": 1.19, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Flammkuchenteig", "pack": "280 g", "normalPrice": 1.39, "offerPrice": 0.99, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Hummus", "pack": "200 g", "normalPrice": 0.99, "offerPrice": 0.79, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Frische Tortelloni", "pack": "400 g", "normalPrice": 1.89, "offerPrice": 1.69, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Gnocchi", "pack": "600 g", "normalPrice": 1.99, "offerPrice": 1.49, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Delikatess Fleischsalat", "pack": "400 g", "normalPrice": 1.65, "offerPrice": 1.49, "validity": "2026-11-30/2026-12-05", "status": "food"},
+        {"name": "Doppel Sandwich", "pack": "185 g", "normalPrice": 1.99, "offerPrice": 1.79, "validity": "2026-11-30/2026-12-05", "status": "food"}
+      ]
+    },
+    {
+      "pdfPage": 81,
+      "expectedFoodCards": 1,
+      "cards": [
+        {"name": "XOX Pommes", "pack": "125 g", "normalPrice": 1.99, "offerPrice": 1.79, "validity": "2026-11-30/2026-12-05", "status": "food"}
+      ]
+    },
+    {
+      "pdfPage": 82,
+      "expectedFoodCards": 0,
+      "cards": [],
+      "nonfoodCards": ["Care Bears Sammelfigur"]
+    },
+    {
+      "pdfPage": 83,
+      "expectedFoodCards": 0,
+      "cards": [],
+      "nonfoodCards": ["Geschenktaschen", "Tragetasche Mittel", "Tragetasche Groß"]
+    }
+  ],
+  "independentExpectedFoodCardCount": 12,
+  "parserComparison": {
+    "artifact": "/tmp/netto-artifact/parts/Netto-Thuengersheim.json",
+    "artifactSummary": {
+      "targetPageCount": 83,
+      "loadedPageCount": 0,
+      "targetCardCount": 0,
+      "loadedCardCount": 117,
+      "recognizedOfferCount": 106,
+      "foodOfferCount": 105,
+      "planningReadyOfferCount": 56,
+      "planningReviewOfferCount": 49,
+      "reviewItemCount": 12,
+      "completenessStatus": "incomplete"
+    },
+    "physicalPageBinding": {
+      "expectedCards": 12,
+      "cardsWithSourcePageNumber": 0,
+      "status": "needs-review",
+      "reason": "The artifact has no reliable PDF page/card binding for pages 79-83; the independent list is not replaced by parser counts."
+    }
+  }
+}

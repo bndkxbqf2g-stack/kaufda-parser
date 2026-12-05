@@ -1,25 +1,33 @@
-# GitHub-Check-Run-Reporter
+# GitHub-App-Dispatcher und Check-Run-Reporter
 
-Der Reporter stellt jeden Lauf von KaufDA-Angebote aktualisieren als idempotenten GitHub-Check dar. Er reagiert auf requested, in_progress und completed und ordnet den Check über die Actions-Run-ID zu.
+## Zweck
+
+Der bestehende Dispatcher startet den erlaubten Workflow all-check direkt über die GitHub-App. Der neue Reporter stellt den zugehörigen Workflow-Lauf als GitHub-Check dar. Dadurch sind Start, Laufstatus und Abschluss in GitHub sichtbar, ohne Browser, TinyFish oder Zugangsdaten im Chat.
+
+Der Reporter reagiert auf workflow_run-Ereignisse des Angebotsworkflows und aktualisiert denselben Check-Run bei requested, in_progress und completed. Die Zuordnung erfolgt über die GitHub-Run-ID als external_id.
 
 ## Berechtigungen
 
-Der Reporter-Workflow benötigt:
+| Komponente | Erforderlich |
+|---|---|
+| GitHub-App | Actions: Read and write; Contents: Read; Checks: Read and write |
+| Reporter-Workflow | actions: read; checks: write; contents: read |
+| Dispatcher-Umgebung | GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID, GITHUB_APP_PRIVATE_KEY |
 
-- actions: read
-- checks: write
-- contents: read
+Der private Schlüssel gehört ausschließlich in den vorgesehenen Secret-Store oder eine geschützte Umgebungsvariable. Er wird weder ausgegeben noch protokolliert noch committed.
 
-Für den externen GitHub-App-Dispatcher bleiben Actions: Read and write, Contents: Read und Checks: Read and write erforderlich. Der private App-Schlüssel gehört ausschließlich in den Secret-Store des Dispatchers und wird nicht im Repository gespeichert.
+## Testen
 
-## Sicherheit
-
-Der Reporter verwendet nur GITHUB_TOKEN aus dem Workflow. Er liest keine Zugangsdaten aus dem Quellcode, protokolliert keine Tokens und verändert weder Feeddaten noch fachliche Veröffentlichungssperren.
-
-## Prüfung
-
-Die Tests laufen mit:
+Die Unit-Tests laufen mit:
 
     npm test
 
-Der Check ersetzt keine Parser- oder Feed-Verifikation und hebt keine unvollständige Fünf-Markt-Abnahme auf.
+Ein echter Dispatcher-Start benötigt die drei Dispatcher-Variablen. Der Dispatcher bleibt auf das Repository, den Angebotsworkflow und scope=all-check begrenzt:
+
+    npm run dispatch:github -- --ref codex/offer-feed-unified --target-date 2026-11-30
+
+Der Check-Run ersetzt weder die fachliche Verify-Prüfung noch die unabhängige Fünf-Markt-Abnahme und entsperrt keine Veröffentlichung.
+
+## Aktivierung
+
+Der Reporter-Workflow wird wirksam, sobald seine Workflowdatei auf dem Standardbranch vorhanden ist. Der Branch enthält damit die Implementierung und kann über den bestehenden Draft-PR geprüft werden. Bis zur Aktivierung auf dem Standardbranch bleibt der fachliche All-check unverändert.

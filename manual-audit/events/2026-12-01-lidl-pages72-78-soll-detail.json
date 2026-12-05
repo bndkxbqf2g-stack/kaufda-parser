@@ -1,0 +1,261 @@
+{
+  "eventId": "lidl-pages72-78-independent-soll-detail-2026-12-01",
+  "recordedAt": "2026-12-01T07:40:00Z",
+  "branch": "codex/offer-feed-unified",
+  "codeHead": "0191b2a289dd3a3addc63b0721c24426e4f7664e",
+  "source": {
+    "type": "official Lidl PDF",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": "72-78",
+    "validity": "2026-11-30..2026-12-05"
+  },
+  "independentSoll": [
+    {
+      "page": 72,
+      "food": [
+        {
+          "product": "Mandarinen/Clementinen",
+          "pack": "1 kg",
+          "actionPrice": 1.11
+        },
+        {
+          "product": "Deutsche Speisekartoffeln",
+          "pack": "2.5 kg",
+          "actionPrice": 2.29
+        },
+        {
+          "product": "Cherrystrauchtomaten",
+          "pack": "500 g",
+          "normalPrice": 3.99,
+          "actionPrice": 2.99,
+          "conditionalPrice": {
+            "program": "Lidl Plus",
+            "price": 2.79
+          }
+        },
+        {
+          "product": "Himbeeren",
+          "pack": "125 g",
+          "actionPrice": 1.79
+        }
+      ]
+    },
+    {
+      "page": 73,
+      "food": [
+        {
+          "product": "Hähnchen-Hackfleisch, gewürzt",
+          "pack": "800 g",
+          "actionPrice": 4.99
+        },
+        {
+          "product": "MSC Thunfisch Filetportionen",
+          "pack": "200 g",
+          "actionPrice": 4.49
+        },
+        {
+          "product": "Frisches T-Bone Steak",
+          "pack": "ca. 445 g",
+          "actionPrice": 9.79,
+          "unitPrice": "21.99/kg"
+        },
+        {
+          "product": "Cevapcici",
+          "pack": "800 g",
+          "actionPrice": 6.99
+        },
+        {
+          "product": "Cordon Bleu-Schnitte",
+          "pack": "1 kg",
+          "actionPrice": 6.99
+        },
+        {
+          "product": "Frisches Schweinegeschnetzeltes",
+          "pack": "800 g",
+          "actionPrice": 4.99
+        },
+        {
+          "product": "Frische Hähnchen-Oberkeulen-Minutensteaks",
+          "pack": "360 g",
+          "actionPrice": 3.33
+        }
+      ]
+    },
+    {
+      "page": 74,
+      "food": [
+        {
+          "product": "FROSTA Fertiggericht XXL",
+          "pack": "800 g",
+          "normalPrice": 6.99,
+          "actionPrice": 3.99
+        }
+      ],
+      "nonfoodCards": 3
+    },
+    {
+      "page": 75,
+      "food": [
+        {
+          "product": "Häagen-Dazs Eis",
+          "pack": "4x 95/460 ml",
+          "normalPrice": 6.99,
+          "actionPrice": 3.99
+        },
+        {
+          "product": "Danone Actimel Drink XXXL",
+          "pack": "14x 100 g",
+          "actionPrice": 3.49
+        },
+        {
+          "product": "Mr. Tom Riegel",
+          "pack": "160 g",
+          "normalPrice": 1.59,
+          "actionPrice": 1.29
+        },
+        {
+          "product": "Funny-Frisch Spezialitäten",
+          "pack": "90/120 g",
+          "normalPrice": 1.99,
+          "actionPrice": 1.19
+        },
+        {
+          "product": "Jacobs Tassimo",
+          "pack": "132.8/144/147/160/163.8/184/260/264/268 g",
+          "normalPrice": 6.99,
+          "actionPrice": 4.29
+        },
+        {
+          "product": "Maille Dijon-Senf",
+          "pack": "200 ml",
+          "actionPrice": 1.79
+        },
+        {
+          "product": "Rauch Happy Day",
+          "pack": "1 l",
+          "normalPrice": 2.69,
+          "actionPrice": 1.99
+        },
+        {
+          "product": "Coca-Cola/Fanta/Sprite/Mezzo Mix",
+          "pack": "2 l",
+          "normalPrice": 2.29,
+          "actionPrice": 1.49,
+          "deposit": "0.25 €"
+        },
+        {
+          "product": "Three Sixty Vodka Original",
+          "pack": "0.7 l",
+          "normalPrice": 13.99,
+          "actionPrice": 9.99
+        }
+      ],
+      "nonfoodCards": 3
+    },
+    {
+      "page": 76,
+      "food": [
+        {
+          "product": "Iglo Filegro",
+          "pack": "240/250 g",
+          "normalPrice": 5.79,
+          "actionPrice": 2.99
+        },
+        {
+          "product": "Patros Weißkäse XXL",
+          "pack": "200/240 g",
+          "actionPrice": 2.22
+        },
+        {
+          "product": "Bresso Frischkäse",
+          "pack": "150 g",
+          "normalPrice": 2.39,
+          "actionPrice": 1.29
+        },
+        {
+          "product": "Wiesbauer Fleisch-/Brühwurstaufschnitt",
+          "pack": "80/100 g",
+          "normalPrice": 1.99,
+          "actionPrice": 1.49
+        },
+        {
+          "product": "Kinder Schoko-Bons XXL",
+          "pack": "500 g",
+          "actionPrice": 6.99
+        },
+        {
+          "product": "Kinder Riegel",
+          "pack": "231 g",
+          "actionPrice": 3.29,
+          "condition": "+1 gratis"
+        },
+        {
+          "product": "Mövenpick Der Himmlische",
+          "pack": "500 g",
+          "normalPrice": 9.69,
+          "actionPrice": 6.49
+        },
+        {
+          "product": "Gerolsteiner Mineralwasser medium",
+          "pack": "1.5 l",
+          "normalPrice": 1.09,
+          "actionPrice": 0.89,
+          "deposit": "0.25 €"
+        }
+      ],
+      "nonfoodCards": 2
+    },
+    {
+      "page": 78,
+      "food": [
+        {
+          "product": "Fol Epi Käsescheiben",
+          "pack": "210/235 g",
+          "normalPrice": 4.19,
+          "actionPrice": 2.49
+        },
+        {
+          "product": "3 Glocken Genuss Pur",
+          "pack": "1 kg",
+          "normalPrice": 3.78,
+          "actionPrice": 1.88
+        },
+        {
+          "product": "TUC Cracker",
+          "pack": "100 g",
+          "normalPrice": 1.29,
+          "actionPrice": 0.79
+        }
+      ],
+      "nonfoodCards": 4
+    }
+  ],
+  "independentTotals": {
+    "foodCards": 32,
+    "nonfoodCards": 12,
+    "editorialPages": [
+      77
+    ]
+  },
+  "parserComparison": {
+    "pages": "72-78",
+    "cardsDetected": {
+      "72": 4,
+      "73": 7,
+      "74": 4,
+      "75": 12,
+      "76": 10,
+      "78": 7
+    },
+    "unmatchedPrices": {
+      "72": 0,
+      "73": 0,
+      "74": 0,
+      "75": 0,
+      "76": 0,
+      "78": 0
+    },
+    "states": "review-only/needs-review; no ready claim"
+  },
+  "decision": "Lidl pages72-78 now have independent food/nonfood card inventory and bounded parser geometry. Field-level product/pack/price/condition verification and full-prospect reconciliation remain open; no completeness or publication."
+}

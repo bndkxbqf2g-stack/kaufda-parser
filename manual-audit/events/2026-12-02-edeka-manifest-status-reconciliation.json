@@ -1,0 +1,14 @@
+{
+  "eventType": "manifest-status-reconciliation",
+  "eventId": "edeka-manifest-denominator-status-2026-12-02",
+  "recordedAt": "2026-12-02T09:55:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "1c30b1f74515928f4ef2dc27578e2b964df0cb6c",
+  "historicalManifest": "manual-audit/original-source-manifest-2026-11-30.json",
+  "discrepancy": {
+    "manifestValue": "independentCardList=blocked: official source exposes cards but no prospect pages or complete page/card denominator",
+    "laterEvidence": "manual-audit/events/2026-12-01-edeka-denominator-verification.json",
+    "correctedInterpretation": "The official HTML snapshot independently proves a 248-card HTML denominator, but not a physical prospect-page denominator or complete field-level reconciliation."
+  },
+  "decision": "Do not rewrite historical manifest. Use the later verification event as the current status: EDEKA HTML denominator proven, physical page denominator and field-level card review still open."
+}

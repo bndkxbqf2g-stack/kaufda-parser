@@ -1,0 +1,118 @@
+{
+  "eventType": "parser-classification-audit",
+  "eventId": "2026-12-05-lidl-pages17-22-classification-audit",
+  "recordedAt": "2026-12-05T03:43:09Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "taskBranch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "sourceEvidence": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfPath": "tests/fixtures/lidl-pages17-22-current-2026-12-05.json",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pdfPageCount": 79,
+    "auditedPages": [
+      17,
+      18,
+      19,
+      20,
+      22
+    ],
+    "expectedFoodAndBeverageCards": 40,
+    "neighboringNonfoodCards": 3,
+    "method": [
+      "Verified the current official PDF bytes against the SHA-256 recorded by the prior Lidl market run.",
+      "Extracted the audited page text and positions from those exact PDF bytes.",
+      "Compared rendered pages with the expected product, price, pack-size text, validity and adjacent nonfood cards.",
+      "Added the source-bound page text and expected card tuples as a local regression fixture."
+    ]
+  },
+  "baselineRun": {
+    "runId": 47471376751,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47471376751",
+    "headSha": "8c78300d8993571a11e5c4237a1ed6b268a98a9a",
+    "scope": "all-check",
+    "manualReferenceExpectedFoodCards": 49,
+    "foodClassifiedCards": 20,
+    "nonCouponProductCardsAwaitingFoodClassification": 22,
+    "couponCardsRetainedForReview": 7
+  },
+  "change": {
+    "marketScopedFoodTermsAdded": [
+      "antipasti",
+      "hering",
+      "chester",
+      "kekse",
+      "sanella",
+      "rum",
+      "whisky",
+      "whiskey",
+      "smarties",
+      "kitkat",
+      "ferrero",
+      "celebrations",
+      "hanuta",
+      "fruchtgummi",
+      "nüsse",
+      "glühwein",
+      "toasty",
+      "stickado",
+      "longhetti",
+      "weißwein"
+    ],
+    "behavior": "The 40 exact food/beverage cards on the audited pages must classify as food and produce offer records; three adjacent nonfood cards must remain nonfood. Lidl coupons retain review-only treatment without invented prices or redemption validity.",
+    "files": [
+      "kaufda-parser.config.json",
+      "tests/lidl-official.test.mjs",
+      "tests/fixtures/lidl-pages17-22-current-2026-12-05.json"
+    ]
+  },
+  "localVerification": {
+    "runtime": "Node 24.22.2",
+    "fullTestSuite": "190/190 passed",
+    "marketConfig": "5 markets valid",
+    "fixtureJson": "valid",
+    "diffCheck": "passed"
+  },
+  "followupAllCheck": {
+    "status": "passed",
+    "runId": 47474907335,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47474907335",
+    "headSha": "c5fd176593dd0fcb2ca87c1ef0925e81eebb330f",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "manualReferenceExpectedFoodCardCount": 49,
+      "manualReferenceRecognizedFoodCardCount": 42,
+      "auditedPages": [
+        17,
+        18,
+        19,
+        20,
+        22
+      ],
+      "expectedFoodCards": 40,
+      "outputFoodCards": 40,
+      "neighboringNonfoodCardsExpected": 3,
+      "neighboringNonfoodCardsExcluded": 3,
+      "unknownLayoutPageCount": 0,
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1827,
+      "recognizedOfferCount": 1073,
+      "foodOfferCount": 574,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete"
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "The current official Lidl page references now have regression coverage for classification and card extraction. This does not prove complete Lidl or five-market prospect coverage; the all-check and remaining manual page/card comparisons are still required."
+}

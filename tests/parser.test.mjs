@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +25,7 @@ import {
   normalizeOffer,
   PUBLISHED_OFFER_FIELDS,
   parseDate,
+  parseTargetDate,
   parseOfferCount,
   parsePackSize,
   parsePrice,
@@ -39,6 +42,10 @@ import {
 import { extractTesseractLines, fetchTrustedImage, matchImageProductName, originalImageUrl } from '../src/image-ocr.mjs';
 import { parseCliArgs } from '../src/cli-args.mjs';
 
+const schema = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas', 'vorratskompass-offers-v1.schema.json'), 'utf8'));
+const schemaValidator = new Ajv2020({ allErrors: true, strict: false });
+addFormats(schemaValidator);
+const validateSchema = schemaValidator.compile(schema);
 const fixturePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'kaufda-visible-cards.json');
 const fixture = JSON.parse(readFileSync(fixturePath, 'utf8'));
 const kauflandGridFixturePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'kaufda-kaufland-offer-grid.json');
@@ -68,6 +75,13 @@ test('CLI erkennt ein alleinstehendes Flag am Argumentende', () => {
   });
 });
 
+test('Expliziter Planungstag ist ein gültiger Kalendertag ohne Zeitzonenverschiebung', () => {
+  assert.equal(parseTargetDate('2026-11-30'), '2026-11-30');
+  assert.equal(parseTargetDate('2026-02-29'), null);
+  assert.equal(parseTargetDate('2026-11-31'), null);
+  assert.equal(parseTargetDate('30.11.2026'), null);
+});
+
 test('Playwright-Lauf bleibt im einheitlichen KaufDA-Kartenlayout', () => {
   const defaults = buildBrowserContextOptions(mergeConfig());
   assert.deepEqual(defaults.viewport, { width: 870, height: 675 });
@@ -89,6 +103,9 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   const netto = config.markets.find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const aldi = config.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
   assert.equal(kaufland.collectionMode, 'tiles');
+  assert.equal(kaufland.sourceMode, 'kaufland-official-index');
+  assert.equal(kaufland.officialFlyerIdentifier, 'DE_de_KDZ1_5103_D49');
+  assert.match(kaufland.officialAddress, /Nürnberger Straße 12/);
   assert.equal(kaufland.interpretationProfile, 'kaufland-v1');
   assert.equal(kaufland.browser, undefined);
   assert.deepEqual(buildBrowserContextOptions(config, kaufland).viewport, { width: 870, height: 675 });
@@ -103,6 +120,23 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   assert.equal(invalidNettoProfile.valid, false);
   const invalidAldiProfile = validateConfig({ ...config, markets: config.markets.map((candidate) => candidate.key === 'Lidl-Zellingen' ? { ...candidate, interpretationProfile: 'aldi-sued-v1' } : candidate) });
   assert.equal(invalidAldiProfile.valid, false);
+  const kauflandIndexConfig = {
+    ...config,
+    markets: config.markets.map((candidate) => candidate.key === kaufland.key ? {
+      ...candidate,
+      sourceMode: 'kaufland-official-index',
+      officialViewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103',
+      officialFlyerIdentifier: 'DE_de_KDZ1_5103_D49'
+    } : candidate)
+  };
+  assert.equal(validateConfig(kauflandIndexConfig).valid, true);
+  const wrongKauflandViewer = validateConfig({
+    ...kauflandIndexConfig,
+    markets: kauflandIndexConfig.markets.map((candidate) => candidate.key === kaufland.key
+      ? { ...candidate, officialViewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_4873_D49/ar/4873' }
+      : candidate)
+  });
+  assert.equal(wrongKauflandViewer.valid, false);
 
   const assigned = assignOcrLinesToRegions([
     { text: 'MELITTA', box: { x: 20, y: 20, width: 30, height: 10 } },
@@ -116,6 +150,41 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   assert.deepEqual(parsePriceDetails('Gratis für mindestens 10 Euro Einkauf'), {
     currentPrice: null, previousPrice: null, discountAmount: null, type: 'missing', text: 'Gratis'
   });
+});
+
+test('offizielle ALDI-/EDEKA-/Netto-Ergebnisse dürfen ohne Kartenabdeckung nicht complete sein', () => {
+  const document = buildOffersDocument({
+    config: mergeConfig(),
+    results: [{
+      marketKey: 'Aldi-Sued-Zellingen',
+      sourceMode: 'aldi-official-prospect',
+      sourceStatus: 'available',
+      sourceCoverageStatus: 'pages-read-offers-not-verified',
+      locationStatus: 'matched',
+      completenessStatus: 'complete',
+      errors: [],
+      offers: []
+    }],
+    offers: [],
+    fetchedAt: '2026-11-29T00:00:00.000Z'
+  });
+  const validation = validateOutputDocument(document, { allowEmptyOffers: true });
+  assert.equal(validation.valid, false);
+  assert.match(validation.errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
+  const netto = buildOffersDocument({
+    config: mergeConfig(),
+    results: [{ ...document.markets[0], marketKey: 'Netto-Thuengersheim', sourceMode: 'netto-official-prospect', sourceCoverageStatus: 'pages-read-cards-not-verified', completenessStatus: 'complete' }],
+    offers: [],
+    fetchedAt: '2026-11-29T00:00:00.000Z'
+  });
+  assert.match(validateOutputDocument(netto, { allowEmptyOffers: true }).errors.join(' '), /ohne belegte Angebotskartenabdeckung/);
+  assert.equal(validateSchema(netto), true);
+  const invalidNetto = {
+    ...netto,
+    markets: netto.markets.map((market) => ({ ...market, sourceMode: 'netto-official-pdf' }))
+  };
+  assert.equal(validateSchema(invalidNetto), false);
+  assert.ok(validateSchema.errors.some((error) => error.instancePath === '/markets/0/sourceMode'));
 });
 
 test('Kaufland erfasst eindeutige Direktlinks aus dem Angebotsraster statt Navigation und Nachbarcontainer', () => {
@@ -275,6 +344,24 @@ test('Netto-Auswahl erkennt Gültig ab trotz weiterer Datumsangabe', () => {
   assert.equal(result.candidates[1].validity, 'active');
 });
 
+test('Marktquellenauswahl bewertet die Ausgabe am expliziten Planungstag', () => {
+  const result = selectNettoMarketResult([
+    { text: 'Netto Marken-Discount\nGültig bis 29.11.2026', imageLabels: [{ alt: 'Aktuelle Angebote' }] },
+    { text: 'Netto Marken-Discount\nGültig ab 30.11.2026 bis 06.12.2026', imageLabels: [{ alt: 'Aktuelle Angebote' }] },
+    { text: 'Netto Marken-Discount\nEndet morgen', imageLabels: [{ alt: 'Aktuelle Angebote' }] }
+  ], { referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30' });
+  assert.equal(result.index, 1);
+  assert.equal(result.candidates[0].validity, 'expired');
+  assert.equal(result.candidates[1].validity, 'active');
+  assert.equal(result.candidates[2].validity, 'expired');
+  assert.equal(scoreKaufdaMarketResult('Aktuelle Angebote · gültig bis 29.11.2026', {
+    referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30'
+  }), Number.NEGATIVE_INFINITY);
+  assert.notEqual(scoreKaufdaMarketResult('In 2 Tagen gültig', {
+    referenceDate: '2026-11-28T18:00:00Z', targetDate: '2026-11-30'
+  }), Number.NEGATIVE_INFINITY);
+});
+
 test('KaufDA-Fehlweiterleitungen werden als Quellenfehler erkannt', () => {
   assert.match(kaufdaPageFailure('https://www.kaufda.de/einkaufshelfer?city=Zellingen'), /Einkaufshelfer umgeleitet/);
   assert.match(kaufdaPageFailure('https://www.kaufda.de/anmelden'), /Anmeldeseite/);
@@ -368,10 +455,10 @@ test('Ausgewählte KaufDA-Kategorie schließt unsichere Wortlisten nicht aus', (
   }), '2026-11-22T19:32:52Z');
   assert.equal(result.state, 'accepted');
   assert.equal(result.offer.classification.label, 'uncertain');
-  assert.equal(result.offer.planningStatus, 'ready');
+  assert.equal(result.offer.planningStatus, 'needs-review');
 });
 
-test('Kategorieangebote bleiben trotz OCR-Warnung und fehlender Menge planungsrelevant', () => {
+test('Kategorieangebote mit unsicherem Produkt bleiben trotz OCR-Warnung und fehlender Menge prüfpflichtig', () => {
   const result = assessOffer({
     cardId: 'category-warning-card',
     name: 'Superprodukt Alpha',
@@ -385,8 +472,36 @@ test('Kategorieangebote bleiben trotz OCR-Warnung und fehlender Menge planungsre
   }), '2026-11-22T19:32:52Z');
   assert.equal(result.offer.fieldStatus.packSize, 'missing');
   assert.equal(result.offer.fieldStatus.imageProduct, 'unverified');
-  assert.equal(result.offer.status, 'verified');
-  assert.equal(result.offer.planningStatus, 'ready');
+  assert.equal(result.offer.status, 'needs-review');
+  assert.equal(result.offer.planningStatus, 'needs-review');
+});
+
+test('prüfpflichtige Prospektkarten behalten ihre Seitenbelege und Gesamtzahl', () => {
+  const aldi = {
+    key: 'Aldi-Sued-Zellingen', label: 'ALDI SÜD Zellingen', store: 'ALDI SÜD',
+    interpretationProfile: 'aldi-sued-v1', requireFoodConfidenceForPlanning: true
+  };
+  const assessment = assessOffer({
+    name: 'Hüftsteak', text: 'Hüftsteak\nverschiedene Gewichte, z. B. 253 g\n4,99 €',
+    priceText: '4,99 €', packSizeText: 'verschiedene Gewichte, z. B. 253 g',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw49-26-op-mp/product/123',
+    sourcePage: 'https://prospekt.aldi-sued.de/kw49-26-op-mp/page/4-5',
+    sourcePageNumber: 4, source: 'aldi-official-prospect-viewer', sourceId: 'spread:123'
+  }, aldi, mergeConfig({ targetDate: '2026-11-30' }), '2026-11-29T10:00:00Z');
+
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+  assert.equal(assessment.offer.sourcePageNumber, 4);
+  assert.equal(assessment.offer.sourcePage, 'https://prospekt.aldi-sued.de/kw49-26-op-mp/page/4-5');
+  assert.equal(assessment.offer.sourceId, 'spread:123');
+
+  const document = buildOffersDocument({
+    config: mergeConfig({ markets: [aldi] }),
+    results: [{ ...aldi, marketKey: aldi.key, locationStatus: 'matched', collectionMode: 'official-prospect', completenessStatus: 'incomplete', reviewItems: [assessment.offer], reviewItemCount: 33, reviewItemsTruncated: true }],
+    offers: []
+  });
+  assert.equal(document.summary.reviewItemCount, 33);
+  assert.equal(document.summary.reviewItemsTruncated, true);
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
 });
 
 test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsbereit frei', () => {
@@ -473,6 +588,57 @@ test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsberei
   assert.equal(twoVariantResult.offer.price, 1.99);
   assert.equal(twoVariantResult.offer.fieldStatus.price, 'needs-review');
   assert.equal(twoVariantResult.offer.planningStatus, 'needs-review');
+});
+
+test('offizielle ALDI-Produktquelle ist nur für ALDI zulässig und vollständige Gültigkeit ist Pflicht', () => {
+  const aldi = {
+    key: 'Aldi-Sued-Zellingen', label: 'ALDI SÜD Zellingen', store: 'ALDI SÜD',
+    interpretationProfile: 'aldi-sued-v1', requireCompleteValidityForPlanning: true
+  };
+  const config = mergeConfig({
+    targetDate: '2026-11-30',
+    location: { city: 'Zellingen', zip: '97225' },
+    markets: [aldi],
+    imageOcr: { enabled: false, required: false }
+  });
+  const raw = {
+    name: 'Bio-Hackfleisch vom Rind',
+    text: 'Bio-Hackfleisch vom Rind\n400-g-Packung\n4,99 €',
+    priceText: '4,99 € 6,49 €',
+    price: 4.99,
+    priceDetails: { currentPrice: 4.99, previousPrice: 6.49, discountAmount: null, type: 'offer-with-previous' },
+    packSizeText: '400-g-Packung',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw49-26-op/product/123',
+    sourcePage: 'https://prospekt.aldi-sued.de/kw49-26-op/page/4-5',
+    sourcePageNumber: 4,
+    source: 'aldi-official-prospect-viewer',
+    validity: { status: 'complete', validFrom: '2026-11-30', validUntil: '2026-12-05', text: '30.11.–5.12.' }
+  };
+  const complete = assessOffer(raw, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(complete.planningStatus, 'ready');
+  assert.equal(complete.source, 'aldi-official-prospect-viewer');
+  assert.equal(complete.sourcePageNumber, 4);
+
+  const partial = assessOffer({ ...raw, validity: { status: 'partial', validFrom: '2026-11-30', validUntil: null } }, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(partial.planningStatus, 'needs-review');
+
+  const textFallback = assessOffer({ ...raw, bindingStatus: 'needs-review', source: 'aldi-official-prospect-pdf-text' }, aldi, config, '2026-11-29T12:00:00Z').offer;
+  assert.equal(textFallback.planningStatus, 'needs-review');
+  assert.match(textFallback.evidence.visibleText, /Bio-Hackfleisch/);
+
+  const document = buildOffersDocument({
+    config,
+    results: [{
+      market: aldi.label, marketKey: aldi.key, store: aldi.store, locationStatus: 'matched',
+      visibleLocation: 'ALDI SÜD Zellingen 97225', expectedCountKind: 'prospect-pages',
+      recognizedOfferCount: 1, completenessStatus: 'complete', errors: []
+    }],
+    offers: [{ ...complete, marketLocationStatus: 'matched' }],
+    fetchedAt: '2026-11-29T12:00:00Z'
+  });
+  assert.equal(validateOutputDocument(document).valid, true);
+  document.offers[0].marketKey = 'Edeka-Zellingen';
+  assert.match(validateOutputDocument(document).errors.join(' '), /nicht freigegeben/);
 });
 
 test('ALDI SÜD blockiert belegte Wein- und Spirituosenangebote lokal', () => {
@@ -606,7 +772,9 @@ test('Prospektseitenzahl ist kein Kachelziel; Scroll-Ende bestimmt die Kachelabd
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: false }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'cards' }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: true, scrollExhausted: false, expectedCountKind: 'cards' }), 'complete');
-  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'prospect-pages' }), 'complete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', targetReached: false, scrollExhausted: true, expectedCountKind: 'prospect-pages' }), 'incomplete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', expectedCountKind: 'prospect-pages', expectedPageCount: 83, loadedPageCount: 83, pageTraversalStatus: 'complete' }), 'complete');
+  assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'matched', expectedCountKind: 'prospect-pages', expectedPageCount: 83, loadedPageCount: 0, pageTraversalStatus: 'incomplete', scrollExhausted: true }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'unknown', scrollExhausted: true }), 'incomplete');
   assert.equal(marketCollectionStatus({ loadedCardCount: 129, locationStatus: 'mismatch', scrollExhausted: true }), 'failed');
   assert.equal(marketCollectionStatus({ loadedCardCount: 0, locationStatus: 'matched', scrollExhausted: true }), 'failed');
@@ -615,8 +783,15 @@ test('Prospektseitenzahl ist kein Kachelziel; Scroll-Ende bestimmt die Kachelabd
 test('Packungsgröße, Grundpreis und Gültigkeit bleiben getrennt', () => {
   assert.deepEqual(parsePackSize('versch. Sorten 500-g-Packg.'), { text: '500-g-Packg', value: 500, unit: 'g', count: null, itemValue: 500, itemUnit: 'g', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('10 x 20 g = 200-g-Packung, Kühlung'), { text: '10 x 20 g', value: 200, unit: 'g', count: 10, itemValue: 20, itemUnit: 'g', ambiguous: false, variants: [] });
+  assert.deepEqual(parsePackSize('2 x 20 x 0,5 Liter'), { text: '2 x 20 x 0,5 Liter', value: 20, unit: 'l', count: 40, itemValue: 0.5, itemUnit: 'l', ambiguous: false, variants: [] });
+  assert.deepEqual(parsePackSize('Rotkäppchen Sekt oder alkoholfrei 0,2 Liter'), { text: '0,2 Liter', value: 0.2, unit: 'l', count: null, itemValue: 0.2, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('1-l-Packung\n12 Packungen für insgesamt 9,99 €'), { text: '12 × 1 l', value: 12, unit: 'l', count: 12, itemValue: 1, itemUnit: 'l', ambiguous: false, variants: [] });
+  assert.deepEqual(parsePackSize('1 Liter versch. Sorten; ab 4 Packungen je'), { text: '1 Liter', value: 1, unit: 'l', count: null, itemValue: 1, itemUnit: 'l', ambiguous: false, variants: [] });
+  assert.deepEqual(parsePackSize('0,355 Liter versch. Sorten; ab 6 Dosen je'), { text: '0,355 Liter', value: 0.355, unit: 'l', count: null, itemValue: 0.355, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('Wintertee; Versch. Sorten; je 40-, 45- bzw. 55-g-Packung 20 Beutel'), { text: '40-, 45- bzw. 55-g-Packung', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [40, 45, 55] });
+  assert.deepEqual(parsePackSize('Milram Käsescheiben 125 g – 150 g'), { text: '125 g – 150 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [125, 150] });
+  assert.deepEqual(parsePackSize('Ca. 445 g'), { text: 'Ca. 445 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [] });
+  assert.deepEqual(parseUnitPrice('kg-Preis = 21.99'), { amount: 21.99, unit: 'kg', text: 'kg-Preis = 21.99' });
   assert.deepEqual(parsePackSize('Versch. Sorten 300-g-Packung 320-g-Packung'), {
     text: '300 g / 320 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [300, 320]
   });
@@ -1112,8 +1287,12 @@ test('Lidl-Kategorieangebote ohne eindeutige Packung bleiben sichtbar, aber revi
   assert.equal(bareHirsch.offer.pack, null);
   assert.equal(bareHirsch.offer.planningStatus, 'needs-review');
   assert.equal(packedHirsch.offer.pack, '600 g');
+  assert.equal(packedHirsch.offer.classification.label, 'food');
+  assert.equal(packedHirsch.offer.classification.confidence, 'high');
   assert.equal(packedHirsch.offer.planningStatus, 'ready');
   assert.equal(cucumber.offer.pack, '1 Stück');
+  assert.equal(cucumber.offer.classification.label, 'food');
+  assert.equal(cucumber.offer.classification.confidence, 'high');
   assert.equal(cucumber.offer.fieldStatus.packSize, 'inferred');
   assert.deepEqual(cucumber.offer.evidence.packaging.inferenceSource, {
     type: 'visible-unit', visibleText: 'Je Stück', unit: 'stück'
@@ -1235,6 +1414,8 @@ test('Lidl übernimmt vertauschte Detailpreise nur bei eindeutig passendem Karte
   assert.equal(confirmed.priceLabel, 'Angebotspreis');
   assert.equal(confirmed.unitPrice, 9.16);
   assert.equal(confirmed.evidence.price.visibleText, raw.cardPriceText);
+  assert.equal(confirmed.classification.label, 'food');
+  assert.equal(confirmed.classification.confidence, 'high');
   assert.equal(confirmed.planningStatus, 'ready');
 
   const unconfirmed = assessOffer({ ...raw, cardPriceText: '0,60 € sparen! 2,29 € 3,89 €' }, market, config, capturedAt).offer;
@@ -1290,13 +1471,66 @@ test('Packung und Angebotspreis reichen für die Rezeptplanung ohne Grundpreis o
 test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensmittel', () => {
   assert.equal(classifyFood('Salami').label, 'food');
   assert.equal(classifyFood('BBQ Spare Ribs vom Schwein').label, 'food');
+  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks']) {
+    assert.equal(classifyFood(item).label, 'food', `${item} muss als Lebensmittel erkannt werden`);
+  }
   assert.equal(isLikelyFood('BBQ Spare Ribs vom Schwein', mergeConfig()), true);
   assert.equal(classifyFood('Schwein').label, 'uncertain');
   assert.equal(classifyFood('Rotwein').label, 'nonfood');
   assert.equal(classifyFood('Schweinefleisch').label, 'food');
+  assert.equal(classifyFood('Erasco Eintopf').label, 'food');
+  assert.equal(classifyFood('Rosenkohl', '750 g Netz').label, 'food');
+  assert.equal(classifyFood('Topf').label, 'nonfood');
+  assert.equal(classifyFood('Kochtopf').label, 'nonfood');
+  assert.equal(classifyFood('Forelle', 'geräuchert, 100 g').label, 'food');
+  assert.equal(classifyFood('Sherrymatjes', 'zarte Matjesfilets, 100 g').label, 'food');
+  assert.equal(classifyFood('Belgische Leberpasteten-Trio', 'Ente, Gans und Trüffel, 100 g').label, 'food');
+  assert.equal(classifyFood('Weißwürstchen', '100 g').label, 'food');
+  assert.equal(classifyFood('Bayerische Leberknödel', '100 g').label, 'food');
+  assert.equal(classifyFood('Bauernschätze Bierbeißer', '100 g').label, 'food');
+  assert.equal(classifyFood('Bier').label, 'nonfood');
+  assert.equal(classifyFood('Bille High Protein Chicken Barren', '100 g').label, 'food');
+  assert.equal(classifyFood('Heinz Tomato Ketchup', '800 ml Flasche').label, 'food');
+  assert.equal(classifyFood('Meggle Baguette', '160 g Packung').label, 'food');
+  assert.equal(classifyFood('Maggi Saucy Noodles').label, 'food');
+  assert.equal(classifyFood('Frozen Ice Dessert', '75 g Packung').label, 'food');
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('reis'), false);
   assert.equal(classifyFood('Premium Sojasauce', 'kg-Preis 19.80').matches.includes('eis'), false);
+  for (const [name, context] of [
+    ['Clementinen', 'verschiedene Sorten, 750 g Netz'],
+    ['EDEKA Herzstücke Speisekartoffeln', '2 kg Netz'],
+    ['SanLucar Orangen', '1,5 kg Jutesack'],
+    ['EDEKA Bio Zitronen', '500 g Netz'],
+    ['Tafeläpfel rot', '1 kg'],
+    ['Gut & Günstig Erdnüsse', '400 g Packung'],
+    ['Chiquita Bananen', '1 kg'],
+    ['Gut & Günstig Champignons', '400 g Packung'],
+    ['EDEKA Herzstücke Mini Pflaumentomaten', '250 g Packung'],
+    ['Jingold Jumbo Kiwis', 'Stück'],
+    ['Weihenstephan Schlagsahne', '250 g Packung'],
+    ['Storck Toffifee', 'versch. Sorten, 125 g'],
+    ['Mövenpick Caffè Crema', 'versch. Sorten, ganze Bohnen, 1 kg'],
+    ['Babybel Mini Original', 'versch. Sorten, je 200 g'],
+    ['Bürger Gnocchi XXL', 'versch. Sorten, gekühlt, je 1 kg'],
+    ['Thomy Les Sauces Hollandaise', 'versch. Sorten, je 300 ml'],
+    ['Paulaner Spezi', 'versch. Sorten, koffeinhaltig, 12er-Pack']
+  ]) {
+    assert.equal(classifyFood(name, context).label, 'food', `${name} muss trotz üblicher Plural- oder Variantenform als Lebensmittel erkannt werden`);
+    assert.equal(classifyFood(name, context).confidence, 'high', `${name} braucht eine klare Lebensmittelklassifikation`);
+  }
+  assert.equal(classifyFood('Kohle').label, 'uncertain');
+  assert.equal(classifyFood('Fairtrade Rosen', '20er Bund').label, 'uncertain');
+  const paperTowelsConfig = mergeConfig({
+    classification: { nonFoodTerms: ['Küchentücher'] }
+  });
+  const paperTowels = classifyFood('FLORALYS Küchentücher', 'Normalpreis: 4.99', paperTowelsConfig);
+  assert.equal(paperTowels.label, 'nonfood');
+  assert.equal(paperTowels.matches.includes('reis'), false);
   assert.equal(classifyFood('Duftkerze Scandinavian Forest').label, 'nonfood');
+  for (const item of ['VARTA Longlife Batterien', 'JAWHARA Eau de Parfum', 'WC Frisch Selbst Aktiv']) {
+    assert.equal(classifyFood(item).label, 'nonfood', `${item} muss als Nonfood erkannt werden`);
+    assert.equal(classifyFood(item).confidence, 'high');
+  }
   assert.equal(classifyFood('Herzerwärmer').label, 'uncertain');
   assert.equal(isLikelyFood('Salami', mergeConfig()), true);
   assert.equal(isLikelyFood('LED-Papierlicht', mergeConfig()), false);
@@ -1305,6 +1539,34 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.notEqual(classifyFood('Toaster').label, 'food');
   assert.notEqual(classifyFood('Wasserkocher').label, 'food');
   assert.notEqual(classifyFood('Kaffeevollautomat').label, 'food');
+});
+
+test('Prospektkarten verwerfen Grundpreiszeilen als Produktnamen', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
+  const result = assessOffer({
+    text: 'FUNNY-\nFRISCH\nSpezialitäten\nVersch. Sorten.\nJe 90/120 g\n1 kg = 13.22/9.92\n-40% UVP 1.99\n1.19*',
+    price: 1.19,
+    priceText: '1.19*',
+    sourceUrl: 'https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ#page=75',
+    validityText: '30.11.2026 bis 05.12.2026'
+  }, lidl, mergeConfig({ ...config, categoryScopeActive: true, offerCategoryMode: 'include-all' }), '2026-11-29T20:00:00Z');
+  assert.equal(result.offer.product, 'FUNNY-FRISCH');
+  assert.notEqual(result.offer.product, '1 kg = 13.22/9.92');
+});
+
+test('Lidl rekonstruiert hyphenierte Produktnamen trotz eingeschobener Werbemarker', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
+  const result = assessOffer({
+    text: 'FUNNY- UVP FRISCH -40% 1.99 Spezialitäten Versch. Sorten. Je 90/120 g 1 kg = 13.22/9.92 1.19* Im Aufsteller',
+    price: 1.19,
+    priceText: '1.19*',
+    sourceUrl: 'https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ#page=75',
+    validityText: '30.11.2026 bis 05.12.2026'
+  }, lidl, mergeConfig({ ...config, categoryScopeActive: true, offerCategoryMode: 'include-all' }), '2026-11-29T20:00:00Z');
+  assert.equal(result.offer.product, 'FUNNY-FRISCH');
+  assert.notEqual(result.offer.product, 'Je 90/120 g');
 });
 
 test('Beispielgewicht wird nicht als feste Packung oder sicherer Stückpreis ausgegeben', () => {
@@ -1884,6 +2146,67 @@ test('Kategorieumfang lässt unsichere Karten zu, blockiert aber klare Nichtlebe
   assert.equal(validateOutputDocument(document).valid, true);
 });
 
+test('Kaufland Verify verwirft uncertain/ready und nonfood/ready aus dem Lebensmittel-Reiter', () => {
+  const kaufland = { ...market, key: 'Kaufland-Wuerzburg', label: 'Kaufland Würzburg-Lengfeld', store: 'Kaufland' };
+  const config = mergeConfig({
+    categoryScopeActive: true,
+    offerCategoryMode: 'include-all',
+    imageOcr: { enabled: false, required: false }
+  });
+  const assessment = assessOffer({
+    cardId: 'kaufland-uncertain-category-ready',
+    name: 'Herzerwärmer',
+    priceText: '4,99 €',
+    packSizeText: '1 Stück',
+    sourceUrl: 'https://www.kaufda.de/contentViewer/static/kaufland-uncertain-category-ready'
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(assessment.state, 'accepted');
+  assert.equal(assessment.offer.classification.label, 'uncertain');
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+
+  const makeDocument = (offer) => buildOffersDocument({
+    config,
+    results: [{
+      market: kaufland.label,
+      marketKey: kaufland.key,
+      store: kaufland.store,
+      locationStatus: 'matched',
+      visibleLocation: 'Industriestraße 3-5, 97076 Würzburg-Lengfeld',
+      categoryScoped: true,
+      completenessStatus: 'complete',
+      errors: [],
+      offers: [offer],
+      reviewItems: []
+    }],
+    offers: [offer],
+    fetchedAt: fixture.capturedAt
+  });
+
+  const uncertainReady = {
+    ...assessment.offer,
+    planningStatus: 'ready',
+    status: 'verified',
+    marketLocationStatus: 'matched'
+  };
+  assert.match(
+    validateOutputDocument(makeDocument(uncertainReady)).errors.join(' '),
+    /classification=food und confidence=high/
+  );
+
+  const nonfoodReady = {
+    ...assessment.offer,
+    classification: { ...assessment.offer.classification, label: 'nonfood', confidence: 'high' },
+    planningStatus: 'ready',
+    status: 'verified',
+    marketLocationStatus: 'matched'
+  };
+  assert.match(
+    validateOutputDocument(makeDocument(nonfoodReady)).errors.join(' '),
+    /Nonfood und darf nicht im Lebensmittelfeed enthalten sein/
+  );
+});
+
 test('Veröffentlichte Angebote enthalten ausschließlich die vereinbarten Felder', () => {
   const offer = { ...normalizeOffer(fixture.cards[0], market, mergeConfig()), marketLocationStatus: 'matched' };
   const document = buildOffersDocument({
@@ -1917,6 +2240,35 @@ test('Ausgabevertrag lehnt falsche Versionen und inkonsistente Summen ab', () =>
   assert.equal(invalid.valid, false);
   assert.match(invalid.errors.join(' '), /schemaVersion/);
   assert.match(invalid.errors.join(' '), /foodOfferCount/);
+});
+
+test('Netto-Veröffentlichungsquelle erlaubt nur die offizielle Filiale und einen gültigen PDF-Seitenanker', () => {
+  const netto = {
+    key: 'Netto-Thuengersheim', label: 'Netto Thüngersheim', store: 'Netto Marken-Discount',
+    requirePackForPlanning: true, requireFoodConfidenceForPlanning: true
+  };
+  const config = mergeConfig({ markets: [netto] });
+  const sourceUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371#page=10';
+  const offer = {
+    ...normalizeOffer({ ...fixture.cards[0], sourceUrl }, netto, config),
+    marketLocationStatus: 'matched', status: 'needs-review', planningStatus: 'needs-review'
+  };
+  const document = buildOffersDocument({
+    config,
+    results: [{ market: netto.label, marketKey: netto.key, store: netto.store, locationStatus: 'matched', completenessStatus: 'incomplete', errors: [], offers: [offer], reviewItems: [] }],
+    offers: [offer], fetchedAt: fixture.capturedAt
+  });
+  assert.equal(validateOutputDocument(document).valid, true);
+
+  for (const invalidSource of [
+    sourceUrl.replace('storeid=4371', 'storeid=9999'),
+    sourceUrl.replace('#page=10', '#page=0'),
+    sourceUrl.replace('#page=10', '#page=10&redirect=https://example.com'),
+    sourceUrl.replace('https://', 'http://')
+  ]) {
+    const invalid = { ...document, offers: [{ ...document.offers[0], sourceUrl: invalidSource }] };
+    assert.match(validateOutputDocument(invalid).errors.join(' '), /sourceUrl ist für Markt Netto-Thuengersheim nicht freigegeben/);
+  }
 });
 
 test('Teilfeed mit komplett ausgefallenem Markt wird nicht veröffentlicht', () => {
@@ -2005,6 +2357,49 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   assert.match(errorsFor([{ ...result, loadedCardCount: 0 }]), /Kartenziel/);
   assert.match(errorsFor([{ ...result, expectedCountKind: 'prospect-pages' }]), /targetReached benötigt eine sichtbare Kartenzahl/);
   assert.match(errorsFor([result], [{ ...offer, store: 'Netto' }]), /passt nicht zum zugeordneten Markt/);
+  const failedResult = {
+    ...result,
+    completenessStatus: 'failed',
+    errors: ['Keine sichtbaren Angebotskarten erkannt.'],
+    sourceProvenance: {
+      primary: { sourceMode: 'edeka-official-offers', status: 'failed', error: 'HTTP 503 https://edeka.de/offers?api_key=private-value' },
+      fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: 'Kein sichtbarer Angebotsreiter' }
+    }
+  };
+  const failureDetails = errorsFor([failedResult]);
+  assert.match(failureDetails, /edeka-official-offers: HTTP 503 https:\/\/edeka\.de\/offers\?\[redacted\]/);
+  assert.doesNotMatch(failureDetails, /private-value/);
+  assert.match(failureDetails, /kaufda-fallback: Kein sichtbarer Angebotsreiter/);
+});
+
+test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify erhalten', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured], targetDate: '2026-11-30' });
+  const fetchedAt = '2026-11-29T20:00:00.000Z';
+  const assessment = assessOffer({
+    ...fixture.cards[0],
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  }, configured, config, fetchedAt);
+  assert.equal(assessment.offer.planningStatus, 'ready');
+  const planningOffer = { ...assessment.offer, marketLocationStatus: 'matched' };
+
+  const result = {
+    market: configured.label, marketKey: configured.key, store: configured.store,
+    visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach', locationStatus: 'matched',
+    completenessStatus: 'complete', expectedCountKind: 'cards', expectedCardCount: 1,
+    loadedCardCount: 1, recognizedOfferCount: 1, targetReached: true, errors: [],
+    offers: [planningOffer]
+  };
+  const document = buildOffersDocument({ config, results: [result], offers: [planningOffer], fetchedAt });
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
+  assert.match(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-29' }).errors.join(' '), /außerhalb seiner Gültigkeit/);
+  assert.equal(validateFullOutputDocument(document, config, '2026-11-30').valid, true);
+  assert.match(validateFullOutputDocument(document, config, new Date(fetchedAt)).errors.join(' '), /außerhalb seiner Gültigkeit/);
+
+  const merged = mergeMarketDocuments(config, [document], '2026-11-30');
+  assert.equal(merged.offers[0].planningStatus, 'ready');
+  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29'), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
 });
 
 test('Einzelmarktlauf darf den konfigurierten Gesamtfeed nicht überschreiben', () => {
@@ -2031,8 +2426,77 @@ test('Konfiguration wird verständlich validiert', () => {
   assert.equal(valid.valid, true);
 });
 
-test('Sichtbarer Standort wird gegen den konfigurierten Markt geprüft', () => {
+test('Sichtbarer Standort wird gegen Ort, PLZ und bei Bedarf die genaue Filialadresse geprüft', () => {
   assert.equal(matchVisibleLocation('0,94 km ● Am Güßgraben 2, 97225 Zellingen-Retzbach', { city: 'Zellingen', zip: '97225' }), 'matched');
   assert.equal(matchVisibleLocation('0,35 km ● Hailerer Straße 17, 63571 Gelnhausen', { city: 'Thüngersheim', zip: '97291' }), 'mismatch');
+  const kaufland = { city: 'Würzburg', zip: '97076', street: 'Nürnberger Straße', streetNumber: '12' };
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', kaufland), 'matched');
+  assert.equal(matchVisibleLocation('Nürnberger Str. 12, 97076 Würzburg', kaufland), 'matched');
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland), 'mismatch');
+  assert.equal(matchVisibleLocation('Nürnberger Straße 10, 97076 Würzburg', kaufland), 'mismatch');
+  assert.equal(matchVisibleLocation('Nürnberger Straße, 97076 Würzburg', kaufland), 'mismatch');
   assert.equal(matchVisibleLocation(null, { city: 'Würzburg' }), 'unknown');
+});
+
+test('Kaufland-Zieladresse bindet ausschließlich Nürnberger Straße 12 und lehnt Lengfeld ab', () => {
+  const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
+  const kaufland = config.markets.find((candidate) => candidate.key === 'Kaufland-Wuerzburg');
+  assert.equal(kaufland.location.street, 'Nürnberger Straße');
+  assert.equal(kaufland.location.streetNumber, '12');
+  assert.equal(kaufland.location.zip, '97076');
+  assert.match(kaufland.label, /Grombühl/);
+  assert.equal(matchVisibleLocation('Nürnberger Straße 12, 97076 Würzburg-Grombühl', kaufland.location), 'matched');
+  assert.equal(matchVisibleLocation('Industriestraße 3–5, 97076 Würzburg-Lengfeld', kaufland.location), 'mismatch');
+  assert.equal(matchVisibleLocation('97076 Würzburg', kaufland.location), 'mismatch');
+});
+
+
+test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
+  assert.notEqual(classifyFood('CRIVIT Ski-Handschuhe', 'wasserdicht und warm gefüttert').label, 'food');
+  assert.notEqual(classifyFood('SENSIPLAST Wärmflasche', 'Tiefpreis Garantie').label, 'food');
+  assert.equal(classifyFood('Mineralwasser', '1,5 l').label, 'food');
+  assert.notEqual(classifyFood('', 'CROFTON Butterdose, Keramik').label, 'food');
+});
+
+
+test('Metriken trennen veröffentlichte Angebote von Food-Kandidaten', () => {
+  const offer = { ...assessOffer(fixture.cards[0], market, mergeConfig(), fixture.capturedAt).offer, marketLocationStatus: 'matched' };
+  const result = {
+    market: 'Lidl Zellingen',
+    marketKey: 'Lidl-Zellingen',
+    locationStatus: 'matched',
+    completenessStatus: 'incomplete',
+    recognizedOfferCount: 2,
+    foodOfferCount: 2,
+    uncertainCount: 0,
+    rejectedCount: 0,
+    unrecognizedCount: 0,
+    offers: [offer],
+    reviewItems: [{ state: 'needs-review', classification: { label: 'food' } }]
+  };
+  const document = buildOffersDocument({
+    config: mergeConfig(),
+    results: [result],
+    offers: [offer],
+    fetchedAt: fixture.capturedAt
+  });
+
+  // Summary.foodOfferCount is the published Top-Level-Angebotbestand;
+  // markets[0].foodOfferCount is the upstream Food-Kandidatenbestand.
+  assert.equal(document.summary.foodOfferCount, 1);
+  assert.equal(document.markets[0].foodOfferCount, 2);
+});
+
+
+test('KaufDA-Detail-URL übernimmt die physische Prospektseite', () => {
+  const detailUrl = 'https://www.kaufda.de/contentViewer/static/netto-card?productId=abc&page=56';
+  const offer = normalizeOffer({
+    cardId: 'netto-card-56',
+    name: 'Räucherlachs',
+    priceText: '2,99 €',
+    packSizeText: '150 g',
+    sourceUrl: detailUrl,
+    sourcePage: 'https://www.kaufda.de/contentViewer/static/netto-card?page=1'
+  }, market, mergeConfig());
+  assert.equal(offer.sourcePageNumber, 56);
 });

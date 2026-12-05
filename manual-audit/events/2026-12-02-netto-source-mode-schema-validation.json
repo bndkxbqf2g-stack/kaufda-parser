@@ -1,0 +1,32 @@
+{
+  "type": "schema-fix-netto-source-mode-validation",
+  "recordedAt": "2026-12-02T09:30:00Z",
+  "codeHead": "941664348717efeb9778cac7b57419cc9ce2a577",
+  "priorFailure": {
+    "runId": 46845054008,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46845054008",
+    "head": "1a81d1b1dbfc6a02175a21caf1121e595808bbe9",
+    "message": "Schema /markets/0/sourceMode: must be equal to one of the allowed values"
+  },
+  "correction": {
+    "schema": "schemas/vorratskompass-offers-v1.schema.json",
+    "acceptedValue": "netto-official-prospect",
+    "parserUnchanged": true,
+    "regression": "tests/parser.test.mjs validates the accepted value and rejects netto-official-pdf"
+  },
+  "validation": {
+    "checkout": "fresh shallow clone of codex/offer-feed-unified",
+    "npmCi": "passed with task-local npm cache",
+    "npmTest": {
+      "passed": 166,
+      "failed": 0
+    },
+    "configValidation": "passed: fünf Märkte gültig",
+    "diffCheck": "passed",
+    "dispatch": false,
+    "allCheck": false,
+    "merge": false,
+    "publish": false
+  },
+  "acceptance": "This resolves the Netto schema rejection only; five-market completeness remains unproven."
+}

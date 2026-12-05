@@ -1,0 +1,826 @@
+{
+  "sourceUrl": "https://assets.leaflets.schwarz/leaflets/pdfs/01a216f1-9cd1-7c44-8578-8c3f225ff220/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf",
+  "pageNumber": 18,
+  "expectedValidity": {
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05"
+  },
+  "manualReview": {
+    "method": "visuelle Prüfung der offiziellen PDF-Seite, ergänzt durch Textlayer-Positionen",
+    "expectedFoodCardCount": 11,
+    "notes": [
+      "Die untere rechte Glühwein-Karte erstreckt sich visuell über zwei Rasterzeilen; Text und Preisanker bleiben nur dem unteren rechten Feld zugeordnet.",
+      "Für die Seite gibt es 11 statt 12 Preisfelder; die dritte Zelle der dritten Reihe enthält keinen Angebotsanker.",
+      "Mehrere Produkte nennen alternative Sorten-/Packungsgrößen."
+    ]
+  },
+  "expectedFoodCards": [
+    {
+      "cardId": "p18-row-1-c1",
+      "product": "NESTLÉ Smarties/KitKat",
+      "price": 1.99,
+      "packSizeText": "Je 65/85 g",
+      "evidence": [
+        "NESTLÉ",
+        "Smarties/",
+        "KitKat",
+        "1.99*"
+      ]
+    },
+    {
+      "cardId": "p18-row-1-c2",
+      "product": "KINDER Schokolade Weihnachtsmann",
+      "price": 1.89,
+      "packSizeText": "Je 55 g",
+      "evidence": [
+        "KINDER",
+        "Schokolade",
+        "Weihnachts",
+        "mann",
+        "1.89*"
+      ]
+    },
+    {
+      "cardId": "p18-row-1-c3",
+      "product": "MILKA Snowballs Milchcrème",
+      "price": 3.49,
+      "packSizeText": "Je 112 g",
+      "evidence": [
+        "MILKA",
+        "Snowballs Milchcrème",
+        "3.49*"
+      ]
+    },
+    {
+      "cardId": "p18-row-2-c1",
+      "product": "FERRERO Rocher Geschenkbox",
+      "price": 9.79,
+      "packSizeText": "Je 225 g",
+      "evidence": [
+        "FERRERO",
+        "Rocher",
+        "Geschenkbox",
+        "9.79*"
+      ]
+    },
+    {
+      "cardId": "p18-row-2-c2",
+      "product": "FERRERO Raffaello Geschenkbox",
+      "price": 8.49,
+      "packSizeText": "Je 300 g",
+      "evidence": [
+        "FERRERO",
+        "Raffaello",
+        "Geschenkbox",
+        "8.49*"
+      ]
+    },
+    {
+      "cardId": "p18-row-2-c3",
+      "product": "CELEBRATIONS",
+      "price": 2.99,
+      "packSizeText": "Je 173 g",
+      "evidence": [
+        "CELE",
+        "BRATIONS",
+        "2.99*"
+      ]
+    },
+    {
+      "cardId": "p18-row-3-c1",
+      "product": "HANUTA",
+      "price": 2.79,
+      "packSizeText": "Je 220 g",
+      "evidence": [
+        "HANUTA",
+        "2.79*"
+      ]
+    },
+    {
+      "cardId": "p18-row-3-c2",
+      "product": "KATJES Fruchtgummi",
+      "price": 0.89,
+      "packSizeText": "Je 210/195 g",
+      "evidence": [
+        "KATJES",
+        "Fruchtgummi",
+        "0.89*"
+      ]
+    },
+    {
+      "cardId": "p18-row-4-c1",
+      "product": "ALESTO Nüsse/Früchte",
+      "price": 1.99,
+      "packSizeText": "Je 100/80/125 g",
+      "evidence": [
+        "ALESTO",
+        "Nüsse/Früchte",
+        "1.99*"
+      ]
+    },
+    {
+      "cardId": "p18-row-4-c2",
+      "product": "FAVORINA Original dänisches Butter- & Schoko-lade-Mürbegebäck",
+      "price": 4.79,
+      "packSizeText": "Je 750 g",
+      "evidence": [
+        "FAVORINA",
+        "Original dänisches",
+        "Butter- & Schoko-",
+        "lade-Mürbegebäck",
+        "4.79*"
+      ]
+    },
+    {
+      "cardId": "p18-row-4-c3",
+      "product": "Glühwein",
+      "price": 2.49,
+      "packSizeText": "Je 0,745 l",
+      "evidence": [
+        "Glühwein",
+        "Versch. Sorten.",
+        "Je 0,745 l",
+        "2.49*"
+      ]
+    }
+  ],
+  "page": {
+    "pageNumber": 18,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "1.89*",
+        "x": 167.2441,
+        "y": 581.811,
+        "width": 53.75999999999998,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 172.9134,
+        "y": 620.3849,
+        "width": 49.104000000000006,
+        "height": 16
+      },
+      {
+        "text": "UVP",
+        "x": 381.8672,
+        "y": 603.0544,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "4.99",
+        "x": 381.8672,
+        "y": 594.0544,
+        "width": 17.217000000000002,
+        "height": 9
+      },
+      {
+        "text": "3.49*",
+        "x": 320.3149,
+        "y": 581.811,
+        "width": 55.280000000000015,
+        "height": 40
+      },
+      {
+        "text": "-30%",
+        "x": 325.9843,
+        "y": 620.3849,
+        "width": 40.01400000000003,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 74.6982,
+        "y": 603.0544,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "3.49",
+        "x": 74.6982,
+        "y": 594.0544,
+        "width": 16.731,
+        "height": 9
+      },
+      {
+        "text": "1.99*",
+        "x": 14.1732,
+        "y": 581.811,
+        "width": 54.36,
+        "height": 40
+      },
+      {
+        "text": "-42%",
+        "x": 19.8425,
+        "y": 620.3849,
+        "width": 43.52,
+        "height": 20
+      },
+      {
+        "text": "-33%",
+        "x": 389.5087,
+        "y": 443.0522,
+        "width": 38.95679999999995,
+        "height": 20
+      },
+      {
+        "text": "4.49",
+        "x": 437.5854,
+        "y": 446.7636,
+        "width": 15.949440000000017,
+        "height": 9
+      },
+      {
+        "text": "2.99*",
+        "x": 386.0233,
+        "y": 406.7617,
+        "width": 57.92000000000001,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 246.6014,
+        "y": 444.4322,
+        "width": 49.0624000000001,
+        "height": 16
+      },
+      {
+        "text": "8.49*",
+        "x": 243.1845,
+        "y": 406.7617,
+        "width": 56.88000000000001,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 403.9037,
+        "y": 94.3535,
+        "width": 46.23408000000002,
+        "height": 16
+      },
+      {
+        "text": "2.49*",
+        "x": 400.5022,
+        "y": 56.6929,
+        "width": 52.18599999999995,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 92.7206,
+        "y": 444.4322,
+        "width": 49.062400000000004,
+        "height": 16
+      },
+      {
+        "text": "9.79*",
+        "x": 89.30369999999999,
+        "y": 406.7617,
+        "width": 57.559999999999995,
+        "height": 40
+      },
+      {
+        "text": "-15%",
+        "x": 81.1579,
+        "y": 268.0128,
+        "width": 39.48,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 129.9762,
+        "y": 276.3124,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "3.29",
+        "x": 129.9762,
+        "y": 267.3124,
+        "width": 16.47,
+        "height": 9
+      },
+      {
+        "text": "2.79*",
+        "x": 77.4738,
+        "y": 231.72230000000002,
+        "width": 57.199999999999996,
+        "height": 40
+      },
+      {
+        "text": "Neu",
+        "x": 96.4886,
+        "y": 94.3535,
+        "width": 29.648000000000007,
+        "height": 16
+      },
+      {
+        "text": "1.99*",
+        "x": 92.99159999999999,
+        "y": 56.68289999999999,
+        "width": 54.35999999999999,
+        "height": 40
+      },
+      {
+        "text": "750 g",
+        "x": 248.3553,
+        "y": 94.3535,
+        "width": 40.048000000000016,
+        "height": 16
+      },
+      {
+        "text": "4.79*",
+        "x": 244.84319999999997,
+        "y": 56.68289999999999,
+        "width": 55.27200000000004,
+        "height": 40
+      },
+      {
+        "text": "Glühwein",
+        "x": 320.3149,
+        "y": 85.3937,
+        "width": 37.769999999999975,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 320.3149,
+        "y": 74.6929,
+        "width": 44.39920000000002,
+        "height": 8
+      },
+      {
+        "text": "Je 0,745 l",
+        "x": 320.3149,
+        "y": 65.6929,
+        "width": 27.703999999999994,
+        "height": 8
+      },
+      {
+        "text": "1 l = 3.34",
+        "x": 320.3149,
+        "y": 56.692899999999995,
+        "width": 25.54399999999996,
+        "height": 8
+      },
+      {
+        "text": "FAVORINA",
+        "x": 167.294,
+        "y": 110.8937,
+        "width": 43.99999999999998,
+        "height": 10
+      },
+      {
+        "text": "Original dänisches",
+        "x": 167.2441,
+        "y": 99.3937,
+        "width": 71.6248,
+        "height": 10
+      },
+      {
+        "text": "Butter- & Schoko-",
+        "x": 167.2427,
+        "y": 87.8937,
+        "width": 69.52900000000001,
+        "height": 10
+      },
+      {
+        "text": "lade-Mürbegebäck",
+        "x": 167.2427,
+        "y": 76.3937,
+        "width": 74.51899999999999,
+        "height": 10
+      },
+      {
+        "text": "Versch. Motive.",
+        "x": 167.2441,
+        "y": 65.6929,
+        "width": 45.407199999999996,
+        "height": 8
+      },
+      {
+        "text": "Je 750 g; 1 kg = 6.39",
+        "x": 167.2441,
+        "y": 56.692899999999995,
+        "width": 59.64799999999993,
+        "height": 8
+      },
+      {
+        "text": "FERRERO",
+        "x": 14.2231,
+        "y": 440.4724,
+        "width": 37.76000000000001,
+        "height": 10
+      },
+      {
+        "text": "Rocher",
+        "x": 14.173100000000005,
+        "y": 428.9724,
+        "width": 27.639999999999997,
+        "height": 10
+      },
+      {
+        "text": "Geschenkbox",
+        "x": 14.173100000000005,
+        "y": 417.4724,
+        "width": 52.669,
+        "height": 10
+      },
+      {
+        "text": "Je 225 g; 1 kg = 43.51",
+        "x": 14.1732,
+        "y": 406.7717,
+        "width": 61.44720000000001,
+        "height": 8
+      },
+      {
+        "text": "NESTLÉ",
+        "x": 19.8924,
+        "y": 718.7687,
+        "width": 29.50000000000001,
+        "height": 10
+      },
+      {
+        "text": "Smarties/",
+        "x": 19.842399999999998,
+        "y": 707.2687,
+        "width": 38.189,
+        "height": 10
+      },
+      {
+        "text": "KitKat",
+        "x": 19.842399999999998,
+        "y": 695.7687,
+        "width": 24.990000000000006,
+        "height": 10
+      },
+      {
+        "text": "Versch.",
+        "x": 19.8425,
+        "y": 685.0679,
+        "width": 21.384000000000004,
+        "height": 8
+      },
+      {
+        "text": "Sorten",
+        "x": 19.8425,
+        "y": 676.0679,
+        "width": 19.288,
+        "height": 8
+      },
+      {
+        "text": "und Motive.",
+        "x": 19.8425,
+        "y": 667.0679,
+        "width": 35.2312,
+        "height": 8
+      },
+      {
+        "text": "Je 65/85 g",
+        "x": 19.8425,
+        "y": 658.0679,
+        "width": 31.512000000000004,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 30.62/",
+        "x": 19.8425,
+        "y": 649.0679,
+        "width": 37.80720000000001,
+        "height": 8
+      },
+      {
+        "text": "23.41",
+        "x": 19.8425,
+        "y": 640.0679,
+        "width": 14.848000000000003,
+        "height": 8
+      },
+      {
+        "text": "KINDER",
+        "x": 172.9633,
+        "y": 692.7381,
+        "width": 32.689999999999976,
+        "height": 10
+      },
+      {
+        "text": "Schokolade",
+        "x": 172.91330000000002,
+        "y": 681.2381,
+        "width": 45.33000000000001,
+        "height": 10
+      },
+      {
+        "text": "Weihnachts",
+        "x": 172.91330000000002,
+        "y": 669.7381,
+        "width": 46.43,
+        "height": 10
+      },
+      {
+        "text": "-",
+        "x": 219.3433,
+        "y": 669.7381,
+        "width": 3.43,
+        "height": 10
+      },
+      {
+        "text": "mann",
+        "x": 172.91330000000002,
+        "y": 658.2381,
+        "width": 22.490000000000002,
+        "height": 10
+      },
+      {
+        "text": "Je 55 g",
+        "x": 172.9134,
+        "y": 647.5373,
+        "width": 20.784000000000027,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 34.36",
+        "x": 172.9134,
+        "y": 638.5373,
+        "width": 34.45600000000003,
+        "height": 8
+      },
+      {
+        "text": "CELE BRATIONS",
+        "x": 320.3149,
+        "y": 426.4724,
+        "width": 61.119,
+        "height": 10
+      },
+      {
+        "text": "Je 173 g",
+        "x": 320.3149,
+        "y": 415.7717,
+        "width": 23.159999999999958,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 17.28",
+        "x": 320.3149,
+        "y": 406.7717,
+        "width": 32.76799999999994,
+        "height": 8
+      },
+      {
+        "text": "ALESTO",
+        "x": 14.2231,
+        "y": 96.8937,
+        "width": 30.71,
+        "height": 10
+      },
+      {
+        "text": "Nüsse/Früchte",
+        "x": 14.173100000000002,
+        "y": 85.3937,
+        "width": 57.899,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 14.1732,
+        "y": 74.693,
+        "width": 44.39920000000001,
+        "height": 8
+      },
+      {
+        "text": "Je 100/80/125 g",
+        "x": 14.1732,
+        "y": 65.693,
+        "width": 48.184,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 19.90/24.88/15.92",
+        "x": 14.1732,
+        "y": 56.693,
+        "width": 72.0472,
+        "height": 8
+      },
+      {
+        "text": "FERRERO",
+        "x": 167.294,
+        "y": 440.4724,
+        "width": 37.759999999999955,
+        "height": 10
+      },
+      {
+        "text": "Raffaello",
+        "x": 167.24400000000003,
+        "y": 428.9724,
+        "width": 35.75000000000003,
+        "height": 10
+      },
+      {
+        "text": "Geschenkbox",
+        "x": 167.24400000000003,
+        "y": 417.4724,
+        "width": 52.66899999999999,
+        "height": 10
+      },
+      {
+        "text": "Je 300 g; 1 kg = 28.30",
+        "x": 167.2441,
+        "y": 406.7717,
+        "width": 64.29519999999994,
+        "height": 8
+      },
+      {
+        "text": "HANUTA",
+        "x": 14.1732,
+        "y": 251.43310000000002,
+        "width": 34.14,
+        "height": 10
+      },
+      {
+        "text": "Je 220 g",
+        "x": 14.1766,
+        "y": 240.7291,
+        "width": 25.048000000000002,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 12.68",
+        "x": 14.1766,
+        "y": 231.7291,
+        "width": 33.73519999999999,
+        "height": 8
+      },
+      {
+        "text": "MILKA",
+        "x": 369.1229,
+        "y": 642.3004,
+        "width": 27.590000000000092,
+        "height": 10
+      },
+      {
+        "text": "Snowballs Milchcrème",
+        "x": 369.073,
+        "y": 630.8004,
+        "width": 81.23519999999988,
+        "height": 10
+      },
+      {
+        "text": "Je 112 g; 1 kg = 31.16",
+        "x": 369.073,
+        "y": 620.0996,
+        "width": 58.17520000000006,
+        "height": 8
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 89.5068,
+        "y": 201.3382,
+        "width": 54.32399999999999,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 242.5777,
+        "y": 201.3382,
+        "width": 54.324,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 395.6486,
+        "y": 376.3776,
+        "width": 54.32400000000002,
+        "height": 9
+      },
+      {
+        "text": "-35%",
+        "x": 233.681,
+        "y": 268.1109,
+        "width": 41.800000000000004,
+        "height": 20
+      },
+      {
+        "text": "1.39",
+        "x": 284.8271,
+        "y": 271.8223,
+        "width": 15.039000000000001,
+        "height": 9
+      },
+      {
+        "text": "0.89*",
+        "x": 229.98499999999996,
+        "y": 231.8203,
+        "width": 59.48000000000003,
+        "height": 40
+      },
+      {
+        "text": "KATJES",
+        "x": 167.294,
+        "y": 272.0311,
+        "width": 29.619999999999976,
+        "height": 10
+      },
+      {
+        "text": "Fruchtgummi",
+        "x": 167.244,
+        "y": 260.5311,
+        "width": 54.04000000000002,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 167.2441,
+        "y": 249.8303,
+        "width": 44.39919999999999,
+        "height": 8
+      },
+      {
+        "text": "Je 210/195 g",
+        "x": 167.2441,
+        "y": 240.8303,
+        "width": 36.976,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 4.24/4.56",
+        "x": 167.2441,
+        "y": 231.8303,
+        "width": 46.63199999999994,
+        "height": 8
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 242.452,
+        "y": 376.3776,
+        "width": 54.324,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 236.9084,
+        "y": 720.787,
+        "width": 54.324,
+        "height": 9
+      },
+      {
+        "text": "10 Stück",
+        "x": 108.8692,
+        "y": 376.3776,
+        "width": 34.821,
+        "height": 9
+      },
+      {
+        "text": "Im Aufsteller",
+        "x": 83.8376,
+        "y": 720.787,
+        "width": 54.32399999999999,
+        "height": 9
+      },
+      {
+        "text": "Ab Mo. 30.11. bis Sa. 5.12.",
+        "x": 105.5202,
+        "y": 763.6576,
+        "width": 257.2297000000001,
+        "height": 23
+      },
+      {
+        "text": "8",
+        "x": 51.0236,
+        "y": 18.3386,
+        "width": 5.0760000000000005,
+        "height": 9
+      },
+      {
+        "text": "LHZ – 49/2026 – ECD",
+        "x": 51.0236,
+        "y": 11.3386,
+        "width": 47.975400000000015,
+        "height": 6
+      },
+      {
+        "text": "Artikel mit",
+        "x": 278.0152,
+        "y": 18.3386,
+        "width": 23.31600000000002,
+        "height": 5.7
+      },
+      {
+        "text": "sind ab sofort auch unter lidl.de inkl. MwSt., zzgl.",
+        "x": 344.1977,
+        "y": 18.3386,
+        "width": 109.53420000000015,
+        "height": 5.7
+      },
+      {
+        "text": "Versandkostenpauschale (€5.95), bestellbar, soweit nicht abweichend am Artikel angegeben",
+        "x": 248.67769999999996,
+        "y": 11.338999999999999,
+        "width": 204.92640000000014,
+        "height": 5.7
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "event": "netto-official-region-binding-followup",
+  "recordedAt": "2026-12-01",
+  "source": {
+    "storeId": "4371",
+    "pdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pages": [79, 80, 81]
+  },
+  "implementation": {
+    "module": "src/netto-official.mjs",
+    "test": "tests/netto-official.test.mjs",
+    "regionMode": "caller-supplied same-page card regions; no nearest-neighbor promotion",
+    "bindingStatus": "needs-review"
+  },
+  "realPdfVerification": {
+    "expectedCards": 12,
+    "boundCards": 12,
+    "productPackPricePageMatch": "12/12",
+    "pageNumbers": [79, 80, 81],
+    "result": "pass for page/card binding; not planning-ready"
+  },
+  "localVerification": {
+    "npmTest": "10/10 test files passed",
+    "configValidation": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "remoteCommits": {
+    "module": "71693a6f01bdc8fcfbad49e896a1f8441166aa01",
+    "test": "30d6052e26843e5bdc35cb1319e2cfffda1b7d1d"
+  },
+  "integration": "Not wired into src/index.mjs or Netto config yet. Existing KaufDA tile path remains unchanged.",
+  "gate": "No all-check, merge or feed publication."
+}

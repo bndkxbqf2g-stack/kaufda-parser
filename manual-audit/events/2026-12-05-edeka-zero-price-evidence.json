@@ -1,0 +1,56 @@
+{
+  "eventType": "edeka-zero-price-validation-fix",
+  "eventId": "2026-12-05-edeka-zero-price-evidence",
+  "recordedAt": "2026-12-05",
+  "market": "Edeka-Zellingen",
+  "finding": {
+    "source": "https://www.edeka.de/maerkte/023738/angebote/",
+    "sourceSnapshot": "manual-audit/edeka-official-anchor-list-2026-11-30.json",
+    "sourceSha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed",
+    "independentEvidence": [
+      {
+        "promotionId": "16195461",
+        "product": "Gut & Günstig Stapelchips",
+        "officialStructuredPrice": null,
+        "recordedParserFailure": "price=0 with planningStatus=ready for a PAYBACK points-only card"
+      },
+      {
+        "promotionId": "16195390",
+        "product": "Alpia Schoko Brezeln",
+        "officialStructuredPrice": null,
+        "recordedParserFailure": "price=0 with planningStatus=ready for a PAYBACK points-only card"
+      }
+    ],
+    "latestWorkflowArtifactCheck": {
+      "runId": 47452121319,
+      "headSha": "96e1763ece56ebce915c5041a9f3a8ff3a09351a",
+      "sourceDate": "2026-12-05",
+      "exactHistoricalPromotionIdsPresent": false,
+      "zeroPriceOfferCount": 0,
+      "scopeNote": "The current run does not reproduce those older promotion IDs and emits no zero-priced offers; the regression test covers the general structured-zero-without-visible-zero-euro-evidence path."
+    }
+  },
+  "change": {
+    "path": "src/edeka-official.mjs",
+    "rule": "A structured promotion_item_price of 0 is retained only when the rendered card visibly contains a zero-euro amount. Points-only cards without a visible price remain unpriced review anchors.",
+    "regression": "tests/edeka-official.test.mjs: points-only structured zero has no emitted price and is not accepted; explicit visible 0,00 € remains 0."
+  },
+  "verification": {
+    "edekaTestFile": "9/9 passed",
+    "fullTestSuite": "173/173 passed",
+    "config": "5 configured markets valid",
+    "diffCheck": "passed",
+    "workflowRunOnChangedHead": {
+      "runId": 47452121319,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47452121319",
+      "headSha": "96e1763ece56ebce915c5041a9f3a8ff3a09351a",
+      "result": "all five market jobs and verify-feed passed; publish skipped"
+    }
+  },
+  "coverage": {
+    "edekaCompleteness": "incomplete",
+    "fiveMarketCompleteness": "incomplete",
+    "publication": "not performed",
+    "note": "This fix addresses the zero-price failure mode only. It does not complete the EDEKA field audit or the five-market prospect acceptance."
+  }
+}

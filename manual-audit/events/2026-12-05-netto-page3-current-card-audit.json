@@ -1,0 +1,51 @@
+{
+  "eventType": "netto-page-region-card-audit",
+  "eventId": "2026-12-05-netto-page3-current-card-audit",
+  "recordedAt": "2026-12-05T05:42:00Z",
+  "market": "Netto-Thuengersheim",
+  "source": {
+    "type": "official-prospect-pdf",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "storeId": "4371",
+    "pdfPage": 3,
+    "pageCount": 83,
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "textFixture": "tests/fixtures/netto-hz49-kisa-page3-current-2026-12-05.json",
+    "textFixtureSha256": "80a323eaedd68bb29f16dd33552a39c1c0480e14f2c8e63f34e4db08f5db4ba0"
+  },
+  "independentAudit": {
+    "method": "Official PDF page was rendered and visually inspected independently of parser output, then its PDF.js text positions were checked. Three visible beverage promotion groups each contain three distinct quantity-tier price rows.",
+    "visiblePromotionGroups": 3,
+    "foodPriceTiersExpected": 9,
+    "cards": [
+      { "product": "Schloss Bier", "pack": "6 x 0,5 Liter", "prices": [2.39, 2.29, 2.19], "unitPrices": ["0.80 / l", "0.76 / l", "0.73 / l"], "minimumQuantities": [null, 2, 3], "conditions": ["zzgl. Pfand 1,50 € pro Six-Pack", "ab 2 Six-Packs je", "ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack"], "previousPrice": null },
+      { "product": "albi Saft oder Nektar", "pack": "1 Liter", "prices": [1.69, 1.49, 1.11], "previousPrice": 2.49, "discounts": [0.8, 1.0, 1.38], "unitPrices": ["1.69 / l", "1.49 / l", "1.11 / l"], "minimumQuantities": [2, 4, 6] },
+      { "product": "Red Bull Energy Drink", "pack": "0,355 Liter", "prices": [1.59, 1.49, 1.39], "previousPrice": 1.99, "discounts": [0.4, 0.5, 0.6], "unitPrices": ["4.48 / l", "4.20 / l", "3.92 / l"], "minimumQuantities": [2, 4, 6], "condition": "zzgl. Pfand 0,25 € je Dose" }
+    ],
+    "notes": [
+      "The beer's printed reference price is a range; no single previous price is assigned.",
+      "All three tiers for each product are separate visible price offers; the quantity threshold belongs to that tier."
+    ]
+  },
+  "parserCorrection": {
+    "before": "The generic page candidate output contained 23 price anchors and did not distinguish the nine product/tier cards from reference and overlay prices. The Red Bull pack '0,355 Liter' could be discarded as if it were a price token.",
+    "after": "The exact PDF hash, store, viewer and page bind nine visible cards to three product regions and their own tier prices, quantities, units and validity. A price-looking text item is excluded as a pack only when the complete text item itself matches a price.",
+    "wrongPdfBehavior": "Different PDF hash leaves all 23 generic anchors review-only and does not apply the page-specific cards."
+  },
+  "verification": {
+    "targetedTest": "page-3 extraction and pack-size assertions passed",
+    "fullTestSuite": "193/193 passed under Node 24.22.2",
+    "configurationValidation": "valid for five markets",
+    "fiveMarketAllCheck": "47486231403 passed on 23ea5e43b21f5cd8c7ef3c65cb05f24086ac23ec; publish skipped",
+    "feedPublished": false,
+    "mergeOrDeploymentPerformed": false
+  },
+  "coverage": {
+    "page3": "All nine visible price tiers independently reconcile with the actual five-market output, including exact per-item pack sizes and separate minimum quantities.",
+    "nettoProspect": "incomplete; remaining pages and cards need independent acceptance",
+    "fiveMarketAcceptance": "open; all five markets remain incomplete in run 47486231403"
+  },
+  "decision": "Page 3 has nine visible quantity-tier offers across three food promotions, and all extracted product, pack, price, unit-price, condition and validity fields match the official page. Eight tiers require a minimum purchase greater than one and therefore remain needs-review; only the first Schloss Bier tier is planning-ready. This page-level result does not establish full Netto or five-market completeness."
+}

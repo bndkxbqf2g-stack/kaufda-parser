@@ -21,6 +21,13 @@ node src/cli.mjs verify --config kaufda-parser.config.json --input generated/off
 ```
 
 Für die sichtbare Fehlersuche kann `--headed` ergänzt werden. Ein einzelner Markt lässt sich mit `--market <key>` prüfen, ohne alle Märkte erneut zu starten.
+Mit `--date YYYY-MM-DD` lässt sich ein expliziter Planungstag in Europe/Berlin festlegen. Derselbe Tag muss bei `parse`, `merge` und `verify` mitgegeben werden, damit Gültigkeitsgrenzen einheitlich geprüft werden. Ohne Angabe bleibt das bisherige Standardverhalten bestehen.
+
+```sh
+node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
+node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --input-dir generated/parts --output generated/offers.next.json
+node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
+```
 
 ## Konfigurierte Bezugsquellen
 
@@ -33,6 +40,10 @@ Die Konfiguration enthält die gewünschten öffentlichen Suchseiten für:
 - Kaufland Würzburg als Bezugsquelle im Würzburger Raum
 
 Die tatsächliche KaufDA-Quelle, der sichtbare Standort, die Entfernung und die Filialadresse werden pro Lauf im Marktstatus gespeichert. Eine konfigurierte Suchseite ist deshalb kein Beweis, dass in jedem Lauf eine passende Filiale oder ein vollständiger Prospekt geladen wurde. Das Ergebnis bleibt bei fehlendem Standortbezug unvollständig und wird nicht als vollständig ausgegeben.
+
+### Lidl-Prospektpilot
+
+Für Lidl Zellingen ist ein offizieller Prospekt-Pilot über die öffentliche Schwarz-Übersichts-API konfiguriert. Der Lauf wählt für den Planungstag genau eine nationale Ausgabe, bestätigt Datum und PDF-Metadaten und liest die PDF-Textpositionen aller Seiten. Die nationale Ausgabe ist noch keiner einzelnen Lidl-Filiale zugeordnet; deshalb bleibt der Filialstatus `unknown` und es werden aus diesem Pilotlauf keine planungsbereiten Angebote erzeugt. Gelesene Seiten sind ausdrücklich kein Nachweis vollständiger Angebotskarten-Erfassung. Regionale oder mehrdeutige Ausgaben werden nicht ersatzweise ausgewählt.
 
 ### Einheitlicher Kartenlauf
 
@@ -146,6 +157,8 @@ Der Workflow:
 Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `edeka`, `netto` oder `kaufland`) auswählen. Ein Einzellauf erstellt nur ein Marktartefakt. `all-check` erfasst alle fünf Märkte parallel und legt den geprüften Gesamtfeed als Aktionsartefakt `verified-market-feed` ab. `all` und der tägliche Zeitplan veröffentlichen den geprüften Gesamtfeed zusätzlich als `generated/offers.json`. Der manuelle Standard bleibt `kaufland`.
 
 Die Gesamtfeedprüfung verlangt jeden konfigurierten Markt genau einmal, einen bestätigten Standort und mindestens eine erkannte Karte mit Produkt und Preis pro Markt. Eine ausgewiesene Kartenzielzahl muss erreicht sein. Planungsbereite Angebote müssen zum Markt passen und am Prüftag gültig sein, soweit ein Gültigkeitszeitraum sichtbar ist. Eine reine Prospektseitenzahl wird weiterhin getrennt dokumentiert.
+
+Bei fehlgeschlagenen Märkten enthält die Verify-Fehlermeldung zusätzlich die gespeicherten Fehler der Primär- und Fallbackquelle. So bleibt erkennbar, ob etwa die offizielle Quelle oder die KaufDA-Erfassung ausgefallen ist; die zusätzliche Diagnose gibt keinen fehlgeschlagenen Feed frei.
 
 Die PWA kann den öffentlichen Rohfeed später ohne eigenen Server beziehen:
 
