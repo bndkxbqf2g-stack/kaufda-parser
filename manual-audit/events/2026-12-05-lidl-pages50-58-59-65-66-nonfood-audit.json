@@ -1,0 +1,63 @@
+{
+  "eventType": "current-prospect-empty-page-audit",
+  "eventId": "2026-12-05-lidl-pages50-58-59-65-66-nonfood-audit",
+  "recordedAt": "2026-12-05T02:15:24Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageCount": 79
+  },
+  "method": [
+    "Verified the downloaded official PDF bytes against the SHA-256 from the current prospect report.",
+    "Rendered each listed PDF page and reviewed the full page image.",
+    "Compared the visible cards with PDF text items and coordinates."
+  ],
+  "auditedPages": [
+    {
+      "pdfPage": 50,
+      "visibleContent": "Lidl.de online-shopping page with CLEANMAXX shirt ironer, PHILIPS stain cleaner, SILVERCREST and AEG stick vacuums.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 58,
+      "visibleContent": "ESMARA women's knitwear, trousers, coat, sneakers, and boots; page header says Mode & Accessoires.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 59,
+      "visibleContent": "ESMARA MEN apparel, shoes, and socks; page header says Mode & Accessoires.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 65,
+      "visibleContent": "Apple gift-card cashback and Lidl Connect mobile starter package promotions.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 66,
+      "visibleContent": "Online mattresses, mattress protector, and bedding products.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    }
+  ],
+  "sourceVersionGuard": "Only apply these exclusions when the prospect PDF SHA-256 exactly matches the source hash above; other versions remain unknown-layout.",
+  "verification": {
+    "localTargetedTest": "28/28 passed under Node 24.22.2",
+    "fullTestSuite": "185/185 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "followupAllCheck": "pending"
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "The five pages contain nonfood goods or service promotions for this exact PDF version. This resolves five Lidl unknown layouts only and does not establish full Lidl or five-market prospect coverage."
+}
