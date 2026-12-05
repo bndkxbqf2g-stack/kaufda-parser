@@ -10,11 +10,30 @@
     "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
     "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
     "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
-    "pages": [17, 18, 20],
+    "pages": [
+      17,
+      18,
+      20
+    ],
     "cards": [
-      { "page": 17, "product": "MILKA Tafelschokolade", "officialPack": "Je 250/275/276/300 g", "previousOutputPack": "276/300 g" },
-      { "page": 18, "product": "ALESTO Nüsse/Früchte", "officialPack": "Je 100/80/125 g", "previousOutputPack": "80/125 g" },
-      { "page": 20, "product": "AOSTE Stickado/ Longhetti", "officialPack": "Je 60/65/70/90 g", "previousOutputPack": "70/90 g" }
+      {
+        "page": 17,
+        "product": "MILKA Tafelschokolade",
+        "officialPack": "Je 250/275/276/300 g",
+        "previousOutputPack": "276/300 g"
+      },
+      {
+        "page": 18,
+        "product": "ALESTO Nüsse/Früchte",
+        "officialPack": "Je 100/80/125 g",
+        "previousOutputPack": "80/125 g"
+      },
+      {
+        "page": 20,
+        "product": "AOSTE Stickado/ Longhetti",
+        "officialPack": "Je 60/65/70/90 g",
+        "previousOutputPack": "70/90 g"
+      }
     ],
     "observedInRun": {
       "runId": 47474907335,
@@ -38,10 +57,53 @@
     "diffCheck": "passed"
   },
   "followupAllCheck": {
-    "status": "pending",
-    "requiredScope": "all-check",
-    "requiredTargetDate": "2026-12-05",
-    "publish": false
+    "status": "passed",
+    "runId": 47475627296,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47475627296",
+    "headSha": "e40988f4d79ce8ed5c128f0308db7a1414de001d",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "auditedFoodCardsExpected": 40,
+      "auditedFoodCardsOutput": 40,
+      "packVariantMismatches": 0,
+      "variantPacks": {
+        "MILKA Tafelschokolade": {
+          "expected": "250/275/276/300 g",
+          "actual": "250/275/276/300 g",
+          "packSizeValue": null,
+          "fieldStatus": "ambiguous",
+          "planningStatus": "needs-review"
+        },
+        "ALESTO Nüsse/Früchte": {
+          "expected": "100/80/125 g",
+          "actual": "100/80/125 g",
+          "packSizeValue": null,
+          "fieldStatus": "ambiguous",
+          "planningStatus": "needs-review"
+        },
+        "AOSTE Stickado/ Longhetti": {
+          "expected": "60/65/70/90 g",
+          "actual": "60/65/70/90 g",
+          "packSizeValue": null,
+          "fieldStatus": "ambiguous",
+          "planningStatus": "needs-review"
+        }
+      },
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1827,
+      "recognizedOfferCount": 1073,
+      "foodOfferCount": 574,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete"
+    }
   },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,

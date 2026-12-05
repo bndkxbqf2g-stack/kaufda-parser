@@ -76,10 +76,41 @@
     "diffCheck": "passed"
   },
   "followupAllCheck": {
-    "status": "pending",
-    "requiredScope": "all-check",
-    "requiredTargetDate": "2026-12-05",
-    "publish": false
+    "status": "passed",
+    "runId": 47474907335,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47474907335",
+    "headSha": "c5fd176593dd0fcb2ca87c1ef0925e81eebb330f",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "manualReferenceExpectedFoodCardCount": 49,
+      "manualReferenceRecognizedFoodCardCount": 42,
+      "auditedPages": [
+        17,
+        18,
+        19,
+        20,
+        22
+      ],
+      "expectedFoodCards": 40,
+      "outputFoodCards": 40,
+      "neighboringNonfoodCardsExpected": 3,
+      "neighboringNonfoodCardsExcluded": 3,
+      "unknownLayoutPageCount": 0,
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1827,
+      "recognizedOfferCount": 1073,
+      "foodOfferCount": 574,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete"
+    }
   },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,
