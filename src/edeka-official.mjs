@@ -62,7 +62,8 @@ function parsePromotionExpirationDate(value) {
 function readOfferEvent(attribute) {
   try {
     const event = JSON.parse(decodeHtml(attribute));
-    return event?.[0] === 'show_promotion' && event[1]?.promotion_id ? event[1] : null;
+    if (!Array.isArray(event) || event[0] !== 'show_promotion') return null;
+    return event[1] && typeof event[1] === 'object' && !Array.isArray(event[1]) ? event[1] : {};
   } catch {
     return null;
   }
@@ -93,11 +94,16 @@ function readPriceBlocks(cardHtml) {
 function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
   const cards = [];
   const byPromotion = new Map();
+  let unidentifiedPromotionCount = 0;
   const opener = /<article\b[^>]*\bdata-tracking-event=["']([^"']+)["'][^>]*>/gi;
   let match;
   while ((match = opener.exec(html))) {
     const event = readOfferEvent(match[1]);
     if (!event) continue;
+    if (event.promotion_id == null || !String(event.promotion_id).trim()) {
+      unidentifiedPromotionCount += 1;
+      continue;
+    }
     const close = html.indexOf('</article>', opener.lastIndex);
     if (close < 0) throw new Error('EDEKA-Angebotskarte hat keinen erkennbaren Abschluss.');
     const cardHtml = html.slice(match.index, close + '</article>'.length);
@@ -152,7 +158,12 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
   for (const value of byPromotion.values()) {
     if (!value.invalid) cards.push(value);
   }
-  return { cards, invalidCardCount: [...byPromotion.values()].filter((value) => value.invalid).length };
+  const invalidCardCount = [...byPromotion.values()].filter((value) => value.invalid).length + unidentifiedPromotionCount;
+  return {
+    cards,
+    expectedCardCount: byPromotion.size + unidentifiedPromotionCount,
+    invalidCardCount
+  };
 }
 
 export function parseEdekaOfficialOfferPage(html, {
@@ -196,6 +207,8 @@ export function parseEdekaOfficialOfferPage(html, {
     validUntil,
     issueUrl: offersUrl,
     invalidCardCount: extracted.invalidCardCount,
+    expectedCardCount: extracted.expectedCardCount,
+    targetReached: extracted.cards.length === extracted.expectedCardCount && extracted.invalidCardCount === 0,
     loadedCardCount: extracted.cards.length,
     completenessNote: 'Angebotskarten wurden aus der offiziellen Marktseite gelesen; vollständige Prospektabdeckung ist noch nicht manuell bestätigt.'
   };

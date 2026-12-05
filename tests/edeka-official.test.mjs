@@ -43,6 +43,8 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(result.validFrom, '2026-11-30');
   assert.equal(result.validUntil, '2026-12-05');
   assert.equal(result.loadedCardCount, 1);
+  assert.equal(result.expectedCardCount, 1);
+  assert.equal(result.targetReached, true);
   assert.equal(result.cards[0].name, 'Müllermilch');
   assert.equal(result.cards[0].price, 0.59);
   assert.equal(result.cards[0].sourceId, '16197900');
@@ -103,6 +105,8 @@ test('übernimmt frühe Kartenenden, begrenzt sie auf die Ausgabe und prüft abg
     });
     assert.equal(invalid.cards.length, 0);
     assert.equal(invalid.invalidCardCount, 1);
+    assert.equal(invalid.expectedCardCount, 1);
+    assert.equal(invalid.targetReached, false);
   }
   const laterThanIssue = parseEdekaOfficialOfferPage(page({ itemExpiration: '2026-12-06T00:00:00Z' }), {
     storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
@@ -112,6 +116,36 @@ test('übernimmt frühe Kartenenden, begrenzt sie auf die Ausgabe und prüft abg
     storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
   });
   assert.equal(missingExpiration.cards[0].validity.validUntil, '2026-12-05');
+});
+
+test('zählt eindeutige offizielle EDEKA-Promotionen statt mehrfacher DOM-Einbettungen', () => {
+  const article = page().match(/<article\b[\s\S]*?<\/article>/i)?.[0];
+  assert.ok(article);
+  const html = page().replace(article, `${article}${article}${article}`);
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(result.expectedCardCount, 1);
+  assert.equal(result.loadedCardCount, 1);
+  assert.equal(result.invalidCardCount, 0);
+  assert.equal(result.targetReached, true);
+});
+
+test('meldet eine offizielle EDEKA-Promotion ohne ID als fehlenden Kartenanker', () => {
+  const malformedEvent = JSON.stringify(['show_promotion', {
+    promotion_item_name: 'Unbekannte Karte',
+    promotion_item_price: 1.99
+  }]).replaceAll('"', '&quot;');
+  const html = page().replace(/<article\b[\s\S]*?<\/article>/i,
+    `<article data-tracking-event="${malformedEvent}"><a>Unbekannte Karte</a></article>`);
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(result.status, 'failed');
+  assert.equal(result.expectedCardCount, 1);
+  assert.equal(result.loadedCardCount, 0);
+  assert.equal(result.invalidCardCount, 1);
+  assert.equal(result.targetReached, false);
 });
 
 test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume getrennt', () => {
