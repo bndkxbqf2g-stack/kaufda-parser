@@ -219,6 +219,48 @@ test('Netto current page 1 binds all seven food cards and their conditions to th
   assert.equal(assessments[5].offer.planningStatus, 'needs-review');
 });
 
+test('Netto current page 2 maps only exact visible cards and keeps incomplete promotions in review', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz49-kisa-page2-current-2026-12-05.json', import.meta.url), 'utf8'));
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
+  const pdfSha256 = '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c';
+  const options = { sourceUrl: viewerUrl, pdfSha256, storeId: '4371', validFrom: '2026-11-30', validUntil: '2026-12-05' };
+  const candidates = extractNettoOfficialIssuePageCards(fixture, options);
+  const cards = applyNettoVerifiedPageAudit(candidates, { pdfSha256, viewerUrl, storeId: '4371' });
+  assert.deepEqual(cards.map(({ cardId, product, productDescription, packSize, price, priceDetails, loyaltyPrice, loyaltyUnitPriceText, unitPriceText, validFrom, validUntil }) => [
+    cardId, product, productDescription, packSize, price,
+    priceDetails?.previousPrice ?? null, priceDetails?.discountAmount ?? null,
+    loyaltyPrice ?? null, loyaltyUnitPriceText ?? null, unitPriceText ?? null, validFrom, validUntil
+  ]), [
+    ['netto-p2-kinder-marken-coupon', 'Kinder Markenartikel', '30% sparen; Preise laut Etikett; weitere Bedingungen nicht vollständig auf der Prospektseite', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-paprika-rot', 'Paprika rot', 'Spanien/ Marokko, Kl. I', '500 g', 1.69, 1.99, 0.3, 1.29, '(App: 2.58 / kg)', '(3.38 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-meggle-feine-butter', 'Meggle Feine Butter oder Streichzart', 'gekühlt', '250 g', 0.99, 2.59, 1.6, null, null, '(3.96 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-dr-oetker-ofenfrische', 'Dr. Oetker Pizza – Die Ofenfrische', 'tiefgekühlt, versch. Sorten', '390 g – 410 g', 1.99, 3.69, 1.7, null, null, '(4.85 – 5.10 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-knorr-fix', 'Knorr Fix', 'versch. Sorten', '32 g – 100 g', 0.44, 1.19, 0.75, null, null, '(4.40 – 13.75 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-sodastream-cylinder', 'Alcojet Tauschzylinder oder CQC Tauschzylinder', 'Tauschzylinder; Preis-/Variantenbindung nicht eindeutig', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-rotkaeppchen-sekt', 'Rotkäppchen Sekt oder alkoholfrei', 'versch. Sorten', '0,2 Liter', 0.99, 1.69, 0.7, null, null, '(4.95 / l)', '2026-11-30', '2026-12-05']
+  ]);
+  assert.deepEqual(cards.map((card) => card.bindingStatus), ['needs-review', 'verified', 'verified', 'verified', 'verified', 'needs-review', 'verified']);
+
+  const wrongIssue = extractNettoOfficialIssuePageCards(fixture, { ...options, pdfSha256: 'different-pdf' });
+  assert.equal(wrongIssue.length, 13);
+  assert.ok(wrongIssue.every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(wrongIssue.every((card) => !card.cardId.startsWith('netto-p2-')));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
+  const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
+  assert.deepEqual(assessments.slice(1).map((assessment) => assessment.offer?.price ?? null), [1.69, 0.99, 1.99, 0.44, null, 0.99]);
+  assert.deepEqual(assessments.slice(1).filter((assessment) => assessment.offer).map((assessment) => assessment.offer.planningStatus), ['ready', 'ready', 'needs-review', 'needs-review', 'ready']);
+  assert.equal(assessments[1].offer.loyaltyPrice, 1.29);
+  assert.equal(assessments[2].offer.basePrice, 2.59);
+  assert.equal(assessments[6].offer.packSizeValue, 0.2);
+  assert.equal(assessments[6].offer.packSizeUnit, 'l');
+  assert.equal(assessments[6].offer.planningStatus, 'ready');
+  assert.equal(assessments[0].reviewItem.price, null);
+  assert.equal(assessments[5].reviewItem.price, null);
+});
+
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {
   const { page, cards: fixtureCards } = nettoPage10RegionFixture();
   const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';

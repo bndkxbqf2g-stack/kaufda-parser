@@ -163,8 +163,8 @@ const PRICE_RE = /(?:ab\s*)?((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€/
 const DATE_TOKEN = '(\\d{1,2}\\.\\d{1,2}(?:\\.\\d{2,4})?\\.?)';
 const DATE_RE = new RegExp(`(?:gültig|gültigkeit)(?:\\s+bis)?\\s*[:\\-]?\\s*${DATE_TOKEN}`, 'i');
 const RANGE_RE = new RegExp(`${DATE_TOKEN}\\s*(?:-|–|bis)\\s*${DATE_TOKEN}`, 'i');
-const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
-const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
+const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
+const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|liter|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
 const REPEATED_UNIT_PACK_RANGE_RE = /(\d+(?:[,.]\d+)?\s*(kg|g|l|ml|cl)\s*[–-]\s*\d+(?:[,.]\d+)?\s*\2\b)/i;
 const UNIT_PRICE_RE = /(?:1\s*)?(kg|g|l|ml|cl|stück|stk\.?)\s*=\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€?|((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€\s*\/\s*(100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)/i;
 const UNIT_PRICE_LINE_RE = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|€\s*\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|je\s+(?:100\s*(?:g|ml)|kg|g|l|ml|cl|liter|stück))/i;
@@ -895,9 +895,10 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   const normalized = normalizeText(value);
   if (!normalized) return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
 
-  const approximateQuantity = normalized.match(/\b(?:ca\.?|circa|etwa|ungefähr)\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl)\b/i);
+  const approximateQuantity = normalized.match(/\b(?:ca\.?|circa|etwa|ungefähr)\s*(\d+(?:[,.]\d+)?)\s*(kg|g|liter|l|ml|cl)\b/i);
   if (approximateQuantity) {
-    const unit = approximateQuantity[2].toLocaleLowerCase('de-DE');
+    const rawUnit = approximateQuantity[2].toLocaleLowerCase('de-DE');
+    const unit = rawUnit === 'liter' ? 'l' : rawUnit;
     return {
       text: approximateQuantity[0],
       value: null,
@@ -912,8 +913,9 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
 
   const variableWeight = normalized.match(/\b(?:versch\.?\s+gewichte|verschiedene\s+gewichte|variabel\s+gewichtet)\b/i);
   if (variableWeight) {
-    const example = normalized.slice(variableWeight.index).match(/z\.?\s*b\.?\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl)\b/i);
-    const unit = example?.[2]?.toLocaleLowerCase('de-DE') ?? null;
+    const example = normalized.slice(variableWeight.index).match(/z\.?\s*b\.?\s*(\d+(?:[,.]\d+)?)\s*(kg|g|liter|l|ml|cl)\b/i);
+    const exampleUnit = example?.[2]?.toLocaleLowerCase('de-DE') ?? null;
+    const unit = exampleUnit === 'liter' ? 'l' : exampleUnit;
     return {
       text: example ? `${variableWeight[0]}; z. B. ${example[1]} ${unit}` : variableWeight[0],
       value: null,
@@ -946,7 +948,8 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
 
   const range = normalized.match(PACK_RANGE_RE);
   if (range) {
-    const unit = range[1].match(/(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
+    const rawUnit = range[1].match(/(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
+    const unit = rawUnit === 'liter' ? 'l' : rawUnit;
     const variants = [...range[1].matchAll(/(\d+(?:[,.]\d+)?)/g)]
       .map((match) => parseGermanNumber(match[1]))
       .filter((number) => number != null);
@@ -987,7 +990,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     }
   }
 
-  const multiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const multiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
   const nestedMultiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl)\b/i);
   if (nestedMultiplier) {
     const outerCount = Number(nestedMultiplier[1]);
@@ -1010,7 +1013,8 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   if (multiplier) {
     const count = Number(multiplier[1]);
     const itemValue = parseGermanNumber(multiplier[2]);
-    const itemUnit = multiplier[3].replace('.', '').toLocaleLowerCase('de-DE');
+    const rawItemUnit = multiplier[3].replace('.', '').toLocaleLowerCase('de-DE');
+    const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
     return {
       text: multiplier[0],
       value: itemValue == null ? null : Math.round(itemValue * count * 100) / 100,
@@ -1072,9 +1076,10 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     }
     return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
   }
-  const match = text.match(/(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const match = text.match(/(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
   const itemValue = match ? parseGermanNumber(match[1]) : null;
-  const itemUnit = match ? match[2].replace('.', '').toLocaleLowerCase('de-DE') : null;
+  const rawItemUnit = match ? match[2].replace('.', '').toLocaleLowerCase('de-DE') : null;
+  const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
   return {
     text,
     value: itemValue,

@@ -282,7 +282,7 @@ function extractNettoCardRegion(page, regionSpec, options) {
   }) : { name: null, pack: null };
   const expectedProductVisible = Array.isArray(regionSpec.expectedProductParts)
     && regionSpec.expectedProductParts.every((part) => regionalPage.items.some((item) => normalizeNettoText(itemText(item)).includes(normalizeNettoText(part))));
-  const product = expectedProductVisible
+  const product = expectedProductVisible || regionSpec.expectedProductFromVisual === true
     ? regionSpec.expectedProduct
     : name?.replace(/-\s+/g, '-') ?? null;
   const priceLabels = regionSpec.extractDauertiefpreisLabel === true
@@ -368,6 +368,33 @@ const VERIFIED_NETTO_PAGE_1_REGIONS = Object.freeze([
   { cardId: 'netto-p1-toffifee', region: [480, 620, 566, 760], ignoreRegionOverlayLabels: true, productDescription: 'versch. Sorten', previousPriceRegion: [525, 760, 555, 790], priceDetails: { currentPrice: 0.88, previousPrice: 1.49, discountAmount: 0.61, type: 'discount-with-previous' } }
 ]);
 
+const VERIFIED_NETTO_PAGE_2_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['netto-p2-kinder-marken-coupon', 'Kinder Markenartikel', '30% sparen; Preise laut Etikett; weitere Bedingungen nicht vollständig auf der Prospektseite', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-paprika-rot', 'Paprika rot', 'Spanien/ Marokko, Kl. I', '500 g', 1.69, 1.99, 0.3, 1.29, '(App: 2.58 / kg)', '(3.38 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-meggle-feine-butter', 'Meggle Feine Butter oder Streichzart', 'gekühlt', '250 g', 0.99, 2.59, 1.6, null, null, '(3.96 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-dr-oetker-ofenfrische', 'Dr. Oetker Pizza – Die Ofenfrische', 'tiefgekühlt, versch. Sorten', '390 g – 410 g', 1.99, 3.69, 1.7, null, null, '(4.85 – 5.10 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-knorr-fix', 'Knorr Fix', 'versch. Sorten', '32 g – 100 g', 0.44, 1.19, 0.75, null, null, '(4.40 – 13.75 / kg)', '2026-11-30', '2026-12-05'],
+    ['netto-p2-sodastream-cylinder', 'Alcojet Tauschzylinder oder CQC Tauschzylinder', 'Tauschzylinder; Preis-/Variantenbindung nicht eindeutig', null, null, null, null, null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p2-rotkaeppchen-sekt', 'Rotkäppchen Sekt oder alkoholfrei', 'versch. Sorten', '0,2 Liter', 0.99, 1.69, 0.7, null, null, '(4.95 / l)', '2026-11-30', '2026-12-05']
+  ]),
+  verifiedOfferIds: Object.freeze([
+    'netto-p2-paprika-rot', 'netto-p2-meggle-feine-butter', 'netto-p2-dr-oetker-ofenfrische',
+    'netto-p2-knorr-fix', 'netto-p2-rotkaeppchen-sekt'
+  ])
+});
+
+const VERIFIED_NETTO_PAGE_2_REGIONS = Object.freeze([
+  { cardId: 'netto-p2-kinder-marken-coupon', region: [0, 50, 195, 180], contextAnchor: [80, 100], expectedProduct: 'Kinder Markenartikel', expectedProductFromVisual: true, productDescription: '30% sparen; Preise laut Etikett; weitere Bedingungen nicht vollständig auf der Prospektseite' },
+  { cardId: 'netto-p2-paprika-rot', region: [195, 190, 270, 265], priceRegion: [445, 225, 480, 250], nameAnchor: [225, 210], expectedProduct: 'Paprika rot', expectedProductParts: ['Paprika rot'], productDescription: 'Spanien/ Marokko, Kl. I', priceDetails: { currentPrice: 1.69, previousPrice: 1.99, discountAmount: 0.3, type: 'discount-with-previous' }, loyaltyPriceRegion: [500, 205, 545, 242], loyaltyUnitPriceRegion: [200, 248, 270, 265] },
+  { cardId: 'netto-p2-meggle-feine-butter', region: [195, 320, 270, 390], priceRegion: [480, 330, 545, 365], nameAnchor: [225, 330], expectedProduct: 'Meggle Feine Butter oder Streichzart', expectedProductParts: ['Meggle Feine', 'Streichzart'], productDescription: 'gekühlt', priceDetails: { currentPrice: 0.99, previousPrice: 2.59, discountAmount: 1.6, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-dr-oetker-ofenfrische', region: [300, 425, 380, 505], priceRegion: [310, 510, 365, 545], nameAnchor: [330, 435], expectedProduct: 'Dr. Oetker Pizza – Die Ofenfrische', expectedProductParts: ['Dr. Oetker', 'Ofenfrische'], productDescription: 'tiefgekühlt, versch. Sorten', priceDetails: { currentPrice: 1.99, previousPrice: 3.69, discountAmount: 1.7, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-knorr-fix', region: [375, 500, 455, 575], priceRegion: [480, 510, 545, 545], nameAnchor: [400, 525], expectedProduct: 'Knorr Fix', expectedProductParts: ['Knorr Fix'], productDescription: 'versch. Sorten', priceDetails: { currentPrice: 0.44, previousPrice: 1.19, discountAmount: 0.75, type: 'discount-with-previous' } },
+  { cardId: 'netto-p2-sodastream-cylinder', region: [195, 640, 270, 705], contextAnchor: [225, 680], expectedProduct: 'Alcojet Tauschzylinder oder CQC Tauschzylinder', expectedProductFromVisual: true, productDescription: 'Tauschzylinder; Preis-/Variantenbindung nicht eindeutig' },
+  { cardId: 'netto-p2-rotkaeppchen-sekt', region: [480, 610, 566, 685], priceRegion: [485, 690, 545, 725], nameAnchor: [500, 625], expectedProduct: 'Rotkäppchen Sekt oder alkoholfrei', expectedProductParts: ['Rotkäppchen', 'alkoholfrei'], productDescription: 'versch. Sorten', priceDetails: { currentPrice: 0.99, previousPrice: 1.69, discountAmount: 0.7, type: 'discount-with-previous' } }
+]);
+
 const VERIFIED_NETTO_PAGE_1_AUDIT = Object.freeze({
   pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
   viewerPath: '/hz49_kisa/page/3',
@@ -390,6 +417,15 @@ function nettoPage1AuditTuple(card) {
     card.loyaltyUnitPriceText ?? null, card.minimumPurchaseQuantity ?? null,
     card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
     card.purchaseLimitText ?? null, card.validFrom ?? null, card.validUntil ?? null
+  ];
+}
+
+function nettoPage2AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.loyaltyUnitPriceText ?? null, card.unitPriceText ?? null,
+    card.validFrom ?? null, card.validUntil ?? null
   ];
 }
 
@@ -448,18 +484,22 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
     && JSON.stringify(page1.map(nettoPage1AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_1_AUDIT.cards);
+  const page2 = cards.filter((card) => card.sourcePageNumber === 2);
+  const verifiedPage2 = pdfSha256 === VERIFIED_NETTO_PAGE_2_AUDIT.pdfSha256
+    && JSON.stringify(page2.map(nettoPage2AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_2_AUDIT.cards);
   const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verified79To81 && !verifiedPage10 && !verifiedPage1) return cards;
+  if (!verified79To81 && !verifiedPage10 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
+    const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
-    return isVerifiedPage1 || isVerifiedPage79To81 || isVerifiedPage10
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -479,6 +519,8 @@ export function extractNettoOfficialIssuePageCards(page, {
   const issueValidUntil = isVerifiedIssue ? '2026-12-05' : validUntil;
   const cardRegions = isVerifiedIssue && page?.pageNumber === 1
     ? VERIFIED_NETTO_PAGE_1_REGIONS
+    : isVerifiedIssue && page?.pageNumber === 2
+      ? VERIFIED_NETTO_PAGE_2_REGIONS
     : isVerifiedIssue && page?.pageNumber === 10
       ? VERIFIED_NETTO_PAGE_10_REGIONS
       : null;

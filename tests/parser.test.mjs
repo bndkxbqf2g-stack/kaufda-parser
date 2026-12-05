@@ -784,6 +784,7 @@ test('Packungsgröße, Grundpreis und Gültigkeit bleiben getrennt', () => {
   assert.deepEqual(parsePackSize('versch. Sorten 500-g-Packg.'), { text: '500-g-Packg', value: 500, unit: 'g', count: null, itemValue: 500, itemUnit: 'g', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('10 x 20 g = 200-g-Packung, Kühlung'), { text: '10 x 20 g', value: 200, unit: 'g', count: 10, itemValue: 20, itemUnit: 'g', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('2 x 20 x 0,5 Liter'), { text: '2 x 20 x 0,5 Liter', value: 20, unit: 'l', count: 40, itemValue: 0.5, itemUnit: 'l', ambiguous: false, variants: [] });
+  assert.deepEqual(parsePackSize('Rotkäppchen Sekt oder alkoholfrei 0,2 Liter'), { text: '0,2 Liter', value: 0.2, unit: 'l', count: null, itemValue: 0.2, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('1-l-Packung\n12 Packungen für insgesamt 9,99 €'), { text: '12 × 1 l', value: 12, unit: 'l', count: 12, itemValue: 1, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('Wintertee; Versch. Sorten; je 40-, 45- bzw. 55-g-Packung 20 Beutel'), { text: '40-, 45- bzw. 55-g-Packung', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [40, 45, 55] });
   assert.deepEqual(parsePackSize('Milram Käsescheiben 125 g – 150 g'), { text: '125 g – 150 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [125, 150] });

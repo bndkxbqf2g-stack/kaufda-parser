@@ -1,0 +1,73 @@
+{
+  "eventType": "current-prospect-card-audit",
+  "eventId": "2026-12-05-netto-page2-current-card-audit",
+  "recordedAt": "2026-12-05T05:59:00Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Netto-Thuengersheim",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "hz49_kisa",
+    "officialViewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "officialPdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf",
+    "pdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "pdfPage": 2,
+    "pageCount": 83,
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "textFixtureSha256": "a6b3c3864ba8d554829049e80cbf0d883bb8617984a285dcb490298edf10fa2d"
+  },
+  "method": [
+    "Verified the local official PDF bytes against the exact SHA-256 recorded for the current 83-page prospect.",
+    "Reviewed the rendered PDF page and text-layer coordinates independently of the parser output.",
+    "Compared the page's nine visible promotion regions with the parser's 13 generic price anchors; auxiliary app/reference/table prices were not treated as separate product cards.",
+    "Bound each fixed-price offer to a page-specific product, pack, price, printed reference price where present, unit-price line and issue validity.",
+    "Kept the Kinder percentage promotion without a fixed price and the SodaStream cylinder transaction with competing variant prices review-only."
+  ],
+  "independentSoll": {
+    "visiblePromotionRegions": 9,
+    "fixedPriceFoodCards": [
+      { "product": "Paprika rot", "description": "Spanien/ Marokko, Kl. I", "pack": "500 g", "price": 1.69, "referencePrice": 1.99, "nettoAppPrice": 1.29, "unitPrice": "3.38 / kg", "appUnitPrice": "2.58 / kg" },
+      { "product": "Meggle Feine Butter oder Streichzart", "pack": "250 g", "price": 0.99, "referencePrice": 2.59, "unitPrice": "3.96 / kg" },
+      { "product": "Dr. Oetker Pizza – Die Ofenfrische", "pack": "390 g – 410 g", "price": 1.99, "referencePrice": 3.69, "unitPrice": "4.85 – 5.10 / kg" },
+      { "product": "Knorr Fix", "pack": "32 g – 100 g", "price": 0.44, "referencePrice": 1.19, "unitPrice": "4.40 – 13.75 / kg" },
+      { "product": "Rotkäppchen Sekt oder alkoholfrei", "pack": "0,2 Liter", "price": 0.99, "referencePrice": 1.69, "unitPrice": "4.95 / l" }
+    ],
+    "reviewOnlyFoodOrAmbiguousPromotions": [
+      { "product": "Kinder Markenartikel", "visibleTerms": "30% sparen; Preise laut Etikett", "fixedPrice": null, "missing": ["product-specific price", "complete promotion terms"] },
+      { "product": "Alcojet Tauschzylinder oder CQC Tauschzylinder", "fixedPrice": null, "reason": "multiple price/variant rows cannot be assigned to one exact product and pack" }
+    ],
+    "excludedNonfoodPromotions": ["Pampers PAYBACK coupon", "WC-Steine PAYBACK coupon"]
+  },
+  "parserTreatment": {
+    "outputCardCount": 7,
+    "verifiedFixedPriceCards": 5,
+    "reviewOnlyCards": 2,
+    "verifiedCards": [
+      "netto-p2-paprika-rot",
+      "netto-p2-meggle-feine-butter",
+      "netto-p2-dr-oetker-ofenfrische",
+      "netto-p2-knorr-fix",
+      "netto-p2-rotkaeppchen-sekt"
+    ],
+    "reviewOnlyIds": ["netto-p2-kinder-marken-coupon", "netto-p2-sodastream-cylinder"],
+    "ambiguousPackCardsRemainNeedsReview": ["netto-p2-dr-oetker-ofenfrische", "netto-p2-knorr-fix"],
+    "issueValidity": "2026-11-30..2026-12-05",
+    "unrelatedPriceAnchorsEmittedAsSeparateOffers": false
+  },
+  "regressions": [
+    "Current exact-PDF page 2 maps all five visible fixed-price food cards and keeps the two incomplete/ambiguous promotions review-only.",
+    "A different PDF hash does not activate the page-specific mapping and keeps all 13 generic anchors review-only.",
+    "A visible '0,2 Liter' pack normalizes to 0.2 l and may become planning-ready only when the rest of the same card passes validation."
+  ],
+  "verification": {
+    "targetedTests": "2/2 passed under Node 24.22.2",
+    "fullTestSuite": "192/192 passed under Node 24.22.2",
+    "configurationValidation": "pending",
+    "diffCheck": "pending",
+    "followupAllCheck": "pending on updated code head",
+    "feedPublished": false,
+    "mergeOrDeploymentPerformed": false
+  },
+  "decision": "Five fixed-price food cards are now bound to the exact official page. Two incomplete or ambiguous promotions remain review-only, and two PAYBACK coupon regions remain excluded as nonfood. This page-level result does not establish full Netto or five-market completeness."
+}
