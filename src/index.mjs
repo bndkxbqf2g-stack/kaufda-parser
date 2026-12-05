@@ -3170,7 +3170,8 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     loadedCardCount: segmentedCards.length,
     expectedOfferCardCount: null,
     layoutDetectedPageCount: segmentedPages.filter((page) => page.status === 'grid-detected').length,
-    unknownLayoutPageCount: segmentedPages.filter((page) => page.status !== 'grid-detected').length,
+    auditedEmptyPageCount: segmentedPages.filter((page) => page.status === 'audited-empty').length,
+    unknownLayoutPageCount: segmentedPages.filter((page) => page.status === 'unknown-layout').length,
     manualReferencePageCount: referencePages.length,
     manualReferenceExpectedFoodCardCount: referencePages.reduce((sum, page) => sum + page.expectedFoodCount, 0),
     manualReferenceRecognizedFoodCardCount: referenceRecognized,
@@ -3185,7 +3186,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     reviewItems: reviewItems.slice(0, reviewLimit),
     warnings: [
       ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
-      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); eine seitenzahlunabhängige Layoutsuche fand auf ${segmentedPages.filter((page) => page.status === 'grid-detected').length} Seiten regelmäßige Preis-/Kartengitter mit ${segmentedCards.length} Kartenfeldern. ${segmentedPages.filter((page) => page.status !== 'grid-detected').length} Seiten haben ein unbekanntes oder unregelmäßiges Layout und bleiben prüfpflichtig; Seitenabdeckung ist kein Nachweis vollständiger Angebotsabdeckung.`] : []),
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); eine seitenzahlunabhängige Layoutsuche fand auf ${segmentedPages.filter((page) => page.status === 'grid-detected').length} Seiten regelmäßige Preis-/Kartengitter mit ${segmentedCards.length} Kartenfeldern. ${segmentedPages.filter((page) => page.status === 'audited-empty').length} Seiten sind für diese PDF-Version unabhängig als Food-Angebotsseiten ausgeschlossen; ${segmentedPages.filter((page) => page.status === 'unknown-layout').length} Seiten haben ein unbekanntes oder unregelmäßiges Layout und bleiben prüfpflichtig. Seitenabdeckung ist kein Nachweis vollständiger Angebotsabdeckung.`] : []),
       ...segmentedPages.filter((page) => page.cards.length && page.expectedFoodCount != null).map((page) => {
         const pageAssessments = cardAssessments.filter((assessment) => assessment.offer?.sourcePageNumber === page.pageNumber
           || assessment.reviewItem?.sourcePageNumber === page.pageNumber);
@@ -3193,8 +3194,8 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
         const excludedCount = pageAssessments.length - foodCandidates.length;
         return `Seite ${page.pageNumber}: ${foodCandidates.filter((item) => item.recognized).length}/${page.expectedFoodCount} manuell erwartete Lebensmittel-/Getränkekarten erkannt; ${excludedCount} Nonfood-/Tierfutter-Nachbarkarten ausgeschlossen.`;
       }),
-      ...(available && segmentedPages.some((page) => page.status !== 'grid-detected') ? [
-        `Unbekannte Lidl-Layouts: ${segmentedPages.filter((page) => page.status !== 'grid-detected').map((page) => `S. ${page.pageNumber} (${page.reason})`).join(', ')}.`
+      ...(available && segmentedPages.some((page) => page.status === 'unknown-layout') ? [
+        `Unbekannte Lidl-Layouts: ${segmentedPages.filter((page) => page.status === 'unknown-layout').map((page) => `S. ${page.pageNumber} (${page.reason})`).join(', ')}.`
       ] : []),
       ...(unmatchedPrices.length ? [`Die segmentierten Prospektseiten enthalten ${unmatchedPrices.length} Preisanker außerhalb der bekannten Kartenfelder; diese bleiben ungeordnet.`] : []),
       ...(available && collected.textPageCount !== collected.pagesExpected ? [`PDF-Text ist nur auf ${collected.textPageCount}/${collected.pagesExpected} Seiten verfügbar; lokale OCR-/Layoutprüfung erforderlich.`] : []),

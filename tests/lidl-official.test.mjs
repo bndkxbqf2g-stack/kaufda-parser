@@ -602,6 +602,21 @@ test('unknown Lidl PDF versions fail closed for the manually audited pages 72–
   }
 });
 
+test('marks visually audited Lidl nonfood pages empty only for the exact current PDF', () => {
+  for (const pageNumber of [77, 79]) {
+    const page = { pageNumber, items: [] };
+    const verified = extractLidlProspectPageCards(page, { pdfSha256: currentLidlPages72And73.sourcePdfSha256 });
+    assert.equal(verified.status, 'audited-empty');
+    assert.equal(verified.reason, 'source-verified-no-food-cards');
+    assert.deepEqual(verified.cards, []);
+    assert.deepEqual(verified.unmatchedPrices, []);
+
+    const unknownVersion = extractLidlProspectPageCards(page, { pdfSha256: '0'.repeat(64) });
+    assert.equal(unknownVersion.status, 'unknown-layout');
+    assert.equal(unknownVersion.reason, 'unverified-source-version');
+  }
+});
+
 test('leaves a price outside any printed offer cell unassigned', () => {
   const page = structuredClone(page19Golden.page);
   page.items.push({ text: '9.99*', x: 10, y: 600, width: 45, height: 40 });

@@ -1,0 +1,45 @@
+{
+  "eventType": "current-prospect-empty-page-audit",
+  "eventId": "2026-12-05-lidl-pages77-79-empty-page-audit",
+  "recordedAt": "2026-12-05T01:55:14Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageCount": 79
+  },
+  "method": [
+    "Verified the downloaded official PDF bytes against the SHA-256 from the same prospect report.",
+    "Rendered PDF pages 77 and 79 at 2x scale and reviewed the full page images.",
+    "Compared the visible page content with the PDF text items and coordinates."
+  ],
+  "auditedPages": [
+    {
+      "pdfPage": 77,
+      "visibleContent": "Von Herzen für Kinder; donation appeal to BILD hilft e.V. Ein Herz für Kinder.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    },
+    {
+      "pdfPage": 79,
+      "visibleContent": "Lidl careers/recruiting advertisement with jobs.lidl.de.",
+      "foodOfferCards": 0,
+      "parserTreatment": "audited-empty"
+    }
+  ],
+  "sourceVersionGuard": "Only apply these exclusions when the prospect PDF SHA-256 exactly matches the source hash above; other versions remain unknown-layout.",
+  "verification": {
+    "localTargetedTest": "28/28 passed under Node 24.22.2",
+    "fullTestSuite": "185/185 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "followupAllCheck": null,
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "Pages 77 and 79 are evidenced as non-offer pages for this one exact PDF version. This resolves two unknown layouts but does not establish full Lidl or five-market prospect coverage."
+}

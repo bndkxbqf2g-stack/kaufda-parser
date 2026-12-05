@@ -550,6 +550,14 @@ export function extractLidlPage73Cards(page, options = {}) {
  * detector everywhere else. Unsupported layouts intentionally remain review.
  */
 export function extractLidlProspectPageCards(page, options = {}) {
+  if ([77, 79].includes(page?.pageNumber)) {
+    if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+      const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+        .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
+      return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
+    }
+    return { status: 'audited-empty', reason: 'source-verified-no-food-cards', confidence: 1, cards: [], unmatchedPrices: [] };
+  }
   const extractor = {
     17: extractLidlPage17Cards,
     18: extractLidlPage18Cards,

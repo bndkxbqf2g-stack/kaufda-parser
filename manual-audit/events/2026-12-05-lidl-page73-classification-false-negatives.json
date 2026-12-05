@@ -37,8 +37,34 @@
     "marketConfig": "5 markets valid",
     "diffCheck": "passed"
   },
-  "followupAllCheck": null,
+  "followupAllCheck": {
+    "runId": 47463708876,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47463708876",
+    "headSha": "7b9fa0b3d6fcf5815b2e5770c69a0e2b7fecbfcd",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+      "page72ExpectedAndOutputCards": 4,
+      "page73ExpectedAndOutputCards": 7,
+      "page73FalseNegativeCardsNowOutput": ["Cevapcici", "Cordon-Bleu-Schnitte", "Frisches Schweinegeschnetzeltes"],
+      "page73UnknownLayouts": 17,
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1815,
+      "foodOfferCount": 535,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete",
+      "planningCompletenessStatus": "partial"
+    }
+  },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,
-  "decision": "The local correction addresses three false-negative classifications. Five-market workflow output and independent market acceptance remain unverified; this does not establish complete Lidl or five-market coverage."
+  "decision": "The three exact Lidl page-73 cards reappeared in the nonpublishing all-check output with expected products, prices, packs, unit prices where printed, and 2026-12-03 through 2026-12-05 validity. This does not establish complete Lidl or five-market coverage."
 }
