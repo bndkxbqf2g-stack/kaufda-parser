@@ -1321,7 +1321,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         ?? (appConditions.purchaseLimitText ? `XTRA: ${appConditions.purchaseLimitText}` : null)
     });
   }
-  const priceTextForParsing = kaufland && kauflandConditions.loyaltyPriceText
+  const priceTextForParsing = raw.couponPromotion === true
+    ? ''
+    : kaufland && kauflandConditions.loyaltyPriceText
     ? text.replace(kauflandConditions.loyaltyPriceText, ' ')
     : market.collectionMode === 'prospect'
       ? raw.priceText ?? ''
@@ -3077,7 +3079,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     };
   }
   const available = collected.status === 'available';
-  const referenceCounts = new Map([[5, 2], [17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
+  const referenceCounts = new Map([[2, 3], [3, 4], [5, 2], [17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
   const segmentedPages = available ? collected.pages.map((page) => {
     const options = {
       validFrom: collected.metadata.validFrom,
@@ -3101,7 +3103,10 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     priceText: card.priceText,
     packSizeText: card.packSizeText,
     unitPriceText: card.unitPriceText,
-    validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil, text: `Prospektseite ${card.sourcePageNumber}: ${card.validFrom} bis ${card.validUntil}` },
+    validity: card.couponPromotion
+      ? { status: 'unknown', validFrom: null, validUntil: null, text: card.validityText }
+      : { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil, text: `Prospektseite ${card.sourcePageNumber}: ${card.validFrom} bis ${card.validUntil}` },
+    ...(card.couponPromotion ? { activationRequired: true, validityText: card.validityText } : {}),
     sourceUrl: `${collected.metadata.issueUrl}#page=${card.sourcePageNumber}`,
     source: 'lidl-official-prospect',
     // Keep the page/card provenance split: sourcePage is a navigable page URL;
@@ -3187,6 +3192,9 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     warnings: [
       ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
       ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); eine seitenzahlunabhängige Layoutsuche fand auf ${segmentedPages.filter((page) => page.status === 'grid-detected').length} Seiten regelmäßige Preis-/Kartengitter mit ${segmentedCards.length} Kartenfeldern. ${segmentedPages.filter((page) => page.status === 'audited-empty').length} Seiten sind für diese PDF-Version unabhängig als Food-Angebotsseiten ausgeschlossen; ${segmentedPages.filter((page) => page.status === 'unknown-layout').length} Seiten haben ein unbekanntes oder unregelmäßiges Layout und bleiben prüfpflichtig. Seitenabdeckung ist kein Nachweis vollständiger Angebotsabdeckung.`] : []),
+      ...(available && segmentedPages.some((page) => page.status === 'coupon-cards-review') ? [
+        `Couponseiten mit Review-Karten: ${segmentedPages.filter((page) => page.status === 'coupon-cards-review').map((page) => `S. ${page.pageNumber} (${page.cards.length} Karten; Preis und Coupon-Gültigkeit nicht vollständig gedruckt)`).join(', ')}. Diese Karten werden nicht als Festpreisangebote ausgegeben.`
+      ] : []),
       ...segmentedPages.filter((page) => page.cards.length && page.expectedFoodCount != null).map((page) => {
         const pageAssessments = cardAssessments.filter((assessment) => assessment.offer?.sourcePageNumber === page.pageNumber
           || assessment.reviewItem?.sourcePageNumber === page.pageNumber);

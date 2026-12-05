@@ -67,7 +67,21 @@ const LIDL_PAGE_73_REGIONS = [
   { id: 'p73-schweinegeschnetzeltes', x0: 0, x1: 0.50, y0: 0.02, y1: 0.22 },
   { id: 'p73-haehnchenminutensteaks', x0: 0.50, x1: 1, y0: 0.02, y1: 0.22 }
 ];
-const LIDL_PAGE_72_73_PDF_SHA256 = '061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf';
+const LIDL_CURRENT_PROSPECT_PDF_SHA256 = '061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf';
+const LIDL_COUPON_CALENDAR_REGIONS = {
+  2: [
+    { id: 'p2-belbake-coupon', x0: 20, x1: 100, y0: 315, y1: 510, product: 'Belbake-Backzutaten', couponDateLabel: '12.12.', couponTerms: '25% auf Belbake; z.B. Weizenmehl, Mandelkerne und Bourbon Vanilleschote.', required: ['12.12.', '25% auf', 'Belbake', 'Weizenmehl', 'Mandelkerne', 'Bourbon', 'Vanilleschote'] },
+    { id: 'p2-backwaren-coupon', x0: 295, x1: 420, y0: 520, y1: 610, product: 'Lidl-Backwaren', couponDateLabel: '14.12.', couponTerms: '30% auf Backwaren; z.B. Berliner, Bauernmildes und Bioland Vollkorn-Körner-Krusti.', required: ['14.12.', '30% auf', 'Backwaren', 'Berliner', 'Bauernmildes', 'Bioland Vollkorn-Körner-Krusti'] },
+    { id: 'p2-alesto-coupon', x0: 265, x1: 355, y0: 55, y1: 155, product: 'Alesto-Nüsse', couponDateLabel: '19.12.', couponTerms: '30% auf Alesto; z.B. Cashew, Walnusskerne und Mandeln.', required: ['19.12.', '30% auf', 'Alesto', 'Cashew', 'Walnusskerne', 'Mandeln'] }
+  ],
+  3: [
+    { id: 'p3-favorina-free-coupon', x0: 40, x1: 130, y0: 480, y1: 725, product: 'Favorina Kleiner Weihnachtsmann', couponDateLabel: '5.12.', couponTerms: 'Gratis ab 10 € Einkauf.', required: ['5.12.', 'Gratis ab', '10 € Einkauf', 'Favorina', 'Kleiner', 'Weihnachtsmann'] },
+    { id: 'p3-christmas-star-free-coupon', x0: 190, x1: 320, y0: 480, y1: 725, product: 'Mini-Weihnachtsstern oder Fin Carré Schokolade', couponDateLabel: '7.12.', couponTerms: 'Gratis ab 10 € Einkauf; Abbildung ähnlich.', required: ['7.12.', 'Gratis ab', '10 € Einkauf', 'Abb.', 'ähnlich', 'Mini-Weihnachtsstern', 'Fin Carré Schokolade'] },
+    { id: 'p3-milbona-coupon', x0: 120, x1: 255, y0: 220, y1: 420, product: 'Milbona Milchprodukte', couponDateLabel: '4.12.', couponTerms: '20% auf Milbona; z.B. Schlagsahne, Gouda und H-Milch.', required: ['4.12.', '20% auf', 'Milbona', 'Schlagsahne, Gouda', 'H-Milch'] },
+    { id: 'p3-wine-coupon', x0: 90, x1: 230, y0: 50, y1: 210, product: 'Weine', couponDateLabel: '17.12.', couponTerms: '30% auf Weine in der Filiale.', required: ['17.12.', '30% auf Weine', 'in der Filiale', 'Müller-Thurgau Pfalz', 'Lemberger Württemberg'] }
+  ]
+};
+const LIDL_COUPON_VALIDITY_NOTE = 'Der gedruckte Tag bezeichnet den Coupon im Adventskalender, nicht dessen Einlösezeitraum. Coupon-Gültigkeit und Mindesteinkaufswert sind im Prospekt nicht vollständig angegeben.';
 const LIDL_PAGE_19_COLUMN_COUNT = 3;
 const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2}|[.,]-)\*?$/;
 const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
@@ -527,7 +541,7 @@ export function extractLidlPage22Cards(page, options = {}) {
 
 export function extractLidlPage5Cards(page, options = {}) {
   if (page?.pageNumber !== 5) return { cards: [], unmatchedPrices: [] };
-  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+  if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
     const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
       .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
     return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
@@ -575,9 +589,51 @@ export function extractLidlPage5Cards(page, options = {}) {
   return result;
 }
 
+/** Preserve coupon-only calendar cards as review evidence; they have no printed fixed price or full redemption window. */
+export function extractLidlCouponCalendarCards(page, options = {}) {
+  const specs = LIDL_COUPON_CALENDAR_REGIONS[page?.pageNumber];
+  if (!specs) return { cards: [], unmatchedPrices: [] };
+  if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
+    return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices: [] };
+  }
+  const textFor = (spec) => (page.items ?? []).filter((item) => itemInRegion(item, spec))
+    .sort((a, b) => b.y - a.y || a.x - b.x).map((item) => String(item.text ?? '').trim()).filter(Boolean).join('\n');
+  const extracted = specs.map((spec) => ({ spec, text: textFor(spec) }));
+  const incomplete = extracted.find(({ spec, text }) => spec.required.some((term) => !text.toLocaleLowerCase('de-DE').includes(term.toLocaleLowerCase('de-DE'))));
+  if (incomplete) {
+    return { status: 'unknown-layout', reason: `coupon-card-anchor-missing:${incomplete.spec.id}`, confidence: 0, cards: [], unmatchedPrices: [] };
+  }
+  return {
+    status: 'coupon-cards-review',
+    reason: 'coupon-price-and-redemption-conditions-not-fully-printed',
+    confidence: 1,
+    cards: extracted.map(({ spec, text }) => ({
+      cardId: spec.id,
+      product: spec.product,
+      couponDateLabel: spec.couponDateLabel,
+      couponTerms: spec.couponTerms,
+      text: `${text}\n${spec.couponTerms}\n${LIDL_COUPON_VALIDITY_NOTE}`,
+      price: null,
+      priceText: null,
+      packSizeText: null,
+      unitPriceText: null,
+      validFrom: null,
+      validUntil: null,
+      validityStatus: 'unknown',
+      validityText: LIDL_COUPON_VALIDITY_NOTE,
+      activationRequired: true,
+      couponPromotion: true,
+      sourcePageNumber: page.pageNumber,
+      state: 'needs-review',
+      reasons: ['Couponwert oder Einlösebedingungen sind nicht vollständig im Prospekt belegt; keinen Festpreis oder Gültigkeitszeitraum ableiten.']
+    })),
+    unmatchedPrices: []
+  };
+}
+
 export function extractLidlPage72Cards(page, options = {}) {
   if (page?.pageNumber !== 72) return { cards: [], unmatchedPrices: [] };
-  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+  if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
     const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
       .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
     return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
@@ -592,7 +648,7 @@ export function extractLidlPage72Cards(page, options = {}) {
 
 export function extractLidlPage73Cards(page, options = {}) {
   if (page?.pageNumber !== 73) return { cards: [], unmatchedPrices: [] };
-  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+  if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
     const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
       .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
     return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
@@ -611,13 +667,14 @@ export function extractLidlPage73Cards(page, options = {}) {
  */
 export function extractLidlProspectPageCards(page, options = {}) {
   if ([1, 10, 39, 42, 45, 50, 58, 59, 65, 66, 70, 71, 77, 79].includes(page?.pageNumber)) {
-    if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+    if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
       const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
         .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
       return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
     }
     return { status: 'audited-empty', reason: 'source-verified-no-food-cards', confidence: 1, cards: [], unmatchedPrices: [] };
   }
+  if ([2, 3].includes(page?.pageNumber)) return extractLidlCouponCalendarCards(page, options);
   const extractor = {
     5: extractLidlPage5Cards,
     17: extractLidlPage17Cards,

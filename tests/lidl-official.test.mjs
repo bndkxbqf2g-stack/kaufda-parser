@@ -14,6 +14,7 @@ import {
   extractLidlPage5Cards,
   extractLidlPage72Cards,
   extractLidlPage73Cards,
+  extractLidlCouponCalendarCards,
   extractLidlProspectPageCards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
@@ -51,6 +52,60 @@ const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-
 const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
+const currentLidlCouponPages = [
+  {
+    pageNumber: 2, width: 467.717, height: 793.701, items: [
+      { text: '12.12.', x: 52.9, y: 496.9, width: 24.0 },
+      { text: '25% auf', x: 35.8, y: 472.7, width: 37.1 },
+      { text: 'Belbake', x: 33.5, y: 462.3, width: 38.6 },
+      { text: 'Belbake', x: 52.9, y: 360.8, width: 25.8 },
+      { text: 'z.B. Weizenmehl,', x: 52.9, y: 352.8, width: 51.9 },
+      { text: 'Mandelkerne,', x: 52.9, y: 344.8, width: 42.0 },
+      { text: 'Bourbon', x: 52.9, y: 336.8, width: 26.8 },
+      { text: 'Vanilleschote', x: 52.9, y: 328.8, width: 41.3 },
+      { text: '14.12.', x: 304.3, y: 596.1, width: 24.3 },
+      { text: '30% auf', x: 323.1, y: 562.3, width: 38.0 },
+      { text: 'Backwaren', x: 314.2, y: 551.9, width: 52.7 },
+      { text: 'z.B. Berliner, Bauernmildes,', x: 304.3, y: 535.7, width: 83.9 },
+      { text: 'Bioland Vollkorn-Körner-Krusti', x: 304.3, y: 527.7, width: 94.2 },
+      { text: '19.12.', x: 274.0, y: 142.5, width: 24.2 },
+      { text: '30% auf', x: 284.8, y: 116.4, width: 38.0 },
+      { text: 'Alesto', x: 287.0, y: 105.9, width: 30.6 },
+      { text: 'Alesto', x: 274.0, y: 86.4, width: 20.1 },
+      { text: 'z.B. Cashew,', x: 274.0, y: 78.4, width: 36.9 },
+      { text: 'Walnusskerne,', x: 274.0, y: 70.4, width: 43.6 },
+      { text: 'Mandeln', x: 274.0, y: 62.4, width: 26.8 }
+    ]
+  },
+  {
+    pageNumber: 3, width: 467.717, height: 793.701, items: [
+      { text: '5.12.', x: 50.9, y: 706.6, width: 19.7 },
+      { text: 'Gratis ab', x: 44.6, y: 682.3, width: 42.9 },
+      { text: '10 € Einkauf', x: 35.2, y: 671.9, width: 57.9 },
+      { text: 'Favorina', x: 50.9, y: 547.7, width: 27.4 },
+      { text: 'Kleiner', x: 50.9, y: 539.7, width: 21.8 },
+      { text: 'Weihnachtsmann', x: 50.9, y: 531.7, width: 53.2 },
+      { text: '7.12.', x: 207.2, y: 706.6, width: 19.0 },
+      { text: 'Gratis ab', x: 202.1, y: 682.3, width: 42.9 },
+      { text: '10 € Einkauf', x: 192.8, y: 671.9, width: 57.9 },
+      { text: 'Abb.', x: 207.2, y: 562.7, width: 11.9 },
+      { text: 'ähnlich', x: 207.2, y: 555.5, width: 19.3 },
+      { text: 'Mini-Weihnachtsstern', x: 207.2, y: 539.6, width: 67.5 },
+      { text: 'oder Fin Carré Schokolade', x: 207.2, y: 531.6, width: 80.7 },
+      { text: '4.12.', x: 155.9, y: 398.8, width: 20.1 },
+      { text: '20% auf', x: 133.5, y: 377.3, width: 38.2 },
+      { text: 'Milbona', x: 131.2, y: 366.8, width: 39.9 },
+      { text: 'Milbona', x: 155.9, y: 246.5, width: 26.3 },
+      { text: 'z.B. Schlagsahne, Gouda,', x: 155.9, y: 238.5, width: 75.1 },
+      { text: 'H-Milch', x: 155.9, y: 230.5, width: 24.3 },
+      { text: '17.12.', x: 122.3, y: 198.4, width: 23.1 },
+      { text: '30% auf Weine', x: 96.3, y: 176.7, width: 70.5 },
+      { text: 'in der Filiale', x: 100.4, y: 166.2, width: 59.4 },
+      { text: 'z.B. Müller-Thurgau Pfalz/', x: 122.3, y: 88.5, width: 76.1 },
+      { text: 'Lemberger Württemberg QbA', x: 122.3, y: 67.5, width: 67.2 }
+    ]
+  }
+];
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -646,6 +701,56 @@ test('page 5 manual Lidl card parsing fails closed for an unverified PDF version
   assert.equal(result.reason, 'unverified-source-version');
   assert.deepEqual(result.cards, []);
   assert.ok(result.unmatchedPrices.length > 0);
+});
+
+test('preserves Lidl Plus Advent-calendar coupons as review-only cards without invented price or validity', async () => {
+  const expectedCouponIds = [
+    'p2-belbake-coupon', 'p2-backwaren-coupon', 'p2-alesto-coupon',
+    'p3-favorina-free-coupon', 'p3-christmas-star-free-coupon', 'p3-milbona-coupon', 'p3-wine-coupon'
+  ];
+  const cards = currentLidlCouponPages.flatMap((page) => {
+    const result = extractLidlProspectPageCards(page, { pdfSha256: currentLidlPages72And73.sourcePdfSha256 });
+    assert.equal(result.status, 'coupon-cards-review');
+    assert.equal(result.cards.length, page.pageNumber === 2 ? 3 : 4);
+    return result.cards;
+  });
+  assert.deepEqual(cards.map((card) => card.cardId), expectedCouponIds);
+  for (const card of cards) {
+    assert.equal(card.price, null, card.cardId);
+    assert.equal(card.priceText, null, card.cardId);
+    assert.equal(card.validFrom, null, card.cardId);
+    assert.equal(card.validUntil, null, card.cardId);
+    assert.equal(card.validityStatus, 'unknown', card.cardId);
+    assert.equal(card.activationRequired, true, card.cardId);
+    assert.ok(card.text.includes(card.couponTerms), card.cardId);
+  }
+  const gratis = cards.find((card) => card.cardId === 'p3-favorina-free-coupon');
+  assert.match(gratis.couponTerms, /Gratis ab 10 € Einkauf/);
+  assert.equal(gratis.price, null, 'the conditional free item must not become a zero-price offer');
+
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  for (const card of cards) {
+    const assessment = assessOffer({ ...card, name: card.product, validity: { status: card.validityStatus, validFrom: null, validUntil: null, text: card.validityText }, activationRequired: true, source: 'lidl-official-prospect', sourceUrl: `${prospectUrl}#page=${card.sourcePageNumber}`, sourcePage: `${prospectUrl}#page=${card.sourcePageNumber}` }, market, { ...config, targetDate: '2026-12-05', categoryScopeActive: false }, '2026-12-05T00:00:00Z');
+    assert.ok(!assessment.offer, card.cardId);
+    assert.equal(assessment.reviewItem?.price, null, card.cardId);
+    assert.equal(assessment.reviewItem?.fieldStatus?.validity, 'unknown', card.cardId);
+  }
+});
+
+test('Lidl coupon calendar extraction fails closed for unknown source versions and incomplete card anchors', () => {
+  const page = currentLidlCouponPages[0];
+  const unknownVersion = extractLidlCouponCalendarCards(page, { pdfSha256: '0'.repeat(64) });
+  assert.equal(unknownVersion.status, 'unknown-layout');
+  assert.equal(unknownVersion.reason, 'unverified-source-version');
+  assert.deepEqual(unknownVersion.cards, []);
+
+  const missingAnchor = structuredClone(page);
+  missingAnchor.items = missingAnchor.items.filter((item) => item.text !== 'Walnusskerne,');
+  const incomplete = extractLidlCouponCalendarCards(missingAnchor, { pdfSha256: currentLidlPages72And73.sourcePdfSha256 });
+  assert.equal(incomplete.status, 'unknown-layout');
+  assert.match(incomplete.reason, /p2-alesto-coupon/);
+  assert.deepEqual(incomplete.cards, []);
 });
 
 test('unknown Lidl PDF versions fail closed for the manually audited pages 72–73', () => {

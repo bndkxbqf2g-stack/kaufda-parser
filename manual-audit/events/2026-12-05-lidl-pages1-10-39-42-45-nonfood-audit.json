@@ -27,10 +27,35 @@
   ],
   "sourceVersionGuard": "Only apply these exclusions when the prospect PDF SHA-256 exactly matches the source hash above; other versions remain unknown-layout.",
   "verification": {
-    "targetedAndFullTests": "pending after this change",
-    "marketConfig": "pending after this change",
-    "diffCheck": "pending after this change",
-    "followupAllCheck": "pending; no live workflow has yet validated this change"
+    "targetedLidlTests": "30/30 passed under Node 24.22.2",
+    "fullTestSuite": "187/187 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "followupAllCheck": {
+      "runId": 47469594909,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47469594909",
+      "headSha": "7cd9e0d7c7beceda45b3539fced500d2fe6b0d1c",
+      "scope": "all-check",
+      "targetDate": "2026-12-05",
+      "fiveMarketJobs": "passed",
+      "verifyFeed": "passed",
+      "publish": "skipped",
+      "lidl": {
+        "loadedPages": 79,
+        "loadedCards": 392,
+        "auditedEmptyPageCount": 14,
+        "unknownLayoutPages": [2, 3],
+        "completenessStatus": "incomplete"
+      },
+      "allMarkets": {
+        "loadedCardCount": 1820,
+        "foodOfferCount": 539,
+        "planningReadyOfferCount": 267,
+        "incompleteMarketCount": 5,
+        "completenessStatus": "incomplete",
+        "planningCompletenessStatus": "partial"
+      }
+    }
   },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,
