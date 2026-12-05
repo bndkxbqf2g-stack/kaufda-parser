@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
+import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
 import { assessOffer, mergeConfig } from '../src/index.mjs';
 
 function fixturePage(pageNumber, cards) {
@@ -165,6 +165,51 @@ test('Netto official explicit card regions keep same-card page bindings fail-clo
     ['Salatschale', '300 g', 2.29]
   ]);
   assert.ok(cards.every((card) => card.sourcePageNumber === 79 && card.bindingStatus === 'needs-review'));
+});
+
+test('Netto current page 1 binds all seven food cards and their conditions to the exact official PDF', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz49-kisa-page1-current-2026-12-05.json', import.meta.url), 'utf8'));
+  const options = {
+    sourceUrl: fixture.sourceUrl,
+    pdfSha256: fixture.pdfSha256,
+    storeId: '4371',
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05'
+  };
+  const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+  assert.deepEqual(cards.map(({ cardId, product, productDescription, packSize, price, priceDetails, loyaltyPrice, loyaltyProgram, unitPriceText, loyaltyUnitPriceText, minimumPurchaseQuantity, minimumPurchaseUnit, minimumPurchaseText, purchaseLimitText }) => [
+    cardId, product, productDescription, packSize, price, priceDetails?.previousPrice ?? null,
+    priceDetails?.discountAmount ?? null, loyaltyPrice ?? null, loyaltyProgram ?? null,
+    unitPriceText, loyaltyUnitPriceText, minimumPurchaseQuantity ?? null, minimumPurchaseUnit ?? null,
+    minimumPurchaseText ?? null, purchaseLimitText ?? null
+  ]), [
+    ['netto-p1-haehnchen-brustfilet', 'Hähnchen-Brustfilet', 'mager', '1 kg', 7.99, 9.99, 2, null, null, null, null, null, null, null, null],
+    ['netto-p1-milka-weihnachtsmann', 'Milka Weihnachtsmann', 'versch. Sorten', '45 g', 0.95, 1.89, 0.94, 0.85, 'Netto App', '(21.11 / kg)', '(App: 18.89 / kg)', null, null, null, null],
+    ['netto-p1-jacobs-kroenung', 'Jacobs Krönung', 'Kaffee gemahlen oder ganze Bohnen, versch. Sorten', '500 g', 5.49, 9.99, 4.5, 4.49, 'Netto App', '(10.98 / kg)', '(App: 8.98 / kg)', null, null, null, null],
+    ['netto-p1-kiwi-gruen', 'Kiwi grün', 'Griechenland/Italien, Kl. I', 'Stück', 0.12, 0.44, 0.32, null, null, null, null, null, null, null, null],
+    ['netto-p1-milram-kaesescheiben', 'Milram Käsescheiben', 'gekühlt, versch. Sorten', '125 g – 150 g', 1.29, 2.59, 1.3, 1.11, 'Netto App', '(8.60 – 10.32 / kg)', '(App: 7.40 – 8.88 / kg)', null, null, null, null],
+    ['netto-p1-hasseroder-premium-pils', 'Hasseröder Premium Pils', null, '2 x 20 x 0,5 Liter', 15.77, 35.98, 20.21, null, null, '(0.79 / l)', null, 2, 'Kiste', '2 für', 'max. 4 Kisten'],
+    ['netto-p1-toffifee', 'Toffifee', 'versch. Sorten', '125 g', 0.88, 1.49, 0.61, null, null, '(7.04 / kg)', null, null, null, null, null]
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(cards.every((card) => card.sourcePage === `${fixture.sourceUrl}#page=1`));
+
+  const wrongIssue = extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'different-pdf' });
+  assert.equal(wrongIssue.length, 16);
+  assert.ok(wrongIssue.every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
+  const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
+  assert.deepEqual(assessments.map((assessment) => assessment.offer?.product), cards.map((card) => card.product));
+  assert.deepEqual(assessments.map((assessment) => assessment.offer?.price), [7.99, 0.95, 5.49, 0.12, 1.29, 15.77, 0.88]);
+  assert.equal(assessments[1].offer.loyaltyPrice, 0.85);
+  assert.equal(assessments[2].offer.loyaltyPrice, 4.49);
+  assert.equal(assessments[5].offer.minimumPurchaseQuantity, 2);
+  assert.equal(assessments[5].offer.purchaseLimitText, 'max. 4 Kisten');
+  assert.equal(assessments[4].offer.planningStatus, 'needs-review');
+  assert.equal(assessments[5].offer.planningStatus, 'needs-review');
 });
 
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {

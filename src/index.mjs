@@ -165,6 +165,7 @@ const DATE_RE = new RegExp(`(?:gültig|gültigkeit)(?:\\s+bis)?\\s*[:\\-]?\\s*${
 const RANGE_RE = new RegExp(`${DATE_TOKEN}\\s*(?:-|–|bis)\\s*${DATE_TOKEN}`, 'i');
 const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
 const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
+const REPEATED_UNIT_PACK_RANGE_RE = /(\d+(?:[,.]\d+)?\s*(kg|g|l|ml|cl)\s*[–-]\s*\d+(?:[,.]\d+)?\s*\2\b)/i;
 const UNIT_PRICE_RE = /(?:1\s*)?(kg|g|l|ml|cl|stück|stk\.?)\s*=\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€?|((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€\s*\/\s*(100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)/i;
 const UNIT_PRICE_LINE_RE = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|€\s*\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|je\s+(?:100\s*(?:g|ml)|kg|g|l|ml|cl|liter|stück))/i;
 
@@ -925,6 +926,24 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     };
   }
 
+  const repeatedUnitRange = normalized.match(REPEATED_UNIT_PACK_RANGE_RE);
+  if (repeatedUnitRange) {
+    const unit = repeatedUnitRange[2].toLocaleLowerCase('de-DE');
+    const variants = [...repeatedUnitRange[1].matchAll(/\d+(?:[,.]\d+)?/g)]
+      .map((match) => parseGermanNumber(match[0]))
+      .filter((number) => number != null);
+    return {
+      text: repeatedUnitRange[1],
+      value: null,
+      unit,
+      count: null,
+      itemValue: null,
+      itemUnit: unit,
+      ambiguous: true,
+      variants
+    };
+  }
+
   const range = normalized.match(PACK_RANGE_RE);
   if (range) {
     const unit = range[1].match(/(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
@@ -1369,9 +1388,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       unit = { amount, unit: pack.unit, text: raw.unitPriceText, inferred: true };
     }
   }
-  const edekaMinimumPurchaseBlocksPlanning = market.key === 'Edeka-Zellingen'
-    && Number.isFinite(edekaPriceBlocks?.minimumPurchaseQuantity)
-    && edekaPriceBlocks.minimumPurchaseQuantity > 1;
+  const minimumPurchaseQuantity = edekaPriceBlocks?.minimumPurchaseQuantity ?? raw.minimumPurchaseQuantity ?? null;
+  const minimumPurchaseBlocksPlanning = Number.isFinite(minimumPurchaseQuantity)
+    && minimumPurchaseQuantity > 1;
   const packUnitDimensionConflict = hasPackUnitDimensionConflict(pack.unit, unit.unit);
   const checkDiscountReconciliation = ['Edeka-Zellingen', 'Lidl-Zellingen'].includes(market.key)
     || (kaufland && market.collectionMode === 'tiles');
@@ -1530,10 +1549,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
       loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
       minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
-      minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
-      minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
-      minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
-      purchaseLimitText,
+      minimumPurchaseQuantity,
+      minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? raw.minimumPurchaseUnit ?? null,
+      minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? raw.minimumPurchaseText ?? null,
+      purchaseLimitText: purchaseLimitText ?? raw.purchaseLimitText ?? null,
       unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
       unitPriceUnit: unit.unit ?? null,
       ...(unit.inferred ? { inferenceSource: 'visible-offer-price-divided-by-visible-pack-size' } : {}),
@@ -1658,7 +1677,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const foodConfidenceBlocksPlanning = market.requireFoodConfidenceForPlanning === true
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
-    name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
+    name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !minimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
     && isPlanningReadyClassification(classification) && !validityBlocksPlanning && !bindingBlocksPlanning
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
     && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
@@ -1685,10 +1704,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
     loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
     minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
-    minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
-    minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
-    minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
-    purchaseLimitText,
+    minimumPurchaseQuantity,
+    minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? raw.minimumPurchaseUnit ?? null,
+    minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? raw.minimumPurchaseText ?? null,
+    purchaseLimitText: purchaseLimitText ?? raw.purchaseLimitText ?? null,
     planningStatus: planningReady ? 'ready' : 'needs-review',
     currency: raw.currency ?? 'EUR',
     packSize: pack.text,
