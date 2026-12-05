@@ -13,6 +13,7 @@ const address = 'EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zell
 function page({
   storeId = '023738', shownAddress = address, validFrom = '30.11.2026', validUntil = '05.12.2026',
   promotionId = '16197900', itemName = 'Müllermilch', itemPrice = 0.59,
+  itemCategory = 'Sonstiges',
   itemExpiration = '2026-12-05T00:00:00Z', includeExpiration = true, includedProductIds = ['42448853']
 } = {}) {
   const event = ['show_promotion', {
@@ -21,7 +22,7 @@ function page({
     promotion_item_price: itemPrice,
     promotion_item_expiration_date: itemExpiration,
     promotion_item_included_products: includedProductIds,
-    promotion_item_category: 'Sonstiges',
+    promotion_item_category: itemCategory,
     promotion_variant: 'NATIONAL'
   }];
   if (!includeExpiration) delete event[1].promotion_item_expiration_date;
@@ -303,4 +304,58 @@ test('klassifiziert Preis-Metadaten nicht als Reis und schließt eine Nordmannta
   assert.equal(result.classification.label, 'nonfood');
   assert.equal(result.offer, undefined);
   assert.equal(result.state, 'rejected');
+});
+
+test('nutzt eindeutige offizielle EDEKA-Warengruppen für unbekannte Lebensmittelmarken', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-12-05', categoryScopeActive: false });
+  const examples = [
+    ['Molkerei & Käse', 'miree Frischkäsezubereitung'],
+    ['Grundnahrung', 'Kölln Blütenzarte flocken oder Kernige'],
+    ['Tiefkühl', 'McCain Frites'],
+    ['Fisch & Meeresfrüchte', 'Nordsee Auswahl'],
+    ['Fleisch & Wurst', 'Irisches falsches Filet'],
+    ['Knabbern & Naschen', 'DeBeukelaer Prinzen Rolle']
+  ];
+
+  for (const [itemCategory, itemName] of examples) {
+    const raw = parseEdekaOfficialOfferPage(page({ itemCategory, itemName }), {
+      storeId: '023738', expectedAddress: address, targetDate: '2026-12-05', marketUrl, offersUrl
+    }).cards[0];
+    const assessment = assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, config, '2026-12-05T00:00:00.000Z');
+    assert.equal(raw.sourceCategory, itemCategory);
+    assert.equal(assessment.classification.label, 'food', itemName);
+    assert.equal(assessment.classification.confidence, 'high', itemName);
+    assert.deepEqual(assessment.classification.matches, [itemCategory], itemName);
+  }
+});
+
+test('EDEKA-Warengruppen überstimmen keine eindeutigen Nonfood- oder Mischkategorien', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-12-05', categoryScopeActive: false });
+  const tree = parseEdekaOfficialOfferPage(page({ itemName: 'Nordmanntanne', itemCategory: 'Obst & Gemüse' }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-12-05', marketUrl, offersUrl
+  }).cards[0];
+  const treeAssessment = assessOffer({ ...tree, imageProductStatus: 'not-required' }, market, config, '2026-12-05T00:00:00.000Z');
+  assert.equal(treeAssessment.classification.label, 'nonfood');
+  assert.equal(treeAssessment.offer, undefined);
+
+  const petFood = parseEdekaOfficialOfferPage(page({ itemName: 'Vitakraft Hunde-Snacks', itemCategory: 'Tiernahrung' }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-12-05', marketUrl, offersUrl
+  }).cards[0];
+  assert.equal(assessOffer({ ...petFood, imageProductStatus: 'not-required' }, market, config, '2026-12-05T00:00:00.000Z').classification.label, 'nonfood');
+
+  const drugstoreFood = parseEdekaOfficialOfferPage(page({ itemName: 'Freche Freunde Bio Früchte Quetschmus', itemCategory: 'Drogerie' }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-12-05', marketUrl, offersUrl
+  }).cards[0];
+  assert.equal(assessOffer({ ...drugstoreFood, imageProductStatus: 'not-required' }, market, config, '2026-12-05T00:00:00.000Z').classification.label, 'uncertain');
+
+  const drink = parseEdekaOfficialOfferPage(page({ itemName: 'Underberg Kräuter-Bitter', itemCategory: 'Getränke' }), {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-12-05', marketUrl, offersUrl
+  }).cards[0];
+  assert.equal(assessOffer({ ...drink, imageProductStatus: 'not-required' }, market, config, '2026-12-05T00:00:00.000Z').classification.label, 'uncertain');
 });

@@ -88,6 +88,13 @@ const FOOD_TERM_INFLECTIONS = {
   leberpastete: ['n']
 };
 
+const EDEKA_FOOD_CATEGORIES = new Set([
+  'molkerei & käse', 'grundnahrung', 'tiefkühl', 'fisch & meeresfrüchte',
+  'fleisch & wurst', 'knabbern & naschen'
+]);
+// Retail groups with mixed products (e.g. flowers in produce, alcohol in drinks,
+// baby food in drugstore) stay on text evidence and are intentionally not mapped.
+
 export const DEFAULT_NON_FOOD_TERMS = [
   'duftkerze', 'kerze', 'geschirr', 'porzellan', 'serviergeschirr',
   'kindergeschirr', 'tischleuchte', 'akku-push', 'pullover', 'streichhölzer',
@@ -1412,24 +1419,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...productNonFoodMatches,
     ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
   ];
-  const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
-    && raw.source === 'netto-official-prospect-pdf'
-    && raw.bindingStatus === 'verified';
-  const classification = marketNonFoodOverrideMatches.length
-    ? {
-      label: 'nonfood',
-      confidence: 'high',
-      reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
-      matches: marketNonFoodOverrideMatches
-    }
-    : independentlyVerifiedNettoFoodCard
-      ? {
-        label: 'food',
-        confidence: 'high',
-        reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
-        matches: ['independently-verified-netto-card']
-      }
-    : classifyFood(name ?? '', text, {
+  const textClassification = classifyFood(name ?? '', text, {
     ...config,
     excludeTerms: uniqueStrings([
       ...(config.excludeTerms ?? []).filter((term) => !(market.excludeTermsToIgnore ?? [])
@@ -1449,6 +1439,43 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       ]
     }
   });
+  const edekaCategory = raw.source === 'edeka-official-weekly-offers'
+    ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
+    : '';
+  const categoryConflict = textClassification.reasons?.some((reason) => /widersprechen sich|nichtlebensmittelmerkmal/i.test(reason));
+  const edekaCategoryClassification = edekaCategory === 'tiernahrung'
+    ? {
+      label: 'nonfood',
+      confidence: 'high',
+      reasons: ['Offizielle EDEKA-Warengruppe Tiernahrung; kein Lebensmittel für den menschlichen Verzehr.'],
+      matches: ['Tiernahrung']
+    }
+    : EDEKA_FOOD_CATEGORIES.has(edekaCategory) && textClassification.label === 'uncertain' && !categoryConflict
+      ? {
+        label: 'food',
+        confidence: 'high',
+        reasons: [`Offizielle EDEKA-Warengruppe: ${raw.sourceCategory}`],
+        matches: [raw.sourceCategory]
+      }
+      : null;
+  const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
+    && raw.source === 'netto-official-prospect-pdf'
+    && raw.bindingStatus === 'verified';
+  const classification = marketNonFoodOverrideMatches.length
+    ? {
+      label: 'nonfood',
+      confidence: 'high',
+      reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
+      matches: marketNonFoodOverrideMatches
+    }
+    : independentlyVerifiedNettoFoodCard
+      ? {
+        label: 'food',
+        confidence: 'high',
+        reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
+        matches: ['independently-verified-netto-card']
+      }
+    : edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
     product: name ? (imageOcrRequired && imageProductStatus !== 'verified' ? 'image-unverified' : 'visible') : 'missing',
