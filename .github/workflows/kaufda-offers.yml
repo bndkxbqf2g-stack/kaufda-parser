@@ -29,6 +29,11 @@ on:
         description: 'Optionaler Planungstag in Europe/Berlin (YYYY-MM-DD)'
         type: string
         required: false
+      capture_lidl_pdf:
+        description: 'Exakte offizielle Lidl-PDF kurzzeitig als Prüfartefakt sichern (nur für manuelle Läufe)'
+        type: boolean
+        default: false
+        required: true
   schedule:
     # Täglich 05:15 UTC.
     - cron: '15 5 * * *'
@@ -166,6 +171,18 @@ jobs:
           date_args=()
           if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
           node src/cli.mjs verify --config kaufda-parser.config.json "${date_args[@]}" --allow-empty --input "generated/parts/$MARKET_KEY.json"
+      - name: Exakte offizielle Lidl-PDF für unabhängige Prüfung sichern
+        id: capture_pdf
+        if: ${{ !cancelled() && inputs.capture_lidl_pdf == true && matrix.market == 'Lidl-Zellingen' && steps.parse.outcome == 'success' }}
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SHA: ${{ github.sha }}
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+        run: |
+          node scripts/capture-lidl-source-snapshot.mjs \
+            --report generated/parts/Lidl-Zellingen.json \
+            --cache-dir "$RUNNER_TEMP/prospect-pdf-cache" \
+            --output-dir generated/source-snapshot
       - name: Marktmetriken zusammenfassen
         if: steps.parse.outcome == 'success'
         env:
@@ -218,6 +235,13 @@ jobs:
         with:
           name: market-${{ matrix.market }}
           path: generated/upload
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() && inputs.capture_lidl_pdf == true && matrix.market == 'Lidl-Zellingen' && steps.capture_pdf.outcome == 'success' }}
+        with:
+          name: official-lidl-prospect-source
+          path: generated/source-snapshot
           if-no-files-found: error
           retention-days: 1
       - name: Marktfehler erneut sichtbar machen

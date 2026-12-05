@@ -15,7 +15,8 @@ try {
     ref: args.ref || 'codex/offer-feed-unified',
     scope: args.scope || 'all-check',
     targetDate: args['target-date'] || '',
-    checkName: args['check-name'] || 'KaufDA all-check',
+    captureLidlPdf: args['capture-lidl-pdf'] === 'true',
+    checkName: args['check-name'] || (args['capture-lidl-pdf'] === 'true' ? 'KaufDA Lidl PDF audit' : 'KaufDA all-check'),
   });
   console.log(JSON.stringify(result));
 } catch (error) {

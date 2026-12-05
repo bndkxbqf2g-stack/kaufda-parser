@@ -91,9 +91,13 @@ export async function findDispatchWorkflow({
   return { id: workflow.id, path: workflow.path, name: workflow.name };
 }
 
-function validateInputs({ ref, scope, targetDate }) {
+function validateInputs({ ref, scope, targetDate, captureLidlPdf = false }) {
   requireValue(ref, 'Branch');
-  if (scope !== 'all-check') throw new Error('Nur scope=all-check ist erlaubt.');
+  const allCheck = scope === 'all-check' && captureLidlPdf === false;
+  const lidlSourceAudit = scope === 'lidl' && captureLidlPdf === true;
+  if (!allCheck && !lidlSourceAudit) {
+    throw new Error('Erlaubt sind nur scope=all-check ohne PDF-Snapshot oder scope=lidl mit aktiviertem PDF-Audit.');
+  }
   if (targetDate !== undefined && targetDate !== '' && !/^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
     throw new Error('target_date muss YYYY-MM-DD entsprechen.');
   }
@@ -105,6 +109,7 @@ export async function dispatchWorkflow({
   ref,
   scope = 'all-check',
   targetDate = '',
+  captureLidlPdf = false,
   checkName = '',
   repository = DISPATCH_REPOSITORY,
   fetchImpl = globalThis.fetch,
@@ -114,7 +119,7 @@ export async function dispatchWorkflow({
   sleep = ms => new Promise(resolve => setTimeout(resolve, ms)),
   now = () => Date.now(),
 }) {
-  validateInputs({ ref, scope, targetDate });
+  validateInputs({ ref, scope, targetDate, captureLidlPdf });
   const { owner, repo } = repositoryParts(repository);
   if (!workflow || workflow.path !== DISPATCH_WORKFLOW || !workflow.id) throw new Error('Nicht erlaubter Workflow.');
   const startedAt = now();
@@ -123,7 +128,7 @@ export async function dispatchWorkflow({
     {
       method: 'POST',
       headers: { ...apiHeaders(`Bearer ${requireValue(token, 'Installationstoken')}`), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref, inputs: { scope, target_date: targetDate } }),
+      body: JSON.stringify({ ref, inputs: { scope, target_date: targetDate, capture_lidl_pdf: captureLidlPdf } }),
     },
   );
   if (!dispatchResponse.ok) await readJson(dispatchResponse, 'Workflow-Start');
@@ -163,9 +168,9 @@ export async function dispatchWorkflow({
   throw new Error('Workflow wurde akzeptiert, aber innerhalb des Zeitlimits keine Run-ID gefunden.');
 }
 
-export async function dispatchWithApp({ appId, installationId, privateKey, ref, scope = 'all-check', targetDate = '', fetchImpl = globalThis.fetch, ...options }) {
+export async function dispatchWithApp({ appId, installationId, privateKey, ref, scope = 'all-check', targetDate = '', captureLidlPdf = false, fetchImpl = globalThis.fetch, ...options }) {
   const jwt = createAppJwt({ appId, privateKey });
   const token = await requestInstallationToken({ jwt, installationId, fetchImpl, apiBase: options.apiBase });
   const workflow = await findDispatchWorkflow({ token, fetchImpl, apiBase: options.apiBase });
-  return dispatchWorkflow({ token, workflow, ref, scope, targetDate, checkName, fetchImpl, ...options });
+  return dispatchWorkflow({ token, workflow, ref, scope, targetDate, captureLidlPdf, checkName, fetchImpl, ...options });
 }

@@ -83,12 +83,34 @@ test('dispatchWorkflow übergibt Eingaben und liefert Run-ID/URL', async () => {
     },
   });
   assert.deepEqual(result, { workflowId: 42, runId: 123, runUrl: 'https://github.com/run/123' });
-  assert.deepEqual(JSON.parse(calls[0].init.body), { ref: 'codex/offer-feed-unified', inputs: { scope: 'all-check', target_date: '2026-11-30' } });
+  assert.deepEqual(JSON.parse(calls[0].init.body), { ref: 'codex/offer-feed-unified', inputs: { scope: 'all-check', target_date: '2026-11-30', capture_lidl_pdf: false } });
 });
 
 test('dispatchWorkflow verweigert nicht erlaubte Scopes und Workflows', async () => {
   await assert.rejects(() => dispatchWorkflow({ token: 'token', workflow: { id: 42, path: DISPATCH_WORKFLOW }, ref: 'main', scope: 'all' }), /scope=all-check/);
+  await assert.rejects(() => dispatchWorkflow({ token: 'token', workflow: { id: 42, path: DISPATCH_WORKFLOW }, ref: 'main', scope: 'lidl' }), /scope=all-check/);
+  await assert.rejects(() => dispatchWorkflow({ token: 'token', workflow: { id: 42, path: DISPATCH_WORKFLOW }, ref: 'main', scope: 'all-check', captureLidlPdf: true }), /scope=all-check/);
   await assert.rejects(() => dispatchWorkflow({ token: 'token', workflow: { id: 42, path: '.github/workflows/other.yml' }, ref: 'main' }), /Nicht erlaubter Workflow/);
+});
+
+test('dispatchWorkflow erlaubt ausschließlich den Lidl-Snapshot als nicht veröffentlichenden Einmarkt-Lauf', async () => {
+  const calls = [];
+  let clock = 1_700_000_000_000;
+  await dispatchWorkflow({
+    token: 'token', workflow: { id: 42, path: DISPATCH_WORKFLOW }, ref: 'codex/offer-feed-unified',
+    scope: 'lidl', targetDate: '2026-12-05', captureLidlPdf: true,
+    apiBase: 'https://api.test', pollIntervalMs: 0,
+    now: () => clock, sleep: async () => { clock += 1; },
+    fetchImpl: async (url, init) => {
+      calls.push({ url, init });
+      if (init?.method === 'POST') return response(null, 204);
+      return response({ workflow_runs: [{ id: 124, head_branch: 'codex/offer-feed-unified', created_at: new Date(clock).toISOString(), html_url: 'https://github.com/run/124' }] });
+    },
+  });
+  assert.deepEqual(JSON.parse(calls[0].init.body), {
+    ref: 'codex/offer-feed-unified',
+    inputs: { scope: 'lidl', target_date: '2026-12-05', capture_lidl_pdf: true },
+  });
 });
 
 test('dispatchWorkflow meldet einen fehlgeschlagenen Dispatch ohne Geheimnisse', async () => {
