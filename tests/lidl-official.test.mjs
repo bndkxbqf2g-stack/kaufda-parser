@@ -11,6 +11,7 @@ import {
   extractLidlPage19Cards,
   extractLidlPage20Cards,
   extractLidlPage22Cards,
+  extractLidlPage5Cards,
   extractLidlPage72Cards,
   extractLidlPage73Cards,
   extractLidlProspectPageCards,
@@ -49,6 +50,7 @@ const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-
 const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
 const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
+const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -590,6 +592,42 @@ test('segments all food cards on pages 72–73 of the exact current Lidl prospec
     assert.equal(classified.classification.label, 'food', `${cardId} should be retained as food`);
     assert.ok(classified.offer, `${cardId} should produce an offer record`);
   }
+});
+
+test('segments and binds all five offer cards on page 5 of the exact current Lidl prospect', () => {
+  assert.equal(currentLidlPage5.sourcePdfSha256, currentLidlPages72And73.sourcePdfSha256);
+  assert.equal(currentLidlPage5.page.pageNumber, 5);
+  const result = extractLidlPage5Cards(currentLidlPage5.page, {
+    pdfSha256: currentLidlPage5.sourcePdfSha256
+  });
+  assert.equal(result.cards.length, 5);
+  assert.deepEqual(result.unmatchedPrices, []);
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  for (const expected of currentLidlPage5.expectedCards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing ${expected.cardId}`);
+    assert.equal(card.product, expected.product, expected.cardId);
+    assert.equal(card.price, expected.price, expected.cardId);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+    assert.equal(card.validFrom, '2026-11-30', expected.cardId);
+    assert.equal(card.validUntil, '2026-12-05', expected.cardId);
+    if (Object.hasOwn(expected, 'referencePrice')) assert.deepEqual(card.referencePrice, expected.referencePrice, expected.cardId);
+    if (Object.hasOwn(expected, 'loyaltyPrice')) assert.equal(card.loyaltyPrice, expected.loyaltyPrice, expected.cardId);
+    assert.equal(card.state, expected.state ?? 'candidate', expected.cardId);
+  }
+  const walnuts = cards.get('p5-alesto-walnusskerne');
+  assert.equal(walnuts.priceText, '1.49*');
+  assert.equal(walnuts.referencePrice, null, 'the crossed-out 2.49 has no explicit reference-price label');
+  assert.ok(walnuts.text.includes('2.49'), 'the additional printed value remains in the source evidence');
+  assert.ok(walnuts.reasons.some((reason) => reason.includes('kein Referenzpreis')));
+});
+
+test('page 5 manual Lidl card parsing fails closed for an unverified PDF version', () => {
+  const result = extractLidlPage5Cards(currentLidlPage5.page, { pdfSha256: '0'.repeat(64) });
+  assert.equal(result.status, 'unknown-layout');
+  assert.equal(result.reason, 'unverified-source-version');
+  assert.deepEqual(result.cards, []);
+  assert.ok(result.unmatchedPrices.length > 0);
 });
 
 test('unknown Lidl PDF versions fail closed for the manually audited pages 72–73', () => {

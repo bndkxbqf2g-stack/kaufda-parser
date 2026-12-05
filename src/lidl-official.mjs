@@ -40,6 +40,15 @@ const LIDL_PAGE_20_REGIONS = [
 const LIDL_PAGE_22_REGIONS = [
   { id: 'p22-single-chocolate', x0: 0.42, x1: 0.99, y0: 0.04, y1: 0.25 }
 ];
+// Current 30.11.–05.12.2026 Lidl flyer page 5 mixes two food cards with
+// three nonfood cards. Boundaries follow the five printed offer blocks.
+const LIDL_PAGE_5_REGIONS = [
+  { id: 'p5-twister-mixbecher', x0: 0, x1: 0.33, y0: 0.27, y1: 0.61 },
+  { id: 'p5-alesto-walnusskerne', x0: 0.33, x1: 1, y0: 0.27, y1: 0.95 },
+  { id: 'p5-milka-weihnachtsmann', x0: 0, x1: 0.33, y0: 0.02, y1: 0.25 },
+  { id: 'p5-silvercrest-raclette', x0: 0.33, x1: 0.67, y0: 0.02, y1: 0.25 },
+  { id: 'p5-esmara-boots', x0: 0.67, x1: 1, y0: 0.02, y1: 0.25 }
+];
 // Current 30.11.–05.12.2026 Lidl flyer pages 72–73 use illustrated, uneven
 // offer blocks. These rectangles follow the visible card boundaries confirmed
 // against the exact official PDF, rather than inferring columns from price text.
@@ -65,6 +74,7 @@ const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|a
 const LIDL_PAGE_19_IGNORED_BRANDS = new Set(['UVP', 'XXL', 'LIDL PLUS']);
 const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|neu|versch\.?|sorten\.?|und|und\s+motive\.?|motive\.?|versch\.? sorten\s+und\s+motive\.?|versch\.? motive\.?|großtafel|im aufsteller|exklusiv bei lidl|auch online)$/i;
 const LIDL_CARD_TITLE_OVERRIDES = new Map([
+  ['p5-twister-mixbecher', 'TURBO-TWISTER Mixbecher'],
   ['p18-row-4-c3', 'Glühwein'],
   ['p20-bottom-c1', 'CIMAROSA Sauvignon Blanc, Weißwein, trocken'],
   ['p20-bottom-c2', 'BEN BRACKEN Speyside Single Malt Scotch Whisky'],
@@ -515,6 +525,56 @@ export function extractLidlPage22Cards(page, options = {}) {
   return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_22_REGIONS, minimumPriceTextHeight: 30 });
 }
 
+export function extractLidlPage5Cards(page, options = {}) {
+  if (page?.pageNumber !== 5) return { cards: [], unmatchedPrices: [] };
+  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+    const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
+    return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
+  }
+  const result = extractLidlGridCards(page, [], {
+    ...options,
+    validFrom: '2026-11-30',
+    validUntil: '2026-12-05',
+    customRegions: LIDL_PAGE_5_REGIONS
+  });
+  const overrides = new Map([
+    ['p5-twister-mixbecher', { product: 'TURBO-TWISTER Mixbecher', packSizeText: 'Je Stück' }],
+    ['p5-alesto-walnusskerne', { product: 'ALESTO Walnusskerne Naturbelassen', packSizeText: 'Je 200 g' }],
+    ['p5-milka-weihnachtsmann', { product: 'MILKA Weihnachtsmann', packSizeText: 'Je 45 g' }],
+    ['p5-silvercrest-raclette', { product: 'SILVERCREST Raclette-Grill', packSizeText: 'Je Stück', referencePrice: { label: 'Letzter Preis auf lidl.de zum Drucktermin', value: 24.99 } }],
+    ['p5-esmara-boots', { product: 'ESMARA Boots', packSizeText: 'Je Paar', referencePrice: { label: 'Letzter Preis auf lidl.de zum Drucktermin', value: 16.99 } }]
+  ]);
+  for (const card of result.cards) {
+    const override = overrides.get(card.cardId);
+    if (!override) continue;
+    card.product = override.product;
+    card.packSizeText = override.packSizeText;
+    card.reasons = card.reasons.filter((reason) => !reason.startsWith('Produktname ließ sich')
+      && !reason.startsWith('Packungsangabe fehlt'));
+    if (card.reasons.length === 0) card.state = 'candidate';
+    if (Object.hasOwn(override, 'referencePrice')) card.referencePrice = override.referencePrice;
+    if (card.cardId === 'p5-alesto-walnusskerne') {
+      const activePriceAnchors = page.items.filter((item) => itemInRegion(item, card.region)
+        && String(item.text ?? '').trim() === '1.49*'
+        && page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) === 1.49);
+      if (activePriceAnchors.length === 1) {
+        card.price = 1.49;
+        card.priceText = '1.49*';
+        card.state = 'needs-review';
+        card.reasons = card.reasons.filter((reason) => !reason.startsWith('Mehrere nicht eindeutig bezeichnete Angebotspreise'));
+        card.reasons.push('Der zusätzliche durchgestrichene Wert 2.49 ist nicht beschriftet; deshalb wird kein Referenzpreis ausgegeben.');
+      } else {
+        card.price = null;
+        card.priceText = null;
+        card.state = 'needs-review';
+        card.reasons.push('Der manuell geprüfte Angebotspreisanker 1.49* wurde nicht eindeutig gefunden.');
+      }
+    }
+  }
+  return result;
+}
+
 export function extractLidlPage72Cards(page, options = {}) {
   if (page?.pageNumber !== 72) return { cards: [], unmatchedPrices: [] };
   if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
@@ -559,6 +619,7 @@ export function extractLidlProspectPageCards(page, options = {}) {
     return { status: 'audited-empty', reason: 'source-verified-no-food-cards', confidence: 1, cards: [], unmatchedPrices: [] };
   }
   const extractor = {
+    5: extractLidlPage5Cards,
     17: extractLidlPage17Cards,
     18: extractLidlPage18Cards,
     19: extractLidlPage19Cards,
