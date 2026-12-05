@@ -988,6 +988,25 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   }
 
   const multiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const nestedMultiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl)\b/i);
+  if (nestedMultiplier) {
+    const outerCount = Number(nestedMultiplier[1]);
+    const unitsPerPack = Number(nestedMultiplier[2]);
+    const itemValue = parseGermanNumber(nestedMultiplier[3]);
+    const itemUnit = nestedMultiplier[4].toLocaleLowerCase('de-DE') === 'liter' ? 'l' : nestedMultiplier[4].toLocaleLowerCase('de-DE');
+    const count = outerCount * unitsPerPack;
+    return {
+      text: nestedMultiplier[0],
+      value: itemValue == null ? null : Math.round(itemValue * count * 100) / 100,
+      unit: itemUnit,
+      count,
+      itemValue,
+      itemUnit,
+      ambiguous: false,
+      variants: []
+    };
+  }
+
   if (multiplier) {
     const count = Number(multiplier[1]);
     const itemValue = parseGermanNumber(multiplier[2]);
@@ -1451,7 +1470,8 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validity = raw.validity ?? parseValidity(raw.validityText || text, fetchedAt);
   const validFrom = raw.validFrom ?? validity.validFrom ?? null;
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
-  const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validity.status !== 'complete';
+  const validityStatus = validFrom && validUntil ? 'complete' : validity.status;
+  const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validityStatus !== 'complete';
   const bindingBlocksPlanning = raw.bindingStatus === 'needs-review';
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
@@ -1530,7 +1550,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     price: priceReviewReason || activationRequired || weightUnitUnknown ? 'needs-review' : Number.isFinite(price) ? 'visible' : 'missing',
     packSize: canInferPackUnit || canInferSinglePiece || canInferBarePiece ? 'inferred' : pack.ambiguous ? 'ambiguous' : pack.text && pack.value != null ? 'visible' : 'missing',
     unitPrice: unit.ambiguous ? 'ambiguous' : unit.inferred ? 'inferred' : Number.isFinite(unit.amount) ? 'visible' : 'missing',
-    validity: validity.status,
+    validity: validityStatus,
     source: validUrl(sourceUrl) ? 'visible' : 'missing'
   };
   const evidence = {
@@ -1594,7 +1614,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     },
     validity: {
       visibleText: normalizeText(raw.validityText ?? validity.text ?? '').slice(0, 300) || null,
-      status: validity.status,
+      status: validityStatus,
       validFrom,
       validUntil
     },

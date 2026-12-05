@@ -193,6 +193,8 @@ test('Netto current page 1 binds all seven food cards and their conditions to th
   ]);
   assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
   assert.ok(cards.every((card) => card.sourcePage === `${fixture.sourceUrl}#page=1`));
+  assert.ok(cards.every((card) => card.validityText === 'Montag 30.11. – Samstag 05.12.26'));
+  assert.ok(cards.every((card) => card.validFrom === '2026-11-30' && card.validUntil === '2026-12-05'));
 
   const wrongIssue = extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'different-pdf' });
   assert.equal(wrongIssue.length, 16);
@@ -208,6 +210,11 @@ test('Netto current page 1 binds all seven food cards and their conditions to th
   assert.equal(assessments[2].offer.loyaltyPrice, 4.49);
   assert.equal(assessments[5].offer.minimumPurchaseQuantity, 2);
   assert.equal(assessments[5].offer.purchaseLimitText, 'max. 4 Kisten');
+  assert.equal(assessments[5].offer.pack, '2 x 20 x 0,5 Liter');
+  assert.equal(assessments[5].offer.packSizeValue, 20);
+  assert.equal(assessments[5].offer.packCount, 40);
+  assert.equal(assessments[0].offer.fieldStatus.validity, 'complete');
+  assert.equal(assessments[0].offer.evidence.validity.visibleText, 'Montag 30.11. – Samstag 05.12.26');
   assert.equal(assessments[4].offer.planningStatus, 'needs-review');
   assert.equal(assessments[5].offer.planningStatus, 'needs-review');
 });

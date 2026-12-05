@@ -331,6 +331,7 @@ function extractNettoCardRegion(page, regionSpec, options) {
     sourcePage: nettoOfficialPageUrl(options.sourceUrl, page.pageNumber),
     sourcePageNumber: page.pageNumber,
     sourceId: regionSpec.cardId ?? `pdf-page-${page.pageNumber}-card-${regionSpec.index ?? 1}`,
+    validityText: options.validityText ?? null,
     validFrom: options.validFrom ?? null,
     validUntil: options.validUntil ?? null,
     bindingStatus: 'needs-review',
@@ -397,10 +398,10 @@ function nettoPage1AuditTuple(card) {
  * The page number is trustworthy; spatial product/price association remains
  * needs-review until the caller confirms the complete card region.
  */
-export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFrom = null, validUntil = null, cardRegions = null } = {}) {
+export function extractNettoOfficialPageCards(page, { sourceUrl = null, validityText = null, validFrom = null, validUntil = null, cardRegions = null } = {}) {
   if (!page || !Number.isInteger(page.pageNumber) || page.pageNumber < 1) return [];
   if (Array.isArray(cardRegions)) {
-    return cardRegions.map((region, index) => extractNettoCardRegion(page, { ...region, index: index + 1 }, { sourceUrl, validFrom, validUntil }));
+    return cardRegions.map((region, index) => extractNettoCardRegion(page, { ...region, index: index + 1 }, { sourceUrl, validityText, validFrom, validUntil }));
   }
   const pageUrl = nettoOfficialPageUrl(sourceUrl, page.pageNumber);
   const anchors = priceAnchors(page);
@@ -418,6 +419,7 @@ export function extractNettoOfficialPageCards(page, { sourceUrl = null, validFro
       sourcePage: pageUrl,
       sourcePageNumber: page.pageNumber,
       sourceId: `pdf-page-${page.pageNumber}-card-${index + 1}`,
+      validityText,
       validFrom,
       validUntil,
       bindingStatus: 'needs-review'
@@ -472,12 +474,15 @@ export function extractNettoOfficialIssuePageCards(page, {
     && viewer?.hostname === NETTO_VIEWER_HOST
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
+  const issueValidityText = isVerifiedIssue ? 'Montag 30.11. – Samstag 05.12.26' : null;
+  const issueValidFrom = isVerifiedIssue ? '2026-11-30' : validFrom;
+  const issueValidUntil = isVerifiedIssue ? '2026-12-05' : validUntil;
   const cardRegions = isVerifiedIssue && page?.pageNumber === 1
     ? VERIFIED_NETTO_PAGE_1_REGIONS
     : isVerifiedIssue && page?.pageNumber === 10
       ? VERIFIED_NETTO_PAGE_10_REGIONS
       : null;
-  const candidates = extractNettoOfficialPageCards(page, { sourceUrl, validFrom, validUntil, cardRegions });
+  const candidates = extractNettoOfficialPageCards(page, { sourceUrl, validityText: issueValidityText, validFrom: issueValidFrom, validUntil: issueValidUntil, cardRegions });
   return applyNettoVerifiedPageAudit(candidates, { pdfSha256, viewerUrl: sourceUrl, storeId });
 }
 
