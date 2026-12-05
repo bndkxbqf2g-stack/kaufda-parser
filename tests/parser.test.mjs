@@ -785,6 +785,8 @@ test('Packungsgröße, Grundpreis und Gültigkeit bleiben getrennt', () => {
   assert.deepEqual(parsePackSize('10 x 20 g = 200-g-Packung, Kühlung'), { text: '10 x 20 g', value: 200, unit: 'g', count: 10, itemValue: 20, itemUnit: 'g', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('1-l-Packung\n12 Packungen für insgesamt 9,99 €'), { text: '12 × 1 l', value: 12, unit: 'l', count: 12, itemValue: 1, itemUnit: 'l', ambiguous: false, variants: [] });
   assert.deepEqual(parsePackSize('Wintertee; Versch. Sorten; je 40-, 45- bzw. 55-g-Packung 20 Beutel'), { text: '40-, 45- bzw. 55-g-Packung', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [40, 45, 55] });
+  assert.deepEqual(parsePackSize('Ca. 445 g'), { text: 'Ca. 445 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [] });
+  assert.deepEqual(parseUnitPrice('kg-Preis = 21.99'), { amount: 21.99, unit: 'kg', text: 'kg-Preis = 21.99' });
   assert.deepEqual(parsePackSize('Versch. Sorten 300-g-Packung 320-g-Packung'), {
     text: '300 g / 320 g', value: null, unit: 'g', count: null, itemValue: null, itemUnit: 'g', ambiguous: true, variants: [300, 320]
   });

@@ -11,6 +11,8 @@ import {
   extractLidlPage19Cards,
   extractLidlPage20Cards,
   extractLidlPage22Cards,
+  extractLidlPage72Cards,
+  extractLidlPage73Cards,
   extractLidlProspectPageCards,
   extractLidlProspectLinks,
   readLidlStoreAddress,
@@ -46,6 +48,7 @@ const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-
 const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
 const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
 const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
+const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 
 function response(url, body, contentType = 'text/plain') {
   const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body;
@@ -506,6 +509,79 @@ test('segments the single Lidl page 22 chocolate card and leaves headline/refere
   assert.ok(card.discountTexts.includes(expected.discountText));
   for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `missing card evidence: ${evidence}`);
   assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
+});
+
+test('segments all food cards on pages 72–73 of the exact current Lidl prospect', async () => {
+  assert.equal(currentLidlPages72And73.pageCount, 79);
+  const expected = new Map([
+    ['p72-mandarinen', { product: 'Mandarinen/Clementinen', price: 0.95, pack: 'Je 1 kg', unit: null, loyaltyPrice: null }],
+    ['p72-speisekartoffeln', { product: 'Deutsche Speisekartoffeln, vorwiegend festkochend', price: 2.29, pack: 'Je 2,5 kg', unit: '1 kg = 0.92', loyaltyPrice: null }],
+    ['p72-cherrystrauchtomaten', { product: 'Cherrystrauchtomaten', price: 2.99, pack: 'Je 500 g', unit: '1 kg = 5.98', loyaltyPrice: 2.79 }],
+    ['p72-himbeeren', { product: 'Himbeeren', price: 1.79, pack: 'Je 125 g', unit: '1 kg = 14.32', loyaltyPrice: null }],
+    ['p73-haehnchenhackfleisch', { product: 'METZGERFRISCH Hähnchen Hackfleisch Gewürzt.', price: 4.99, pack: 'Je 800 g', unit: '1 kg = 6.24', loyaltyPrice: null }],
+    ['p73-thunfisch', { product: 'FISCHERSTOLZ MSC Thunfisch Filetportionen', price: 4.49, pack: 'Je 200 g', unit: '1 kg = 22.45', loyaltyPrice: null }],
+    ['p73-tbone', { product: 'Frisches T-Bone Steak', price: 9.79, pack: 'Ca. 445 g', unit: 'kg-Preis = 21.99', loyaltyPrice: null, state: 'needs-review' }],
+    ['p73-cevapcici', { product: 'Cevapcici', price: 6.99, pack: 'Je 800 g', unit: '1 kg = 8.74', loyaltyPrice: null }],
+    ['p73-cordon-bleu', { product: 'Cordon-Bleu-Schnitte', price: 6.99, pack: 'Je 1 kg', unit: null, loyaltyPrice: null }],
+    ['p73-schweinegeschnetzeltes', { product: 'Frisches Schweinegeschnetzeltes', price: 4.99, pack: 'Je 800 g', unit: '1 kg = 6.24', loyaltyPrice: null }],
+    ['p73-haehnchenminutensteaks', { product: 'Frische Hähnchen-Oberkeulen-Minutensteaks', price: 3.33, pack: 'Je 360 g', unit: '1 kg = 9.25', loyaltyPrice: null }]
+  ]);
+  const cards = [];
+  for (const page of currentLidlPages72And73.pages) {
+    const result = extractLidlProspectPageCards(page, {
+      validFrom: '2026-11-30',
+      validUntil: '2026-12-05',
+      pdfSha256: currentLidlPages72And73.sourcePdfSha256
+    });
+    assert.equal(result.status, 'grid-detected', `page ${page.pageNumber}`);
+    assert.deepEqual(result.unmatchedPrices, [], `page ${page.pageNumber}`);
+    cards.push(...result.cards);
+    for (const card of result.cards) {
+      const expectedCard = expected.get(card.cardId);
+      assert.ok(expectedCard, `unexpected card ${card.cardId}`);
+      assert.equal(card.product, expectedCard.product, card.cardId);
+      assert.equal(card.price, expectedCard.price, card.cardId);
+      assert.equal(card.packSizeText, expectedCard.pack, card.cardId);
+      assert.equal(card.unitPriceText, expectedCard.unit, card.cardId);
+      assert.equal(card.loyaltyPrice, expectedCard.loyaltyPrice, card.cardId);
+      assert.equal(card.validFrom, '2026-12-03', card.cardId);
+      assert.equal(card.validUntil, '2026-12-05', card.cardId);
+      assert.equal(card.state, expectedCard.state ?? 'candidate', card.cardId);
+    }
+  }
+  assert.equal(cards.length, 11);
+  assert.equal(expected.size, cards.length);
+  assert.equal(cards.find((card) => card.cardId === 'p73-haehnchenminutensteaks')?.price, 3.33,
+    'the Hähnchen-Minutensteaks price is separated from the neighboring Schweinegeschnetzeltes price');
+  const tbone = cards.find((card) => card.cardId === 'p73-tbone');
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const assessment = assessOffer({
+    ...tbone,
+    name: tbone.product,
+    priceText: tbone.priceText,
+    packSizeText: tbone.packSizeText,
+    unitPriceText: tbone.unitPriceText,
+    validity: { status: 'complete', validFrom: tbone.validFrom, validUntil: tbone.validUntil },
+    source: 'lidl-official-prospect',
+    sourceUrl: `${currentLidlPages72And73.sourceIssueUrl}#page=73`,
+    sourcePage: `${currentLidlPages72And73.sourceIssueUrl}#page=73`,
+    cardId: tbone.cardId
+  }, market, { ...config, targetDate: '2026-12-05', categoryScopeActive: false }, '2026-12-05T00:00:00Z');
+  assert.equal(assessment.offer.packSizeValue, null, 'the approximate 445 g is not published as a fixed quantity');
+  assert.equal(assessment.offer.fieldStatus.packSize, 'ambiguous');
+  assert.equal(assessment.offer.unitPrice, 21.99);
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+});
+
+test('unknown Lidl PDF versions fail closed for the manually audited pages 72–73', () => {
+  for (const page of currentLidlPages72And73.pages) {
+    const result = extractLidlProspectPageCards(page, { pdfSha256: '0'.repeat(64) });
+    assert.equal(result.status, 'unknown-layout');
+    assert.equal(result.reason, 'unverified-source-version');
+    assert.equal(result.cards.length, 0);
+    assert.ok(result.unmatchedPrices.length > 0);
+  }
 });
 
 test('leaves a price outside any printed offer cell unassigned', () => {

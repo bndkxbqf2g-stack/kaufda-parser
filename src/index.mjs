@@ -894,6 +894,21 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   const normalized = normalizeText(value);
   if (!normalized) return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
 
+  const approximateQuantity = normalized.match(/\b(?:ca\.?|circa|etwa|ungefähr)\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl)\b/i);
+  if (approximateQuantity) {
+    const unit = approximateQuantity[2].toLocaleLowerCase('de-DE');
+    return {
+      text: approximateQuantity[0],
+      value: null,
+      unit,
+      count: null,
+      itemValue: null,
+      itemUnit: unit,
+      ambiguous: true,
+      variants: []
+    };
+  }
+
   const variableWeight = normalized.match(/\b(?:versch\.?\s+gewichte|verschiedene\s+gewichte|variabel\s+gewichtet)\b/i);
   if (variableWeight) {
     const example = normalized.slice(variableWeight.index).match(/z\.?\s*b\.?\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl)\b/i);
@@ -1111,7 +1126,7 @@ export function parseUnitPrice(value) {
     const amount = parseGermanNumber(match[2] ?? match[3]);
     return { amount, unit: unit === 'liter' ? 'l' : unit, text };
   }
-  const labelled = text.match(/\b(kg|g|l|ml|cl|stück|stk\.?)\s*[- ]?preis\s*:?\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)/i);
+  const labelled = text.match(/\b(kg|g|l|ml|cl|stück|stk\.?)\s*[- ]?preis\s*(?:[:=]\s*)?((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)/i);
   if (!labelled) return { amount: null, unit: null, text: text || null };
   return { amount: parseGermanNumber(labelled[2]), unit: labelled[1].replace('.', '').toLocaleLowerCase('de-DE'), text };
 }
@@ -3064,7 +3079,11 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
   const available = collected.status === 'available';
   const referenceCounts = new Map([[17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
   const segmentedPages = available ? collected.pages.map((page) => {
-    const options = { validFrom: collected.metadata.validFrom, validUntil: collected.metadata.validUntil };
+    const options = {
+      validFrom: collected.metadata.validFrom,
+      validUntil: collected.metadata.validUntil,
+      pdfSha256: collected.pdfSha256
+    };
     return {
       pageNumber: page.pageNumber,
       expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,

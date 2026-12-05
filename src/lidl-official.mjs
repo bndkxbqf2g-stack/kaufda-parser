@@ -40,6 +40,25 @@ const LIDL_PAGE_20_REGIONS = [
 const LIDL_PAGE_22_REGIONS = [
   { id: 'p22-single-chocolate', x0: 0.42, x1: 0.99, y0: 0.04, y1: 0.25 }
 ];
+// Current 30.11.–05.12.2026 Lidl flyer pages 72–73 use illustrated, uneven
+// offer blocks. These rectangles follow the visible card boundaries confirmed
+// against the exact official PDF, rather than inferring columns from price text.
+const LIDL_PAGE_72_REGIONS = [
+  { id: 'p72-mandarinen', x0: 0, x1: 0.50, y0: 0.55, y1: 1 },
+  { id: 'p72-speisekartoffeln', x0: 0.50, x1: 1, y0: 0.30, y1: 0.68 },
+  { id: 'p72-cherrystrauchtomaten', x0: 0, x1: 0.50, y0: 0, y1: 0.35 },
+  { id: 'p72-himbeeren', x0: 0.50, x1: 1, y0: 0, y1: 0.35 }
+];
+const LIDL_PAGE_73_REGIONS = [
+  { id: 'p73-haehnchenhackfleisch', x0: 0, x1: 0.68, y0: 0.70, y1: 1 },
+  { id: 'p73-thunfisch', x0: 0.68, x1: 1, y0: 0.70, y1: 1 },
+  { id: 'p73-tbone', x0: 0, x1: 0.68, y0: 0.48, y1: 0.72 },
+  { id: 'p73-cevapcici', x0: 0, x1: 0.50, y0: 0.23, y1: 0.49 },
+  { id: 'p73-cordon-bleu', x0: 0.50, x1: 1, y0: 0.23, y1: 0.49 },
+  { id: 'p73-schweinegeschnetzeltes', x0: 0, x1: 0.50, y0: 0.02, y1: 0.22 },
+  { id: 'p73-haehnchenminutensteaks', x0: 0.50, x1: 1, y0: 0.02, y1: 0.22 }
+];
+const LIDL_PAGE_72_73_PDF_SHA256 = '061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf';
 const LIDL_PAGE_19_COLUMN_COUNT = 3;
 const LIDL_PAGE_19_PRICE_RE = /^\d{1,3}(?:[.,]\d{2}|[.,]-)\*?$/;
 const LIDL_PAGE_19_TITLE_STOP_RE = /^(?:versch\.? sorten|gekühlt|je\b|\d+\s*%|alleinfuttermittel|für ausgewachsene|1\s*(?:kg|l)\s*=)/i;
@@ -48,7 +67,16 @@ const LIDL_CARD_TITLE_TAG_RE = /^(?:aktion|neu|versch\.?|sorten\.?|und|und\s+mot
 const LIDL_CARD_TITLE_OVERRIDES = new Map([
   ['p18-row-4-c3', 'Glühwein'],
   ['p20-bottom-c1', 'CIMAROSA Sauvignon Blanc, Weißwein, trocken'],
-  ['p20-bottom-c2', 'BEN BRACKEN Speyside Single Malt Scotch Whisky']
+  ['p20-bottom-c2', 'BEN BRACKEN Speyside Single Malt Scotch Whisky'],
+  ['p72-mandarinen', 'Mandarinen/Clementinen'],
+  ['p72-speisekartoffeln', 'Deutsche Speisekartoffeln, vorwiegend festkochend'],
+  ['p72-cherrystrauchtomaten', 'Cherrystrauchtomaten'],
+  ['p72-himbeeren', 'Himbeeren'],
+  ['p73-tbone', 'Frisches T-Bone Steak'],
+  ['p73-cevapcici', 'Cevapcici'],
+  ['p73-cordon-bleu', 'Cordon-Bleu-Schnitte'],
+  ['p73-schweinegeschnetzeltes', 'Frisches Schweinegeschnetzeltes'],
+  ['p73-haehnchenminutensteaks', 'Frische Hähnchen-Oberkeulen-Minutensteaks']
 ]);
 const LIDL_PAGE_19_VISUAL_REVIEW_NOTES = new Map([
   ['p19-row-2-c2', { from: '2026-11-30', until: '2026-12-05', note: 'Auf der Karte ist „+20% GRATIS“ sichtbar, aber nicht im PDF-Textlayer enthalten; lokale OCR konnte die Packungsbedingung nicht zuverlässig lesen.' }]
@@ -136,7 +164,7 @@ function page19ProductTitle(items, cardId = null) {
 function page19PackText(items) {
   return [...items].sort((a, b) => b.y - a.y || a.x - b.x)
     .map((item) => String(item.text ?? '').trim())
-    .map((text) => text.match(/\bje\s+\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
+    .map((text) => text.match(/\b(?:je\s+|ca\.?\s*)\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
     .find(Boolean) ?? null;
 }
 
@@ -144,7 +172,9 @@ function page19UnitPriceText(items, relatedPriceItem = null) {
   const priceCenter = relatedPriceItem ? itemCenter(relatedPriceItem) : null;
   const candidates = items.map((item) => ({
     item,
-    text: String(item.text ?? '').match(/(?:\b1\s*)?(?:kg|l)\s*=\s*\d+(?:[,.]\d{1,2})(?:\s*\/\s*\d+(?:[,.]\d{1,2}))*/i)?.[0]?.replace(/\s+/g, ' ').trim() ?? null
+    text: String(item.text ?? '').match(/(?:\b1\s*)?(?:kg|l)\s*=\s*\d+(?:[,.]\d{1,2})(?:\s*\/\s*\d+(?:[,.]\d{1,2}))*/i)?.[0]?.replace(/\s+/g, ' ').trim()
+      ?? String(item.text ?? '').match(/\b(?:kg|g|l|ml|cl)-Preis\s*[=:]\s*\d+(?:[,.]\d{1,2})/i)?.[0]?.replace(/\s+/g, ' ').trim()
+      ?? null
   })).filter((candidate) => candidate.text);
   candidates.sort((a, b) => priceCenter
     ? Math.abs(itemCenter(a.item).y - priceCenter.y) - Math.abs(itemCenter(b.item).y - priceCenter.y)
@@ -256,7 +286,8 @@ function extractLidlGridCards(page, rows, {
     const priceResolved = regularPrices.length === 1 && conditionalPrices.length <= 1;
     const product = page19ProductTitle(items, region.id);
     const packSizeText = page19PackText(items);
-    const ambiguousPackSize = /\d+(?:[,.]\d+)?\s*\/\s*\d+(?:[,.]\d+)?/.test(packSizeText ?? '');
+    const ambiguousPackSize = /\d+(?:[,.]\d+)?\s*\/\s*\d+(?:[,.]\d+)?/.test(packSizeText ?? '')
+      || /\b(?:ca\.?|circa|etwa|ungefähr)\s*\d+(?:[,.]\d+)?\s*(?:kg|g|l|ml|cl)\b/i.test(packSizeText ?? '');
     const selectedPrice = priceResolved ? regularPrices[0] : null;
     const conditionalPrice = conditionalPrices.length === 1 ? conditionalPrices[0] : null;
     cards.push({
@@ -484,6 +515,36 @@ export function extractLidlPage22Cards(page, options = {}) {
   return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_22_REGIONS, minimumPriceTextHeight: 30 });
 }
 
+export function extractLidlPage72Cards(page, options = {}) {
+  if (page?.pageNumber !== 72) return { cards: [], unmatchedPrices: [] };
+  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+    const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
+    return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
+  }
+  return extractLidlGridCards(page, [], {
+    ...options,
+    validFrom: '2026-12-03',
+    validUntil: '2026-12-05',
+    customRegions: LIDL_PAGE_72_REGIONS
+  });
+}
+
+export function extractLidlPage73Cards(page, options = {}) {
+  if (page?.pageNumber !== 73) return { cards: [], unmatchedPrices: [] };
+  if (options.pdfSha256 !== LIDL_PAGE_72_73_PDF_SHA256) {
+    const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
+    return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
+  }
+  return extractLidlGridCards(page, [], {
+    ...options,
+    validFrom: '2026-12-03',
+    validUntil: '2026-12-05',
+    customRegions: LIDL_PAGE_73_REGIONS
+  });
+}
+
 /**
  * Use the audited printed-cell geometry where it exists and the generic
  * detector everywhere else. Unsupported layouts intentionally remain review.
@@ -494,7 +555,9 @@ export function extractLidlProspectPageCards(page, options = {}) {
     18: extractLidlPage18Cards,
     19: extractLidlPage19Cards,
     20: extractLidlPage20Cards,
-    22: extractLidlPage22Cards
+    22: extractLidlPage22Cards,
+    72: extractLidlPage72Cards,
+    73: extractLidlPage73Cards
   }[page?.pageNumber] ?? extractLidlPageCards;
   const result = extractor(page, options);
   // The audited extractors are evidence-backed layouts.  Preserve the
