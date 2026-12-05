@@ -301,6 +301,12 @@ test('Netto current page 3 maps all nine visible quantity-tier prices to their o
     'needs-review', 'needs-review', 'needs-review', 'needs-review'
   ]);
   assert.deepEqual(assessments.map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [null, 2, 3, 2, 4, 6, 2, 4, 6]);
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSize), [
+    '6 x 0,5 Liter', '6 x 0,5 Liter', '6 x 0,5 Liter',
+    '1 Liter', '1 Liter', '1 Liter',
+    '0,355 Liter', '0,355 Liter', '0,355 Liter'
+  ]);
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSizeValue), [3, 3, 3, 1, 1, 1, 0.355, 0.355, 0.355]);
 });
 
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {

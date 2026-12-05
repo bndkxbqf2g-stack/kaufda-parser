@@ -183,6 +183,16 @@ function parseGermanNumber(value) {
   return Number.isFinite(number) ? Math.round(number * 100) / 100 : null;
 }
 
+function parseGermanMeasure(value) {
+  const text = String(value ?? '').replace(/\s/g, '');
+  if (!text) return null;
+  const normalized = text.includes(',')
+    ? text.replace(/\./g, '').replace(',', '.')
+    : text.replace(/\.(?=\d{3}(?:$|\D))/g, '');
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : null;
+}
+
 function validUrl(value) {
   try {
     return ['http:', 'https:'].includes(new URL(value).protocol);
@@ -932,7 +942,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   if (repeatedUnitRange) {
     const unit = repeatedUnitRange[2].toLocaleLowerCase('de-DE');
     const variants = [...repeatedUnitRange[1].matchAll(/\d+(?:[,.]\d+)?/g)]
-      .map((match) => parseGermanNumber(match[0]))
+      .map((match) => parseGermanMeasure(match[0]))
       .filter((number) => number != null);
     return {
       text: repeatedUnitRange[1],
@@ -951,7 +961,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     const rawUnit = range[1].match(/(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
     const unit = rawUnit === 'liter' ? 'l' : rawUnit;
     const variants = [...range[1].matchAll(/(\d+(?:[,.]\d+)?)/g)]
-      .map((match) => parseGermanNumber(match[1]))
+      .map((match) => parseGermanMeasure(match[1]))
       .filter((number) => number != null);
     return {
       text: range[1],
@@ -969,13 +979,13 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   if (explicitVariants.length > 1) {
     const units = uniqueStrings(explicitVariants.map((match) => match[2].toLocaleLowerCase('de-DE')));
     const uniqueVariants = explicitVariants.filter((match, index, matches) => {
-      const value = parseGermanNumber(match[1]);
+      const value = parseGermanMeasure(match[1]);
       const unit = match[2].toLocaleLowerCase('de-DE');
       return matches.findIndex((candidate) =>
-        parseGermanNumber(candidate[1]) === value && candidate[2].toLocaleLowerCase('de-DE') === unit
+        parseGermanMeasure(candidate[1]) === value && candidate[2].toLocaleLowerCase('de-DE') === unit
       ) === index;
     });
-    const variants = uniqueVariants.map((match) => parseGermanNumber(match[1]));
+    const variants = uniqueVariants.map((match) => parseGermanMeasure(match[1]));
     if (units.length === 1 && variants.every(Number.isFinite) && new Set(variants).size > 1) {
       return {
         text: uniqueVariants.map((match) => `${match[1]} ${units[0]}`).join(' / '),
@@ -995,7 +1005,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   if (nestedMultiplier) {
     const outerCount = Number(nestedMultiplier[1]);
     const unitsPerPack = Number(nestedMultiplier[2]);
-    const itemValue = parseGermanNumber(nestedMultiplier[3]);
+    const itemValue = parseGermanMeasure(nestedMultiplier[3]);
     const itemUnit = nestedMultiplier[4].toLocaleLowerCase('de-DE') === 'liter' ? 'l' : nestedMultiplier[4].toLocaleLowerCase('de-DE');
     const count = outerCount * unitsPerPack;
     return {
@@ -1012,7 +1022,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
 
   if (multiplier) {
     const count = Number(multiplier[1]);
-    const itemValue = parseGermanNumber(multiplier[2]);
+    const itemValue = parseGermanMeasure(multiplier[2]);
     const rawItemUnit = multiplier[3].replace('.', '').toLocaleLowerCase('de-DE');
     const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
     return {
@@ -1030,12 +1040,13 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   // Einige KaufDA-Karten nennen die Multipack-Menge in der Preiszeile
   // (z. B. „12 Packungen für insgesamt 9,99 €“) und die Einzelpackung separat
   // (z. B. „1-l-Packung“). Die Zahl der Einheiten ist dann keine Größe.
-  const packCountMatch = normalized.match(/\b(\d+)\s*(?:packungen?|flaschen?|becher|dosen|gläser)\b/i);
+  const packCountInput = normalized.replace(/\bab\s+\d+\s+(?:packungen?|flaschen?|becher|dosen|gläser)\s+je\b/gi, ' ');
+  const packCountMatch = packCountInput.match(/\b(\d+)\s*(?:packungen?|flaschen?|becher|dosen|gläser)\b/i);
   if (packCountMatch) {
     const item = normalized.match(/(\d+(?:[,.]\d+)?)\s*[- ]?\s*(kg|g|l|ml|cl|stück|stk\.?)\s*(?:-?\s*(?:packung|flasche|becher|dose|glas))?/i);
     if (item) {
       const count = Number(packCountMatch[1]);
-      const itemValue = parseGermanNumber(item[1]);
+      const itemValue = parseGermanMeasure(item[1]);
       const itemUnit = item[2].replace('.', '').toLocaleLowerCase('de-DE');
       if (Number.isInteger(count) && count > 0 && itemValue != null) {
         return {
@@ -1061,7 +1072,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     const normalizedFallbackUnit = String(fallbackUnit ?? '').toLocaleLowerCase('de-DE');
     const allowedFallbackUnits = new Set(['kg', 'g', 'l', 'ml', 'cl']);
     const bareQuantity = normalized.match(/\b(?:je|pro)\s*(\d+(?:[,.]\d+)?)\b/i);
-    const itemValue = bareQuantity ? parseGermanNumber(bareQuantity[1]) : null;
+    const itemValue = bareQuantity ? parseGermanMeasure(bareQuantity[1]) : null;
     if (allowedFallbackUnits.has(normalizedFallbackUnit) && Number.isFinite(itemValue) && itemValue > 0 && itemValue <= 1000) {
       return {
         text: `${bareQuantity[1]} ${normalizedFallbackUnit}`,
@@ -1077,7 +1088,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
   }
   const match = text.match(/(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
-  const itemValue = match ? parseGermanNumber(match[1]) : null;
+  const itemValue = match ? parseGermanMeasure(match[1]) : null;
   const rawItemUnit = match ? match[2].replace('.', '').toLocaleLowerCase('de-DE') : null;
   const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
   return {
