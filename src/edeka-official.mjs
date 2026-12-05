@@ -106,6 +106,10 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
     const name = String(event.promotion_item_name ?? '').trim();
     const rawAmount = event.promotion_item_price;
     const amount = rawAmount == null || rawAmount === '' ? null : Number(rawAmount);
+    const visibleZeroPrice = /\b0(?:[,.]0{1,2})?\s*€/i.test(text);
+    // EDEKA can encode a points-only promotion with item_price=0. Keep zero
+    // only when the rendered offer card itself visibly says it costs nothing.
+    const evidencedAmount = amount === 0 && !visibleZeroPrice ? null : amount;
     const hasPromotionExpiration = Object.hasOwn(event, 'promotion_item_expiration_date');
     const eventValidUntil = hasPromotionExpiration
       ? parsePromotionExpirationDate(event.promotion_item_expiration_date)
@@ -130,10 +134,10 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       sourcePageNumber: null,
       name,
       text,
-      priceText: Number.isFinite(amount) && amount >= 0 ? `${amount.toFixed(2)} €` : null,
-      cardPriceText: Number.isFinite(amount) && amount >= 0 ? `${amount.toFixed(2)} €` : null,
+      priceText: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? `${evidencedAmount.toFixed(2)} €` : null,
+      cardPriceText: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? `${evidencedAmount.toFixed(2)} €` : null,
       priceBlocks,
-      price: Number.isFinite(amount) && amount >= 0 ? amount : null,
+      price: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? evidencedAmount : null,
       productDescription: text.split('\n').filter((line) => line && !line.includes(name)).slice(-1)[0] ?? null,
       validity: { status: 'complete', validFrom, validUntil: promotionValidUntil, text: `${validFrom}–${promotionValidUntil}` },
       promotionId: id,

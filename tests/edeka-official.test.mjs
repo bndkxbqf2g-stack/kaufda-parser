@@ -156,6 +156,36 @@ test('behält offizielle EDEKA-Karten ohne Preis als prüfpflichtige Anker', () 
   assert.match(assessment.reviewItem.evidence.visibleText, /Oryza Basis Reis/);
 });
 
+test('wertet strukturierten Nullpreis ohne sichtbaren Euro-Preis nicht als kostenloses Produkt', () => {
+  const pointsOnly = page({
+    promotionId: 'points-only-1', itemName: 'Gut & Günstig Stapelchips', itemPrice: 0
+  }).replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '')
+    .replace('<p>verschiedene Sorten, 400 ml</p>', '<p>15 PAYBACK-Extra-Punkte, 150 g Packung</p>');
+  const pointsResult = parseEdekaOfficialOfferPage(pointsOnly, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(pointsResult.cards[0].price, null);
+  assert.equal(pointsResult.cards[0].priceText, null);
+  assert.equal(pointsResult.cards[0].cardPriceText, null);
+
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: true, offerCategoryMode: 'include-all' });
+  const pointsAssessment = assessOffer(pointsResult.cards[0], market, config, '2026-11-29T12:00:00.000Z');
+  assert.equal(pointsAssessment.offer, undefined);
+  assert.equal(pointsAssessment.state, 'unrecognized');
+  assert.equal(pointsAssessment.reviewItem.price, null);
+  assert.equal(pointsAssessment.reviewItem.fieldStatus.price, 'missing');
+
+  const explicitZero = pointsOnly.replace('15 PAYBACK-Extra-Punkte', '0,00 €');
+  const freeResult = parseEdekaOfficialOfferPage(explicitZero, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(freeResult.cards[0].price, 0);
+  assert.equal(freeResult.cards[0].priceText, '0.00 €');
+});
+
 test('sendet beim offiziellen EDEKA-Abruf einen browserähnlichen User-Agent', async () => {
   const originalFetch = globalThis.fetch;
   let request;
