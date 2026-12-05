@@ -659,7 +659,7 @@ test('unknown Lidl PDF versions fail closed for the manually audited pages 72–
 });
 
 test('marks visually audited Lidl nonfood pages empty only for the exact current PDF', () => {
-  for (const pageNumber of [50, 58, 59, 65, 66, 70, 71, 77, 79]) {
+  for (const pageNumber of [1, 10, 39, 42, 45, 50, 58, 59, 65, 66, 70, 71, 77, 79]) {
     const page = { pageNumber, items: [] };
     const verified = extractLidlProspectPageCards(page, { pdfSha256: currentLidlPages72And73.sourcePdfSha256 });
     assert.equal(verified.status, 'audited-empty');
