@@ -52,6 +52,7 @@ const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-
 const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
+const currentLidlPages17To22 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages17-22-current-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlCouponPages = [
   {
     pageNumber: 2, width: 467.717, height: 793.701, items: [
@@ -239,6 +240,67 @@ test('dispatches audited Lidl reference pages before the generic layout detector
   });
   assert.equal(unknown.status, 'unknown-layout');
   assert.equal(unknown.cards.length, 0);
+});
+
+test('classifies all 40 current Lidl food and beverage cards on pages 17–22', async () => {
+  assert.equal(currentLidlPages17To22.sourcePdfSha256, currentLidlPages72And73.sourcePdfSha256);
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const classificationConfig = { ...config, targetDate: '2026-12-05', categoryScopeActive: false };
+  let foodCount = 0;
+  let nonFoodCount = 0;
+
+  for (const reference of currentLidlPages17To22.pages) {
+    const result = extractLidlProspectPageCards(reference.page, {
+      ...currentLidlPages17To22.targetValidity,
+      pdfSha256: currentLidlPages17To22.sourcePdfSha256
+    });
+    assert.equal(result.status, 'grid-detected', `page ${reference.page.pageNumber}`);
+    assert.deepEqual(result.unmatchedPrices, [], `page ${reference.page.pageNumber}`);
+    const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+
+    for (const expected of reference.expectedFoodCards) {
+      const card = cards.get(expected.cardId);
+      assert.ok(card, `missing ${expected.cardId}`);
+      assert.equal(card.product, expected.product, expected.cardId);
+      assert.equal(card.price, expected.price, expected.cardId);
+      assert.equal(card.packSizeText, expected.packSizeText, expected.cardId);
+      assert.equal(card.validFrom, '2026-11-30', expected.cardId);
+      assert.equal(card.validUntil, '2026-12-05', expected.cardId);
+      const assessment = assessOffer({
+        ...card,
+        name: card.product,
+        text: card.text,
+        source: 'lidl-official-prospect',
+        sourceUrl: `${currentLidlPages17To22.officialIssueUrl}#page=${card.sourcePageNumber}`,
+        sourcePage: `${currentLidlPages17To22.officialIssueUrl}#page=${card.sourcePageNumber}`,
+        validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil },
+        cardId: card.cardId
+      }, market, classificationConfig, '2026-12-05T00:00:00Z');
+      assert.equal(assessment.classification.label, 'food', expected.cardId);
+      assert.ok(assessment.offer, `${expected.cardId} must produce an offer record`);
+      foodCount += 1;
+    }
+
+    for (const card of result.cards) {
+      if (reference.expectedFoodCards.some((expected) => expected.cardId === card.cardId)) continue;
+      const assessment = assessOffer({
+        ...card,
+        name: card.product,
+        text: card.text,
+        source: 'lidl-official-prospect',
+        sourceUrl: `${currentLidlPages17To22.officialIssueUrl}#page=${card.sourcePageNumber}`,
+        sourcePage: `${currentLidlPages17To22.officialIssueUrl}#page=${card.sourcePageNumber}`,
+        validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil },
+        cardId: card.cardId
+      }, market, classificationConfig, '2026-12-05T00:00:00Z');
+      assert.equal(assessment.classification.label, 'nonfood', card.cardId);
+      nonFoodCount += 1;
+    }
+  }
+
+  assert.equal(foodCount, 40);
+  assert.equal(nonFoodCount, 3);
 });
 
 test('parse → Einzelmarkt-Verify behält konkrete Lidl-Seiten-URL und getrennte Kartenbelege', async () => {
@@ -528,7 +590,8 @@ test('segments Lidl page 18 food cards without inventing the empty neighbor cell
     source: 'lidl-official-prospect',
     cardId: mulledWine.cardId
   }, market, { ...config, targetDate: '2026-11-30', categoryScopeActive: false }, '2026-11-29T00:00:00Z');
-  assert.equal(assessment.classification.label, 'uncertain');
+  assert.equal(assessment.classification.label, 'food');
+  assert.ok(assessment.offer, 'Glühwein is a beverage offer and should be retained for review');
   assert.equal(assessment.recognized, true);
 });
 
