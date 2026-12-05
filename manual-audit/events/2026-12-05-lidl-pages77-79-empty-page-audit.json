@@ -38,7 +38,33 @@
     "marketConfig": "5 markets valid",
     "diffCheck": "passed"
   },
-  "followupAllCheck": null,
+  "followupAllCheck": {
+    "runId": 47464495704,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47464495704",
+    "headSha": "ef55f539bdd8af17e3750318f018195e515cd382",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "loadedPages": 79,
+      "auditedEmptyPageCount": 2,
+      "unknownLayoutPageCount": 15,
+      "manualReferenceExpectedFoodCardCount": 40,
+      "manualReferenceRecognizedFoodCardCount": 16,
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1815,
+      "foodOfferCount": 535,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete",
+      "planningCompletenessStatus": "partial"
+    }
+  },
   "feedPublished": false,
   "mergeOrDeploymentPerformed": false,
   "decision": "Pages 77 and 79 are evidenced as non-offer pages for this one exact PDF version. This resolves two unknown layouts but does not establish full Lidl or five-market prospect coverage."
