@@ -22,11 +22,12 @@
       }
     ],
     "latestWorkflowArtifactCheck": {
-      "runId": 47450413720,
-      "headSha": "db3de0d2e6fa23c84457f65ae207f2584d829e6c",
+      "runId": 47452121319,
+      "headSha": "96e1763ece56ebce915c5041a9f3a8ff3a09351a",
       "sourceDate": "2026-12-05",
       "exactHistoricalPromotionIdsPresent": false,
-      "scopeNote": "The current run does not reproduce those older promotion IDs; the fix addresses the general structured-zero-without-visible-zero-euro-evidence path."
+      "zeroPriceOfferCount": 0,
+      "scopeNote": "The current run does not reproduce those older promotion IDs and emits no zero-priced offers; the regression test covers the general structured-zero-without-visible-zero-euro-evidence path."
     }
   },
   "change": {
@@ -39,7 +40,12 @@
     "fullTestSuite": "173/173 passed",
     "config": "5 configured markets valid",
     "diffCheck": "passed",
-    "workflowRunOnChangedHead": "pending"
+    "workflowRunOnChangedHead": {
+      "runId": 47452121319,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47452121319",
+      "headSha": "96e1763ece56ebce915c5041a9f3a8ff3a09351a",
+      "result": "all five market jobs and verify-feed passed; publish skipped"
+    }
   },
   "coverage": {
     "edekaCompleteness": "incomplete",
