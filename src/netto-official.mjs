@@ -122,7 +122,7 @@ function productAndPack(page, anchor, {
   const width = Number(page.width ?? 0);
   const region = items.filter((item) => {
     const text = itemText(item);
-    if (!/[\p{L}]/u.test(text) || /^\d{1,2}[.,]\s*\d{2}/.test(text)) return false;
+    if (!/[\p{L}]/u.test(text) || /^\d{1,2}[.,]\s*\d{2}(?:\s*€)?$/.test(text)) return false;
     const x = Number(item.x ?? 0) + Number(item.width ?? 0) / 2;
     const top = itemTop(item, height);
     return (!restrictX || Math.abs(x - anchor.x) <= width * 0.32)
@@ -395,6 +395,33 @@ const VERIFIED_NETTO_PAGE_2_REGIONS = Object.freeze([
   { cardId: 'netto-p2-rotkaeppchen-sekt', region: [480, 610, 566, 685], priceRegion: [485, 690, 545, 725], nameAnchor: [500, 625], expectedProduct: 'Rotkäppchen Sekt oder alkoholfrei', expectedProductParts: ['Rotkäppchen', 'alkoholfrei'], productDescription: 'versch. Sorten', priceDetails: { currentPrice: 0.99, previousPrice: 1.69, discountAmount: 0.7, type: 'discount-with-previous' } }
 ]);
 
+const VERIFIED_NETTO_PAGE_3_AUDIT = Object.freeze({
+  pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
+  cards: Object.freeze([
+    ['netto-p3-schloss-bier-q1', 'Schloss Bier', 'versch. Sorten; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.39, null, null, '(0.80 / l)', null, null, null, '2026-11-30', '2026-12-05'],
+    ['netto-p3-schloss-bier-q2', 'Schloss Bier', 'versch. Sorten; ab 2 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.29, null, null, '(0.76 / l)', 2, 'Six-Packs', 'ab 2 Six-Packs je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-schloss-bier-q3', 'Schloss Bier', 'versch. Sorten; ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.19, null, null, '(0.73 / l)', 3, 'Six-Packs', 'ab 3 Six-Packs je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q2', 'albi Saft oder Nektar', 'versch. Sorten', '1 Liter', 1.69, 2.49, 0.8, '(1.69 / l)', 2, 'Packungen', 'ab 2 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q4', 'albi Saft oder Nektar', 'versch. Sorten; ab 4 Packungen je', '1 Liter', 1.49, 2.49, 1, '(1.49 / l)', 4, 'Packungen', 'ab 4 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-albi-saft-q6', 'albi Saft oder Nektar', 'versch. Sorten; ab 6 Packungen je', '1 Liter', 1.11, 2.49, 1.38, '(1.11 / l)', 6, 'Packungen', 'ab 6 Packungen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q2', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.59, 1.99, 0.4, '(4.48 / l)', 2, 'Dosen', 'ab 2 Dosen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q4', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 4 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.49, 1.99, 0.5, '(4.20 / l)', 4, 'Dosen', 'ab 4 Dosen je', '2026-11-30', '2026-12-05'],
+    ['netto-p3-red-bull-q6', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 6 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.39, 1.99, 0.6, '(3.92 / l)', 6, 'Dosen', 'ab 6 Dosen je', '2026-11-30', '2026-12-05']
+  ])
+});
+
+const VERIFIED_NETTO_PAGE_3_REGIONS = Object.freeze([
+  { cardId: 'netto-p3-schloss-bier-q1', region: [0, 160, 145, 245], priceRegion: [160, 205, 235, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 215, 100, 227] },
+  { cardId: 'netto-p3-schloss-bier-q2', region: [0, 160, 145, 245], priceRegion: [310, 205, 390, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; ab 2 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 225, 100, 234], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Six-Packs', minimumPurchaseText: 'ab 2 Six-Packs je' },
+  { cardId: 'netto-p3-schloss-bier-q3', region: [0, 160, 145, 245], priceRegion: [470, 205, 550, 240], nameAnchor: [35, 173], expectedProduct: 'Schloss Bier', expectedProductParts: ['Biere', 'versch. Sorten', '6 x 0,5 Liter'], productDescription: 'versch. Sorten; ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', unitPriceRegion: [0, 235, 100, 245], minimumPurchaseQuantity: 3, minimumPurchaseUnit: 'Six-Packs', minimumPurchaseText: 'ab 3 Six-Packs je' },
+  { cardId: 'netto-p3-albi-saft-q2', region: [0, 370, 145, 480], priceRegion: [160, 438, 235, 460], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten', unitPriceRegion: [0, 435, 100, 449], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 2 Packungen je', priceDetails: { currentPrice: 1.69, previousPrice: 2.49, discountAmount: 0.8, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-albi-saft-q4', region: [0, 370, 145, 480], priceRegion: [310, 420, 390, 455], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten; ab 4 Packungen je', unitPriceRegion: [0, 451, 100, 464], minimumPurchaseQuantity: 4, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 4 Packungen je', priceDetails: { currentPrice: 1.49, previousPrice: 2.49, discountAmount: 1, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-albi-saft-q6', region: [0, 370, 145, 480], priceRegion: [470, 420, 550, 455], nameAnchor: [35, 385], expectedProduct: 'albi Saft oder Nektar', expectedProductParts: ['Albi Saft', 'oder Nektar', '1 Liter'], productDescription: 'versch. Sorten; ab 6 Packungen je', unitPriceRegion: [0, 468, 100, 480], minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: 'ab 6 Packungen je', priceDetails: { currentPrice: 1.11, previousPrice: 2.49, discountAmount: 1.38, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q2', region: [0, 590, 145, 730], priceRegion: [160, 690, 235, 720], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 695, 100, 705], minimumPurchaseQuantity: 2, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 2 Dosen je', priceDetails: { currentPrice: 1.59, previousPrice: 1.99, discountAmount: 0.4, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q4', region: [0, 590, 145, 730], priceRegion: [310, 660, 390, 700], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; ab 4 Dosen je; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 704, 100, 713], minimumPurchaseQuantity: 4, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 4 Dosen je', priceDetails: { currentPrice: 1.49, previousPrice: 1.99, discountAmount: 0.5, type: 'discount-with-previous' } },
+  { cardId: 'netto-p3-red-bull-q6', region: [0, 590, 145, 730], priceRegion: [470, 660, 550, 700], nameAnchor: [35, 603], expectedProduct: 'Red Bull Energy Drink', expectedProductParts: ['Red Bull Energy', '0,355 Liter'], productDescription: 'taurin- & koffeinhaltig, versch. Sorten; ab 6 Dosen je; zzgl. Pfand 0,25 € je Dose', unitPriceRegion: [0, 713, 100, 725], minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: 'ab 6 Dosen je', priceDetails: { currentPrice: 1.39, previousPrice: 1.99, discountAmount: 0.6, type: 'discount-with-previous' } }
+]);
+
 const VERIFIED_NETTO_PAGE_1_AUDIT = Object.freeze({
   pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
   viewerPath: '/hz49_kisa/page/3',
@@ -425,6 +452,16 @@ function nettoPage2AuditTuple(card) {
     card.cardId, card.product, card.productDescription, card.packSize, card.price,
     card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
     card.loyaltyPrice ?? null, card.loyaltyUnitPriceText ?? null, card.unitPriceText ?? null,
+    card.validFrom ?? null, card.validUntil ?? null
+  ];
+}
+
+function nettoPage3AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.unitPriceText ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
     card.validFrom ?? null, card.validUntil ?? null
   ];
 }
@@ -487,19 +524,23 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page2 = cards.filter((card) => card.sourcePageNumber === 2);
   const verifiedPage2 = pdfSha256 === VERIFIED_NETTO_PAGE_2_AUDIT.pdfSha256
     && JSON.stringify(page2.map(nettoPage2AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_2_AUDIT.cards);
+  const page3 = cards.filter((card) => card.sourcePageNumber === 3);
+  const verifiedPage3 = pdfSha256 === VERIFIED_NETTO_PAGE_3_AUDIT.pdfSha256
+    && JSON.stringify(page3.map(nettoPage3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_3_AUDIT.cards);
   const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verified79To81 && !verifiedPage10 && !verifiedPage2 && !verifiedPage1) return cards;
+  if (!verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
     const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
+    const isVerifiedPage3 = verifiedPage3 && card.sourcePageNumber === 3;
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
-    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage79To81 || isVerifiedPage10
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -521,6 +562,8 @@ export function extractNettoOfficialIssuePageCards(page, {
     ? VERIFIED_NETTO_PAGE_1_REGIONS
     : isVerifiedIssue && page?.pageNumber === 2
       ? VERIFIED_NETTO_PAGE_2_REGIONS
+      : isVerifiedIssue && page?.pageNumber === 3
+        ? VERIFIED_NETTO_PAGE_3_REGIONS
     : isVerifiedIssue && page?.pageNumber === 10
       ? VERIFIED_NETTO_PAGE_10_REGIONS
       : null;

@@ -261,6 +261,48 @@ test('Netto current page 2 maps only exact visible cards and keeps incomplete pr
   assert.equal(assessments[5].reviewItem.price, null);
 });
 
+test('Netto current page 3 maps all nine visible quantity-tier prices to their own product cards', () => {
+  const page = JSON.parse(readFileSync(new URL('./fixtures/netto-hz49-kisa-page3-current-2026-12-05.json', import.meta.url), 'utf8'));
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
+  const pdfSha256 = '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c';
+  const options = { sourceUrl: viewerUrl, pdfSha256, storeId: '4371', validFrom: '2026-11-30', validUntil: '2026-12-05' };
+  const cards = extractNettoOfficialIssuePageCards(page, options);
+  const tuple = (card) => [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.unitPriceText ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.validFrom, card.validUntil, card.bindingStatus
+  ];
+  assert.deepEqual(cards.map(tuple), [
+    ['netto-p3-schloss-bier-q1', 'Schloss Bier', 'versch. Sorten; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.39, null, null, '(0.80 / l)', null, null, null, '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-schloss-bier-q2', 'Schloss Bier', 'versch. Sorten; ab 2 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.29, null, null, '(0.76 / l)', 2, 'Six-Packs', 'ab 2 Six-Packs je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-schloss-bier-q3', 'Schloss Bier', 'versch. Sorten; ab 3 Six-Packs je; zzgl. Pfand 1,50 € pro Six-Pack', '6 x 0,5 Liter', 2.19, null, null, '(0.73 / l)', 3, 'Six-Packs', 'ab 3 Six-Packs je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-albi-saft-q2', 'albi Saft oder Nektar', 'versch. Sorten', '1 Liter', 1.69, 2.49, 0.8, '(1.69 / l)', 2, 'Packungen', 'ab 2 Packungen je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-albi-saft-q4', 'albi Saft oder Nektar', 'versch. Sorten; ab 4 Packungen je', '1 Liter', 1.49, 2.49, 1, '(1.49 / l)', 4, 'Packungen', 'ab 4 Packungen je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-albi-saft-q6', 'albi Saft oder Nektar', 'versch. Sorten; ab 6 Packungen je', '1 Liter', 1.11, 2.49, 1.38, '(1.11 / l)', 6, 'Packungen', 'ab 6 Packungen je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-red-bull-q2', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.59, 1.99, 0.4, '(4.48 / l)', 2, 'Dosen', 'ab 2 Dosen je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-red-bull-q4', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 4 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.49, 1.99, 0.5, '(4.20 / l)', 4, 'Dosen', 'ab 4 Dosen je', '2026-11-30', '2026-12-05', 'verified'],
+    ['netto-p3-red-bull-q6', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; ab 6 Dosen je; zzgl. Pfand 0,25 € je Dose', '0,355 Liter', 1.39, 1.99, 0.6, '(3.92 / l)', 6, 'Dosen', 'ab 6 Dosen je', '2026-11-30', '2026-12-05', 'verified']
+  ]);
+
+  const wrongIssue = extractNettoOfficialIssuePageCards(page, { ...options, pdfSha256: 'different-pdf' });
+  assert.equal(wrongIssue.length, 23);
+  assert.ok(wrongIssue.every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(wrongIssue.every((card) => !card.cardId.startsWith('netto-p3-')));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-05' });
+  const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-05T05:30:00.000Z'));
+  assert.ok(assessments.every((assessment) => assessment.offer));
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.planningStatus), [
+    'ready', 'needs-review', 'needs-review', 'needs-review', 'needs-review',
+    'needs-review', 'needs-review', 'needs-review', 'needs-review'
+  ]);
+  assert.deepEqual(assessments.map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [null, 2, 3, 2, 4, 6, 2, 4, 6]);
+});
+
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {
   const { page, cards: fixtureCards } = nettoPage10RegionFixture();
   const viewerUrl = 'https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371';
