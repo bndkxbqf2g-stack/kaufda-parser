@@ -41,6 +41,10 @@ Die Konfiguration enthält die gewünschten öffentlichen Suchseiten für:
 
 Die tatsächliche KaufDA-Quelle, der sichtbare Standort, die Entfernung und die Filialadresse werden pro Lauf im Marktstatus gespeichert. Eine konfigurierte Suchseite ist deshalb kein Beweis, dass in jedem Lauf eine passende Filiale oder ein vollständiger Prospekt geladen wurde. Das Ergebnis bleibt bei fehlendem Standortbezug unvollständig und wird nicht als vollständig ausgegeben.
 
+### ALDI-SÜD-Prospektauflösung
+
+ALDI SÜD wird über die offizielle Prospektübersicht nach der Ausgabe der Ziel-ISO-Woche aufgelöst. Die Viewerbeschreibung kann einzelne Starttage der Angebote aufzählen, ohne den vollständigen Zeitraum abzubilden. Deshalb bestätigt sie nur die passende Ausgabewoche; die Gültigkeit wird anschließend aus den gedruckten Datumsangaben der PDF-Seiten ermittelt. Karten ohne eindeutigen Zeitraum bleiben prüfpflichtig.
+
 ### Lidl-Prospektpilot
 
 Für Lidl Zellingen ist ein offizieller Prospekt-Pilot über die öffentliche Schwarz-Übersichts-API konfiguriert. Der Lauf wählt für den Planungstag genau eine nationale Ausgabe, bestätigt Datum und PDF-Metadaten und liest die PDF-Textpositionen aller Seiten. Die nationale Ausgabe ist noch keiner einzelnen Lidl-Filiale zugeordnet; deshalb bleibt der Filialstatus `unknown` und es werden aus diesem Pilotlauf keine planungsbereiten Angebote erzeugt. Gelesene Seiten sind ausdrücklich kein Nachweis vollständiger Angebotskarten-Erfassung. Regionale oder mehrdeutige Ausgaben werden nicht ersatzweise ausgewählt.

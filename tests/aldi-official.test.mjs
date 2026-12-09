@@ -62,15 +62,18 @@ test('reads the viewer hotspot collection and fails closed on unknown shapes', (
   assert.deepEqual(readAldiHotspotsPayload({ hotspots: [] }), []);
 });
 
-test('reads official viewer page count, PDF link and target validity from embedded metadata', () => {
+test('reads official viewer page count, PDF link and target issue week from embedded metadata', () => {
   const html = '<meta name="description" content="Angebote: Montag 30.11.2026 | Donnerstag 03.12.2026">'
     + '<title>ALDI Prospekt</title>'
     + '<script>var data = {"numPages":34,"config":{"downloadPdfUrl":"https://view.publitas.com/73714/123/pdfs/catalog.pdf"}};</script>';
   const metadata = readAldiViewerMetadata(html, 'https://prospekt.aldi-sued.de/kw49-26-op', '2026-11-30');
   assert.equal(metadata.status, 'available');
-  assert.equal(metadata.validityStatus, 'covers-target-date');
+  assert.equal(metadata.validityStatus, 'issue-week-matches');
   assert.equal(metadata.pageCount, 34);
   assert.equal(metadata.pdfUrl, 'https://view.publitas.com/73714/123/pdfs/catalog.pdf');
+  const midweek = readAldiViewerMetadata(html, 'https://prospekt.aldi-sued.de/kw49-26-op', '2026-12-02');
+  assert.equal(midweek.status, 'available');
+  assert.equal(midweek.validityStatus, 'issue-week-matches');
   const oldIssue = readAldiViewerMetadata(html, 'https://prospekt.aldi-sued.de/kw49-26-op', '2026-11-29');
   assert.equal(oldIssue.validityStatus, 'target-date-not-listed');
   assert.equal(oldIssue.status, 'target-date-not-listed');
