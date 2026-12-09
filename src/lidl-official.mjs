@@ -40,6 +40,22 @@ const LIDL_PAGE_20_REGIONS = [
 const LIDL_PAGE_22_REGIONS = [
   { id: 'p22-single-chocolate', x0: 0.42, x1: 0.99, y0: 0.04, y1: 0.25 }
 ];
+// Page 23 of the official 07.12.–12.12.2026 Lidl leaflet has uneven rows.
+// Explicit card bounds separate adjacent offers and keep the long legal/award
+// footer from being attached to the two milk cards at the bottom.
+const LIDL_PAGE_23_PROSPECT_PDF_SHA256 = '664e046ad34d76fd378b011380c18031253b2c23cc2bbc09dd3199c73192ab09';
+const LIDL_PAGE_23_REGIONS = [
+  { id: 'p23-row-1-c1', x0: 0, x1: 1 / 3, y0: 0.70, y1: 0.88 },
+  { id: 'p23-row-1-c2', x0: 1 / 3, x1: 2 / 3, y0: 0.70, y1: 0.88 },
+  { id: 'p23-row-2-c1', x0: 0, x1: 1 / 3, y0: 0.45, y1: 0.63 },
+  { id: 'p23-row-2-c2', x0: 1 / 3, x1: 2 / 3, y0: 0.45, y1: 0.63 },
+  { id: 'p23-row-2-c3', x0: 2 / 3, x1: 1, y0: 0.45, y1: 0.63 },
+  { id: 'p23-row-3-c1', x0: 0, x1: 1 / 3, y0: 0.26, y1: 0.45 },
+  { id: 'p23-row-3-c2', x0: 1 / 3, x1: 2 / 3, y0: 0.26, y1: 0.45 },
+  { id: 'p23-row-3-c3', x0: 2 / 3, x1: 1, y0: 0.26, y1: 0.45 },
+  { id: 'p23-row-4-c1', x0: 0, x1: 1 / 3, y0: 0.055, y1: 0.22 },
+  { id: 'p23-row-4-c2', x0: 1 / 3, x1: 2 / 3, y0: 0.055, y1: 0.22 }
+];
 // Current 30.11.–05.12.2026 Lidl flyer page 5 mixes two food cards with
 // three nonfood cards. Boundaries follow the five printed offer blocks.
 const LIDL_PAGE_5_REGIONS = [
@@ -539,6 +555,21 @@ export function extractLidlPage22Cards(page, options = {}) {
   return extractLidlGridCards(page, [], { ...options, customRegions: LIDL_PAGE_22_REGIONS, minimumPriceTextHeight: 30 });
 }
 
+export function extractLidlPage23Cards(page, options = {}) {
+  if (page?.pageNumber !== 23) return { cards: [], unmatchedPrices: [] };
+  if (options.pdfSha256 !== LIDL_PAGE_23_PROSPECT_PDF_SHA256) {
+    const unmatchedPrices = (page.items ?? []).filter((item) => page19PriceNumber(item, options.minimumPriceTextHeight ?? 15) != null)
+      .map((item) => ({ text: item.text, x: item.x, y: item.y, reason: 'unverified-source-version' }));
+    return { status: 'unknown-layout', reason: 'unverified-source-version', confidence: 0, cards: [], unmatchedPrices };
+  }
+  return extractLidlGridCards(page, [], {
+    ...options,
+    validFrom: '2026-12-07',
+    validUntil: '2026-12-12',
+    customRegions: LIDL_PAGE_23_REGIONS
+  });
+}
+
 export function extractLidlPage5Cards(page, options = {}) {
   if (page?.pageNumber !== 5) return { cards: [], unmatchedPrices: [] };
   if (options.pdfSha256 !== LIDL_CURRENT_PROSPECT_PDF_SHA256) {
@@ -682,6 +713,7 @@ export function extractLidlProspectPageCards(page, options = {}) {
     19: extractLidlPage19Cards,
     20: extractLidlPage20Cards,
     22: extractLidlPage22Cards,
+    23: extractLidlPage23Cards,
     72: extractLidlPage72Cards,
     73: extractLidlPage73Cards
   }[page?.pageNumber] ?? extractLidlPageCards;
