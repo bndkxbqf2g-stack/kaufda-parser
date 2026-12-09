@@ -107,7 +107,7 @@ function deriveReviewBlockers({ marketKey, candidates, warnings, sourceUrl, offi
   for (const warning of warnings) {
     const match = String(warning).match(/Unbekannte [^:]*Layouts?:\s*(.+)$/i);
     if (!match) continue;
-    const entries = match[1].split(/,\\s*(?=S\\.\\s*\\d+\\s*\\()/);
+    const entries = match[1].split(/,\s*(?=S\.\s*\d+\s*\()/);
     for (const entry of entries) {
       const page = entry.match(/S\.\s*(\d+)\s*\(([^)]+)\)/);
       if (!page) continue;
