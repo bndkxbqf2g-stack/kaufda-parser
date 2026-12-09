@@ -2929,11 +2929,9 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
     ...config, categoryScopeActive: false, targetDate: planningDate
   }, new Date().toISOString()));
   const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({ ...offer, marketLocationStatus: 'matched' }));
-  const reviewItems = assessedCards.flatMap(({ assessment }) => [
-    ...(assessment.reviewItem && assessment.classification?.label !== 'nonfood' ? [assessment.reviewItem] : []),
-    ...(assessment.offer?.planningStatus === 'needs-review'
-      ? [{ ...assessment.offer, reasons: assessment.reasons }]
-      : [])
+  const reviewItems = assessments.flatMap((item) => [
+    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
+    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
   ]);
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
@@ -2981,9 +2979,11 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
       planningStatus: independentlyVerified ? 'ready' : 'needs-review'
     }];
   });
-  const reviewItems = assessments.flatMap((item) => [
-    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
-    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  const reviewItems = assessedCards.flatMap(({ assessment }) => [
+    ...(assessment.reviewItem && assessment.classification?.label !== 'nonfood' ? [assessment.reviewItem] : []),
+    ...(assessment.offer?.planningStatus === 'needs-review'
+      ? [{ ...assessment.offer, reasons: assessment.reasons }]
+      : [])
   ]);
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
