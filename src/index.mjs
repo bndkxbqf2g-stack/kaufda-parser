@@ -1318,12 +1318,13 @@ function hasPlanningPackEvidence(offer) {
 const TOLERABLE_OFFICIAL_CARD_BINDING_REASON = 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.';
 
 function hasTolerableOfficialCardBinding(raw = {}, market = {}) {
-  const validDate = (value) => typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const validDate = (value) => isValidDateOnly(value);
   return raw.bindingStatus === 'needs-review'
     && raw.bindingReason === TOLERABLE_OFFICIAL_CARD_BINDING_REASON
     && Boolean(raw.cardId)
     && Boolean(raw.name ?? raw.product)
     && Boolean(raw.packSizeText ?? raw.packSize)
+    && raw.price != null
     && Number.isFinite(Number(raw.price))
     && Number.isInteger(Number(raw.sourcePageNumber))
     && Number(raw.sourcePageNumber) > 0
