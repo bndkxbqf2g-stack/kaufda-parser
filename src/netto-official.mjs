@@ -590,18 +590,18 @@ export function extractNettoOfficialIssuePageCards(page, {
     && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
   const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50;
-  const issueValidityText = isVerifiedIssue ? 'Montag 30.11. – Samstag 05.12.26' : null;
-  const issueValidFrom = isVerifiedIssue ? '2026-11-30' : validFrom;
-  const issueValidUntil = isVerifiedIssue ? '2026-12-05' : validUntil;
+  const issueValidityText = isVerifiedHz49 ? 'Montag 30.11. – Samstag 05.12.26' : null;
+  const issueValidFrom = isVerifiedHz49 ? '2026-11-30' : validFrom;
+  const issueValidUntil = isVerifiedHz49 ? '2026-12-05' : validUntil;
   const cardRegions = isVerifiedHz50 && page?.pageNumber === 4
     ? VERIFIED_NETTO_PAGE_4_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 1
       ? VERIFIED_NETTO_PAGE_1_REGIONS
-    : isVerifiedIssue && page?.pageNumber === 2
+    : isVerifiedHz49 && page?.pageNumber === 2
       ? VERIFIED_NETTO_PAGE_2_REGIONS
-      : isVerifiedIssue && page?.pageNumber === 3
+      : isVerifiedHz49 && page?.pageNumber === 3
         ? VERIFIED_NETTO_PAGE_3_REGIONS
-    : isVerifiedIssue && page?.pageNumber === 10
+    : isVerifiedHz49 && page?.pageNumber === 10
       ? VERIFIED_NETTO_PAGE_10_REGIONS
       : null;
   const candidates = extractNettoOfficialPageCards(page, { sourceUrl, validityText: issueValidityText, validFrom: issueValidFrom, validUntil: issueValidUntil, cardRegions });
