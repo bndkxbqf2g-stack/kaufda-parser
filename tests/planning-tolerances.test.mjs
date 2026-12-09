@@ -120,8 +120,13 @@ const netto = {
   store: 'Netto Marken-Discount, Am Straßacker 1, 97291 Thüngersheim',
   url: 'https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371',
   requireCompleteValidityForPlanning: true,
-  requireFoodConfidenceForPlanning: true
+  requireFoodConfidenceForPlanning: true,
+  collectionMode: 'prospect'
 };
+const nettoConfig = mergeConfig({
+  targetDate: '2026-12-09',
+  imageOcr: { enabled: true, required: true, blockPlanning: false }
+});
 
 function nettoCard(overrides = {}) {
   const page = 'https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/4?storeid=4371#page=4';
@@ -146,7 +151,7 @@ function nettoCard(overrides = {}) {
 }
 
 test('vollständig belegte offizielle Kartenbindung blockiert kein Angebot mehr', () => {
-  const offer = assessOffer(nettoCard(), netto, config, '2026-12-09T08:00:00Z').offer;
+  const offer = assessOffer(nettoCard(), netto, nettoConfig, '2026-12-09T08:00:00Z').offer;
   assert.equal(offer.classification.label, 'food');
   assert.equal(offer.classification.confidence, 'high');
   assert.equal(offer.product, 'Zitronen Italien/Spanien, Kl. I');
