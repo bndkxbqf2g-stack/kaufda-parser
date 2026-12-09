@@ -27,6 +27,14 @@ function redact(value) {
     .replace(/\b(access[_-]?token|api[_-]?key|token|secret|password|authorization|signature|cookie|session)\b\s*[:=]\s*[^&,;\s]+/giu, '$1=[redacted]');
 }
 
+function stableSerialize(value) {
+  if (Array.isArray(value)) return `[${value.map(stableSerialize).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableSerialize(value[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
 function sanitize(value) {
   if (typeof value === 'string') {
     if (/^https?:\/\//i.test(value)) return safeUrl(value);
@@ -50,7 +58,9 @@ function fingerprint(marketKey, candidate) {
     candidate.name ?? candidate.product ?? '',
     candidate.price ?? '',
     candidate.packSize ?? candidate.pack ?? '',
-    reasons
+    reasons,
+    candidate.state ?? '',
+    stableSerialize(candidate.evidence ?? null)
   ].join('|').toLocaleLowerCase('de-DE');
   return createHash('sha256').update(identity).digest('hex');
 }

@@ -80,6 +80,37 @@ test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unv
   assert.ok(report.blockerCount > 0);
 });
 
+test('preserves distinct anonymous same-page price anchors and deduplicates only exact evidence', () => {
+  const anchor = (visibleText) => ({
+    market: 'Lidl Zellingen',
+    sourceUrl: 'https://www.lidl.de/prospect#page=1',
+    sourcePageNumber: 1,
+    source: 'lidl-official-prospect',
+    evidence: { price: { visibleText, currentPrice: null } },
+    state: 'needs-review',
+    reasons: ['Preisanker liegt außerhalb aller dokumentierten Angebotskartenfelder.']
+  });
+  const first = anchor('2.79*');
+  const second = anchor('2.99*');
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{ marketKey: 'Lidl-Zellingen', sourceStatus: 'available', reviewItemCount: 3, reviewItemsTruncated: false }],
+        reviewItems: [first, second, { ...first, evidence: { price: { currentPrice: null, visibleText: '2.79*' } } }],
+        offers: []
+      }
+    }
+  });
+
+  assert.equal(report.reviewDataComplete, true);
+  assert.equal(report.markets[0].reviewItemCount, 3);
+  assert.equal(report.markets[0].reviewItemsIncluded, 2);
+  assert.equal(report.markets[0].candidates.length, 2);
+  assert.notEqual(report.markets[0].candidates[0].fingerprint, report.markets[0].candidates[1].fingerprint);
+  assert.deepEqual(report.markets[0].candidates.map((candidate) => candidate.evidence.price.visibleText).sort(), ['2.79*', '2.99*']);
+});
+
 test('Fehlerausgaben und URLs werden vor dem Speichern redigiert', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Aldi-Sued-Zellingen'],
