@@ -465,7 +465,7 @@ test('Netto HZ50 page 4 binds the lemon net offer only for the exact official PD
   assert.equal(extracted.length, 1);
   assert.equal(extracted[0].product, 'Zitronen');
   assert.equal(extracted[0].productDescription, 'Italien/Spanien, Kl. I');
-  assert.equal(extracted[0].packSize, '500 g');
+  assert.equal(extracted[0].packSize, '500 g Netz');
   assert.equal(extracted[0].price, 1.11);
   assert.equal(extracted[0].unitPriceText, '(2.22 / kg)');
   assert.equal(extracted[0].priceDetails.previousPrice, 1.49);
@@ -490,6 +490,7 @@ test('Netto HZ50 page 4 binds the lemon net offer only for the exact official PD
   });
   const assessment = assessOffer({ ...verified[0], sourceUrl: verified[0].sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-09T08:00:00Z');
   assert.equal(assessment.offer.classification.label, 'food');
+  assert.equal(assessment.offer.packSize, '500 g');
   assert.equal(assessment.offer.planningStatus, 'ready');
   assert.equal(assessment.offer.status, 'verified');
 });
