@@ -62,7 +62,7 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
   assert.equal(report.markets[0].candidates[0].sourceReference.pageNumber, 3);
 });
 
-test('unkannte Layouts und mehrdeutige Produkt-/Preisbindungen werden als konkrete Review-Blocker ausgewiesen', () => {
+test('unbekannte Layouts und mehrdeutige Produkt-/Preisbindungen werden als konkrete Review-Blocker ausgewiesen', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Lidl-Zellingen'],
     marketDocuments: {
