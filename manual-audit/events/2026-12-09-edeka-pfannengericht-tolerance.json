@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "parser-acceptance-evidence/v1",
+  "recordedAt": "2026-12-09",
+  "marketKey": "Edeka-Zellingen",
+  "targetDate": "2026-12-09",
+  "officialSourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-b06c37cd-e710-4ed5-bb90-9ffe720dc5df",
+  "officialSourceFields": {
+    "store": "EDEKA Frischemarkt Trabold, Würzburger Straße 100, 97225 Zellingen",
+    "validity": { "from": "2026-12-07", "until": "2026-12-12" },
+    "offerName": "Pfannengericht",
+    "standardPriceEur": 2.49,
+    "appPriceEur": 2.29,
+    "description": "tiefgefroren, versch. Sorten, 375g - 500g"
+  },
+  "reviewArtifact": {
+    "workflowRunId": 48256459022,
+    "parserCommit": "1bae1734179933f8428a5dfca56557d57de4d3ce",
+    "marketState": "uncertain",
+    "reviewReasons": [
+      "Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.",
+      "Unklare Produktbezeichnung: versch. sorten"
+    ]
+  },
+  "acceptedInterpretation": {
+    "rule": "Pfannengericht mit expliziter Gewichtsspanne kann für Einkaufsplanung akzeptiert werden, wenn offizielle Angebotskarte, Preis, Gültigkeit und Standort belegt sind.",
+    "scope": "Flexible Pfannengericht-Angebotsposition; Zutatenmischung und Packungsmenge bleiben sichtbar variabel."
+  }
+}
