@@ -85,7 +85,11 @@ export function buildParserReviewReport({
     for (const item of [...(document?.reviewItems ?? []), ...(document?.offers ?? []).filter((offer) => offer.planningStatus === 'needs-review')]) {
       if (!item || typeof item !== 'object') continue;
       const clean = sanitize({ ...item, marketKey: item.marketKey ?? marketKey });
-      candidates.set(candidateKey(clean), clean);
+      const key = candidateKey(clean);
+      const existing = candidates.get(key);
+      candidates.set(key, existing && Array.isArray(existing.reasons) && !Array.isArray(clean.reasons)
+        ? { ...clean, reasons: existing.reasons }
+        : clean);
     }
     const parseErrors = Array.isArray(market?.errors) ? market.errors.map(redact) : [];
     const diagnosticError = diagnostic.status === 'failed' && diagnostic.errorLog
