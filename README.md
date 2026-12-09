@@ -41,9 +41,17 @@ Die Konfiguration enthält die gewünschten öffentlichen Suchseiten für:
 
 Die tatsächliche KaufDA-Quelle, der sichtbare Standort, die Entfernung und die Filialadresse werden pro Lauf im Marktstatus gespeichert. Eine konfigurierte Suchseite ist deshalb kein Beweis, dass in jedem Lauf eine passende Filiale oder ein vollständiger Prospekt geladen wurde. Das Ergebnis bleibt bei fehlendem Standortbezug unvollständig und wird nicht als vollständig ausgegeben.
 
+### ALDI-SÜD-Prospektauflösung
+
+ALDI SÜD wird über die offizielle Prospektübersicht nach der Ausgabe der Ziel-ISO-Woche aufgelöst. Die Viewerbeschreibung kann einzelne Starttage der Angebote aufzählen, ohne den vollständigen Zeitraum abzubilden. Deshalb bestätigt sie nur die passende Ausgabewoche; die Gültigkeit wird anschließend aus den gedruckten Datumsangaben der PDF-Seiten ermittelt. Karten ohne eindeutigen Zeitraum bleiben prüfpflichtig.
+
 ### Lidl-Prospektpilot
 
 Für Lidl Zellingen ist ein offizieller Prospekt-Pilot über die öffentliche Schwarz-Übersichts-API konfiguriert. Der Lauf wählt für den Planungstag genau eine nationale Ausgabe, bestätigt Datum und PDF-Metadaten und liest die PDF-Textpositionen aller Seiten. Die nationale Ausgabe ist noch keiner einzelnen Lidl-Filiale zugeordnet; deshalb bleibt der Filialstatus `unknown` und es werden aus diesem Pilotlauf keine planungsbereiten Angebote erzeugt. Gelesene Seiten sind ausdrücklich kein Nachweis vollständiger Angebotskarten-Erfassung. Regionale oder mehrdeutige Ausgaben werden nicht ersatzweise ausgewählt.
+
+### Netto-Prospektauflösung
+
+Für Netto Thüngersheim wird die Prospektkennung nicht fest in der Konfiguration gespeichert. Der Parser verwendet die offizielle Filial-ID `4371`, bestimmt die ISO-Kalenderwoche des Prüftags und liest den dazugehörigen öffentlichen Publitas-Routingindex, den auch der Netto-Prospektviewer verwendet. Er öffnet nur den eindeutigen Eintrag dieser Filiale, prüft den Viewer auf dieselbe Filial-ID und liest PDF-Adresse, Seitenzahl und sichtbaren Gültigkeitszeitraum aus dem Viewer. Fehlt der Routing-Eintrag, ist er für eine andere Woche, scheitert der Abruf oder bestätigt der Viewer nicht eindeutig die Gültigkeit am Prüftag, wird die offizielle Quelle als Blocker behandelt; eine alte Ausgabe wird nicht wiederverwendet. Der PDF-Host und die Viewer-Domain bleiben auf die bestehenden Netto-/Publitas-Quellen begrenzt.
 
 ### Einheitlicher Kartenlauf
 
@@ -139,7 +147,7 @@ Ein weiterer Kachellauf vom `2026-11-26` für dieselbe sichtbare Kaufland-Filial
 
 ## Täglicher kostenloser Workflow
 
-`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC für den bestehenden Angebotsfeed und zusätzlich um 07:15 UTC für einen getrennten, nicht veröffentlichenden Fünf-Märkte-Prüflauf. Der zweite Lauf erzeugt ebenfalls `parser-review-<run-id>` und markiert in `parser-review.json` ausdrücklich `workflow.purpose=daily-nonpublishing-review` sowie `workflow.publishEnabled=false`. Manuelle Prüfungen lassen sich über **Actions → KaufDA-Angebote aktualisieren → Run workflow** starten.
+`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC für den bestehenden Angebotsfeed und zusätzlich um 07:15 UTC für einen getrennten, nicht veröffentlichenden Fünf-Märkte-Prüflauf. Der zweite Lauf erzeugt ebenfalls `parser-review-<run-id>` und markiert in `parser-review.json` ausdrücklich `workflow.purpose=daily-nonpublishing-review` sowie `workflow.publishEnabled=false`. Der Bericht enthält je Quelle die offizielle Ausgabe-ID, Gültigkeit und PDF-Prüfsumme, soweit der Händler diese bereitstellt. EDEKA verwendet eine offizielle Markt-Angebotsseite statt eines Prospektviewers; dafür dokumentiert `sourceVersion` den SHA-256 des abgerufenen Seiten-Snapshots und dessen ausgewiesenen Angebotszeitraum. Manuelle Prüfungen lassen sich über **Actions → KaufDA-Angebote aktualisieren → Run workflow** starten.
 
 Der Workflow:
 

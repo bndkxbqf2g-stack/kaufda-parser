@@ -62,6 +62,49 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
   assert.equal(report.markets[0].candidates[0].sourceReference.pageNumber, 3);
 });
 
+test('unbekannte Layouts und mehrdeutige Produkt-/Preisbindungen werden als konkrete Review-Blocker ausgewiesen', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{
+          marketKey: 'Lidl-Zellingen',
+          sourceMode: 'lidl-official-prospect',
+          sourceStatus: 'available',
+          officialIssueUrl: 'https://www.lidl.de/l/prospekte/test/ar/0',
+          warnings: ['Unbekannte Lidl-Layouts: S. 9 (ambiguous-column-alignment), S. 15 (overlapping-column-spacing).'],
+          reviewItemCount: 1,
+          reviewItemsTruncated: false
+        }],
+        reviewItems: [{
+          id: 'lidl-ambiguous-1',
+          name: 'Zitronen',
+          price: 1.11,
+          sourcePage: 'https://www.lidl.de/l/prospekte/test/ar/0#page=17',
+          sourcePageNumber: 17,
+          reasons: ['Produkt-, Preis- und Kartenbindung bleibt wegen räumlich nicht vollständig bestätigter PDF-Karte prüfpflichtig.']
+        }],
+        offers: []
+      }
+    }
+  });
+
+  const blockers = report.markets[0].reviewBlockers;
+  assert.equal(blockers.length, 3);
+  assert.equal(report.reviewBlockerCount, 3);
+  assert.equal(report.blockerCount, 3);
+  assert.deepEqual(blockers.map((item) => item.type), [
+    'ambiguous-product-price-binding',
+    'unknown-layout',
+    'unknown-layout'
+  ]);
+  assert.equal(blockers[0].sourceReference.pageNumber, 17);
+  assert.equal(blockers[0].candidateFingerprint, report.markets[0].candidates[0].fingerprint);
+  assert.deepEqual(blockers.slice(1).map((item) => item.sourceReference.pageNumber), [9, 15]);
+  assert.match(blockers[1].sourceReference.url, /#page=9$/);
+  assert.ok(blockers.every((item) => item.id.length === 64));
+});
+
 test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unvollständig', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Lidl-Zellingen', 'Aldi-Sued-Zellingen'],
@@ -78,6 +121,71 @@ test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unv
   assert.equal(report.reviewItemsTruncated, true);
   assert.ok(report.markets[0].blockers.length > 0);
   assert.ok(report.blockerCount > 0);
+});
+
+test('preserves distinct anonymous same-page price anchors and deduplicates only exact evidence', () => {
+  const anchor = (visibleText) => ({
+    market: 'Lidl Zellingen',
+    sourceUrl: 'https://www.lidl.de/prospect#page=1',
+    sourcePageNumber: 1,
+    source: 'lidl-official-prospect',
+    evidence: { price: { visibleText, currentPrice: null } },
+    state: 'needs-review',
+    reasons: ['Preisanker liegt außerhalb aller dokumentierten Angebotskartenfelder.']
+  });
+  const first = anchor('2.79*');
+  const second = anchor('2.99*');
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{ marketKey: 'Lidl-Zellingen', sourceStatus: 'available', reviewItemCount: 3, reviewItemsTruncated: false }],
+        reviewItems: [first, second, { ...first, evidence: { price: { currentPrice: null, visibleText: '2.79*' } } }],
+        offers: []
+      }
+    }
+  });
+
+  assert.equal(report.reviewDataComplete, true);
+  assert.equal(report.markets[0].reviewItemCount, 3);
+  assert.equal(report.markets[0].reviewItemsIncluded, 2);
+  assert.equal(report.markets[0].reviewItemsDeduplicatedCount, 1);
+  assert.equal(report.markets[0].candidates.length, 2);
+  assert.notEqual(report.markets[0].candidates[0].fingerprint, report.markets[0].candidates[1].fingerprint);
+  assert.deepEqual(report.markets[0].candidates.map((candidate) => candidate.evidence.price.visibleText).sort(), ['2.79*', '2.99*']);
+});
+
+test('reports an exact offer-page snapshot for EDEKA and edition identity for prospect sources', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Edeka-Zellingen', 'Netto-Thuengersheim', 'Kaufland-Wuerzburg'],
+    marketDocuments: {
+      'Edeka-Zellingen': { markets: [{
+        marketKey: 'Edeka-Zellingen', sourceMode: 'edeka-official-offers', sourceStatus: 'available',
+        sourceVersion: { kind: 'official-market-offers-snapshot', sha256: 'a'.repeat(64), validFrom: '2026-12-07', validUntil: '2026-12-12' },
+        issueValidityDates: ['2026-12-07', '2026-12-12'], reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] },
+      'Netto-Thuengersheim': { markets: [{
+        marketKey: 'Netto-Thuengersheim', sourceMode: 'netto-official-prospect', sourceStatus: 'available',
+        prospectVersion: 'hz50_kisa_grp66c5ff1088d6943c381e', issueValidityDates: ['2026-12-07', '2026-12-12'],
+        pdfSha256: 'b'.repeat(64), reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] },
+      'Kaufland-Wuerzburg': { markets: [{
+        marketKey: 'Kaufland-Wuerzburg', sourceMode: 'kaufland-official-index', sourceStatus: 'available',
+        prospectId: '7c8f1af0-e682-42f3-a120-5eb6a708dfe0', prospectVersion: 'DE_de_KDZ1_5103_D50',
+        prospectTitle: 'Wochenangebote', issueValidityDates: ['2026-12-07', '2026-12-13'],
+        pdfSha256: 'c'.repeat(64), reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] }
+    }
+  });
+
+  assert.equal(report.markets[0].sourceVersion.kind, 'official-market-offers-snapshot');
+  assert.equal(report.markets[0].sourceVersion.sha256, 'a'.repeat(64));
+  assert.deepEqual(report.markets[0].prospectVersion.issueValidityDates, ['2026-12-07', '2026-12-12']);
+  assert.equal(report.markets[1].prospectVersion.prospectVersion, 'hz50_kisa_grp66c5ff1088d6943c381e');
+  assert.equal(report.markets[1].prospectVersion.pdfSha256, 'b'.repeat(64));
+  assert.equal(report.markets[2].prospectVersion.prospectVersion, 'DE_de_KDZ1_5103_D50');
+  assert.equal(report.markets[2].prospectVersion.prospectId, '7c8f1af0-e682-42f3-a120-5eb6a708dfe0');
+  assert.deepEqual(report.markets[2].prospectVersion.issueValidityDates, ['2026-12-07', '2026-12-13']);
 });
 
 test('Fehlerausgaben und URLs werden vor dem Speichern redigiert', () => {

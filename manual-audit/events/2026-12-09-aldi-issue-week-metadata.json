@@ -1,0 +1,28 @@
+{
+  "kind": "aldi-official-issue-week-metadata-audit",
+  "targetDate": "2026-12-09",
+  "indexUrl": "https://www.aldi-sued.de/prospekte",
+  "viewerUrl": "https://prospekt.aldi-sued.de/kw50-26-op-mp",
+  "viewerDescription": "Entdecke den Prospekt zum Durchblättern. Aktuelle Angebote für: Montag 07.12.2026 I Donnerstag 10.12.2026 I Freitag 11.12.2026 I Samstag 12.12.2026",
+  "viewerPageCount": 38,
+  "pdfUrlHost": "view.publitas.com",
+  "pdfByteLength": 68873239,
+  "pdfSha256": "d688155934c623188068a38d21c21430653d89e800f2b40aad3cd9c9ef27e869",
+  "pdfPrintedValidityEvidence": [
+    {
+      "page": 1,
+      "text": "Gültig von Mo. 7.12. – Sa. 12.12.",
+      "parsedValidFrom": "2026-12-07",
+      "parsedValidUntil": "2026-12-12"
+    },
+    {
+      "page": 6,
+      "text": "ab Mo. 7.12.",
+      "parsedValidFrom": "2026-12-07",
+      "parsedValidUntil": null,
+      "status": "partial"
+    }
+  ],
+  "finding": "The viewer dates identify offer start days, not the complete issue validity. The target falls inside the official printed issue range; individual card/page validity remains separately checked.",
+  "scopeLimit": "Prospect selection evidence only; it does not prove complete offer-card coverage or planning readiness."
+}

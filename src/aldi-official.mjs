@@ -408,7 +408,19 @@ export function readAldiViewerMetadata(html, viewerUrl, targetDate = null) {
   }
   const pageCount = Number(data?.view?.config?.numPages ?? data?.config?.numPages ?? data?.numPages);
   const target = targetDate == null ? null : parseCalendarDate(targetDate);
-  const validityStatus = targetDate == null ? 'unchecked' : !target ? 'invalid-date' : dates.includes(targetDate) ? 'covers-target-date' : 'target-date-not-listed';
+  // The viewer description lists offer start days (for example Monday and
+  // Thursday), not the issue's full validity interval. Select the issue by
+  // ISO week here; printed page/card validity is checked against targetDate
+  // after reading the official PDF.
+  const targetWeek = target ? isoWeek(target) : null;
+  const datesInTargetWeek = targetWeek
+    ? dates.filter((value) => {
+      const date = parseCalendarDate(value);
+      const week = date ? isoWeek(date) : null;
+      return week?.year === targetWeek.year && week?.week === targetWeek.week;
+    })
+    : [];
+  const validityStatus = targetDate == null ? 'unchecked' : !target ? 'invalid-date' : datesInTargetWeek.length ? 'issue-week-matches' : 'target-date-not-listed';
   const metadataAvailable = Number.isInteger(pageCount) && pageCount > 0 && Boolean(pdfUrl);
   return {
     status: !metadataAvailable ? 'incomplete-metadata' : validityStatus === 'target-date-not-listed' ? 'target-date-not-listed' : validityStatus === 'invalid-date' ? 'invalid-date' : 'available',

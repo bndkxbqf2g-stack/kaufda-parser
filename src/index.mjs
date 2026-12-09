@@ -19,7 +19,7 @@ import {
   isLidlOfficialUrl,
   isLidlProspectIndexUrl
 } from './lidl-official.mjs';
-import { collectNettoOfficialProspect, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl } from './netto-official.mjs';
+import { collectNettoOfficialProspect, isNettoOfficialViewerUrl, nettoRoutingIndexUrl } from './netto-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -2885,6 +2885,13 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
     sourceMode: 'edeka-official-offers',
     sourceUrl: collected.issueUrl ?? null,
     officialIssueUrl: collected.issueUrl ?? null,
+    issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
+    sourceVersion: {
+      kind: 'official-market-offers-snapshot',
+      sha256: collected.sourceSnapshotSha256 ?? null,
+      validFrom: collected.validFrom ?? null,
+      validUntil: collected.validUntil ?? null
+    },
     sourceStatus: collected.status,
     expectedPageCount: null,
     loadedPageCount: 0,
@@ -2960,7 +2967,7 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
 
 async function scanNettoOfficialProspect(market, config, planningDate) {
   const startedAt = Date.now();
-  const collected = await collectNettoOfficialProspect({ pdfUrl: market.officialProspectPdfUrl, viewerUrl: market.officialViewerUrl, storeId: market.officialStoreId, expectedAddress: market.officialAddress, validFrom: market.officialValidFrom ?? null, validUntil: market.officialValidUntil ?? null });
+  const collected = await collectNettoOfficialProspect({ storeId: market.officialStoreId, expectedAddress: market.officialAddress, targetDate: planningDate });
   const assessedCards = collected.cards.map((raw) => {
     const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
     return { raw, assessment };
@@ -2991,6 +2998,10 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
   const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
   return {
     sourceMode: 'netto-official-prospect', sourceUrl: collected.viewerUrl, officialIssueUrl: collected.viewerUrl,
+    issueId: collected.issuePath ?? null, edition: collected.issuePath ?? null, prospectVersion: collected.issuePath ?? null,
+    issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
+    officialIssueIndexUrl: collected.issueIndexUrl, officialValidityText: collected.validityText,
+    officialValidFrom: collected.validFrom, officialValidUntil: collected.validUntil,
     sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
     expectedPageCount: collected.pagesExpected, loadedPageCount: collected.pagesRead, expectedCountKind: 'prospect-pages',
     expectedCount: collected.pagesExpected, loadedCardCount: collected.cards.length, targetReached: false,
@@ -3093,6 +3104,11 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     sourceMode: 'kaufland-official-index',
     sourceUrl: collected.flyer?.viewerUrl ?? market.officialViewerUrl ?? market.officialStoreUrl,
     officialIssueUrl: collected.flyer?.viewerUrl ?? null,
+    prospectId: collected.flyer?.id ?? null,
+    edition: collected.flyer?.flyerIdentifier ?? null, prospectVersion: collected.flyer?.flyerIdentifier ?? null,
+    prospectTitle: collected.flyer?.title ?? null,
+    issueValidityDates: collected.flyer ? [collected.flyer.metadataStartDate, collected.flyer.metadataEndDate] : null,
+    pdfSha256: collected.pdfSha256 ?? null,
     sourceStatus: collected.status,
     collectionMode: 'official-prospect',
     offerCategory: null,
@@ -3420,18 +3436,19 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
       }
       if (market.sourceMode === 'netto-official-prospect') {
+        const primarySourceUrl = nettoRoutingIndexUrl(planningDate) ?? market.officialStoreUrl ?? null;
         try {
           const scan = await scanNettoOfficialProspect(market, config, planningDate);
-          Object.assign(result, await fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl: market.officialProspectPdfUrl }));
+          Object.assign(result, await fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl: primarySourceUrl }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
             const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
             if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
-            Object.assign(result, fallback, { sourceProvenance: { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus } }, warnings: [`Offizielle Netto-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])], errors: fallback.errors ?? [] });
+            Object.assign(result, fallback, { sourceProvenance: { primary: { sourceMode: market.sourceMode, sourceUrl: primarySourceUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus } }, warnings: [`Offizielle Netto-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])], errors: fallback.errors ?? [] });
           } catch (fallbackError) {
-            result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed';
-            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.sourceMode = market.sourceMode; result.sourceUrl = primarySourceUrl; result.sourceStatus = 'failed'; result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: primarySourceUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
             result.errors.push(`Offizielle Netto-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
           }
         }
@@ -3729,10 +3746,11 @@ export function validateConfig(configInput) {
         || !isLidlOfficialUrl(market.officialStoreUrl) || !market.officialAddress)) {
       errors.push(`markets[${index}] benötigt für lidl-official-prospect offizielle Prospekt-/Filial-URLs und eine Filialadresse`);
     }
-    if (market.sourceMode === 'netto-official-prospect' && (!isNettoOfficialPdfUrl(market.officialProspectPdfUrl)
-        || !isNettoOfficialViewerUrl(market.officialViewerUrl, market.officialStoreId)
-        || String(market.officialStoreId) !== '4371' || !/Am Straßacker 1/i.test(String(market.officialAddress ?? '')))) {
-      errors.push(`markets[${index}] benötigt für netto-official-prospect die freigegebene PDF-/Viewer-Quelle und Filiale 4371`);
+    if (market.sourceMode === 'netto-official-prospect' && (
+        String(market.officialStoreId) !== '4371'
+        || !/^https:\/\/www\.netto-online\.de\/filialen\/thuengersheim\/am-strassacker-1\/4371\/?$/i.test(String(market.officialStoreUrl ?? ''))
+        || !/Am Straßacker 1/i.test(String(market.officialAddress ?? '')))) {
+      errors.push(`markets[${index}] benötigt für netto-official-prospect die offizielle Filialseite und Filiale 4371`);
     }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
