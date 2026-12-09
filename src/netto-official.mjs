@@ -556,7 +556,7 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
   const page4 = cards.filter((card) => card.sourcePageNumber === 4 && card.cardId === 'netto-hz50-p4-lemons');
-  const observedPage4 = page4.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText, card.basePrice]);
+  const observedPage4 = page4.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText, card.priceDetails?.previousPrice]);
   const verifiedPage4 = isVerifiedHz50Page4 && JSON.stringify(observedPage4) === JSON.stringify(VERIFIED_NETTO_PAGE_4_AUDIT.cards);
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
