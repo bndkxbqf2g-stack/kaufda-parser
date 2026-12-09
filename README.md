@@ -49,6 +49,10 @@ ALDI SÜD wird über die offizielle Prospektübersicht nach der Ausgabe der Ziel
 
 Für Lidl Zellingen ist ein offizieller Prospekt-Pilot über die öffentliche Schwarz-Übersichts-API konfiguriert. Der Lauf wählt für den Planungstag genau eine nationale Ausgabe, bestätigt Datum und PDF-Metadaten und liest die PDF-Textpositionen aller Seiten. Die nationale Ausgabe ist noch keiner einzelnen Lidl-Filiale zugeordnet; deshalb bleibt der Filialstatus `unknown` und es werden aus diesem Pilotlauf keine planungsbereiten Angebote erzeugt. Gelesene Seiten sind ausdrücklich kein Nachweis vollständiger Angebotskarten-Erfassung. Regionale oder mehrdeutige Ausgaben werden nicht ersatzweise ausgewählt.
 
+### Netto-Prospektauflösung
+
+Für Netto Thüngersheim wird die Prospektkennung nicht fest in der Konfiguration gespeichert. Der Parser verwendet die offizielle Filial-ID `4371`, bestimmt die ISO-Kalenderwoche des Prüftags und liest den dazugehörigen öffentlichen Publitas-Routingindex, den auch der Netto-Prospektviewer verwendet. Er öffnet nur den eindeutigen Eintrag dieser Filiale, prüft den Viewer auf dieselbe Filial-ID und liest PDF-Adresse, Seitenzahl und sichtbaren Gültigkeitszeitraum aus dem Viewer. Fehlt der Routing-Eintrag, ist er für eine andere Woche, scheitert der Abruf oder bestätigt der Viewer nicht eindeutig die Gültigkeit am Prüftag, wird die offizielle Quelle als Blocker behandelt; eine alte Ausgabe wird nicht wiederverwendet. Der PDF-Host und die Viewer-Domain bleiben auf die bestehenden Netto-/Publitas-Quellen begrenzt.
+
 ### Einheitlicher Kartenlauf
 
 Der Parser öffnet jede KaufDA-Quelle standardmäßig mit einer reproduzierbaren Browserbreite (`870 × 675`). In dieser Breite zeigt KaufDA vier gut lesbare Angebotskacheln nebeneinander. Nach dem Reiter **Angebote** wird zusätzlich die sichtbare Kategorie **Lebensmittel und Getränke** ausgewählt. Dadurch werden die Angebotskacheln über alle Märkte mit demselben Kartenlayout eingesammelt.

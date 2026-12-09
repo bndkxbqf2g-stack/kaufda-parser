@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl } from '../src/netto-official.mjs';
+import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, discoverNettoOfficialProspect, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl, nettoRoutingIndexUrl, readNettoViewerMetadata } from '../src/netto-official.mjs';
 import { assessOffer, mergeConfig } from '../src/index.mjs';
 
 function fixturePage(pageNumber, cards) {
@@ -53,6 +53,85 @@ function nettoPage10RegionFixture() {
   }
   return { page, cards };
 }
+
+test('Netto resolves the current store issue from the official weekly routing index', async () => {
+  const routePath = 'hz50_kisa_grp66c5ff1088d6943c381e';
+  const viewerUrl = `https://wochenprospekt.netto-online.de/${routePath}/page/1?storeid=4371&_crRouted=1`;
+  const pdfUrl = 'https://view.publitas.com/100989/3592518/pdfs/current.pdf';
+  const viewerHtml = `<html><head><meta name="description" content="Montag 07.12. – Samstag 12.12.26"></head><script>window.publitas={"downloadPdfUrl":"${pdfUrl}","numPages":76}</script></html>`;
+  const calls = [];
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    calls.push(parsed.href);
+    if (parsed.hostname === 'scripts.publitas.com') {
+      assert.equal(parsed.pathname, '/netto-online/custom-routing/hz50.json');
+      return { ok: true, status: 200, url: parsed.href, json: async () => ({ '4371': routePath }) };
+    }
+    assert.equal(parsed.href, viewerUrl);
+    return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+  };
+
+  assert.equal(nettoRoutingIndexUrl('2026-12-09'), 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json');
+  const found = await discoverNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-09', fetchImpl });
+  assert.equal(found.status, 'available');
+  assert.equal(found.issuePath, routePath);
+  assert.equal(found.viewerUrl, viewerUrl);
+  assert.equal(found.pdfUrl, pdfUrl);
+  assert.equal(found.pageCount, 76);
+  assert.equal(found.validFrom, '2026-12-07');
+  assert.equal(found.validUntil, '2026-12-12');
+  assert.match(found.validityText, /Montag 07\.12\./);
+  assert.deepEqual(calls, [
+    'https://scripts.publitas.com/netto-online/custom-routing/hz50.json',
+    viewerUrl
+  ]);
+});
+
+test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redirected sources', async () => {
+  const index = 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json';
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-09',
+    fetchImpl: async (url) => ({ ok: true, status: 200, url, json: async () => ({}) })
+  }), /keinen eindeutigen Prospekt/);
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-09',
+    fetchImpl: async (url) => ({ ok: true, status: 200, url: index.replace('hz50', 'hz49'), json: async () => ({ '4371': 'hz50_issue' }) })
+  }), /Routingindex HZ50/);
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-09',
+    fetchImpl: async (url) => ({ ok: true, status: 200, url: 'https://example.invalid/redirect', json: async () => ({ '4371': 'hz50_issue' }) })
+  }), /Routingindex HZ50/);
+});
+
+test('Netto viewer metadata rejects invalid sources and dates outside the target week', () => {
+  const html = '<meta name="description" content="Montag 07.12. – Samstag 12.12.26"><script>{"downloadPdfUrl":"https://view.publitas.com/100989/3592518/pdfs/current.pdf","numPages":76}</script>';
+  const url = 'https://wochenprospekt.netto-online.de/hz50_issue/page/1?storeid=4371&_crRouted=1';
+  assert.equal(readNettoViewerMetadata(html, url, '2026-12-09').status, 'available');
+  assert.equal(readNettoViewerMetadata(html, url, '2026-12-13').status, 'target-date-not-listed');
+  assert.equal(readNettoViewerMetadata(html, 'javascript:alert(1)', '2026-12-09').status, 'invalid-source');
+  assert.equal(readNettoViewerMetadata(html.replace('view.publitas.com', 'evil.invalid'), url, '2026-12-09').status, 'incomplete-metadata');
+});
+
+test('Netto collector resolves the viewer dynamically before downloading the current official PDF', async () => {
+  const routePath = 'hz50_kisa_grp66c5ff1088d6943c381e';
+  const viewerUrl = `https://wochenprospekt.netto-online.de/${routePath}/page/1?storeid=4371&_crRouted=1`;
+  const pdfUrl = 'https://view.publitas.com/100989/3592518/pdfs/current.pdf';
+  const viewerHtml = `<meta name="description" content="Montag 07.12. – Samstag 12.12.26"><script>{"downloadPdfUrl":"${pdfUrl}","numPages":76}</script>`;
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({ '4371': routePath }) };
+    if (parsed.hostname === 'wochenprospekt.netto-online.de') return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    assert.equal(parsed.href, pdfUrl);
+    return { ok: true, status: 200, url: parsed.href, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer };
+  };
+  const collected = await collectNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-09', expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', fetchImpl, pdfReader: async () => Array.from({ length: 76 }, (_, index) => ({ pageNumber: index + 1, items: [] })) });
+  assert.equal(collected.viewerUrl, viewerUrl);
+  assert.equal(collected.pdfUrl, pdfUrl);
+  assert.equal(collected.issueIndexUrl, 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json');
+  assert.equal(collected.validFrom, '2026-12-07');
+  assert.equal(collected.validUntil, '2026-12-12');
+  await assert.rejects(collectNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-09', fetchImpl, pdfReader: async () => [] }), /viewer meldet 76 Seiten, die PDF enthält 0/i);
+});
 
 test('Netto official page candidates preserve physical page and review-only binding', () => {
   const pages = [
