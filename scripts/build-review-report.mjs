@@ -71,7 +71,7 @@ function candidateKey(candidate) {
 
 function reviewBlockerKind(reason) {
   const text = String(reason ?? '');
-  if (/Preisanker liegt außerhalb aller dokumentierten Kartenfelder/i.test(text)) return 'unbound-price-anchor';
+  if (/Preisanker liegt außerhalb aller dokumentierten .*kartenfelder/i.test(text)) return 'unbound-price-anchor';
   if (/Produkt-, Preis- und Kartenbindung bleibt|Preisanker.*nicht eindeutig|Preis.*nicht eindeutig/i.test(text)) return 'ambiguous-product-price-binding';
   if (/Grundpreiseinheit und Packungseinheit widersprechen/i.test(text)) return 'conflicting-price-pack-evidence';
   return null;
@@ -105,11 +105,11 @@ function deriveReviewBlockers({ marketKey, candidates, warnings, sourceUrl, offi
   }
 
   for (const warning of warnings) {
-    const match = String(warning).match(/Unbekannte [^:]*Layouts?:\\s*(.+)$/i);
+    const match = String(warning).match(/Unbekannte [^:]*Layouts?:\s*(.+)$/i);
     if (!match) continue;
     const entries = match[1].split(/,\\s*(?=S\\.\\s*\\d+\\s*\\()/);
     for (const entry of entries) {
-      const page = entry.match(/S\\.\\s*(\\d+)\\s*\\(([^)]+)\\)/);
+      const page = entry.match(/S\.\s*(\d+)\s*\(([^)]+)\)/);
       if (!page) continue;
       const pageNumber = Number(page[1]);
       let url = sourceFallback;
