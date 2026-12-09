@@ -59,8 +59,8 @@ jobs:
           RUN_SCOPE: ${{ inputs.scope || 'netto' }}
           TARGET_DATE: ${{ inputs.target_date || '' }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "codex/offer-feed-unified" ]; then
-            echo "Manueller Dispatch abgebrochen: nur codex/offer-feed-unified ist als Ref zulässig (erhalten: $GITHUB_REF_NAME)." >&2
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "codex/offer-feed-unified" ] && [ "$RUN_SCOPE" != "all-check" ]; then
+            echo "Manueller Dispatch abgebrochen: auf diesem Ref ist nur der nicht veröffentlichende Umfang all-check zulässig (erhalten: $GITHUB_REF_NAME, scope: $RUN_SCOPE)." >&2
             exit 1
           fi
           if [ -n "$TARGET_DATE" ]; then
