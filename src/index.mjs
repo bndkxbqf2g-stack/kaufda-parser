@@ -71,7 +71,7 @@ export const DEFAULT_FOOD_TERMS = [
   'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
   'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
   'babybel', 'gnocchi', 'spezi',
-  'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete',
+  'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete', 'pfannengericht', 'pfannengerichte',
   'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
   'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
@@ -1287,8 +1287,24 @@ function isPlanningReadyClassification(classification) {
   return classification?.label === 'food' && classification?.confidence === 'high';
 }
 
+function hasApprovedVariablePackTolerance(offer = {}) {
+  const product = normalizeText(offer.product ?? '').toLocaleLowerCase('de-DE');
+  const packageEvidence = [
+    offer.packSize,
+    offer.productDescription,
+    offer.evidence?.packaging?.visibleText
+  ].filter(Boolean).join(' ');
+  const explicitWeightRange = /\b\d+(?:[,.]\d+)?\s*(g|kg)\s*[-–]\s*\d+(?:[,.]\d+)?\s*\1\b/i.test(packageEvidence);
+  const officialSourcePage = String(offer.source ?? '').includes('-official-')
+    && /^https:\/\//i.test(String(offer.sourcePage ?? ''));
+  return /\bpfannengerichte?\b/u.test(product)
+    && offer.fieldStatus?.packSize === 'ambiguous'
+    && explicitWeightRange
+    && officialSourcePage;
+}
+
 function hasPlanningPackEvidence(offer) {
-  if (offer.fieldStatus?.packSize === 'visible') return true;
+  if (offer.fieldStatus?.packSize === 'visible' || hasApprovedVariablePackTolerance(offer)) return true;
   const packaging = offer.evidence?.packaging;
   const inference = packaging?.inferenceSource;
   return offer.fieldStatus?.packSize === 'inferred'
@@ -1709,7 +1725,17 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const requiresExactPackForPlanning = !categoryScopeActive
     || market.interpretationProfile === 'aldi-sued-v1'
     || market.requirePackForPlanning === true;
-  const packBlocksPlanning = requiresExactPackForPlanning && (!pack.text || pack.value == null || pack.ambiguous);
+  const packToleranceApplies = hasApprovedVariablePackTolerance({
+    product: name,
+    packSize: pack.text,
+    productDescription,
+    source: raw.source ?? 'kaufda-visible-public-page',
+    sourcePage: raw.sourcePage,
+    fieldStatus
+  });
+  const packBlocksPlanning = requiresExactPackForPlanning
+    && (!pack.text || pack.value == null || pack.ambiguous)
+    && !packToleranceApplies;
   const foodConfidenceBlocksPlanning = market.requireFoodConfidenceForPlanning === true
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
