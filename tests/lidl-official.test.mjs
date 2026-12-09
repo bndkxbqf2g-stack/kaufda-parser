@@ -50,6 +50,7 @@ const page17Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-
 const page18Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page18-golden.json', import.meta.url), 'utf8'));
 const page20Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page20-golden.json', import.meta.url), 'utf8'));
 const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-golden.json', import.meta.url), 'utf8'));
+const currentLidlPage23 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page23-2026-12-09.json', import.meta.url), 'utf8'));
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPages17To22 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages17-22-current-2026-12-05.json', import.meta.url), 'utf8'));
@@ -645,6 +646,39 @@ test('segments the single Lidl page 22 chocolate card and leaves headline/refere
   assert.ok(card.discountTexts.includes(expected.discountText));
   for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `missing card evidence: ${evidence}`);
   assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
+});
+
+test('binds all ten cards on the exact Lidl page 23 and excludes its long footer from milk cards', () => {
+  const { page, sourcePdfSha256, expectedCards, expectedValidity } = currentLidlPage23;
+  assert.equal(sourcePdfSha256, '664e046ad34d76fd378b011380c18031253b2c23cc2bbc09dd3199c73192ab09');
+  const result = extractLidlProspectPageCards(page, { pdfSha256: sourcePdfSha256 });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, expectedCards.length);
+  assert.equal(result.unmatchedPrices.length, 0);
+
+  const byProduct = new Map(result.cards.map((card) => [card.product, card]));
+  for (const expected of expectedCards) {
+    const card = byProduct.get(expected.product);
+    assert.ok(card, `missing card: ${expected.product}`);
+    assert.equal(card.price, expected.price, expected.product);
+    assert.equal(card.packSizeText, expected.packSizeText, expected.product);
+    assert.equal(card.unitPriceText, expected.unitPriceText, expected.product);
+    assert.equal(card.validFrom, expectedValidity.validFrom, expected.product);
+    assert.equal(card.validUntil, expectedValidity.validUntil, expected.product);
+  }
+
+  const whippedCream = byProduct.get('MILBONA Schlagsahne, laktosefrei');
+  assert.doesNotMatch(whippedCream.text, /12x 1 l|ausgenommen Aktionsartikel|Vorauswahl durch ProVeg/i);
+  const oatDrink = byProduct.get('VEMONDO Bio Barista Haferdrink');
+  assert.doesNotMatch(oatDrink.text, /Zum\s+6\. Mal|in Folge|gewonnen/i);
+});
+
+test('keeps Lidl page 23 review-only when the official PDF version is not verified', () => {
+  const result = extractLidlProspectPageCards(currentLidlPage23.page, { pdfSha256: '0'.repeat(64) });
+  assert.equal(result.status, 'unknown-layout');
+  assert.equal(result.reason, 'unverified-source-version');
+  assert.deepEqual(result.cards, []);
+  assert.ok(result.unmatchedPrices.length > 0);
 });
 
 test('segments all food cards on pages 72–73 of the exact current Lidl prospect', async () => {
