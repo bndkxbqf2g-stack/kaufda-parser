@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { assessOffer, mergeConfig } from '../src/index.mjs';
+import { assessOffer, mergeConfig, validateOutputDocument } from '../src/index.mjs';
 
 const sourcePage = 'https://www.edeka.de/maerkte/023738/angebote/#angebot-b06c37cd-e710-4ed5-bb90-9ffe720dc5df';
 const edeka = {
@@ -55,6 +55,33 @@ test('freigegebenes Pfannengericht mit belegter Gewichtsspanne ist planungsberei
   assert.equal(offer.sourcePage, sourcePage);
   assert.equal(offer.planningStatus, 'ready');
   assert.equal(offer.status, 'verified');
+
+  const publishedOffer = { ...offer, marketLocationStatus: 'matched' };
+  const validation = validateOutputDocument({
+    schemaVersion: 'kaufda-offers/v2',
+    contractVersion: 'vorratskompass-offers/v1',
+    fetchedAt: '2026-12-09T08:00:00Z',
+    summary: {
+      marketCount: 1,
+      foodOfferCount: 1,
+      categoryOfferCount: 1,
+      planningReadyOfferCount: 1,
+      planningReviewOfferCount: 0,
+      completenessStatus: 'incomplete',
+      planningCompletenessStatus: 'partial'
+    },
+    markets: [{
+      marketKey: 'Edeka-Zellingen',
+      market: 'EDEKA Zellingen',
+      locationStatus: 'matched',
+      completenessStatus: 'incomplete',
+      sourceMode: 'edeka-official-offers',
+      categoryScoped: false,
+      errors: []
+    }],
+    offers: [publishedOffer]
+  }, { targetDate: '2026-12-09' });
+  assert.deepEqual(validation.errors, []);
 });
 
 test('variable Packungsgrößen anderer Produkte bleiben prüfpflichtig', () => {
