@@ -437,3 +437,61 @@ test('Netto verifies only the exact independently audited cards for the matching
   assert.equal(unverifiedDressing.offer, undefined);
 });
 
+
+
+test('Netto HZ50 page 4 binds the lemon net offer only for the exact official PDF', () => {
+  const page = observedPage(4, [{
+    nameLines: ['Zitronen', 'Italien/Spanien, Kl. I'],
+    nameX: 382.6772,
+    nameTop: 349.5447,
+    pack: '500 g Netz',
+    packTop: 370.8793,
+    price: '1.11',
+    priceX: 498.8933,
+    priceTop: 342.6409
+  }]);
+  const add = (text, x, top, width = 32, height = 9) => page.items.push({
+    text, x, y: page.height - top - height, width, height
+  });
+  add('UVP', 514, 378, 20, 7);
+  add('1.49', 530, 378, 25, 9);
+  add('(2.22 / kg)', 382, 381, 42, 7.5);
+
+  const pdfSha256 = '419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a';
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1';
+  const extracted = extractNettoOfficialIssuePageCards(page, {
+    sourceUrl: viewerUrl, validFrom: '2026-12-07', validUntil: '2026-12-12', pdfSha256, storeId: '4371'
+  });
+  assert.equal(extracted.length, 1);
+  assert.equal(extracted[0].product, 'Zitronen');
+  assert.equal(extracted[0].productDescription, 'Italien/Spanien, Kl. I');
+  assert.equal(extracted[0].packSize, '500 g Netz');
+  assert.equal(extracted[0].price, 1.11);
+  assert.equal(extracted[0].unitPriceText, '(2.22 / kg)');
+  assert.equal(extracted[0].priceDetails.previousPrice, 1.49);
+
+  const verified = applyNettoVerifiedPageAudit(extracted, { pdfSha256, viewerUrl, storeId: '4371' });
+  assert.equal(verified[0].bindingStatus, 'verified');
+  const unverified = { ...extracted[0], bindingStatus: 'needs-review' };
+  assert.equal(applyNettoVerifiedPageAudit([unverified], { pdfSha256: 'different-pdf', viewerUrl, storeId: '4371' })[0].bindingStatus, 'needs-review');
+  assert.equal(applyNettoVerifiedPageAudit([{ ...unverified, price: 9.99 }], { pdfSha256, viewerUrl, storeId: '4371' })[0].bindingStatus, 'needs-review');
+
+  const market = {
+    key: 'Netto-Thuengersheim',
+    label: 'Netto Thüngersheim',
+    store: 'Netto Marken-Discount',
+    url: viewerUrl,
+    collectionMode: 'prospect',
+    requireCompleteValidityForPlanning: true,
+    requireFoodConfidenceForPlanning: true
+  };
+  const config = mergeConfig({
+    targetDate: '2026-12-09',
+    imageOcr: { enabled: true, required: true, blockPlanning: false }
+  });
+  const assessment = assessOffer({ ...verified[0], sourceUrl: verified[0].sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-09T08:00:00Z');
+  assert.equal(assessment.offer.classification.label, 'food');
+  assert.equal(assessment.offer.packSize, '500 g');
+  assert.equal(assessment.offer.planningStatus, 'ready');
+  assert.equal(assessment.offer.status, 'verified');
+});

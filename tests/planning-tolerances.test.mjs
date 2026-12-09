@@ -112,3 +112,76 @@ test('Pfannengericht-Toleranz verlangt eine offizielle Angebotsseitenreferenz', 
   assert.equal(offer.fieldStatus.packSize, 'ambiguous');
   assert.equal(offer.planningStatus, 'needs-review');
 });
+
+
+const netto = {
+  key: 'Netto-Thuengersheim',
+  label: 'Netto Marken-Discount Thüngersheim',
+  store: 'Netto Marken-Discount, Am Straßacker 1, 97291 Thüngersheim',
+  url: 'https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371',
+  requireCompleteValidityForPlanning: true,
+  requireFoodConfidenceForPlanning: true,
+  collectionMode: 'prospect'
+};
+const nettoConfig = mergeConfig({
+  targetDate: '2026-12-09',
+  imageOcr: { enabled: true, required: true, blockPlanning: false }
+});
+
+function nettoCard(overrides = {}) {
+  const page = 'https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/4?storeid=4371#page=4';
+  return {
+    cardId: 'netto-hz50-page4-lemons',
+    name: 'Zitronen Italien/Spanien, Kl. I',
+    productDescription: '500 g Netz',
+    text: 'Zitronen Italien/Spanien, Kl. I\\n500 g Netz\\n1,11 €',
+    price: 1.11,
+    priceText: '1,11 €',
+    packSizeText: '500 g Netz',
+    source: 'netto-official-prospect-pdf',
+    sourceUrl: page,
+    sourcePage: page,
+    sourcePageNumber: 4,
+    validFrom: '2026-12-07',
+    validUntil: '2026-12-12',
+    bindingStatus: 'needs-review',
+    bindingReason: 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.',
+    ...overrides
+  };
+}
+
+test('vollständig belegte offizielle Kartenbindung blockiert kein Angebot mehr', () => {
+  const offer = assessOffer(nettoCard(), netto, nettoConfig, '2026-12-09T08:00:00Z').offer;
+  assert.equal(offer.classification.label, 'food');
+  assert.equal(offer.classification.confidence, 'high');
+  assert.equal(offer.product, 'Zitronen Italien/Spanien, Kl. I');
+  assert.equal(offer.packSize, '500 g');
+  assert.equal(offer.price, 1.11);
+  assert.equal(offer.planningStatus, 'ready');
+  assert.equal(offer.status, 'verified');
+});
+
+test('eine mehrdeutige Netto-Packung bleibt trotz belegter Kartenbindung prüfpflichtig', () => {
+  const offer = assessOffer(
+    nettoCard({ packSizeText: 'versch. Sorten, 375g - 500g', productDescription: 'versch. Sorten, 375g - 500g', text: 'Zitronen Italien/Spanien, Kl. I\\nversch. Sorten, 375g - 500g\\n1,11 €' }),
+    netto,
+    config,
+    '2026-12-09T08:00:00Z'
+  ).offer;
+  assert.equal(offer.planningStatus, 'needs-review');
+});
+
+test('eine belegte Kartenbindung ersetzt keinen fehlenden Gültigkeitszeitraum', () => {
+  const offer = assessOffer(nettoCard({ validUntil: null }), netto, config, '2026-12-09T08:00:00Z').offer;
+  assert.equal(offer.planningStatus, 'needs-review');
+});
+
+test('die Kartenbindungstoleranz gilt nicht für eine fremde oder unbestätigte Quelle', () => {
+  const offer = assessOffer(
+    nettoCard({ sourcePage: 'https://example.com/page/4#page=4' }),
+    netto,
+    config,
+    '2026-12-09T08:00:00Z'
+  ).offer;
+  assert.equal(offer.planningStatus, 'needs-review');
+});

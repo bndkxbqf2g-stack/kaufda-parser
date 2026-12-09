@@ -1315,15 +1315,35 @@ function hasPlanningPackEvidence(offer) {
     && String(offer.packSizeUnit ?? '').toLocaleLowerCase('de-DE') === 'stück';
 }
 
+const TOLERABLE_OFFICIAL_CARD_BINDING_REASON = 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.';
+
+function hasTolerableOfficialCardBinding(raw = {}, market = {}) {
+  const validDate = (value) => isValidDateOnly(value);
+  return raw.bindingStatus === 'needs-review'
+    && raw.bindingReason === TOLERABLE_OFFICIAL_CARD_BINDING_REASON
+    && Boolean(raw.cardId)
+    && Boolean(raw.name ?? raw.product)
+    && Boolean(raw.packSizeText ?? raw.packSize)
+    && raw.price != null
+    && Number.isFinite(Number(raw.price))
+    && Number.isInteger(Number(raw.sourcePageNumber))
+    && Number(raw.sourcePageNumber) > 0
+    && isAllowedPublishedSourceUrl(raw.sourcePage, market.key)
+    && validDate(raw.validFrom)
+    && validDate(raw.validUntil);
+}
+
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
+  const tolerableOfficialCardBinding = hasTolerableOfficialCardBinding(raw, market);
+  const acceptedOfficialCardBinding = raw.bindingStatus === 'verified' || tolerableOfficialCardBinding;
   const text = normalizeText(raw.text ?? [raw.name, raw.productDescription, raw.priceText, raw.packSizeText, raw.unitPriceText, raw.validityText].filter(Boolean).join('\n'));
   const lines = String(raw.text ?? text).split(/\r?\n/).map(normalizeText).filter(Boolean);
   const imageOcrRequired = config.imageOcr?.enabled === true && config.imageOcr?.required === true;
-  const imageOcrBlocksPlanning = (imageOcrRequired && config.imageOcr?.blockPlanning === true)
-    || (market.collectionMode === 'prospect' && imageOcrRequired);
-  const imageProductStatus = raw.imageProductStatus ?? (imageOcrRequired ? 'missing' : 'not-required');
+  const imageOcrBlocksPlanning = !acceptedOfficialCardBinding && ((imageOcrRequired && config.imageOcr?.blockPlanning === true)
+    || (market.collectionMode === 'prospect' && imageOcrRequired));
+  const imageProductStatus = raw.imageProductStatus ?? (imageOcrRequired && !acceptedOfficialCardBinding ? 'missing' : 'not-required');
   const kaufland = isKauflandMarket(market);
   const appPriceBlocks = kaufland ? readKauflandAppPrices(raw.priceBlocks) : null;
   const edekaPriceBlocks = market.key === 'Edeka-Zellingen'
@@ -1504,7 +1524,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
   const validityStatus = validFrom && validUntil ? 'complete' : validity.status;
   const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validityStatus !== 'complete';
-  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review';
+  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review' && !tolerableOfficialCardBinding;
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
     ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
@@ -1558,7 +1578,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       : null;
   const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
     && raw.source === 'netto-official-prospect-pdf'
-    && raw.bindingStatus === 'verified';
+    && (raw.bindingStatus === 'verified' || tolerableOfficialCardBinding);
   const classification = marketNonFoodOverrideMatches.length
     ? {
       label: 'nonfood',
@@ -1576,7 +1596,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     : edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
-    product: name ? (imageOcrRequired && imageProductStatus !== 'verified' ? 'image-unverified' : 'visible') : 'missing',
+    product: name ? (imageOcrRequired && imageProductStatus !== 'verified' && !acceptedOfficialCardBinding ? 'image-unverified' : 'visible') : 'missing',
     imageProduct: imageProductStatus,
     productDescription: productDescription ? 'visible' : 'missing',
     price: priceReviewReason || activationRequired || weightUnitUnknown ? 'needs-review' : Number.isFinite(price) ? 'visible' : 'missing',
@@ -2948,7 +2968,7 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
   const assessments = assessedCards.map(({ assessment }) => assessment);
   const offers = assessedCards.flatMap(({ raw, assessment }) => {
     if (!assessment.offer) return [];
-    const independentlyVerified = raw.bindingStatus === 'verified'
+    const independentlyVerified = (raw.bindingStatus === 'verified' || hasTolerableOfficialCardBinding(raw, market))
       && assessment.offer.status === 'verified'
       && assessment.offer.planningStatus === 'ready'
       && collected.locationStatus === 'matched';
@@ -2960,9 +2980,11 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
       planningStatus: independentlyVerified ? 'ready' : 'needs-review'
     }];
   });
-  const reviewItems = assessments.flatMap((item) => [
-    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
-    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  const reviewItems = assessedCards.flatMap(({ assessment }) => [
+    ...(assessment.reviewItem && assessment.classification?.label !== 'nonfood' ? [assessment.reviewItem] : []),
+    ...(assessment.offer?.planningStatus === 'needs-review'
+      ? [{ ...assessment.offer, reasons: assessment.reasons }]
+      : [])
   ]);
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;

@@ -339,6 +339,14 @@ function extractNettoCardRegion(page, regionSpec, options) {
   };
 }
 
+const VERIFIED_NETTO_PAGE_4_AUDIT = Object.freeze({
+  pdfSha256: '419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a',
+  viewerPath: '/hz50_kisa_grp66c5ff1088d6943c381e/page/1',
+  cards: Object.freeze([
+    ['netto-hz50-p4-lemons', 'Zitronen', 'Italien/Spanien, Kl. I', '500 g Netz', 1.11, null, '(2.22 / kg)', 1.49]
+  ])
+});
+
 const VERIFIED_NETTO_PAGE_10_AUDIT = Object.freeze({
   pdfSha256: '0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c',
   cards: Object.freeze([
@@ -349,6 +357,21 @@ const VERIFIED_NETTO_PAGE_10_AUDIT = Object.freeze({
     ['netto-p10-gefluegelbratwurst', 'Geflügelbratwurst', null, '400 g', 3.69, 'Dauertiefpreis', '(9.23 / kg)']
   ])
 });
+
+const VERIFIED_NETTO_PAGE_4_REGIONS = Object.freeze([
+  {
+    cardId: 'netto-hz50-p4-lemons',
+    region: [370, 330, 566, 390],
+    priceRegion: [485, 335, 545, 370],
+    previousPriceRegion: [510, 373, 560, 390],
+    unitPriceRegion: [375, 377, 450, 390],
+    nameAnchor: [405, 355],
+    expectedProductParts: ['Zitronen', 'Italien/Spanien', '500 g Netz'],
+    expectedProduct: 'Zitronen',
+    productDescription: 'Italien/Spanien, Kl. I',
+    priceDetails: { currentPrice: 1.11, previousPrice: 1.49, discountAmount: 0.38, type: 'discount-with-previous' }
+  }
+]);
 
 const VERIFIED_NETTO_PAGE_10_REGIONS = Object.freeze([
   { cardId: 'netto-p10-haehnchen-minutensteaks', region: [365, 30, 566, 320], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'in Tomate-Paprika-Pfeffer-Marinade' },
@@ -513,10 +536,12 @@ const VERIFIED_NETTO_PAGE_AUDIT = Object.freeze({
 
 /** Promote only the exact, independently reconciled cards from the byte-verified PDF issue. */
 export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, storeId } = {}) {
-  if (pdfSha256 !== VERIFIED_NETTO_PAGE_AUDIT.pdfSha256 || String(storeId) !== '4371'
-    || !isNettoOfficialViewerUrl(viewerUrl, '4371')) return cards;
+  if (String(storeId) !== '4371' || !isNettoOfficialViewerUrl(viewerUrl, '4371')) return cards;
   const viewer = new URL(viewerUrl);
-  if (viewer.pathname !== '/hz49_kisa/page/3') return cards;
+  const isVerifiedHz49 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256 && viewer.pathname === '/hz49_kisa/page/3';
+  const isVerifiedHz50Page4 = pdfSha256 === VERIFIED_NETTO_PAGE_4_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath;
+  if (!isVerifiedHz49 && !isVerifiedHz50Page4) return cards;
   const page1 = cards.filter((card) => card.sourcePageNumber === 1);
   const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
@@ -530,17 +555,21 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
+  const page4 = cards.filter((card) => card.sourcePageNumber === 4 && card.cardId === 'netto-hz50-p4-lemons');
+  const observedPage4 = page4.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText, card.priceDetails?.previousPrice]);
+  const verifiedPage4 = isVerifiedHz50Page4 && JSON.stringify(observedPage4) === JSON.stringify(VERIFIED_NETTO_PAGE_4_AUDIT.cards);
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
+  if (!verifiedPage4 && !verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
     const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
     const isVerifiedPage3 = verifiedPage3 && card.sourcePageNumber === 3;
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
-    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage79To81 || isVerifiedPage10
+    const isVerifiedPage4 = verifiedPage4 && card.cardId === 'netto-hz50-p4-lemons';
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage4 || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -550,21 +579,29 @@ export function extractNettoOfficialIssuePageCards(page, {
   sourceUrl = null, validFrom = null, validUntil = null, pdfSha256 = null, storeId = null
 } = {}) {
   const viewer = (() => { try { return new URL(sourceUrl); } catch { return null; } })();
-  const isVerifiedIssue = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
+  const isVerifiedHz49 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && String(storeId) === '4371'
     && viewer?.hostname === NETTO_VIEWER_HOST
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
-  const issueValidityText = isVerifiedIssue ? 'Montag 30.11. – Samstag 05.12.26' : null;
-  const issueValidFrom = isVerifiedIssue ? '2026-11-30' : validFrom;
-  const issueValidUntil = isVerifiedIssue ? '2026-12-05' : validUntil;
-  const cardRegions = isVerifiedIssue && page?.pageNumber === 1
-    ? VERIFIED_NETTO_PAGE_1_REGIONS
-    : isVerifiedIssue && page?.pageNumber === 2
+  const isVerifiedHz50 = pdfSha256 === VERIFIED_NETTO_PAGE_4_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50;
+  const issueValidityText = isVerifiedHz49 ? 'Montag 30.11. – Samstag 05.12.26' : null;
+  const issueValidFrom = isVerifiedHz49 ? '2026-11-30' : validFrom;
+  const issueValidUntil = isVerifiedHz49 ? '2026-12-05' : validUntil;
+  const cardRegions = isVerifiedHz50 && page?.pageNumber === 4
+    ? VERIFIED_NETTO_PAGE_4_REGIONS
+    : isVerifiedHz49 && page?.pageNumber === 1
+      ? VERIFIED_NETTO_PAGE_1_REGIONS
+    : isVerifiedHz49 && page?.pageNumber === 2
       ? VERIFIED_NETTO_PAGE_2_REGIONS
-      : isVerifiedIssue && page?.pageNumber === 3
+      : isVerifiedHz49 && page?.pageNumber === 3
         ? VERIFIED_NETTO_PAGE_3_REGIONS
-    : isVerifiedIssue && page?.pageNumber === 10
+    : isVerifiedHz49 && page?.pageNumber === 10
       ? VERIFIED_NETTO_PAGE_10_REGIONS
       : null;
   const candidates = extractNettoOfficialPageCards(page, { sourceUrl, validityText: issueValidityText, validFrom: issueValidFrom, validUntil: issueValidUntil, cardRegions });

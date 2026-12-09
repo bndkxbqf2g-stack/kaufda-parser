@@ -25,7 +25,7 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
           uncertainCount: 1, unrecognizedCount: 1, reviewItemCount: 1, reviewItemsTruncated: false,
           warnings: ['1 Karte hat eine unbestätigte Preisbindung.'], errors: []
         }],
-        reviewItems: [{ id: 'netto-1', marketKey: 'Netto-Thuengersheim', name: 'Zitronen', price: 1.11, sourcePage: 'https://wochenprospekt.netto-online.de/current#page=3' }],
+        reviewItems: [{ id: 'netto-1', marketKey: 'Netto-Thuengersheim', name: 'Zitronen', price: 1.11, sourcePage: 'https://wochenprospekt.netto-online.de/current#page=3', reasons: ['Preisanker ist in der Kartenregion nicht eindeutig.'] }],
         offers: [{ id: 'netto-1', marketKey: 'Netto-Thuengersheim', product: 'Zitronen', price: 1.11, planningStatus: 'needs-review', sourcePage: 'https://wochenprospekt.netto-online.de/current#page=3' }]
       },
       'Kaufland-Wuerzburg': {
@@ -42,6 +42,7 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
   assert.equal(report.parserVersion, '0.2.0');
   assert.equal(report.parserCommit, 'abc123');
   assert.equal(report.markets[0].candidates[0].product, 'Zitronen');
+  assert.deepEqual(report.markets[0].candidates[0].reasons, ['Preisanker ist in der Kartenregion nicht eindeutig.']);
   assert.equal(report.markets[0].candidates[0].fingerprint.length, 64);
   assert.equal(report.markets[0].loadedPageCount, 76);
   assert.equal(report.markets[0].prospectVersion.prospectVersion, 'HZ50-KISA');

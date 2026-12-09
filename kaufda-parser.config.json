@@ -77,8 +77,19 @@
         "tiramisu",
         "zucchini"
       ],
-      "nonFoodTerms": ["Küchentücher", "Alleinfuttermittel", "Mixbecher", "Raclette-Grill", "Boots"],
-      "excludeTermsToIgnore": ["wein", "sekt", "bier", "spirituose"],
+      "nonFoodTerms": [
+        "Küchentücher",
+        "Alleinfuttermittel",
+        "Mixbecher",
+        "Raclette-Grill",
+        "Boots"
+      ],
+      "excludeTermsToIgnore": [
+        "wein",
+        "sekt",
+        "bier",
+        "spirituose"
+      ],
       "location": {
         "city": "Zellingen",
         "zip": "97225",
@@ -210,12 +221,12 @@
       "store": "Netto Marken-Discount",
       "sourceMode": "netto-official-prospect",
       "fallbackSource": "kaufda",
-      "officialViewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
-      "officialProspectPdfUrl": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27hz49_kisa.pdf",
+      "officialViewerUrl": "https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1",
+      "officialProspectPdfUrl": "https://view.publitas.com/100989/3592518/pdfs/18b59156-050c-42af-91ab-cf29c7a8bc92.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27Wochenprospekte%2520-%2520hz50_kisa_grp66c5ff1088d6943c381e.pdf",
       "officialStoreId": "4371",
       "officialAddress": "Netto Marken-Discount, Am Straßacker 1, 97291 Thüngersheim",
-      "officialValidFrom": "2026-11-30",
-      "officialValidUntil": "2026-12-05",
+      "officialValidFrom": "2026-12-07",
+      "officialValidUntil": "2026-12-12",
       "inferPackFromBareStueck": true,
       "location": {
         "city": "Thüngersheim",
@@ -227,13 +238,13 @@
       "productGroups": [
         "food"
       ],
-      "sourceNote": "Öffentliche KaufDA-Suche; der sichtbare Standort muss je Lauf geprüft werden."
+      "sourceNote": "Offizieller regionaler Prospekt HZ50 für storeid=4371; Tageslauf muss die sichtbare Filial- und Gültigkeitsangabe erneut prüfen."
     },
     {
       "key": "Kaufland-Wuerzburg",
       "label": "Kaufland Würzburg-Grombühl",
       "store": "Kaufland",
-    "sourceMode": "kaufland-official-index",
+      "sourceMode": "kaufland-official-index",
       "collectionMode": "tiles",
       "interpretationProfile": "kaufland-v1",
       "location": {
@@ -244,11 +255,11 @@
         "district": "Grombühl"
       },
       "url": "https://www.kaufda.de/search?query=Kaufland&city=W%C3%BCrzburg&zip=97076",
-    "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
-    "officialFlyerIdentifier": "DE_de_KDZ1_5103_D49",
-    "officialStoreUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
-    "officialStoreId": "5103",
-    "officialAddress": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
+      "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103",
+      "officialFlyerIdentifier": "DE_de_KDZ1_5103_D49",
+      "officialStoreUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+      "officialStoreId": "5103",
+      "officialAddress": "Nürnberger Straße 12, 97076 Würzburg-Grombühl",
       "productGroups": [
         "food"
       ],

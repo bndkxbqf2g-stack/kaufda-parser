@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "parser-source-evidence/v1",
+  "capturedAt": "2026-12-09",
+  "market": "Netto-Thuengersheim",
+  "store": {
+    "id": "4371",
+    "address": "Am Straßacker 1, 97291 Thüngersheim"
+  },
+  "targetDate": "2026-12-09",
+  "previousConfiguration": {
+    "publication": "hz49_kisa",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05",
+    "observedInRun": 48256459022,
+    "artifact": "market-Netto-Thuengersheim"
+  },
+  "currentPublication": {
+    "publication": "hz50_kisa_grp66c5ff1088d6943c381e",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1",
+    "pdfUrl": "https://view.publitas.com/100989/3592518/pdfs/18b59156-050c-42af-91ab-cf29c7a8bc92.pdf",
+    "pdfPages": 76,
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-12"
+  },
+  "evidence": [
+    {
+      "type": "official-retailer-store",
+      "url": "https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371"
+    },
+    {
+      "type": "official-current-offers-validity",
+      "url": "https://www.netto-online.de/angebote/c-N07"
+    },
+    {
+      "type": "official-viewer-current-issue",
+      "url": "https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1"
+    },
+    {
+      "type": "workflow-run-source-observation",
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48256459022"
+    }
+  ],
+  "status": "HZ50 source selection and PDF extraction confirmed for storeid 4371; Netto remains incomplete because no offer cards have independent card-coverage acceptance.",
+  "publication": "not performed",
+  "verificationRun": {
+    "id": 48264714904,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48264714904",
+    "parserCommit": "d012acc11621d05c0f6b0b30792bea21535cda6f",
+    "targetDate": "2026-12-09",
+    "reportArtifact": "parser-review-48264714904",
+    "reportArtifactSha256": "4b0034353f3be3e202e7a05cd8b61cc2c46a981b98ccf4478ee7c3a991342c18",
+    "reportCandidateCount": 883,
+    "reviewDataComplete": false,
+    "reviewItemsTruncated": false,
+    "netto": {
+      "sourceStatus": "available",
+      "sourceVersion": "HZ50",
+      "pdfSha256": "419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a",
+      "pagesRead": 76,
+      "pagesExpected": 76,
+      "recognizedOfferCount": 62,
+      "uncertainCount": 461,
+      "unrecognizedCount": 417,
+      "reviewItemCount": 477,
+      "cardCoverageStatus": "pages-read-cards-not-verified"
+    },
+    "incompleteMarkets": {
+      "Aldi-Sued-Zellingen": "Official issue not listed for target date; KaufDA fallback offer view not visible.",
+      "Kaufland-Wuerzburg": "Official viewer API returned HTTP 404."
+    },
+    "publication": "verify-feed and publish jobs skipped"
+  }
+}

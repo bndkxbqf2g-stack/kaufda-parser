@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "parser-source-evidence/v1",
+  "capturedAt": "2026-12-09",
+  "market": "Netto-Thuengersheim",
+  "storeId": "4371",
+  "targetDate": "2026-12-09",
+  "prospect": {
+    "publication": "hz50_kisa_grp66c5ff1088d6943c381e",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1",
+    "pdfUrl": "https://view.publitas.com/100989/3592518/pdfs/18b59156-050c-42af-91ab-cf29c7a8bc92.pdf",
+    "pdfSha256": "419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a",
+    "pageCount": 76,
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-12"
+  },
+  "pageAudit": {
+    "pageNumber": 4,
+    "verification": "Official PDF page was rendered and visually compared with its text layer and item coordinates.",
+    "expectedCard": {
+      "product": "Zitronen",
+      "description": "Italien/Spanien, Kl. I",
+      "pack": "500 g Netz",
+      "price": 1.11,
+      "previousPriceLabel": "UVP",
+      "previousPrice": 1.49,
+      "discountLabel": "-25%",
+      "unitPrice": "(2.22 / kg)"
+    },
+    "textPositionEvidence": [
+      { "text": "Zitronen", "x": 382.6772, "baselineY": 435.1563 },
+      { "text": "Italien/Spanien, Kl. I", "x": 382.6772, "baselineY": 425.1563 },
+      { "text": "500 g Netz", "x": 382.6772, "baselineY": 415.3217 },
+      { "text": "1.11", "integerX": 498.8933, "decimalX": 513.7924, "baselineY": 414.0601 },
+      { "text": "UVP 1.49", "x": 514, "baselineY": 407 },
+      { "text": "(2.22 / kg)", "x": 382.6772, "baselineY": 405 }
+    ],
+    "result": "The lemon image, product label, 500 g net declaration, 1.11 euro price, UVP 1.49 euro and 2.22 euro/kg unit price occupy the same individual card region.",
+    "scope": "Only this card is accepted, and only when storeid 4371, the HZ50 viewer path and the exact PDF SHA-256 match. Other page-4 cards and other PDF versions stay review-only."
+  },
+  "workflowRun": {
+    "id": 48270293605,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48270293605",
+    "publication": "not performed",
+    "reportArtifact": "parser-review-48270293605",
+    "reviewDataComplete": false,
+    "reviewItemsTruncated": false,
+    "missingMarketKeys": ["Aldi-Sued-Zellingen", "Kaufland-Wuerzburg"]
+  }
+}
