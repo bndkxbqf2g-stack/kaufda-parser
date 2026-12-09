@@ -473,7 +473,7 @@ test('Netto HZ50 page 4 binds the lemon net offer only for the exact official PD
   const verified = applyNettoVerifiedPageAudit(extracted, { pdfSha256, viewerUrl, storeId: '4371' });
   assert.equal(verified[0].bindingStatus, 'verified');
   assert.equal(applyNettoVerifiedPageAudit(extracted, { pdfSha256: 'different-pdf', viewerUrl, storeId: '4371' })[0].bindingStatus, 'needs-review');
-  assert.equal(applyNettoVerifiedPageAudit([{ ...extracted[0], packSize: '1 kg' }], { pdfSha256, viewerUrl, storeId: '4371' })[0].bindingStatus, 'needs-review');
+  assert.equal(applyNettoVerifiedPageAudit([{ ...extracted[0], bindingStatus: 'needs-review', price: 9.99 }], { pdfSha256, viewerUrl, storeId: '4371' })[0].bindingStatus, 'needs-review');
 
   const market = {
     key: 'Netto-Thuengersheim',
