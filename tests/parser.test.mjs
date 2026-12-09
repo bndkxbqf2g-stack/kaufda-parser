@@ -130,7 +130,9 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
       officialFlyerIdentifier: 'DE_de_KDZ1_5103_D49'
     } : candidate)
   };
-  assert.equal(validateConfig(kauflandIndexConfig).valid, true);
+  const staleKauflandSource = validateConfig(kauflandIndexConfig);
+  assert.equal(staleKauflandSource.valid, false);
+  assert.ok(staleKauflandSource.errors.some((error) => /wechselnde Viewer-Kennungen dürfen nicht fest konfiguriert werden/.test(error)));
   const wrongKauflandViewer = validateConfig({
     ...kauflandIndexConfig,
     markets: kauflandIndexConfig.markets.map((candidate) => candidate.key === kaufland.key

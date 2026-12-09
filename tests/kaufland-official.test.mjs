@@ -203,6 +203,10 @@ test('Kaufland selects the dated DE5103 issue from the current official store pa
   const requested = [];
 
   const result = await collectKauflandOfficialProspect({
+    // A stale configured D49 must not override D50 discovered on the current
+    // official store page for the target date.
+    viewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D49/ar/5103',
+    flyerIdentifier: 'DE_de_KDZ1_5103_D49',
     targetDate: '2026-12-09',
     storeUrl,
     expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
@@ -258,7 +262,7 @@ test('Kaufland accepts only the exact official Grombühl store address as a loca
   const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
   assert.equal(isKauflandOfficialStoreUrl(storeUrl), true);
   assert.equal(isKauflandOfficialStoreUrl('https://filiale.kaufland.de/service/filiale/wuerzburg-lengfeld-4873.html'), false);
-  const html = '<div itemprop="streetAddress" content="Nürnberger Straße 12">Nürnberger Straße 12</div><div class="m-store-info__city">97076 Würzburg</div>';
+  const html = `<div itemprop="streetAddress" content="Nürnberger Straße 12">Nürnberger Straße 12</div><div class="m-store-info__city">97076 Würzburg</div><a href="${viewerUrl}">Prospekt</a>`;
   const result = await collectKauflandOfficialProspect({
     viewerUrl,
     targetDate: '2026-11-30',
