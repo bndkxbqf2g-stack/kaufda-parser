@@ -1336,12 +1336,13 @@ function hasTolerableOfficialCardBinding(raw = {}, market = {}) {
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
+  const tolerableOfficialCardBinding = hasTolerableOfficialCardBinding(raw, market);
   const text = normalizeText(raw.text ?? [raw.name, raw.productDescription, raw.priceText, raw.packSizeText, raw.unitPriceText, raw.validityText].filter(Boolean).join('\n'));
   const lines = String(raw.text ?? text).split(/\r?\n/).map(normalizeText).filter(Boolean);
   const imageOcrRequired = config.imageOcr?.enabled === true && config.imageOcr?.required === true;
-  const imageOcrBlocksPlanning = (imageOcrRequired && config.imageOcr?.blockPlanning === true)
-    || (market.collectionMode === 'prospect' && imageOcrRequired);
-  const imageProductStatus = raw.imageProductStatus ?? (imageOcrRequired ? 'missing' : 'not-required');
+  const imageOcrBlocksPlanning = !tolerableOfficialCardBinding && ((imageOcrRequired && config.imageOcr?.blockPlanning === true)
+    || (market.collectionMode === 'prospect' && imageOcrRequired));
+  const imageProductStatus = raw.imageProductStatus ?? (imageOcrRequired && !tolerableOfficialCardBinding ? 'missing' : 'not-required');
   const kaufland = isKauflandMarket(market);
   const appPriceBlocks = kaufland ? readKauflandAppPrices(raw.priceBlocks) : null;
   const edekaPriceBlocks = market.key === 'Edeka-Zellingen'
@@ -1522,7 +1523,6 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
   const validityStatus = validFrom && validUntil ? 'complete' : validity.status;
   const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validityStatus !== 'complete';
-  const tolerableOfficialCardBinding = hasTolerableOfficialCardBinding(raw, market);
   const bindingBlocksPlanning = raw.bindingStatus === 'needs-review' && !tolerableOfficialCardBinding;
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
@@ -1595,7 +1595,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     : edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
-    product: name ? (imageOcrRequired && imageProductStatus !== 'verified' ? 'image-unverified' : 'visible') : 'missing',
+    product: name ? (imageOcrRequired && imageProductStatus !== 'verified' && !tolerableOfficialCardBinding ? 'image-unverified' : 'visible') : 'missing',
     imageProduct: imageProductStatus,
     productDescription: productDescription ? 'visible' : 'missing',
     price: priceReviewReason || activationRequired || weightUnitUnknown ? 'needs-review' : Number.isFinite(price) ? 'visible' : 'missing',
