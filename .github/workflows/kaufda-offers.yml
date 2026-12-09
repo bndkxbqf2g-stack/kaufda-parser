@@ -35,8 +35,9 @@ on:
         default: false
         required: true
   schedule:
-    # Täglich 05:15 UTC.
+    # Bestehender Feed-Lauf täglich 05:15 UTC; separater Review-Lauf 07:15 UTC.
     - cron: '15 5 * * *'
+    - cron: '15 7 * * *'
 
 concurrency:
   group: kaufda-offers
@@ -53,45 +54,21 @@ jobs:
       assemble_feed: ${{ steps.selection.outputs.assemble_feed }}
       publish: ${{ steps.selection.outputs.publish }}
       planning_date: ${{ steps.selection.outputs.planning_date }}
+      run_scope: ${{ steps.selection.outputs.run_scope }}
+      run_purpose: ${{ steps.selection.outputs.run_purpose }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
       - id: selection
         env:
-          RUN_SCOPE: ${{ inputs.scope || 'netto' }}
+          INPUT_SCOPE: ${{ inputs.scope || '' }}
           TARGET_DATE: ${{ inputs.target_date || '' }}
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "codex/offer-feed-unified" ] && [ "$RUN_SCOPE" != "all-check" ]; then
-            echo "Manueller Dispatch abgebrochen: auf diesem Ref ist nur der nicht veröffentlichende Umfang all-check zulässig (erhalten: $GITHUB_REF_NAME, scope: $RUN_SCOPE)." >&2
-            exit 1
-          fi
-          if [ -n "$TARGET_DATE" ]; then
-            if ! [[ "$TARGET_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -d "$TARGET_DATE" +%F 2>/dev/null || true)" != "$TARGET_DATE" ]; then
-              echo 'target_date muss ein gültiger Kalendertag im Format YYYY-MM-DD sein.' >&2
-              exit 2
-            fi
-          else
-            TARGET_DATE="$(TZ=Europe/Berlin date +%F)"
-          fi
-          echo "planning_date=$TARGET_DATE" >> "$GITHUB_OUTPUT"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ] || [ "$RUN_SCOPE" = "all-check" ]; then
-            echo 'market_keys=["Lidl-Zellingen","Aldi-Sued-Zellingen","Edeka-Zellingen","Netto-Thuengersheim","Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT"
-            echo 'assemble_feed=true' >> "$GITHUB_OUTPUT"
-            if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "$RUN_SCOPE" = "all" ]; then
-              echo 'publish=true' >> "$GITHUB_OUTPUT"
-            else
-              echo 'publish=false' >> "$GITHUB_OUTPUT"
-            fi
-          else
-            case "$RUN_SCOPE" in
-              lidl) echo 'market_keys=["Lidl-Zellingen"]' >> "$GITHUB_OUTPUT" ;;
-              aldi-sued) echo 'market_keys=["Aldi-Sued-Zellingen"]' >> "$GITHUB_OUTPUT" ;;
-              edeka) echo 'market_keys=["Edeka-Zellingen"]' >> "$GITHUB_OUTPUT" ;;
-              netto) echo 'market_keys=["Netto-Thuengersheim"]' >> "$GITHUB_OUTPUT" ;;
-              kaufland) echo 'market_keys=["Kaufland-Wuerzburg"]' >> "$GITHUB_OUTPUT" ;;
-              *) echo "Unbekannter Marktumfang: $RUN_SCOPE" >&2; exit 1 ;;
-            esac
-            echo 'assemble_feed=false' >> "$GITHUB_OUTPUT"
-            echo 'publish=false' >> "$GITHUB_OUTPUT"
-          fi
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule || '' }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: node scripts/select-workflow-scope.mjs
 
   test-and-validate:
     runs-on: ubuntu-latest
@@ -275,6 +252,11 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WORKFLOW_EVENT: ${{ github.event_name }}
+          WORKFLOW_SCHEDULE: ${{ github.event.schedule || '' }}
+          RUN_SCOPE: ${{ needs.select-markets.outputs.run_scope }}
+          RUN_PURPOSE: ${{ needs.select-markets.outputs.run_purpose }}
+          PUBLISH_ENABLED: ${{ needs.select-markets.outputs.publish }}
         run: node scripts/build-review-report.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

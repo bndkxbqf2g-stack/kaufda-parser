@@ -75,7 +75,12 @@ export function buildParserReviewReport({
   parserVersion = null,
   parserCommit = null,
   workflowRunId = null,
-  workflowRunUrl = null
+  workflowRunUrl = null,
+  workflowEvent = null,
+  workflowSchedule = null,
+  runScope = null,
+  runPurpose = null,
+  publishEnabled = false
 } = {}) {
   const markets = expectedMarketKeys.map((marketKey) => {
     const document = marketDocuments[marketKey] ?? null;
@@ -163,6 +168,13 @@ export function buildParserReviewReport({
     parserCommit,
     workflowRunId,
     workflowRunUrl: sanitize(workflowRunUrl),
+    workflow: {
+      event: workflowEvent,
+      schedule: workflowSchedule || null,
+      scope: runScope,
+      purpose: runPurpose,
+      publishEnabled: publishEnabled === true || String(publishEnabled).toLowerCase() === 'true'
+    },
     expectedMarketKeys,
     marketCount: markets.length,
     missingMarketKeys,
@@ -202,7 +214,12 @@ async function main() {
     parserVersion,
     parserCommit: process.env.GITHUB_SHA ?? null,
     workflowRunId: process.env.GITHUB_RUN_ID ?? null,
-    workflowRunUrl: process.env.GITHUB_RUN_URL ?? null
+    workflowRunUrl: process.env.GITHUB_RUN_URL ?? null,
+    workflowEvent: process.env.WORKFLOW_EVENT ?? null,
+    workflowSchedule: process.env.WORKFLOW_SCHEDULE ?? null,
+    runScope: process.env.RUN_SCOPE ?? null,
+    runPurpose: process.env.RUN_PURPOSE ?? null,
+    publishEnabled: process.env.PUBLISH_ENABLED ?? false
   });
   await fs.mkdir(path.dirname(outputPath), { recursive: true });
   await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
