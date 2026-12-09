@@ -2885,6 +2885,13 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
     sourceMode: 'edeka-official-offers',
     sourceUrl: collected.issueUrl ?? null,
     officialIssueUrl: collected.issueUrl ?? null,
+    issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
+    sourceVersion: {
+      kind: 'official-market-offers-snapshot',
+      sha256: collected.sourceSnapshotSha256 ?? null,
+      validFrom: collected.validFrom ?? null,
+      validUntil: collected.validUntil ?? null
+    },
     sourceStatus: collected.status,
     expectedPageCount: null,
     loadedPageCount: 0,
@@ -2991,6 +2998,8 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
   const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
   return {
     sourceMode: 'netto-official-prospect', sourceUrl: collected.viewerUrl, officialIssueUrl: collected.viewerUrl,
+    issueId: collected.issuePath ?? null, edition: collected.issuePath ?? null, prospectVersion: collected.issuePath ?? null,
+    issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
     officialIssueIndexUrl: collected.issueIndexUrl, officialValidityText: collected.validityText,
     officialValidFrom: collected.validFrom, officialValidUntil: collected.validUntil,
     sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
@@ -3095,6 +3104,11 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
     sourceMode: 'kaufland-official-index',
     sourceUrl: collected.flyer?.viewerUrl ?? market.officialViewerUrl ?? market.officialStoreUrl,
     officialIssueUrl: collected.flyer?.viewerUrl ?? null,
+    prospectId: collected.flyer?.id ?? null,
+    edition: collected.flyer?.flyerIdentifier ?? null, prospectVersion: collected.flyer?.flyerIdentifier ?? null,
+    prospectTitle: collected.flyer?.title ?? null,
+    issueValidityDates: collected.flyer ? [collected.flyer.metadataStartDate, collected.flyer.metadataEndDate] : null,
+    pdfSha256: collected.pdfSha256 ?? null,
     sourceStatus: collected.status,
     collectionMode: 'official-prospect',
     offerCategory: null,

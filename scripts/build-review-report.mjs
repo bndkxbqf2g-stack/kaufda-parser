@@ -136,6 +136,7 @@ export function buildParserReviewReport({
       sourceStatus: market?.sourceStatus ?? diagnostic.status ?? (document && market ? 'unknown' : 'missing-result'),
       completenessStatus: market?.completenessStatus ?? 'missing-result',
       blockers,
+      sourceVersion: sanitize(market?.sourceVersion ?? null),
       prospectVersion: sanitize({
         ...(market?.prospectId != null ? { prospectId: market.prospectId } : {}),
         ...(market?.prospectVersion != null ? { prospectVersion: market.prospectVersion } : {}),

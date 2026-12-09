@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 const EDEKA_HOSTS = new Set(['edeka.de', 'www.edeka.de']);
 const MAX_HTML_BYTES = 8 * 1024 * 1024;
 const EDEKA_FETCH_HEADERS = {
@@ -220,7 +222,7 @@ function normalizeAddress(value) {
     .replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-export async function collectEdekaOfficialOffers({ marketUrl, targetDate, storeId, expectedAddress } = {}) {
+export async function collectEdekaOfficialOffers({ marketUrl, targetDate, storeId, expectedAddress, fetchImpl = globalThis.fetch } = {}) {
   if (!isEdekaOfficialUrl(marketUrl)) throw new Error('EDEKA-Markt-URL muss auf edeka.de zeigen.');
   const base = new URL(marketUrl);
   if (base.pathname.replace(/\/$/, '') !== `/maerkte/${storeId}`) throw new Error('EDEKA-Markt-ID passt nicht zur offiziellen URL.');
@@ -228,11 +230,14 @@ export async function collectEdekaOfficialOffers({ marketUrl, targetDate, storeI
   base.search = '';
   base.hash = '';
   const offersUrl = base.href;
-  const response = await fetch(offersUrl, { signal: AbortSignal.timeout(30000), headers: EDEKA_FETCH_HEADERS });
+  const response = await fetchImpl(offersUrl, { signal: AbortSignal.timeout(30000), headers: EDEKA_FETCH_HEADERS });
   if (!response.ok || !isEdekaOfficialUrl(response.url)) throw new Error(`EDEKA-Angebotsseite nicht erreichbar (${response.status}).`);
   const declaredLength = Number(response.headers.get('content-length'));
   if (Number.isFinite(declaredLength) && declaredLength > MAX_HTML_BYTES) throw new Error('EDEKA-Antwort überschreitet die erlaubte Größe.');
   const html = await response.text();
   if (new TextEncoder().encode(html).byteLength > MAX_HTML_BYTES) throw new Error('EDEKA-Antwort überschreitet die erlaubte Größe.');
-  return parseEdekaOfficialOfferPage(html, { marketUrl, offersUrl, storeId, expectedAddress, targetDate });
+  return {
+    ...parseEdekaOfficialOfferPage(html, { marketUrl, offersUrl, storeId, expectedAddress, targetDate }),
+    sourceSnapshotSha256: createHash('sha256').update(html, 'utf8').digest('hex')
+  };
 }

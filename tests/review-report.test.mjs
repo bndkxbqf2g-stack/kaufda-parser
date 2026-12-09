@@ -112,6 +112,39 @@ test('preserves distinct anonymous same-page price anchors and deduplicates only
   assert.deepEqual(report.markets[0].candidates.map((candidate) => candidate.evidence.price.visibleText).sort(), ['2.79*', '2.99*']);
 });
 
+test('reports an exact offer-page snapshot for EDEKA and edition identity for prospect sources', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Edeka-Zellingen', 'Netto-Thuengersheim', 'Kaufland-Wuerzburg'],
+    marketDocuments: {
+      'Edeka-Zellingen': { markets: [{
+        marketKey: 'Edeka-Zellingen', sourceMode: 'edeka-official-offers', sourceStatus: 'available',
+        sourceVersion: { kind: 'official-market-offers-snapshot', sha256: 'a'.repeat(64), validFrom: '2026-12-07', validUntil: '2026-12-12' },
+        issueValidityDates: ['2026-12-07', '2026-12-12'], reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] },
+      'Netto-Thuengersheim': { markets: [{
+        marketKey: 'Netto-Thuengersheim', sourceMode: 'netto-official-prospect', sourceStatus: 'available',
+        prospectVersion: 'hz50_kisa_grp66c5ff1088d6943c381e', issueValidityDates: ['2026-12-07', '2026-12-12'],
+        pdfSha256: 'b'.repeat(64), reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] },
+      'Kaufland-Wuerzburg': { markets: [{
+        marketKey: 'Kaufland-Wuerzburg', sourceMode: 'kaufland-official-index', sourceStatus: 'available',
+        prospectId: '7c8f1af0-e682-42f3-a120-5eb6a708dfe0', prospectVersion: 'DE_de_KDZ1_5103_D50',
+        prospectTitle: 'Wochenangebote', issueValidityDates: ['2026-12-07', '2026-12-13'],
+        pdfSha256: 'c'.repeat(64), reviewItemCount: 0, reviewItemsTruncated: false
+      }], reviewItems: [], offers: [] }
+    }
+  });
+
+  assert.equal(report.markets[0].sourceVersion.kind, 'official-market-offers-snapshot');
+  assert.equal(report.markets[0].sourceVersion.sha256, 'a'.repeat(64));
+  assert.deepEqual(report.markets[0].prospectVersion.issueValidityDates, ['2026-12-07', '2026-12-12']);
+  assert.equal(report.markets[1].prospectVersion.prospectVersion, 'hz50_kisa_grp66c5ff1088d6943c381e');
+  assert.equal(report.markets[1].prospectVersion.pdfSha256, 'b'.repeat(64));
+  assert.equal(report.markets[2].prospectVersion.prospectVersion, 'DE_de_KDZ1_5103_D50');
+  assert.equal(report.markets[2].prospectVersion.prospectId, '7c8f1af0-e682-42f3-a120-5eb6a708dfe0');
+  assert.deepEqual(report.markets[2].prospectVersion.issueValidityDates, ['2026-12-07', '2026-12-13']);
+});
+
 test('Fehlerausgaben und URLs werden vor dem Speichern redigiert', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Aldi-Sued-Zellingen'],

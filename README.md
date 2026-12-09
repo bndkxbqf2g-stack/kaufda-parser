@@ -147,7 +147,7 @@ Ein weiterer Kachellauf vom `2026-11-26` für dieselbe sichtbare Kaufland-Filial
 
 ## Täglicher kostenloser Workflow
 
-`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC für den bestehenden Angebotsfeed und zusätzlich um 07:15 UTC für einen getrennten, nicht veröffentlichenden Fünf-Märkte-Prüflauf. Der zweite Lauf erzeugt ebenfalls `parser-review-<run-id>` und markiert in `parser-review.json` ausdrücklich `workflow.purpose=daily-nonpublishing-review` sowie `workflow.publishEnabled=false`. Manuelle Prüfungen lassen sich über **Actions → KaufDA-Angebote aktualisieren → Run workflow** starten.
+`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC für den bestehenden Angebotsfeed und zusätzlich um 07:15 UTC für einen getrennten, nicht veröffentlichenden Fünf-Märkte-Prüflauf. Der zweite Lauf erzeugt ebenfalls `parser-review-<run-id>` und markiert in `parser-review.json` ausdrücklich `workflow.purpose=daily-nonpublishing-review` sowie `workflow.publishEnabled=false`. Der Bericht enthält je Quelle die offizielle Ausgabe-ID, Gültigkeit und PDF-Prüfsumme, soweit der Händler diese bereitstellt. EDEKA verwendet eine offizielle Markt-Angebotsseite statt eines Prospektviewers; dafür dokumentiert `sourceVersion` den SHA-256 des abgerufenen Seiten-Snapshots und dessen ausgewiesenen Angebotszeitraum. Manuelle Prüfungen lassen sich über **Actions → KaufDA-Angebote aktualisieren → Run workflow** starten.
 
 Der Workflow:
 

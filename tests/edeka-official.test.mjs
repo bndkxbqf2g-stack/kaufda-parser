@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,6 +66,22 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(assessment.loyaltyPrice, 0.59);
   assert.equal(assessment.loyaltyProgram, 'EDEKA App');
   assert.equal(assessment.planningStatus, 'ready');
+});
+
+test('bindet EDEKA-Review-Metadaten an den Hash des abgerufenen offiziellen Angebotsseiten-Snapshots', async () => {
+  const html = page();
+  const result = await collectEdekaOfficialOffers({
+    marketUrl, offersUrl, storeId: '023738', expectedAddress: address, targetDate: '2026-11-30',
+    fetchImpl: async (url) => ({
+      ok: true,
+      url,
+      headers: { get: () => null },
+      text: async () => html
+    })
+  });
+  assert.equal(result.sourceSnapshotSha256, createHash('sha256').update(html, 'utf8').digest('hex'));
+  assert.equal(result.validFrom, '2026-11-30');
+  assert.equal(result.validUntil, '2026-12-05');
 });
 
 test('übernimmt frühe Kartenenden, begrenzt sie auf die Ausgabe und prüft abgelaufene Karten', () => {
