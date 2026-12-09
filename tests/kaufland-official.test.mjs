@@ -192,6 +192,68 @@ test('Kaufland reports an unavailable issue separately from a technical fetch er
   }), /HTTP 403/);
 });
 
+test('Kaufland selects the dated DE5103 issue from the current official store page', async () => {
+  const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
+  const dynamicViewerUrl = 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103';
+  const html = `<div itemprop="streetAddress" content="Nürnberger Straße 12"></div><div class="m-store-info__city">97076 Würzburg</div><a href="${dynamicViewerUrl}">Prospekt</a>`;
+  const currentPayload = payload({ regions: ['5103'] });
+  currentPayload.flyer.startDate = '2026-12-06';
+  currentPayload.flyer.endDate = '2026-12-12';
+  currentPayload.flyer.title = '06.12.2026 - 12.12.2026';
+  const requested = [];
+
+  const result = await collectKauflandOfficialProspect({
+    targetDate: '2026-12-09',
+    storeUrl,
+    expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+    fetchImpl: async (url) => {
+      const requestedUrl = String(url);
+      requested.push(requestedUrl);
+      if (requestedUrl === storeUrl) return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
+      if (requestedUrl.includes('/v4/flyer?')) {
+        assert.match(requestedUrl, /flyer_identifier=DE_de_KDZ1_5103_D50/);
+        return new Response(JSON.stringify(currentPayload), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return new Response('PDF unavailable in fixture', { status: 503 });
+    }
+  });
+
+  assert.equal(result.status, 'available');
+  assert.equal(result.flyer.flyerIdentifier, 'DE_de_KDZ1_5103_D50');
+  assert.equal(result.flyer.viewerUrl, dynamicViewerUrl);
+  assert.equal(result.locationStatus, 'matched');
+  assert.ok(requested.includes(storeUrl));
+  assert.equal(requested.filter((url) => url.includes('/v4/flyer?')).length, 1);
+});
+
+test('Kaufland refuses dynamic selection when the official page has no DE5103 prospect link', async () => {
+  const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
+  const html = '<div itemprop="streetAddress" content="Nürnberger Straße 12"></div><div class="m-store-info__city">97076 Würzburg</div>';
+  await assert.rejects(() => collectKauflandOfficialProspect({
+    targetDate: '2026-12-09',
+    storeUrl,
+    expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+    fetchImpl: async () => new Response(html, { status: 200, headers: { 'content-type': 'text/html' } })
+  }), /kein offizieller Prospektlink für DE5103/);
+});
+
+test('Kaufland refuses dynamic selection when multiple official issues match the target date', async () => {
+  const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
+  const links = [50, 51].map((issue) => `https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D${issue}/ar/5103`).join(' ');
+  const html = `<div itemprop="streetAddress" content="Nürnberger Straße 12"></div><div class="m-store-info__city">97076 Würzburg</div>${links}`;
+  const currentPayload = payload({ regions: ['5103'] });
+  currentPayload.flyer.startDate = '2026-12-06';
+  currentPayload.flyer.endDate = '2026-12-12';
+  await assert.rejects(() => collectKauflandOfficialProspect({
+    targetDate: '2026-12-09',
+    storeUrl,
+    expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+    fetchImpl: async (url) => String(url) === storeUrl
+      ? new Response(html, { status: 200, headers: { 'content-type': 'text/html' } })
+      : new Response(JSON.stringify(currentPayload), { status: 200, headers: { 'content-type': 'application/json' } })
+  }), /Mehrere offizielle Kaufland-Ausgaben passen zum Zieldatum/);
+});
+
 test('Kaufland accepts only the exact official Grombühl store address as a location proof', async () => {
   const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
   assert.equal(isKauflandOfficialStoreUrl(storeUrl), true);

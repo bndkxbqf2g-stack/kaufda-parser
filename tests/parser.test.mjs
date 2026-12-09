@@ -104,7 +104,8 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
   const aldi = config.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
   assert.equal(kaufland.collectionMode, 'tiles');
   assert.equal(kaufland.sourceMode, 'kaufland-official-index');
-  assert.equal(kaufland.officialFlyerIdentifier, 'DE_de_KDZ1_5103_D49');
+  assert.equal(kaufland.officialViewerUrl, undefined);
+  assert.equal(kaufland.officialFlyerIdentifier, undefined);
   assert.match(kaufland.officialAddress, /Nürnberger Straße 12/);
   assert.equal(kaufland.interpretationProfile, 'kaufland-v1');
   assert.equal(kaufland.browser, undefined);

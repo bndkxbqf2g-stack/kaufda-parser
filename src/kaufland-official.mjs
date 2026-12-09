@@ -20,8 +20,18 @@ function safeHttpsUrl(value, host) {
   }
 }
 
-function hasExpectedViewerPath(url, flyerIdentifier) {
-  return url?.pathname.replace(/\/$/, '') === `/de-DE/${flyerIdentifier}/ar/5103`;
+function isApprovedFlyerIdentifier(value) {
+  return /^DE_de_KDZ1_5103_D\d+$/.test(String(value ?? ''));
+}
+
+function flyerIdentifierFromViewerUrl(url) {
+  return url?.pathname.match(/^\/de-DE\/(DE_de_KDZ1_5103_D\d+)\/ar\/5103\/?$/)?.[1] ?? null;
+}
+
+function hasExpectedViewerPath(url, flyerIdentifier = null) {
+  const resolvedIdentifier = flyerIdentifier ?? flyerIdentifierFromViewerUrl(url);
+  return isApprovedFlyerIdentifier(resolvedIdentifier)
+    && url?.pathname.replace(/\/$/, '') === `/de-DE/${resolvedIdentifier}/ar/5103`;
 }
 
 function validDate(value) {
@@ -284,10 +294,11 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
 export function parseKauflandFlyerPayload(payload, {
   viewerUrl,
   targetDate,
-  flyerIdentifier = 'DE_de_KDZ1_5103_D49'
+  flyerIdentifier = null
 } = {}) {
   const viewer = safeHttpsUrl(viewerUrl, VIEWER_HOST);
-  if (!viewer || !hasExpectedViewerPath(viewer, flyerIdentifier)) {
+  const resolvedIdentifier = flyerIdentifier ?? flyerIdentifierFromViewerUrl(viewer);
+  if (!viewer || !hasExpectedViewerPath(viewer, resolvedIdentifier)) {
     throw new Error('Kaufland-Viewer-URL bestätigt nicht die konfigurierte Prospektkennung.');
   }
   if (!validDate(targetDate)) throw new Error('Kaufland-Zieldatum muss ein gültiges YYYY-MM-DD-Datum sein.');
@@ -299,7 +310,7 @@ export function parseKauflandFlyerPayload(payload, {
   }
 
   const flyer = payload.flyer;
-  if (String(flyerIdentifier) !== 'DE_de_KDZ1_5103_D49') {
+  if (!isApprovedFlyerIdentifier(resolvedIdentifier)) {
     throw new Error('Für Kaufland ist ausschließlich die Prospektkennung 5103 freigegeben.');
   }
   if (!/^[0-9a-f-]{36}$/i.test(String(flyer.id ?? ''))
@@ -376,7 +387,7 @@ export function parseKauflandFlyerPayload(payload, {
       metadataEndDate: flyer.endDate,
       pdfUrl: pdfUrl.href,
       viewerUrl: viewer.href,
-      flyerIdentifier
+      flyerIdentifier: resolvedIdentifier
     },
     pages,
     cards,
@@ -389,37 +400,18 @@ export function parseKauflandFlyerPayload(payload, {
 }
 
 export async function collectKauflandOfficialProspect({
-  viewerUrl,
+  viewerUrl = null,
   targetDate,
-  flyerIdentifier = 'DE_de_KDZ1_5103_D49',
+  flyerIdentifier = null,
   storeUrl = null,
   expectedAddress = null,
   fetchImpl = globalThis.fetch
 } = {}) {
   const startedAt = Date.now();
-  const viewer = safeHttpsUrl(viewerUrl, VIEWER_HOST);
-  if (!viewer || !hasExpectedViewerPath(viewer, flyerIdentifier)) {
-    throw new Error('Kaufland-Viewer-URL muss die offizielle Kennung 5103 enthalten.');
-  }
   if (!validDate(targetDate)) throw new Error('Kaufland-Zieldatum muss ein gültiges YYYY-MM-DD-Datum sein.');
-  const apiUrl = new URL(API_PATH, `https://${API_HOST}`);
-  apiUrl.searchParams.set('flyer_identifier', flyerIdentifier);
-  const response = await fetchImpl(apiUrl, {
-    redirect: 'error',
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    headers: { accept: 'application/json' }
-  });
-  if (!response.ok) throw new Error(`Kaufland-Viewer-API antwortete mit HTTP ${response.status}.`);
-  if (response.url && response.url !== apiUrl.href) throw new Error('Kaufland-Viewer-API wurde unerwartet umgeleitet.');
-  if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
-    throw new Error('Kaufland-Viewer-API lieferte kein JSON.');
-  }
-  const length = Number(response.headers.get('content-length'));
-  if (Number.isFinite(length) && length > MAX_RESPONSE_BYTES) throw new Error('Kaufland-Viewer-Metadaten überschreiten die erlaubte Größe.');
-  const payload = await response.json();
-  let collected = parseKauflandFlyerPayload(payload, { viewerUrl: viewer.href, targetDate, flyerIdentifier });
   let visibleAddress = null;
   let locationStatus = 'unknown';
+  let storePageHtml = null;
   if (storeUrl && expectedAddress) {
     const store = safeHttpsUrl(storeUrl, CARD_HOST);
     if (store && /\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(store.pathname)) {
@@ -433,29 +425,97 @@ export async function collectKauflandOfficialProspect({
           const length = Number(storeResponse.headers.get('content-length'));
           if (!Number.isFinite(length) || length <= MAX_STORE_BYTES) {
             const html = await storeResponse.text();
-            if (Buffer.byteLength(html, 'utf8') <= MAX_STORE_BYTES) {
-              const street = html.match(/itemprop=["']streetAddress["'][^>]*content=["']([^"']+)["']/i)?.[1]?.trim() ?? '';
-              const city = html.match(/class=["'][^"']*m-store-info__city[^"']*["'][^>]*>([^<]+)</i)?.[1]?.trim() ?? '';
-              const visible = `${street}, ${city}`.replace(/^,\s*|,\s*$/g, '').trim();
-              const expected = String(expectedAddress).toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              const normalizedVisible = visible.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-              const expectedStreet = expected.match(/^[^,]+/)?.[0]?.trim() ?? '';
-              const expectedZip = expected.match(/\b\d{5}\b/)?.[0] ?? '';
-              const expectedCity = expected.match(/\b\d{5}\s+([^,]+)/)?.[1]?.trim().split(/[-–—]/)[0]?.trim() ?? '';
-              if (street && city && expectedStreet && expectedZip && expectedCity
-                && normalizedVisible.includes(expectedStreet)
-                && normalizedVisible.includes(expectedZip)
-                && normalizedVisible.includes(expectedCity)) {
-                visibleAddress = visible;
-                locationStatus = 'matched';
-              }
-            }
+            if (Buffer.byteLength(html, 'utf8') <= MAX_STORE_BYTES) storePageHtml = html;
           }
         }
       } catch {
         // A blocked/unreadable store page must remain unknown, never guessed.
       }
     }
+  }
+  if (storePageHtml) {
+    const street = storePageHtml.match(/itemprop=["']streetAddress["'][^>]*content=["']([^"']+)["']/i)?.[1]?.trim() ?? '';
+    const city = storePageHtml.match(/class=["'][^"']*m-store-info__city[^"']*["'][^>]*>([^<]+)</i)?.[1]?.trim() ?? '';
+    const visible = `${street}, ${city}`.replace(/^,\s*|,\s*$/g, '').trim();
+    const expected = String(expectedAddress).toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const normalizedVisible = visible.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const expectedStreet = expected.match(/^[^,]+/)?.[0]?.trim() ?? '';
+    const expectedZip = expected.match(/\b\d{5}\b/)?.[0] ?? '';
+    const expectedCity = expected.match(/\b\d{5}\s+([^,]+)/)?.[1]?.trim().split(/[-–—]/)[0]?.trim() ?? '';
+    if (street && city && expectedStreet && expectedZip && expectedCity
+      && normalizedVisible.includes(expectedStreet)
+      && normalizedVisible.includes(expectedZip)
+      && normalizedVisible.includes(expectedCity)) {
+      visibleAddress = visible;
+      locationStatus = 'matched';
+    }
+  }
+
+  let resolvedViewerUrl = viewerUrl;
+  let resolvedIdentifier = flyerIdentifier ?? flyerIdentifierFromViewerUrl(safeHttpsUrl(viewerUrl, VIEWER_HOST));
+  let collectedFromDiscovery = null;
+  if (!resolvedViewerUrl || !resolvedIdentifier) {
+    if (locationStatus !== 'matched' || !storePageHtml) {
+      throw new Error('Kaufland-Ausgabe kann ohne bestätigte offizielle Filialseite nicht dynamisch ausgewählt werden.');
+    }
+    const officialLinks = [...new Set([...storePageHtml.matchAll(/https:\/\/leaflets\.kaufland\.com\/de-DE\/(DE_de_KDZ1_5103_D\d+)\/ar\/5103/gi)]
+      .map((match) => match[0]))];
+    if (!officialLinks.length) throw new Error('Auf der bestätigten Kaufland-Filialseite wurde kein offizieller Prospektlink für DE5103 gefunden.');
+    const matches = [];
+    for (const link of officialLinks) {
+      const linkUrl = safeHttpsUrl(link, VIEWER_HOST);
+      const identifier = flyerIdentifierFromViewerUrl(linkUrl);
+      if (!linkUrl || !isApprovedFlyerIdentifier(identifier)) continue;
+      const apiUrl = new URL(API_PATH, `https://${API_HOST}`);
+      apiUrl.searchParams.set('flyer_identifier', identifier);
+      const response = await fetchImpl(apiUrl, {
+        redirect: 'error',
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        headers: { accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error(`Kaufland-Viewer-API antwortete für den offiziellen Prospektlink mit HTTP ${response.status}.`);
+      if (response.url && response.url !== apiUrl.href) throw new Error('Kaufland-Viewer-API wurde unerwartet umgeleitet.');
+      if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+        throw new Error('Kaufland-Viewer-API lieferte kein JSON.');
+      }
+      const length = Number(response.headers.get('content-length'));
+      if (Number.isFinite(length) && length > MAX_RESPONSE_BYTES) throw new Error('Kaufland-Viewer-Metadaten überschreiten die erlaubte Größe.');
+      const parsed = parseKauflandFlyerPayload(await response.json(), { viewerUrl: linkUrl.href, targetDate, flyerIdentifier: identifier });
+      if (parsed.status === 'available') matches.push({ viewerUrl: linkUrl.href, flyerIdentifier: identifier, apiUrl, collected: parsed });
+    }
+    if (matches.length !== 1) {
+      throw new Error(matches.length
+        ? 'Mehrere offizielle Kaufland-Ausgaben passen zum Zieldatum; Auswahl bleibt ungeklärt.'
+        : `Kein offizieller Kaufland-Prospekt für ${targetDate} ist auf der bestätigten Filialseite gelistet.`);
+    }
+    resolvedViewerUrl = matches[0].viewerUrl;
+    resolvedIdentifier = matches[0].flyerIdentifier;
+    collectedFromDiscovery = matches[0].collected;
+  }
+
+  const viewer = safeHttpsUrl(resolvedViewerUrl, VIEWER_HOST);
+  if (!viewer || !hasExpectedViewerPath(viewer, resolvedIdentifier)) {
+    throw new Error('Kaufland-Viewer-URL muss die offizielle Kennung 5103 enthalten.');
+  }
+  const apiUrl = new URL(API_PATH, `https://${API_HOST}`);
+  apiUrl.searchParams.set('flyer_identifier', resolvedIdentifier);
+  let collected = collectedFromDiscovery;
+  if (!collected) {
+    const response = await fetchImpl(apiUrl, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      headers: { accept: 'application/json' }
+    });
+    if (!response.ok) throw new Error(`Kaufland-Viewer-API antwortete mit HTTP ${response.status}.`);
+    if (response.url && response.url !== apiUrl.href) throw new Error('Kaufland-Viewer-API wurde unerwartet umgeleitet.');
+    if (!response.headers.get('content-type')?.toLowerCase().includes('application/json')) {
+      throw new Error('Kaufland-Viewer-API lieferte kein JSON.');
+    }
+    const length = Number(response.headers.get('content-length'));
+    if (Number.isFinite(length) && length > MAX_RESPONSE_BYTES) throw new Error('Kaufland-Viewer-Metadaten überschreiten die erlaubte Größe.');
+    collected = parseKauflandFlyerPayload(await response.json(), { viewerUrl: viewer.href, targetDate, flyerIdentifier: resolvedIdentifier });
+  } else {
+    collected = collectedFromDiscovery;
   }
   if (collected.status === 'available' && collected.flyer?.pdfUrl) {
     try {
@@ -487,7 +547,7 @@ export async function collectKauflandOfficialProspect({
   return { ...collected, visibleAddress, locationStatus, apiUrl: apiUrl.href, retrievalMs: Date.now() - startedAt };
 }
 
-export function isKauflandOfficialViewerUrl(value, flyerIdentifier = 'DE_de_KDZ1_5103_D49') {
+export function isKauflandOfficialViewerUrl(value, flyerIdentifier = null) {
   const url = safeHttpsUrl(value, VIEWER_HOST);
   return Boolean(url && hasExpectedViewerPath(url, flyerIdentifier));
 }
