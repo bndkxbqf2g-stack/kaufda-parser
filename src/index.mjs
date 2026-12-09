@@ -1315,6 +1315,23 @@ function hasPlanningPackEvidence(offer) {
     && String(offer.packSizeUnit ?? '').toLocaleLowerCase('de-DE') === 'stück';
 }
 
+const TOLERABLE_OFFICIAL_CARD_BINDING_REASON = 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.';
+
+function hasTolerableOfficialCardBinding(raw = {}, market = {}) {
+  const validDate = (value) => typeof value === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  return raw.bindingStatus === 'needs-review'
+    && raw.bindingReason === TOLERABLE_OFFICIAL_CARD_BINDING_REASON
+    && Boolean(raw.cardId)
+    && Boolean(raw.name ?? raw.product)
+    && Boolean(raw.packSizeText ?? raw.packSize)
+    && Number.isFinite(Number(raw.price))
+    && Number.isInteger(Number(raw.sourcePageNumber))
+    && Number(raw.sourcePageNumber) > 0
+    && isAllowedPublishedSourceUrl(raw.sourcePage, market.key)
+    && validDate(raw.validFrom)
+    && validDate(raw.validUntil);
+}
+
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
@@ -1504,7 +1521,8 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
   const validityStatus = validFrom && validUntil ? 'complete' : validity.status;
   const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validityStatus !== 'complete';
-  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review';
+  const tolerableOfficialCardBinding = hasTolerableOfficialCardBinding(raw, market);
+  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review' && !tolerableOfficialCardBinding;
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
     ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
@@ -1558,7 +1576,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       : null;
   const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
     && raw.source === 'netto-official-prospect-pdf'
-    && raw.bindingStatus === 'verified';
+    && (raw.bindingStatus === 'verified' || tolerableOfficialCardBinding);
   const classification = marketNonFoodOverrideMatches.length
     ? {
       label: 'nonfood',
@@ -2948,7 +2966,7 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
   const assessments = assessedCards.map(({ assessment }) => assessment);
   const offers = assessedCards.flatMap(({ raw, assessment }) => {
     if (!assessment.offer) return [];
-    const independentlyVerified = raw.bindingStatus === 'verified'
+    const independentlyVerified = (raw.bindingStatus === 'verified' || hasTolerableOfficialCardBinding(raw, market))
       && assessment.offer.status === 'verified'
       && assessment.offer.planningStatus === 'ready'
       && collected.locationStatus === 'matched';
