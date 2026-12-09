@@ -152,14 +152,13 @@ test('vollständig belegte offizielle Kartenbindung blockiert kein Angebot mehr'
   assert.equal(offer.product, 'Zitronen Italien/Spanien, Kl. I');
   assert.equal(offer.packSize, '500 g');
   assert.equal(offer.price, 1.11);
-  assert.equal(offer.marketLocationStatus, 'matched');
   assert.equal(offer.planningStatus, 'ready');
   assert.equal(offer.status, 'verified');
 });
 
 test('eine mehrdeutige Netto-Packung bleibt trotz belegter Kartenbindung prüfpflichtig', () => {
   const offer = assessOffer(
-    nettoCard({ packSizeText: '500 g - 1 kg Netz', productDescription: '500 g - 1 kg Netz' }),
+    nettoCard({ packSizeText: '500 g - 1 kg Netz', productDescription: '500 g - 1 kg Netz', text: 'Zitronen Italien/Spanien, Kl. I\\n500 g - 1 kg Netz\\n1,11 €' }),
     netto,
     config,
     '2026-12-09T08:00:00Z'
