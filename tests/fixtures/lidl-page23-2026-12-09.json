@@ -1,0 +1,723 @@
+{
+  "sourceUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-07-12-2026-12-12-2026-0a7ed8/ar/0#page=23",
+  "leaflet": "Lidl Aktionsprospekt 07.12.2026–12.12.2026",
+  "targetDate": "2026-12-09",
+  "sourcePdfSha256": "664e046ad34d76fd378b011380c18031253b2c23cc2bbc09dd3199c73192ab09",
+  "expectedValidity": {
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-12"
+  },
+  "expectedCards": [
+    {
+      "product": "MILBONA Kräuter-/ Knoblauchbutter",
+      "price": 0.99,
+      "packSizeText": "Je 100 g",
+      "unitPriceText": "1 kg = 9.90"
+    },
+    {
+      "product": "MILBONA High Protein Quark-Riegel",
+      "price": 0.79,
+      "packSizeText": "Je 40 g",
+      "unitPriceText": "1 kg = 19.75"
+    },
+    {
+      "product": "MILBONA Butterschmalz",
+      "price": 5.69,
+      "packSizeText": "Je 500 g",
+      "unitPriceText": "1 kg = 11.38"
+    },
+    {
+      "product": "MILBONA Kondensmilch",
+      "price": 0.69,
+      "packSizeText": "Je 340 g",
+      "unitPriceText": "1 kg = 2.03"
+    },
+    {
+      "product": "VEMONDO Bio Barista Haferdrink",
+      "price": 1.25,
+      "packSizeText": "Je 1 l",
+      "unitPriceText": null
+    },
+    {
+      "product": "MILBONA Tasty Food in a Bottle",
+      "price": 1.99,
+      "packSizeText": "Je 500 ml",
+      "unitPriceText": "1 l = 3.98"
+    },
+    {
+      "product": "VEMONDO Veganer Bio Mandeldrink ohne Zucker",
+      "price": 1.35,
+      "packSizeText": "Je 1 l",
+      "unitPriceText": null
+    },
+    {
+      "product": "VEMONDO Veganer No Milk Matcha",
+      "price": 0.99,
+      "packSizeText": "Je 330 ml",
+      "unitPriceText": "1 l = 3.00"
+    },
+    {
+      "product": "MILBONA Schlagsahne, laktosefrei",
+      "price": 0.99,
+      "packSizeText": "Je 200 g",
+      "unitPriceText": "1 kg = 4.95"
+    },
+    {
+      "product": "MILBONA Fettarme H-Milch, laktosefrei",
+      "price": 1.09,
+      "packSizeText": "Je 1 l",
+      "unitPriceText": null
+    }
+  ],
+  "page": {
+    "pageNumber": 23,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "Pflan",
+        "x": 320.315,
+        "y": 721.1379,
+        "width": 56.902,
+        "height": 23
+      },
+      {
+        "text": "zlicher",
+        "x": 377.21700000000004,
+        "y": 721.1379,
+        "width": 71.369,
+        "height": 23
+      },
+      {
+        "text": "Gewi",
+        "x": 320.3149,
+        "y": 694.1379,
+        "width": 66.81600000000002,
+        "height": 29
+      },
+      {
+        "text": "nner",
+        "x": 387.1309,
+        "y": 694.1379,
+        "width": 61.422,
+        "height": 29
+      },
+      {
+        "text": "uu)",
+        "x": 448.5511,
+        "y": 703.8009,
+        "width": 9.542544000000017,
+        "height": 6.413
+      },
+      {
+        "text": "uu)",
+        "x": 443.99787000000003,
+        "y": 144.31154099999992,
+        "width": 7.727665000000001,
+        "height": 6.413
+      },
+      {
+        "text": "0.99*",
+        "x": 87.3216,
+        "y": 581.811,
+        "width": 60.079999999999984,
+        "height": 40
+      },
+      {
+        "text": "MILBONA",
+        "x": 14.2231,
+        "y": 633.5118,
+        "width": 40.04000000000001,
+        "height": 10
+      },
+      {
+        "text": "Kräuter-/",
+        "x": 14.173099999999998,
+        "y": 622.0118,
+        "width": 37.15,
+        "height": 10
+      },
+      {
+        "text": "Knoblauchbutter",
+        "x": 14.173099999999998,
+        "y": 610.5118,
+        "width": 67.369,
+        "height": 10
+      },
+      {
+        "text": "Gekühlt.",
+        "x": 14.1732,
+        "y": 599.811,
+        "width": 25.199999999999996,
+        "height": 8
+      },
+      {
+        "text": "Je 100 g",
+        "x": 14.1732,
+        "y": 590.811,
+        "width": 24.664,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 9.90",
+        "x": 14.1732,
+        "y": 581.811,
+        "width": 31.68,
+        "height": 8
+      },
+      {
+        "text": "0.99*",
+        "x": 87.3216,
+        "y": 56.693,
+        "width": 60.079999999999984,
+        "height": 40
+      },
+      {
+        "text": "1.25*",
+        "x": 399.3616,
+        "y": 407.73299999999995,
+        "width": 53.24000000000001,
+        "height": 40
+      },
+      {
+        "text": "1.99*",
+        "x": 93.04160000000002,
+        "y": 232.17299999999994,
+        "width": 54.35999999999999,
+        "height": 40
+      },
+      {
+        "text": "5.69*",
+        "x": 91.40160000000002,
+        "y": 406.81299999999993,
+        "width": 56,
+        "height": 40
+      },
+      {
+        "text": "1.09*",
+        "x": 245.40160000000003,
+        "y": 56.73299999999989,
+        "width": 55.08000000000001,
+        "height": 40
+      },
+      {
+        "text": "0.79*",
+        "x": 241.12160000000003,
+        "y": 581.8529999999998,
+        "width": 59.36000000000003,
+        "height": 40
+      },
+      {
+        "text": "0.99*",
+        "x": 392.52160000000003,
+        "y": 233.1329999999998,
+        "width": 60.08000000000001,
+        "height": 40
+      },
+      {
+        "text": "0.69*",
+        "x": 240.88160000000005,
+        "y": 406.81299999999976,
+        "width": 59.6,
+        "height": 40
+      },
+      {
+        "text": "1.35*",
+        "x": 246.64160000000004,
+        "y": 231.5329999999998,
+        "width": 52.59999999999997,
+        "height": 40
+      },
+      {
+        "text": "MILBONA",
+        "x": 167.294,
+        "y": 437.9724,
+        "width": 40.039999999999964,
+        "height": 10
+      },
+      {
+        "text": "Kondensmilch",
+        "x": 167.24400000000003,
+        "y": 426.4724,
+        "width": 56.77999999999999,
+        "height": 10
+      },
+      {
+        "text": "4 % Fett.",
+        "x": 167.2441,
+        "y": 415.7717,
+        "width": 25.23999999999997,
+        "height": 8
+      },
+      {
+        "text": "Je 340 g; 1 kg = 2.03",
+        "x": 167.2441,
+        "y": 406.7717,
+        "width": 60.007199999999926,
+        "height": 8
+      },
+      {
+        "text": "MILBONA",
+        "x": 14.2231,
+        "y": 437.9724,
+        "width": 40.04000000000001,
+        "height": 10
+      },
+      {
+        "text": "Butterschmalz",
+        "x": 14.173099999999998,
+        "y": 426.4724,
+        "width": 56.89,
+        "height": 10
+      },
+      {
+        "text": "Gekühlt.",
+        "x": 14.1732,
+        "y": 415.7717,
+        "width": 25.199999999999996,
+        "height": 8
+      },
+      {
+        "text": "Je 500 g; 1 kg = 11.38",
+        "x": 14.1732,
+        "y": 406.7717,
+        "width": 61.79920000000001,
+        "height": 8
+      },
+      {
+        "text": "MILBONA",
+        "x": 92.5645,
+        "y": 336.1054,
+        "width": 40.03999999999998,
+        "height": 10
+      },
+      {
+        "text": "Tasty Food",
+        "x": 92.51449999999998,
+        "y": 324.6054,
+        "width": 41.519999999999996,
+        "height": 10
+      },
+      {
+        "text": "in a Bottle",
+        "x": 92.51449999999998,
+        "y": 313.1054,
+        "width": 39.969999999999985,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 92.5146,
+        "y": 302.4047,
+        "width": 44.39920000000001,
+        "height": 8
+      },
+      {
+        "text": "Gekühlt.",
+        "x": 92.5146,
+        "y": 293.4047,
+        "width": 25.199999999999996,
+        "height": 8
+      },
+      {
+        "text": "Je 500 ml",
+        "x": 92.5146,
+        "y": 284.4047,
+        "width": 29.263999999999996,
+        "height": 8
+      },
+      {
+        "text": "zzgl. 0.25 Pfand",
+        "x": 92.5146,
+        "y": 275.4047,
+        "width": 47.23119999999999,
+        "height": 8
+      },
+      {
+        "text": "1 l = 3.98",
+        "x": 92.5146,
+        "y": 266.4047,
+        "width": 25.888000000000005,
+        "height": 8
+      },
+      {
+        "text": "MILBONA",
+        "x": 167.29410000000001,
+        "y": 633.5118,
+        "width": 40.039999999999964,
+        "height": 10
+      },
+      {
+        "text": "High Protein",
+        "x": 167.2441,
+        "y": 622.0118,
+        "width": 50.14999999999999,
+        "height": 10
+      },
+      {
+        "text": "Quark-Riegel",
+        "x": 167.2441,
+        "y": 610.5118,
+        "width": 52.46900000000002,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 167.2441,
+        "y": 599.811,
+        "width": 44.39919999999999,
+        "height": 8
+      },
+      {
+        "text": "Gekühlt.",
+        "x": 167.2441,
+        "y": 590.811,
+        "width": 25.199999999999996,
+        "height": 8
+      },
+      {
+        "text": "Je 40 g; 1 kg = 19.75",
+        "x": 167.2441,
+        "y": 581.811,
+        "width": 58.47119999999993,
+        "height": 8
+      },
+      {
+        "text": "MILBONA",
+        "x": 244.9247,
+        "y": 144.2371,
+        "width": 40.04000000000011,
+        "height": 10
+      },
+      {
+        "text": "Fettarme",
+        "x": 244.87470000000002,
+        "y": 132.7371,
+        "width": 35.11000000000001,
+        "height": 10
+      },
+      {
+        "text": "H-Milch,",
+        "x": 244.87470000000002,
+        "y": 121.2371,
+        "width": 34.5,
+        "height": 10
+      },
+      {
+        "text": "laktosefrei",
+        "x": 244.87470000000002,
+        "y": 109.7371,
+        "width": 41.98999999999999,
+        "height": 10
+      },
+      {
+        "text": "1,5 % Fett.",
+        "x": 244.8748,
+        "y": 99.0363,
+        "width": 29.34399999999997,
+        "height": 8
+      },
+      {
+        "text": "Je 1 l",
+        "x": 244.8748,
+        "y": 90.0363,
+        "width": 14.431999999999984,
+        "height": 8
+      },
+      {
+        "text": "MILBONA",
+        "x": 14.2231,
+        "y": 99.3937,
+        "width": 40.04000000000001,
+        "height": 10
+      },
+      {
+        "text": "Schlagsahne,",
+        "x": 14.173099999999998,
+        "y": 87.8937,
+        "width": 51.96000000000001,
+        "height": 10
+      },
+      {
+        "text": "laktosefrei",
+        "x": 14.173099999999998,
+        "y": 76.3937,
+        "width": 41.989999999999995,
+        "height": 10
+      },
+      {
+        "text": "Mind. 30 % Fett.",
+        "x": 14.1732,
+        "y": 65.6929,
+        "width": 47.824,
+        "height": 8
+      },
+      {
+        "text": "Je 200 g; 1 kg = 4.95",
+        "x": 14.1732,
+        "y": 56.692899999999995,
+        "width": 60.44720000000001,
+        "height": 8
+      },
+      {
+        "text": "VEMONDO",
+        "x": 392.3573,
+        "y": 327.5139,
+        "width": 43.85000000000015,
+        "height": 10
+      },
+      {
+        "text": "Veganer",
+        "x": 392.3073,
+        "y": 316.0139,
+        "width": 32.50999999999998,
+        "height": 10
+      },
+      {
+        "text": "No Milk Matcha",
+        "x": 392.3073,
+        "y": 304.5139,
+        "width": 61.58900000000002,
+        "height": 10
+      },
+      {
+        "text": "Versch. Sorten.",
+        "x": 392.3074,
+        "y": 293.8131,
+        "width": 43.919200000000046,
+        "height": 8
+      },
+      {
+        "text": "Je 330 ml",
+        "x": 392.3074,
+        "y": 284.8131,
+        "width": 28.464,
+        "height": 8
+      },
+      {
+        "text": "zzgl. 0.25 Pfand",
+        "x": 392.3074,
+        "y": 275.8131,
+        "width": 46.87120000000004,
+        "height": 8
+      },
+      {
+        "text": "1 l = 3.00",
+        "x": 392.3074,
+        "y": 266.8131,
+        "width": 26.351200000000013,
+        "height": 8
+      },
+      {
+        "text": "VEMONDO",
+        "x": 246.1601,
+        "y": 311.2859,
+        "width": 43.85000000000012,
+        "height": 10
+      },
+      {
+        "text": "Veganer Bio",
+        "x": 246.1101,
+        "y": 299.7859,
+        "width": 47.09999999999997,
+        "height": 10
+      },
+      {
+        "text": "Mandeldrink",
+        "x": 246.1101,
+        "y": 288.2859,
+        "width": 50.970000000000006,
+        "height": 10
+      },
+      {
+        "text": "ohne Zucker",
+        "x": 246.1101,
+        "y": 276.7859,
+        "width": 48.06900000000005,
+        "height": 10
+      },
+      {
+        "text": "Je 1 l",
+        "x": 246.1102,
+        "y": 266.0851,
+        "width": 14.431999999999984,
+        "height": 8
+      },
+      {
+        "text": "VEMONDO",
+        "x": 398.751,
+        "y": 475.0193,
+        "width": 43.85000000000015,
+        "height": 10
+      },
+      {
+        "text": "Bio Barista",
+        "x": 398.70099999999996,
+        "y": 463.5193,
+        "width": 42.169999999999995,
+        "height": 10
+      },
+      {
+        "text": "Haferdrink",
+        "x": 398.70099999999996,
+        "y": 452.0193,
+        "width": 42.710000000000015,
+        "height": 10
+      },
+      {
+        "text": "Je 1 l",
+        "x": 398.7011,
+        "y": 441.3185,
+        "width": 14.343999999999998,
+        "height": 8
+      },
+      {
+        "text": "Milch",
+        "x": 238.1172,
+        "y": 194.9795,
+        "width": 23.633875996536194,
+        "height": 9.749948843455538
+      },
+      {
+        "text": "aus fairer",
+        "x": 230.4564401,
+        "y": 185.1685308,
+        "width": 40.49153754687092,
+        "height": 9.749948843455538
+      },
+      {
+        "text": "Haltung",
+        "x": 233.2999762,
+        "y": 176.0920696,
+        "width": 34.70006793385833,
+        "height": 9.749948843455538
+      },
+      {
+        "text": "l)",
+        "x": 268.3479,
+        "y": 180.8849,
+        "width": 2.379247878441304,
+        "height": 4.0810426731412655
+      },
+      {
+        "text": "Frischluftstall",
+        "x": 191.9249,
+        "y": 69.6262,
+        "width": 41.380091500000006,
+        "height": 6.215
+      },
+      {
+        "text": "Zum",
+        "x": 401.5375,
+        "y": 578.3527,
+        "width": 19.29399587447403,
+        "height": 9.72970039055674
+      },
+      {
+        "text": "6. Mal",
+        "x": 391.5615,
+        "y": 563.8948,
+        "width": 41.214916765120016,
+        "height": 15.459458651582855
+      },
+      {
+        "text": "in Folge",
+        "x": 387.322621,
+        "y": 550.270788,
+        "width": 51.572754061680534,
+        "height": 15.459458651582855
+      },
+      {
+        "text": "gewonnen",
+        "x": 391.4736,
+        "y": 540.2383,
+        "width": 45.087431609839854,
+        "height": 9.72970039055674
+      },
+      {
+        "text": "uu)",
+        "x": 436.1981,
+        "y": 546.999,
+        "width": 5.291663444505859,
+        "height": 3.6244270167848596
+      },
+      {
+        "text": "Dauerhaft im Sortiment",
+        "x": 109.7753,
+        "y": 763.6576,
+        "width": 248.1677,
+        "height": 23
+      },
+      {
+        "text": "*Dieser Artikel kann aufgrund begrenzter Vorratsmenge bereits im Laufe des ersten Angebotstages ausverkauft sein",
+        "x": 14.1732,
+        "y": 35.3386,
+        "width": 237.31950000000018,
+        "height": 5.225
+      },
+      {
+        "text": "l)",
+        "x": 252.649,
+        "y": 37.0785,
+        "width": 1.590424,
+        "height": 3.0462
+      },
+      {
+        "text": "Trinkmilch im Dauersortiment zu 100% aus Deutschland und vollständig aus Haltungsform 3",
+        "x": 254.77829999999997,
+        "y": 35.3386,
+        "width": 188.85405000000011,
+        "height": 5.225
+      },
+      {
+        "text": "und höher; ausgenommen Aktionsartikel: Milbona Haltbare Milch, 1,5% Fett, 12x 1 l.",
+        "x": 17.05729999999997,
+        "y": 29.3403,
+        "width": 169.31750000000008,
+        "height": 5.225
+      },
+      {
+        "text": "uu)",
+        "x": 187.4096,
+        "y": 31.1701,
+        "width": 3.8070072,
+        "height": 3.2065
+      },
+      {
+        "text": "„Eigenmarken-Award“ für \"Vemondo\" sowie Awards für „Vemondo Bio Barista Hafer“ in Kategorie „Milch- & Molkerei-Alternativen“,",
+        "x": 191.2165,
+        "y": 29.3386,
+        "width": 258.1595829999995,
+        "height": 5.5
+      },
+      {
+        "text": "„Vemondo No Milk Matcha Erdbeere“ in Kategorie \"Getränke\". Auszeichnungen basieren zu je 50 % auf Jury-Bewertung und öffentlicher Abstimmung (ca. 100.000 Stimmen). Für Auszeichnung Bewertung der Produkte für",
+        "x": 17.060760000000016,
+        "y": 23.3381,
+        "width": 436.5470449999999,
+        "height": 5.5
+      },
+      {
+        "text": "Vorauswahl durch ProVeg Experten; anschließend Blindverkostung durch Fachjury (Kriterien: Geschmack, Textur, Geruch). Ausrichter „V-Label Awards“: ProVeg e.V. Deutschland.",
+        "x": 17.06609499999996,
+        "y": 17.337600000000002,
+        "width": 349.49584999999985,
+        "height": 5.5
+      },
+      {
+        "text": "Mehr Infos: https://awards.v-label.de/2026/de/page/gewinner-2026\"",
+        "x": 17.0554249999999,
+        "y": 11.337100000000003,
+        "width": 138.21277800000001,
+        "height": 5.5
+      },
+      {
+        "text": "DHZ – 50/2026 – ECD",
+        "x": 404.368,
+        "y": 11.3386,
+        "width": 49.17600000000006,
+        "height": 6
+      }
+    ]
+  }
+}
