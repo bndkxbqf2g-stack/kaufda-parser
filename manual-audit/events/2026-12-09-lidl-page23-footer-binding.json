@@ -1,0 +1,54 @@
+{
+  "eventType": "current-prospect-card-binding-fix",
+  "eventId": "2026-12-09-lidl-page23-footer-binding",
+  "recordedAt": "2026-12-09T14:11:02Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/lidl-page23-footer-binding-20261209",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-09",
+  "source": {
+    "officialIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-07-12-2026-12-12-2026-0a7ed8/ar/0",
+    "sourceUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-07-12-2026-12-12-2026-0a7ed8/ar/0#page=23",
+    "pdfUrl": "https://assets.leaflets.schwarz/leaflets/pdfs/01a25180-bcdf-7067-acce-1a2bad2dca9c/Aktionsprospekt-07-12-2026-12-12-2026-00.pdf",
+    "pdfSha256": "664e046ad34d76fd378b011380c18031253b2c23cc2bbc09dd3199c73192ab09",
+    "pdfByteLength": 81967837,
+    "pageCount": 80,
+    "pageNumber": 23,
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-12"
+  },
+  "independentAudit": {
+    "method": [
+      "Verified the downloaded official PDF bytes against the SHA-256 in the workflow source manifest.",
+      "Rendered page 23 and visually compared the ten visible cards with the PDF text coordinates.",
+      "Reproduced the current-main generic extractor against the exact page; it joined adjacent cards and included legal/award footer text in bottom-row cards."
+    ],
+    "expectedCards": [
+      { "product": "MILBONA Kräuter-/ Knoblauchbutter", "price": 0.99, "pack": "Je 100 g", "unitPriceText": "1 kg = 9.90" },
+      { "product": "MILBONA High Protein Quark-Riegel", "price": 0.79, "pack": "Je 40 g", "unitPriceText": "1 kg = 19.75" },
+      { "product": "MILBONA Butterschmalz", "price": 5.69, "pack": "Je 500 g", "unitPriceText": "1 kg = 11.38" },
+      { "product": "MILBONA Kondensmilch", "price": 0.69, "pack": "Je 340 g", "unitPriceText": "1 kg = 2.03" },
+      { "product": "VEMONDO Bio Barista Haferdrink", "price": 1.25, "pack": "Je 1 l", "unitPriceText": null },
+      { "product": "MILBONA Tasty Food in a Bottle", "price": 1.99, "pack": "Je 500 ml", "unitPriceText": "1 l = 3.98" },
+      { "product": "VEMONDO Veganer Bio Mandeldrink ohne Zucker", "price": 1.35, "pack": "Je 1 l", "unitPriceText": null },
+      { "product": "VEMONDO Veganer No Milk Matcha", "price": 0.99, "pack": "Je 330 ml", "unitPriceText": "1 l = 3.00" },
+      { "product": "MILBONA Schlagsahne, laktosefrei", "price": 0.99, "pack": "Je 200 g", "unitPriceText": "1 kg = 4.95" },
+      { "product": "MILBONA Fettarme H-Milch, laktosefrei", "price": 1.09, "pack": "Je 1 l", "unitPriceText": null }
+    ]
+  },
+  "localCorrectionEvidence": {
+    "method": "Hash-bound printed-card regions for this exact PDF edition; other page 23 PDF hashes remain unknown-layout.",
+    "matchedExpectedCards": 10,
+    "unmatchedPriceAnchors": 0,
+    "footerTextExcludedFromMilkCards": true,
+    "unknownPdfHashesFailClosed": true,
+    "targetedTests": { "passed": 2, "failed": 0 }
+  },
+  "remainingLimits": [
+    "The national Lidl issue still does not verify the configured branch location; this does not make these offers planning-ready.",
+    "This geometry is verified only for this exact PDF hash; future editions remain unknown until independently checked.",
+    "The other pages and four other markets still require the daily review and independent acceptance."
+  ],
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false
+}
