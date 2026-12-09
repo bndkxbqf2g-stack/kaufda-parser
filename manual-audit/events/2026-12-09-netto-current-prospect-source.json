@@ -41,6 +41,34 @@
       "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48256459022"
     }
   ],
-  "status": "source-refreshed; a parser run on this branch is still required to validate card extraction and report output",
-  "publication": "not performed"
+  "status": "HZ50 source selection and PDF extraction confirmed for storeid 4371; Netto remains incomplete because no offer cards have independent card-coverage acceptance.",
+  "publication": "not performed",
+  "verificationRun": {
+    "id": 48264714904,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48264714904",
+    "parserCommit": "d012acc11621d05c0f6b0b30792bea21535cda6f",
+    "targetDate": "2026-12-09",
+    "reportArtifact": "parser-review-48264714904",
+    "reportArtifactSha256": "4b0034353f3be3e202e7a05cd8b61cc2c46a981b98ccf4478ee7c3a991342c18",
+    "reportCandidateCount": 883,
+    "reviewDataComplete": false,
+    "reviewItemsTruncated": false,
+    "netto": {
+      "sourceStatus": "available",
+      "sourceVersion": "HZ50",
+      "pdfSha256": "419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a",
+      "pagesRead": 76,
+      "pagesExpected": 76,
+      "recognizedOfferCount": 62,
+      "uncertainCount": 461,
+      "unrecognizedCount": 417,
+      "reviewItemCount": 477,
+      "cardCoverageStatus": "pages-read-cards-not-verified"
+    },
+    "incompleteMarkets": {
+      "Aldi-Sued-Zellingen": "Official issue not listed for target date; KaufDA fallback offer view not visible.",
+      "Kaufland-Wuerzburg": "Official viewer API returned HTTP 404."
+    },
+    "publication": "verify-feed and publish jobs skipped"
+  }
 }
