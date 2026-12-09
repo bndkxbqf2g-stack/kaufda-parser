@@ -343,7 +343,7 @@ const VERIFIED_NETTO_PAGE_4_AUDIT = Object.freeze({
   pdfSha256: '419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a',
   viewerPath: '/hz50_kisa_grp66c5ff1088d6943c381e/page/1',
   cards: Object.freeze([
-    ['netto-hz50-p4-lemons', 'Zitronen', 'Italien/Spanien, Kl. I', '500 g', 1.11, null, '(2.22 / kg)', 1.49]
+    ['netto-hz50-p4-lemons', 'Zitronen', 'Italien/Spanien, Kl. I', '500 g Netz', 1.11, null, '(2.22 / kg)', 1.49]
   ])
 });
 
