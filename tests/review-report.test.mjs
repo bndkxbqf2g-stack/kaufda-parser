@@ -62,6 +62,49 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
   assert.equal(report.markets[0].candidates[0].sourceReference.pageNumber, 3);
 });
 
+test('unkannte Layouts und mehrdeutige Produkt-/Preisbindungen werden als konkrete Review-Blocker ausgewiesen', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{
+          marketKey: 'Lidl-Zellingen',
+          sourceMode: 'lidl-official-prospect',
+          sourceStatus: 'available',
+          officialIssueUrl: 'https://www.lidl.de/l/prospekte/test/ar/0',
+          warnings: ['Unbekannte Lidl-Layouts: S. 9 (ambiguous-column-alignment), S. 15 (overlapping-column-spacing).'],
+          reviewItemCount: 1,
+          reviewItemsTruncated: false
+        }],
+        reviewItems: [{
+          id: 'lidl-ambiguous-1',
+          name: 'Zitronen',
+          price: 1.11,
+          sourcePage: 'https://www.lidl.de/l/prospekte/test/ar/0#page=17',
+          sourcePageNumber: 17,
+          reasons: ['Produkt-, Preis- und Kartenbindung bleibt wegen räumlich nicht vollständig bestätigter PDF-Karte prüfpflichtig.']
+        }],
+        offers: []
+      }
+    }
+  });
+
+  const blockers = report.markets[0].reviewBlockers;
+  assert.equal(blockers.length, 3);
+  assert.equal(report.reviewBlockerCount, 3);
+  assert.equal(report.blockerCount, 3);
+  assert.deepEqual(blockers.map((item) => item.type), [
+    'ambiguous-product-price-binding',
+    'unknown-layout',
+    'unknown-layout'
+  ]);
+  assert.equal(blockers[0].sourceReference.pageNumber, 17);
+  assert.equal(blockers[0].candidateFingerprint, report.markets[0].candidates[0].fingerprint);
+  assert.deepEqual(blockers.slice(1).map((item) => item.sourceReference.pageNumber), [9, 15]);
+  assert.match(blockers[1].sourceReference.url, /#page=9$/);
+  assert.ok(blockers.every((item) => item.id.length === 64));
+});
+
 test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unvollständig', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Lidl-Zellingen', 'Aldi-Sued-Zellingen'],
