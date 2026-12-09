@@ -51,7 +51,7 @@ test('freigegebenes Pfannengericht mit belegter Gewichtsspanne ist planungsberei
   assert.equal(offer.loyaltyPrice, 2.29);
   assert.equal(offer.fieldStatus.packSize, 'ambiguous');
   assert.match(offer.packSize, /375.*500/);
-  assert.equal(offer.marketLocationStatus, 'matched');
+  assert.equal(offer.evidence.market.locationStatus, 'matched');
   assert.equal(offer.sourcePage, sourcePage);
   assert.equal(offer.planningStatus, 'ready');
   assert.equal(offer.status, 'verified');
