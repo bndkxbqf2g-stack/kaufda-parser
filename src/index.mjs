@@ -3091,7 +3091,7 @@ async function scanKauflandOfficialIndex(market, config, planningDate) {
   const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
   const base = {
     sourceMode: 'kaufland-official-index',
-    sourceUrl: market.officialViewerUrl,
+    sourceUrl: collected.flyer?.viewerUrl ?? market.officialViewerUrl ?? market.officialStoreUrl,
     officialIssueUrl: collected.flyer?.viewerUrl ?? null,
     sourceStatus: collected.status,
     collectionMode: 'official-prospect',
@@ -3411,7 +3411,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       }
       if (market.sourceMode === 'kaufland-official-index') {
         try { Object.assign(result, await scanKauflandOfficialIndex(market, config, planningDate)); }
-        catch (error) { result.sourceMode = market.sourceMode; result.sourceUrl = market.officialViewerUrl ?? null; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
+        catch (error) { result.sourceMode = market.sourceMode; result.sourceUrl = market.officialViewerUrl ?? market.officialStoreUrl ?? null; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
         result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
       }
       if (market.sourceMode === 'lidl-official-prospect') {
@@ -3716,8 +3716,8 @@ export function validateConfig(configInput) {
       errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
     }
     if (market.sourceMode === 'kaufland-official-index'
-        && (!isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier)
-          || market.officialFlyerIdentifier !== 'DE_de_KDZ1_5103_D49'
+        && ((market.officialViewerUrl && !isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier))
+          || (market.officialFlyerIdentifier && !/^DE_de_KDZ1_5103_D\d+$/.test(market.officialFlyerIdentifier))
           || market.officialStoreId !== '5103'
           || !/^https:\/\/filiale\.kaufland\.de\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(String(market.officialStoreUrl ?? ''))
           || !/Nürnberger Straße 12/i.test(String(market.officialAddress

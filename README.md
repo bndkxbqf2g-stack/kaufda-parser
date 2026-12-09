@@ -158,6 +158,8 @@ Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `ede
 
 Die Gesamtfeedprüfung verlangt jeden konfigurierten Markt genau einmal, einen bestätigten Standort und mindestens eine erkannte Karte mit Produkt und Preis pro Markt. Eine ausgewiesene Kartenzielzahl muss erreicht sein. Planungsbereite Angebote müssen zum Markt passen und am Prüftag gültig sein, soweit ein Gültigkeitszeitraum sichtbar ist. Eine reine Prospektseitenzahl wird weiterhin getrennt dokumentiert.
 
+Der Kaufland-Prospekt für Würzburg-Grombühl wird täglich über die offizielle Filialseite der Nürnberger Straße 12 ausgewählt. Die Wochenkennung wird nicht fest in der Konfiguration gespeichert: Der Parser liest dort die offiziellen DE5103-Viewerlinks und verwendet nur eine Ausgabe, deren API-Metadaten das Zieldatum und die Filialregion bestätigen. Fehlt der Standortbeleg, gibt es keinen passenden Prospekt oder passen mehrere Ausgaben, bleibt der Markt ein Fehler-/Prüfblocker.
+
 Bei fehlgeschlagenen Märkten enthält die Verify-Fehlermeldung zusätzlich die gespeicherten Fehler der Primär- und Fallbackquelle. So bleibt erkennbar, ob etwa die offizielle Quelle oder die KaufDA-Erfassung ausgefallen ist; die zusätzliche Diagnose gibt keinen fehlgeschlagenen Feed frei.
 
 Die PWA kann den öffentlichen Rohfeed später ohne eigenen Server beziehen:
