@@ -139,7 +139,7 @@ Ein weiterer Kachellauf vom `2026-11-26` für dieselbe sichtbare Kaufland-Filial
 
 ## Täglicher kostenloser Workflow
 
-`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC und kann zusätzlich manuell über **Actions → KaufDA-Angebote aktualisieren → Run workflow** gestartet werden.
+`.github/workflows/kaufda-offers.yml` läuft täglich um 05:15 UTC für den bestehenden Angebotsfeed und zusätzlich um 07:15 UTC für einen getrennten, nicht veröffentlichenden Fünf-Märkte-Prüflauf. Der zweite Lauf erzeugt ebenfalls `parser-review-<run-id>` und markiert in `parser-review.json` ausdrücklich `workflow.purpose=daily-nonpublishing-review` sowie `workflow.publishEnabled=false`. Manuelle Prüfungen lassen sich über **Actions → KaufDA-Angebote aktualisieren → Run workflow** starten.
 
 Der Workflow:
 
@@ -154,7 +154,7 @@ Der Workflow:
 9. lässt unvollständige Läufe sichtbar, behauptet aber keine Vollständigkeit;
 10. überschreibt die bestehende Datei bei einem vollständig fehlgeschlagenen Lauf nicht.
 
-Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `edeka`, `netto` oder `kaufland`) auswählen. Ein Einzellauf erstellt nur ein Marktartefakt. `all-check` erfasst alle fünf Märkte parallel und legt den geprüften Gesamtfeed als Aktionsartefakt `verified-market-feed` ab. `all` und der tägliche Zeitplan veröffentlichen den geprüften Gesamtfeed zusätzlich als `generated/offers.json`. Der manuelle Standard bleibt `kaufland`.
+Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `edeka`, `netto` oder `kaufland`) auswählen. Ein Einzellauf erstellt nur ein Marktartefakt. `all-check` erfasst alle fünf Märkte parallel und legt den geprüften Gesamtfeed als Aktionsartefakt `verified-market-feed` ab, veröffentlicht ihn aber nicht. Der tägliche Lauf um 05:15 UTC und `all` auf dem freigegebenen Branch behalten den bestehenden Veröffentlichungsweg. Der tägliche Lauf um 07:15 UTC verwendet `all-check` und kann den Feed nicht veröffentlichen. Der manuelle Standard bleibt `kaufland`.
 
 Die Gesamtfeedprüfung verlangt jeden konfigurierten Markt genau einmal, einen bestätigten Standort und mindestens eine erkannte Karte mit Produkt und Preis pro Markt. Eine ausgewiesene Kartenzielzahl muss erreicht sein. Planungsbereite Angebote müssen zum Markt passen und am Prüftag gültig sein, soweit ein Gültigkeitszeitraum sichtbar ist. Eine reine Prospektseitenzahl wird weiterhin getrennt dokumentiert.
 

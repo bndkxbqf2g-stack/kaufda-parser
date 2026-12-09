@@ -13,6 +13,11 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
     parserCommit: 'abc123',
     workflowRunId: '77',
     workflowRunUrl: 'https://github.com/example/repo/actions/runs/77',
+    workflowEvent: 'schedule',
+    workflowSchedule: '15 7 * * *',
+    runScope: 'all-check',
+    runPurpose: 'daily-nonpublishing-review',
+    publishEnabled: false,
     marketDocuments: {
       'Netto-Thuengersheim': {
         summary: { reviewItemsTruncated: false },
@@ -41,6 +46,13 @@ test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Dedupliz
   assert.equal(report.candidateCount, 1);
   assert.equal(report.parserVersion, '0.2.0');
   assert.equal(report.parserCommit, 'abc123');
+  assert.deepEqual(report.workflow, {
+    event: 'schedule',
+    schedule: '15 7 * * *',
+    scope: 'all-check',
+    purpose: 'daily-nonpublishing-review',
+    publishEnabled: false
+  });
   assert.equal(report.markets[0].candidates[0].product, 'Zitronen');
   assert.deepEqual(report.markets[0].candidates[0].reasons, ['Preisanker ist in der Kartenregion nicht eindeutig.']);
   assert.equal(report.markets[0].candidates[0].fingerprint.length, 64);
