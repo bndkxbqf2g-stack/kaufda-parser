@@ -454,7 +454,10 @@ export async function collectKauflandOfficialProspect({
   let resolvedViewerUrl = viewerUrl;
   let resolvedIdentifier = flyerIdentifier ?? flyerIdentifierFromViewerUrl(safeHttpsUrl(viewerUrl, VIEWER_HOST));
   let collectedFromDiscovery = null;
-  if (!resolvedViewerUrl || !resolvedIdentifier) {
+  // The official store page is the source of truth for the current edition.
+  // Never let a configured weekly viewer URL/identifier pin the parser to an
+  // expired issue when the branch page is available.
+  if (storeUrl && expectedAddress) {
     if (locationStatus !== 'matched' || !storePageHtml) {
       throw new Error('Kaufland-Ausgabe kann ohne bestätigte offizielle Filialseite nicht dynamisch ausgewählt werden.');
     }
@@ -491,6 +494,8 @@ export async function collectKauflandOfficialProspect({
     resolvedViewerUrl = matches[0].viewerUrl;
     resolvedIdentifier = matches[0].flyerIdentifier;
     collectedFromDiscovery = matches[0].collected;
+  } else if (!resolvedViewerUrl || !resolvedIdentifier) {
+    throw new Error('Kaufland-Ausgabe kann ohne bestätigte offizielle Filialseite nicht dynamisch ausgewählt werden.');
   }
 
   const viewer = safeHttpsUrl(resolvedViewerUrl, VIEWER_HOST);

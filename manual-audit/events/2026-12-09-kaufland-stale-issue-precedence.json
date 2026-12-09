@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "kaufda-parser-source-audit/v1",
+  "observedAt": "2026-12-09",
+  "market": "Kaufland Würzburg-Grombühl",
+  "storeId": "5103",
+  "officialStoreUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+  "targetDate": "2026-12-09",
+  "evidenceType": "resolver-regression-fixture",
+  "fixture": {
+    "staleConfiguredFlyerIdentifier": "DE_de_KDZ1_5103_D49",
+    "currentOfficialStorePageFlyerIdentifier": "DE_de_KDZ1_5103_D50",
+    "currentIssueValidity": ["2026-12-06", "2026-12-12"]
+  },
+  "expectedBehavior": "When the official store page and branch address are configured, resolve the unique official issue covering targetDate from that page, even if stale weekly viewer fields are supplied; reject zero or multiple matching issues.",
+  "verifiedBy": [
+    "tests/kaufland-official.test.mjs",
+    "tests/parser.test.mjs"
+  ],
+  "feedPublished": false,
+  "parserRunStarted": false
+}

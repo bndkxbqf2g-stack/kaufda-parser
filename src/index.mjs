@@ -12,7 +12,7 @@ import {
   selectAldiProspectForDate
 } from './aldi-official.mjs';
 import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
-import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl, kauflandDetailLinkStatus } from './kaufland-official.mjs';
+import { collectKauflandOfficialProspect, kauflandDetailLinkStatus } from './kaufland-official.mjs';
 import {
   collectLidlOfficialProspect,
   extractLidlProspectPageCards,
@@ -3733,14 +3733,14 @@ export function validateConfig(configInput) {
       errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
     }
     if (market.sourceMode === 'kaufland-official-index'
-        && ((market.officialViewerUrl && !isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier))
-          || (market.officialFlyerIdentifier && !/^DE_de_KDZ1_5103_D\d+$/.test(market.officialFlyerIdentifier))
+        && (market.officialViewerUrl != null
+          || market.officialFlyerIdentifier != null
           || market.officialStoreId !== '5103'
           || !/^https:\/\/filiale\.kaufland\.de\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(String(market.officialStoreUrl ?? ''))
           || !/Nürnberger Straße 12/i.test(String(market.officialAddress
             ?? market.location?.address
             ?? `${market.location?.street ?? ''} ${market.location?.streetNumber ?? ''}`)))) {
-      errors.push(`markets[${index}] benötigt für kaufland-official-index den verifizierten Prospektviewer 5103 und die Zieladresse Nürnberger Straße 12`);
+      errors.push(`markets[${index}] benötigt für kaufland-official-index die offizielle Filialseite 5103 und die Zieladresse Nürnberger Straße 12; wechselnde Viewer-Kennungen dürfen nicht fest konfiguriert werden`);
     }
     if (market.sourceMode === 'lidl-official-prospect' && (!isLidlProspectIndexUrl(market.officialProspectUrl)
         || !isLidlOfficialUrl(market.officialStoreUrl) || !market.officialAddress)) {
