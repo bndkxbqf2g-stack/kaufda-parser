@@ -1,0 +1,153 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages16-17-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T06:00:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "c3f6e33f431cd2542d840727510482acc5d36ac8",
+  "scope": "Lidl Zellingen pages 16-17",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/static/assets/Prospekt_KW49_2026.pdf",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPages": 78,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentExpected": {
+    "page16": [
+      {
+        "product": "KERRYGOLD extra XXL",
+        "pack": "400 g",
+        "price": "1.99 EUR",
+        "conditions": "standard price"
+      },
+      {
+        "product": "FREIXENET Sekt",
+        "pack": "0.75 l",
+        "price": "3.69 EUR",
+        "conditions": "standard price"
+      },
+      {
+        "product": "Nescafé Classic",
+        "pack": "200 g",
+        "price": "5.99 EUR",
+        "conditions": "Lidl Plus 4.99 EUR; normal 5.99 EUR"
+      }
+    ],
+    "page17": [
+      {
+        "product": "MILKA/DAIM/ALMONDY Torte",
+        "pack": "400/420 g",
+        "price": "4.44 EUR"
+      },
+      {
+        "product": "ERGÜLLÜ Antipasti Creme",
+        "pack": "125/200 g",
+        "price": "1.99 EUR"
+      },
+      {
+        "product": "Milka Tafelschokolade",
+        "pack": "250/275/276/300 g",
+        "price": "3.29 EUR",
+        "conditions": "Lidl Plus 2.99 EUR; UVP 4.99 EUR"
+      },
+      {
+        "product": "APPEL Zarte Filets vom Hering",
+        "pack": "200 g",
+        "price": "1.11 EUR"
+      },
+      {
+        "product": "CHESTER'S Mega Balls/Mega Twisted",
+        "pack": "100/80 g",
+        "price": "1.29 EUR"
+      },
+      {
+        "product": "OREO Kekse",
+        "pack": "154/157 g",
+        "price": "1.49 EUR",
+        "conditions": "Lidl Plus 1.19 EUR"
+      },
+      {
+        "product": "MÖVENPICK Café/Espresso",
+        "pack": "1 kg",
+        "price": "13.99 EUR"
+      },
+      {
+        "product": "WEIHENSTEPHAN Haltbare Milch",
+        "pack": "1 l",
+        "price": "0.99 EUR"
+      },
+      {
+        "product": "Sanella",
+        "pack": "400 g",
+        "price": "2.19 EUR",
+        "conditions": "Lidl Plus 1.19 EUR"
+      },
+      {
+        "product": "Bumbu Rum & Co The Original",
+        "pack": "0.7 l",
+        "price": "26.99 EUR"
+      },
+      {
+        "product": "Ballantine's Finest Blended Scotch Whisky",
+        "pack": "0.7 l",
+        "price": "10.99 EUR"
+      },
+      {
+        "product": "Bertolli Olivenöl",
+        "pack": "500 ml",
+        "price": "7.99 EUR",
+        "conditions": "Lidl Plus 5.99 EUR"
+      }
+    ]
+  },
+  "parserArtifact": {
+    "path": "/tmp/lidl-artifact/parts/Lidl-Zellingen.json",
+    "targetPageCount": 0,
+    "completeness": "incomplete",
+    "planningReady": 0,
+    "reviewOnlyRecords": {
+      "page16": 3,
+      "page17": 8,
+      "total": 11
+    },
+    "promotedOffers": {
+      "page16": 2,
+      "page17": 4,
+      "total": 6
+    },
+    "rawCardRecords": 15,
+    "page16": {
+      "issues": [
+        "KERRYGOLD record has price/pack but no product and remains review-only",
+        "Nescafé is malformed as 'Preisvorteil gegenüber dem Grundpreis einer Standardpackung'; no safe product binding, review-only",
+        "FREIXENET is present but review-only"
+      ]
+    },
+    "page17": {
+      "issues": [
+        "Milka, Mövenpick, Weihenstephan and Bertolli promoted but remain needs-review",
+        "Torte, Ergüllü, Appel, Chester's, Oreo, Sanella, Bumbu and Ballantine's are review-only",
+        "App prices remain conditional and were not treated as standalone prices"
+      ]
+    }
+  },
+  "reconciliation": {
+    "expectedCards": 15,
+    "rawRecords": 15,
+    "missingCards": 0,
+    "extraCards": 0,
+    "wrongPriceOrPackBindings": 0,
+    "readyCards": 0,
+    "reviewCards": 15,
+    "conclusion": "All 15 visible food/drink cards are represented as raw/review records, but no card is independently safe for planning-ready output. Page-level completeness remains unproven because artifact targetCardCount=0 and review list is truncated."
+  },
+  "tests": {
+    "command": "node --test tests/lidl-official.test.mjs tests/parser.test.mjs",
+    "result": "passed",
+    "config": "node src/cli.mjs validate --config kaufda-parser.config.json",
+    "configResult": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "decision": "No parser change justified by this package. Keep needs-review and incomplete; do not run all-check, merge, or publish."
+}

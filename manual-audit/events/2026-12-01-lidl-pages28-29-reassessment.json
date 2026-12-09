@@ -1,0 +1,185 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages28-29-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "source": {
+    "type": "official-lidl-pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pageCount": 78,
+    "validity": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    },
+    "renderedPages": [
+      {
+        "page": 28,
+        "path": "/tmp/lidl-page28-28.png"
+      },
+      {
+        "page": 29,
+        "path": "/tmp/lidl-page28-29.png"
+      }
+    ]
+  },
+  "method": [
+    "Independent visual reading of the original rendered PDF pages before comparing parser output.",
+    "PDF text extraction was checked with the current generic Lidl layout detector.",
+    "Nonfood cards were counted separately and no parser record was treated as an independent target."
+  ],
+  "independentSoll": {
+    "page28": {
+      "foodCards": 5,
+      "cards": [
+        {
+          "product": "Deluxe Salami Trio",
+          "pack": "120 g",
+          "regularPrice": 2.99,
+          "conditions": "from Mon 30.11.; food"
+        },
+        {
+          "product": "Deluxe Gourmet-Salami",
+          "pack": "80 g",
+          "regularPrice": 1.99,
+          "conditions": "from Mon 30.11.; food"
+        },
+        {
+          "product": "Deluxe Salami, French style",
+          "pack": "200 g",
+          "regularPrice": 3.49,
+          "conditions": "from Mon 30.11.; food"
+        },
+        {
+          "product": "Deluxe Paleta Serrana Reserva",
+          "pack": "from 3.75 kg, 1 piece",
+          "regularPrice": 47.99,
+          "promoPrice": 42.99,
+          "conditions": "Lidl Plus; -5 EUR; food"
+        },
+        {
+          "product": "Deluxe Ziegenfrischkäse",
+          "pack": "150 g",
+          "regularPrice": 3.99,
+          "conditions": "from Mon 30.11.; food"
+        }
+      ]
+    },
+    "page29": {
+      "foodCards": 8,
+      "cards": [
+        {
+          "product": "Deluxe Pizza, assorted",
+          "pack": "430/470 g",
+          "regularPrice": 3.99,
+          "promoPrice": 3.29,
+          "conditions": "Lidl Plus; food"
+        },
+        {
+          "product": "Deluxe fresh filled egg pasta",
+          "pack": "250 g",
+          "regularPrice": null,
+          "promoPrice": 1.99,
+          "conditions": "food"
+        },
+        {
+          "product": "Deluxe Pesto, assorted",
+          "pack": "190 g",
+          "regularPrice": null,
+          "promoPrice": 1.99,
+          "conditions": "food"
+        },
+        {
+          "product": "Deluxe Stracciatella di Burrata",
+          "pack": "140 g",
+          "regularPrice": null,
+          "promoPrice": 1.99,
+          "conditions": "food"
+        },
+        {
+          "product": "Deluxe Parmigiano Reggiano",
+          "pack": "100 g",
+          "regularPrice": null,
+          "promoPrice": 2.69,
+          "conditions": "food"
+        },
+        {
+          "product": "Deluxe Tête de Moine AOP",
+          "pack": "400 g",
+          "regularPrice": null,
+          "promoPrice": 12.99,
+          "conditions": "food"
+        },
+        {
+          "product": "Vita d’Or Nussöl",
+          "pack": "250 ml",
+          "regularPrice": null,
+          "promoPrice": 3.49,
+          "conditions": "food"
+        },
+        {
+          "product": "Deluxe Carpaccio",
+          "pack": "120 g",
+          "regularPrice": null,
+          "promoPrice": 3.99,
+          "conditions": "food"
+        }
+      ]
+    }
+  },
+  "parserComparison": {
+    "page28": {
+      "currentGenericExtraction": {
+        "status": "unknown-layout",
+        "reason": "inconsistent-column-count",
+        "cards": 0,
+        "unmatchedPriceAnchors": 5
+      },
+      "historicalArtifact": {
+        "records": 4,
+        "observations": [
+          "Salami Trio 2.99 was present.",
+          "French-style salami 3.49 was present.",
+          "A malformed 'Ab Mo. 30.11.' record with price 1.99 had no product/pack binding.",
+          "Ziegenfrischkäse was present with 150 g but the offer price was read from the '-5 EUR' Lidl Plus saving instead of 3.99."
+        ]
+      },
+      "missingFromHistoricalArtifact": [
+        "Deluxe Gourmet-Salami 80 g at 1.99",
+        "Deluxe Paleta Serrana Reserva 42.99 Lidl Plus / 47.99 reference"
+      ],
+      "falseOrUnbound": [
+        "Ziegenfrischkäse price must be 3.99; '-5 EUR' is a condition/discount, not the offer price.",
+        "The standalone date text must not become an offer."
+      ]
+    },
+    "page29": {
+      "currentGenericExtraction": {
+        "status": "unknown-layout",
+        "reason": "sparse-or-single-row-prices",
+        "cards": 0,
+        "unmatchedPriceAnchors": 8
+      },
+      "historicalArtifact": {
+        "records": 0
+      },
+      "missingCards": 8
+    }
+  },
+  "decision": {
+    "page28": "incomplete; all five independent food cards are evidenced, but historical artifact has two missing cards and two binding/price errors.",
+    "page29": "incomplete; eight independent food cards are evidenced and none were emitted by the historical artifact.",
+    "codeChange": "none; the generic detector correctly fails closed for these irregular layouts. A safe layout-specific fix requires a separate reproducible card-boundary implementation and regression fixture.",
+    "acceptanceImpact": "Lidl remains incomplete and the five-market acceptance remains blocked."
+  },
+  "checks": {
+    "localReproduction": {
+      "command": "node --input-type=module (readLidlPdfPages + extractLidlProspectPageCards on pages 28-29)",
+      "result": "page28 unknown-layout/inconsistent-column-count; page29 unknown-layout/sparse-or-single-row-prices; no ready cards"
+    },
+    "tests": "not rerun in this documentation-only package",
+    "allCheck": "not started"
+  },
+  "nextBoundedStep": "Create a page28-29 golden fixture from the official PDF and implement/test one explicit irregular-layout region map that binds each price and condition to its own visible card; keep unresolved fields needs-review."
+}

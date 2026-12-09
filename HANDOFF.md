@@ -79,6 +79,20 @@ Die eigentliche Vorratskompass-PWA ist nicht in diesem Repository enthalten. Der
 4. Abhängigkeitsaudit erneut ausführen, sobald `registry.npmjs.org` aus der Umgebung erreichbar ist.
 5. Für ein PWA-Audit das separate Vorratskompass-PWA-Repository verbinden.
 
+## Lidl-Prospektpilot (29.11.2026)
+
+Der Adaptercode in PR #22 (`codex/lidl-official-prospect`, Code-Commit `3e73290ab9431d230e31ba84aaeaa54d8ba19386`; PR bleibt Draft) liest für den expliziten Planungstag den offiziellen nationalen Lidl-Prospekt als PDF und segmentiert sichtbare Angebotskarten anhand ihrer Seitenpositionen. Golden Fixtures decken die Seiten 17–20 und 22 ab: 40 manuell erwartete Lebensmittel-/Getränkekarten und drei getrennte Nonfood-/Tierfutter-Nachbarkarten. Seite 20 nutzt wegen ihres abweichenden Layouts eigene Kartenfelder; mehrere Packungsgrößen auf Milka- und Aoste-Karten bleiben prüfpflichtig. Seite 21 wurde visuell geprüft und enthält Lidl-Plus-Tank-/Mitgliedsvorteile statt Lebensmittelangebote. Auf Seite 19 ist die nur im Packungsbild sichtbare Thomy-Promotion `+20% GRATIS` weiterhin nicht zuverlässig als Text belegt.
+
+Ein Live-CLI-Einzelmarktlauf für den 30.11.2026 las 78/78 PDF-Seiten, segmentierte 43 Kartenfelder auf den fünf Prospektseiten und erkannte dort 40/40 erwartete Lebensmittel-/Getränkekarten; drei benachbarte Nonfood-/Tierfutter-Karten wurden ausgeschlossen. Seite 21 wurde zusätzlich manuell als Nicht-Lebensmittelvorteilsseite geprüft. 11 Fälle wurden als `food`, 29 als `uncertain` eingestuft; 0 sind planungsbereit. Die übrigen 72 Seiten sind noch nicht auf Angebotskarten geprüft. Der nationale Prospekt bestätigt außerdem nicht die Filiale Am Güßgraben 2, sodass der Standort `unknown` und die Gesamtabdeckung `incomplete` bleibt. Es wurde kein Gesamtfeed erzeugt oder veröffentlicht.
+
+Auf Code-Commit `3e73290ab9431d230e31ba84aaeaa54d8ba19386` bestanden 105 Tests, die Konfigurationsvalidierung und CI-Lauf #46236943303. Dieser Pilot ist keine vollständige Lidl- oder Fünf-Markt-Abnahme. Die 209 Einträge aus `flyer.products` sind Online-Shop-Katalogprodukte ohne belastbare Zuordnung zu sichtbaren Prospektkarten und werden dafür nicht verwendet.
+
+## Integrationsstand PR #23 (29.11.2026)
+
+Der gemeinsame Branch `codex/offer-feed-unified` steht auf Commit `17d55508271352e655228c3e288501cee71315d3` (PR #23 bleibt Draft; dieser Head ändert nur die Übergabedokumente). Workflow #46241912100 wurde anhand aller fünf Marktartefakte geprüft. ALDI und EDEKA nutzten den gekennzeichneten KaufDA-Fallback nach HTTP 403 der offiziellen Quelle; Kaufland nutzte den offiziellen Viewerindex 5103; Netto war `incomplete`; Lidl brach bei `offers[29]` an einer widersprüchlichen Lidl-Plus-Preisrelation ab. Die ursprünglichen Verify-Fehler für ALDI/EDEKA/Kaufland waren Schemaabweichungen der neuen Quellwerte.
+
+In den Commits `e35ac39` und `8ffa6bd` sind die Quellwerte und Kaufland-Hosts im Schema freigegeben, Fallback-/Primärquelle in `sourceProvenance` vereinheitlicht, ALDI/EDEKA ohne Kartenabdeckung gegen `complete` gesperrt, der Lidl-Plus-Fall als `needs-review` abgesichert und die Marktartefakte für den Merge unter `generated/parts`/`generated/diagnostics` korrekt strukturiert. `npm test`, Konfigurationsvalidierung und `git diff --check` waren lokal erfolgreich; CI-Lauf [#46243792801](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46243792801) war erfolgreich. Ein vollständiger `all-check` für `2026-11-30` ist noch nicht verifiziert; kein Feed wurde veröffentlicht.
+
 ## Lokale Prüfkommandos
 
 ```sh

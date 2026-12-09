@@ -1,0 +1,22 @@
+{
+  "eventType": "implementation-and-audit",
+  "eventId": "lidl-pages36-38-layout-review-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "commits": {
+    "code": "5284c459ebb6b36f2505a674488d5f31c3cfdcd9",
+    "tests": "399e66c21b7a5fd4768511321af640b1a149684f"
+  },
+  "sourceSha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+  "change": "Permit a single stable row of at least three price anchors, but force every emitted card to needs-review. This exposes simple three-card pages without relaxing promotion safety.",
+  "verification": {
+    "page36": "3 cards emitted, 0 unmatched anchors, all needs-review",
+    "page37": "4 cards emitted, 0 unmatched anchors, all needs-review",
+    "page38": "still unknown-layout/irregular-column-spacing, 9 unmatched anchors",
+    "regression": "single-row three-card fixture passes",
+    "local": "npm test 10/10 files passed; config valid; git diff --check passed"
+  },
+  "acceptance": "Page38 and all remaining unknown layouts still require bounded review; complete Lidl and five-market acceptance remain open. No all-check."
+}

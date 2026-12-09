@@ -1,0 +1,18 @@
+{
+  "eventType": "implementation-verification",
+  "eventId": "lidl-variable-grid-sparse-guard-2026-12-01",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pullRequest": 23,
+  "commit": "f429590e2ff3dcbe14f416f2346290a82d3d7c56",
+  "change": "Kept the variable-row detector fail-closed for sparse hero/banner layouts: a single complete row across five rows remains unknown; the bounded two-row 2→3 pattern remains review-only.",
+  "verification": {
+    "localCommand": "npm test && node src/cli.mjs validate --config kaufda-parser.config.json && git diff --check",
+    "result": "10 test files passed; configuration valid for 5 markets; diff check passed.",
+    "page28": "grid-detected, 5 cards, all needs-review",
+    "page29": "grid-detected, 8 cards, all needs-review",
+    "page20": "unknown-layout, preserving existing irregular-layout guard"
+  },
+  "acceptanceImpact": "This improves review visibility without promoting ambiguous cards. Full Lidl and five-market acceptance remain open; no all-check started."
+}

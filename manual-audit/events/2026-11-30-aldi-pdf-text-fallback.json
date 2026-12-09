@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "event": "aldi-pdf-text-fallback",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "implementation": {
+    "files": [
+      "src/aldi-official.mjs",
+      "src/index.mjs",
+      "tests/aldi-official.test.mjs",
+      "tests/parser.test.mjs"
+    ],
+    "source": "official ALDI Süd PDF /tmp/prospect_sources/aldi-2026-11-30.pdf.actual",
+    "page": 5,
+    "independentSoll": "manual-audit/aldi-pages4-5-audit.json",
+    "missingCards": [
+      "HEINZ Tomato Ketchup 400 ml – 1,49 €",
+      "DR. OETKER Backmischung 380/430 g – 2,00 €"
+    ],
+    "extraction": "PDF text geometry fallback recovers same-page candidates; explicit bindingStatus=needs-review",
+    "safety": "assessOffer blocks planningStatus=ready when bindingStatus=needs-review; no classification relaxation"
+  },
+  "verification": {
+    "targeted": "node tests/aldi-official.test.mjs: 12/12 passed",
+    "full": "npm test: 9/9 test files passed",
+    "diffCheck": "git diff --check: passed",
+    "page5Observed": [
+      "MELITTA Filterkaffee",
+      "HEINZ Tomato Ketchup",
+      "IGLO Rahm-Spinat",
+      "PURINA ONE Bifensis Adult",
+      "FUZE TEA Eistee",
+      "DR. OETKER Backmischung"
+    ],
+    "nonFoodOrUnclear": "non-food/ambiguous cards remain review-only or filtered; no ready promotion"
+  },
+  "status": "incomplete",
+  "remaining": [
+    "ALDI full 34-page independent card acceptance",
+    "Netto full PDF card binding",
+    "Lidl unknown layouts",
+    "EDEKA physical page denominator",
+    "Kaufland DE5103 card/price binding"
+  ],
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

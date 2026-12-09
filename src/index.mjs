@@ -1,6 +1,25 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import {
+  aldiViewerPageRoute,
+  buildAldiViewerPageUrl,
+  collectAldiOfficialProspect,
+  extractAldiProductRecords,
+  isAldiOfficialUrl,
+  readAldiPdfPageValidity,
+  readAldiViewerMetadata,
+  selectAldiProspectForDate
+} from './aldi-official.mjs';
+import { collectEdekaOfficialOffers, isEdekaOfficialUrl } from './edeka-official.mjs';
+import { collectKauflandOfficialProspect, isKauflandOfficialViewerUrl, kauflandDetailLinkStatus } from './kaufland-official.mjs';
+import {
+  collectLidlOfficialProspect,
+  extractLidlProspectPageCards,
+  isLidlOfficialUrl,
+  isLidlProspectIndexUrl
+} from './lidl-official.mjs';
+import { collectNettoOfficialProspect, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl } from './netto-official.mjs';
 
 export const VERSION = '0.2.0';
 export const SCHEMA_VERSION = 'kaufda-offers/v2';
@@ -18,7 +37,7 @@ export const PUBLISHED_OFFER_FIELDS = Object.freeze([
   'minimumPurchaseAmount', 'minimumPurchaseQuantity', 'minimumPurchaseUnit', 'minimumPurchaseText', 'purchaseLimitText',
   'unitPrice', 'unitPriceUnit', 'unitPriceText',
   'validFrom', 'validUntil', 'validTo',
-  'sourceUrl', 'sourcePage', 'source', 'sourceId', 'capturedAt', 'fetchedAt', 'evidence',
+  'sourceUrl', 'sourcePage', 'sourcePageNumber', 'source', 'sourceId', 'capturedAt', 'fetchedAt', 'evidence',
   'classification', 'fieldStatus',
   'status', 'reviewStatus', 'planningStatus'
 ]);
@@ -29,27 +48,52 @@ export const DEFAULT_EXCLUDE_TERMS = [
   'spülmittel', 'reiniger', 'toilettenpapier', 'küchenrolle', 'taschentücher',
   'serviette', 'tierfutter', 'katzen', 'hundefutter', 'pflanze', 'blume',
   'werkzeug', 'klemmbaustein', 'spielzeug', 'textil', 'bekleidung', 'schuh',
-  'batterie', 'led-', 'papierlicht', 'deko', 'möbel', 'wein', 'sekt', 'bier',
+  'batterie', 'batterien', 'parfum', 'eau de parfum', 'eau de toilette', 'wc frisch', 'led-', 'papierlicht', 'deko', 'möbel', 'wein', 'sekt', 'bier',
   'spirituose', 'tabak', 'duftkerze', 'kerze', 'geschirr', 'porzellan',
   'tischleuchte', 'pullover', 'streichhölzer', 'akku', 'kerzen', 'kasserolle',
   'gusseisen', 'brotbacktopf', 'topf', 'besteck', 'badematte', 'pyjama',
   'pantoffeln', 'decke', 'kissen', 'keksdose', 'bausatz', 'soundbox',
   'toaster', 'wasserkocher', 'kaffeemaschine', 'kaffeevollautomat',
-  'kaffeepadmaschine', 'kapselmaschine', 'espressoautomat', 'standmixer'
+  'kaffeepadmaschine', 'kapselmaschine', 'espressoautomat', 'standmixer', 'kochtopf'
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'spare ribs', 'rippchen',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten', 'cevapcici', 'cordon-bleu', 'geschnetzeltes',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
-  'kartoffel', 'tomate', 'gurke', 'paprika', 'möhre', 'karotte', 'brokkoli',
+  'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
-  'suppe', 'soße', 'sauce', 'konfitüre', 'marmelade', 'honig', 'schokolade',
+  'sonnenblumenöl', 'rapsöl', 'olivenöl', 'speiseöl', 'pflanzenöl',
+  'suppe', 'soße', 'sauce', 'saucen', 'sauces', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
-  'limonade', 'cola', 'energy', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
-  'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks'
+  'limonade', 'cola', 'energy', 'smoothie', 'nuss', 'mandel', 'gewürz', 'hefe', 'zitronat',
+  'bio-kokos', 'drink', 'lebensmittel', 'riegel', 'knoppers', 'chunks',
+  'clementine', 'zitrone', 'kiwi', 'avocado', 'erdnüsse', 'äpfel', 'kürbis',
+  'babybel', 'gnocchi', 'spezi',
+  'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete',
+  'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
+  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
 ];
+
+const FOOD_TERM_INFLECTIONS = {
+  orange: ['n'],
+  banane: ['n'],
+  tomate: ['n'],
+  clementine: ['n'],
+  zitrone: ['n'],
+  kartoffel: ['n'],
+  kiwi: ['s'],
+  champignon: ['s'],
+  leberpastete: ['n']
+};
+
+const EDEKA_FOOD_CATEGORIES = new Set([
+  'molkerei & käse', 'grundnahrung', 'tiefkühl', 'fisch & meeresfrüchte',
+  'fleisch & wurst', 'knabbern & naschen'
+]);
+// Retail groups with mixed products (e.g. flowers in produce, alcohol in drinks,
+// baby food in drugstore) stay on text evidence and are intentionally not mapped.
 
 export const DEFAULT_NON_FOOD_TERMS = [
   'duftkerze', 'kerze', 'geschirr', 'porzellan', 'serviergeschirr',
@@ -119,8 +163,9 @@ const PRICE_RE = /(?:ab\s*)?((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€/
 const DATE_TOKEN = '(\\d{1,2}\\.\\d{1,2}(?:\\.\\d{2,4})?\\.?)';
 const DATE_RE = new RegExp(`(?:gültig|gültigkeit)(?:\\s+bis)?\\s*[:\\-]?\\s*${DATE_TOKEN}`, 'i');
 const RANGE_RE = new RegExp(`${DATE_TOKEN}\\s*(?:-|–|bis)\\s*${DATE_TOKEN}`, 'i');
-const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
-const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
+const PACK_RE = /\b(?:\d+\s*[x×]\s*)?\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung(?:en)?)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?\b/i;
+const PACK_RANGE_RE = /((?:\d+(?:[,.]\d+)?\s*[-–]\s*,?\s*(?:bzw\.?\s*)?)+\d+(?:[,.]\d+)?\s*[- ]?(?:kg|g|liter|l|ml|cl|stück|stk\.?|packung|packg\.?|portion(?:en)?)(?:\s*[- ]?(?:packung|packg\.?))?)/i;
+const REPEATED_UNIT_PACK_RANGE_RE = /(\d+(?:[,.]\d+)?\s*(kg|g|l|ml|cl)\s*[–-]\s*\d+(?:[,.]\d+)?\s*\2\b)/i;
 const UNIT_PRICE_RE = /(?:1\s*)?(kg|g|l|ml|cl|stück|stk\.?)\s*=\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€?|((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)\s*€\s*\/\s*(100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)/i;
 const UNIT_PRICE_LINE_RE = /(?:pro\s+einheit|(?:kg|g|l|ml|cl|stück|stk\.?)\s*(?:=|[- ]?preis)|\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|€\s*\/\s*(?:100\s*(?:g|ml)|kg|g|l|ml|cl|stück|stk\.?|liter)|je\s+(?:100\s*(?:g|ml)|kg|g|l|ml|cl|liter|stück))/i;
 
@@ -136,6 +181,16 @@ function parseGermanNumber(value) {
     : text.replace(/\.(?=\d{3}(?:$|\D))/g, '');
   const number = Number(normalized);
   return Number.isFinite(number) ? Math.round(number * 100) / 100 : null;
+}
+
+function parseGermanMeasure(value) {
+  const text = String(value ?? '').replace(/\s/g, '');
+  if (!text) return null;
+  const normalized = text.includes(',')
+    ? text.replace(/\./g, '').replace(',', '.')
+    : text.replace(/\.(?=\d{3}(?:$|\D))/g, '');
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : null;
 }
 
 function validUrl(value) {
@@ -155,6 +210,35 @@ function isKaufdaSourceUrl(value) {
   }
 }
 
+function isAllowedPublishedSourceUrl(value, marketKey) {
+  if (isKaufdaSourceUrl(value)) return true;
+  if (marketKey === 'Edeka-Zellingen') return isEdekaOfficialUrl(value);
+  if (marketKey === 'Lidl-Zellingen') return isLidlOfficialUrl(value);
+  if (marketKey === 'Kaufland-Wuerzburg') {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && ['leaflets.kaufland.com', 'filiale.kaufland.de'].includes(url.hostname.toLowerCase());
+    } catch {
+      return false;
+    }
+  }
+  if (marketKey === 'Netto-Thuengersheim') {
+    if (!isNettoOfficialViewerUrl(value, '4371')) return false;
+    try {
+      return /^#page=[1-9]\d*$/.test(new URL(value).hash);
+    } catch {
+      return false;
+    }
+  }
+  if (marketKey !== 'Aldi-Sued-Zellingen') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && ['aldi-sued.de', 'www.aldi-sued.de', 'prospekt.aldi-sued.de'].includes(url.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
 function isValidTimestamp(value) {
   return typeof value === 'string' && value.includes('T') && Number.isFinite(new Date(value).getTime());
 }
@@ -164,6 +248,15 @@ function isValidDateOnly(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+/** Validate and preserve an explicit Europe/Berlin calendar date. */
+export function parseTargetDate(value) {
+  return isValidDateOnly(value) ? value : null;
+}
+
+export function resolvePlanningDate(referenceTime = new Date()) {
+  return parseTargetDate(referenceTime) ?? kaufdaCalendarDate.format(new Date(referenceTime));
 }
 
 const kaufdaCalendarDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
@@ -183,15 +276,42 @@ function stableHash(value) {
   return createHash('sha256').update(String(value)).digest('hex').slice(0, 20);
 }
 
-function termsFound(text, terms = []) {
+function inferKaufdaSourcePageNumber(sourceUrl) {
+  if (!sourceUrl) return null;
+  try {
+    const url = new URL(sourceUrl);
+    if (!url.hostname.toLocaleLowerCase('de-DE').endsWith('kaufda.de') || !url.searchParams.has('productId')) return null;
+    const page = Number(url.searchParams.get('page'));
+    return Number.isInteger(page) && page > 0 ? page : null;
+  } catch {
+    return null;
+  }
+}
+
+function termsFound(text, terms = [], inflections = {}) {
   const lowered = normalizeText(text).toLocaleLowerCase('de-DE');
   const tokens = lowered.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   return uniqueStrings(terms).filter((term) => {
     const candidate = term.toLocaleLowerCase('de-DE');
+    // „Topf“ bezeichnet eigenständig Kochgeschirr; als Wortende kommt es aber
+    // auch in „Eintopf“ vor. Den kurzen Begriff daher nicht als Suffix werten.
+    if (candidate === 'topf') return tokens.some((token) => token === candidate || token.startsWith(candidate));
+    // „Bier“ ist ein Nonfood-Merkmal, außer im Lebensmittelkompositum „Bierbeißer“.
+    if (candidate === 'bier') return tokens.some((token) => token === candidate || (token.startsWith(candidate) && token !== 'bierbeißer'));
     if (candidate.includes(' ') || candidate.includes('-')) return lowered.includes(candidate);
-    return tokens.some((token) => token === candidate
-      || ((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3
-        && (token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein')))));
+    const suffixes = inflections[candidate] ?? [];
+    if (suffixes.some((suffix) => tokens.some((token) => token.endsWith(`${candidate}${suffix}`)))) return true;
+    return tokens.some((token) => {
+      if (token === candidate) return true;
+      if (!((candidate.length > 3 || candidate === 'tee') && token.length - candidate.length >= 3)) return false;
+      // Preislabels such as "Festpreis" must not classify an offer as rice.
+      if (candidate === 'reis' && /(?:tief|fest|grund|normal|angebots?|aktions?|basis)preis$/u.test(token)) return false;
+      // Eigenschaften wie „wasserdicht“ beschreiben Nonfood, nicht Trinkwasser.
+      if (candidate === 'wasser' && /^wasser(?:dicht|abweisend|fest|stand|kocher|waage|filter|hahn)/u.test(token)) return false;
+      // Haushaltskomposita wie „Butterdose“ dürfen nicht als Butterangebot gelten.
+      if (candidate === 'butter' && /^(?:butterdose|butterform|butterschale|butterglocke|butterbehälter)$/u.test(token)) return false;
+      return token.startsWith(candidate) || (token.endsWith(candidate) && !(candidate === 'wein' && token === 'schwein'));
+    });
   });
 }
 
@@ -263,9 +383,13 @@ export function normalizeText(value = '') {
 // aktuellen Prospekt und eine separate Online-/Nebenbroschüre. Die aktuelle
 // Kachelansicht ist in der Regel als „NEU“ und mit einer kurzen Gültigkeit
 // markiert. Der Parser darf deshalb nicht blind den ersten Treffer öffnen.
-export function scoreKaufdaMarketResult(value = '') {
+export function scoreKaufdaMarketResult(value = '', { referenceDate = new Date(), targetDate = null } = {}) {
   const text = normalizeText(value).toLocaleLowerCase('de-DE');
+  const validity = nettoSearchResultValidity(value, referenceDate, targetDate);
+  if (validity === 'expired') return Number.NEGATIVE_INFINITY;
   let score = 0;
+  if (validity === 'active') score += 500;
+  if (validity === 'upcoming') score -= 500;
   if (/\bneu\b/u.test(text)) score += 1000;
   if (/demnächst\s+gültig/u.test(text)) score -= 1000;
   if (/\b\d+\s+tage\s+gültig/u.test(text)) score += 100;
@@ -274,31 +398,58 @@ export function scoreKaufdaMarketResult(value = '') {
   return score;
 }
 
-function nettoSearchResultValidity(value = '', referenceDate = new Date()) {
+function nettoSearchResultValidity(value = '', referenceDate = new Date(), targetDate = null) {
   const text = normalizeText(value);
-  const upcoming = /\b(?:demnächst\s+gültig|in\s+\d+\s+tagen?\s+gültig|ab\s+morgen\s+gültig|ab\s+in\s+\d+\s+tagen?\s+gültig)\b/iu;
-  if (upcoming.test(text)) return 'upcoming';
   const reference = new Date(referenceDate);
   if (!Number.isFinite(reference.getTime())) return 'unknown';
   const today = kaufdaCalendarDate.format(reference);
-  const startsOn = text.match(/\b(?:gültig\s+ab|ab)\s*(\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\.?)/i);
-  if (startsOn) {
-    const startDate = parseDate(`gültig bis ${startsOn[1]}`, reference);
-    if (startDate && startDate > today) return 'upcoming';
+  const planningDate = parseTargetDate(targetDate) ?? today;
+  let validFrom = null;
+  let validUntil = null;
+  const relativeStart = text.match(/\b(?:in\s+(\d+)\s+tagen?\s+gültig|ab\s+morgen\s+gültig|ab\s+in\s+(\d+)\s+tagen?\s+gültig)\b/iu);
+  if (relativeStart) {
+    const days = Number(relativeStart[1] ?? relativeStart[2] ?? '1');
+    const startDate = new Date(`${today}T00:00:00.000Z`);
+    startDate.setUTCDate(startDate.getUTCDate() + days);
+    validFrom = startDate.toISOString().slice(0, 10);
   }
+  const startsOn = text.match(/\b(?:gültig\s+ab|ab)\s*(\d{1,2}\.\d{1,2}(?:\.\d{2,4})?\.?)/i);
+  if (startsOn) validFrom = parseDate(`gültig bis ${startsOn[1]}`, reference) ?? validFrom;
+  const dateRange = text.match(RANGE_RE);
   const validity = parseValidity(text, reference);
-  if (validity.validFrom && validity.validFrom > today) return 'upcoming';
-  if (validity.validUntil) return validity.validUntil >= today ? 'active' : 'expired';
-  if (/\b\d+\s+(?:tage?|wochen?)\s+gültig\b|\b(?:nur\s+noch\s+)?heute\s+gültig\b|\bnoch\s+bis\s+(?:heute|morgen)\s+gültig\b|\bendet\s+(?:heute|morgen|in\s+\d+\s+tagen?)\b/iu.test(text)) return 'active';
+  validFrom ??= validity.validFrom;
+  const explicitEnd = text.match(new RegExp(`(?:gültig\\s+bis|bis|endet(?:\\s+am)?)\\s*${DATE_TOKEN}`, 'i'));
+  validUntil = dateRange
+    ? validity.validUntil
+    : explicitEnd
+      ? parseDate(`gültig bis ${explicitEnd[1]}`, reference)
+      : startsOn
+        ? null
+        : validity.validUntil;
+  if (!validUntil) {
+    const relativeEnd = text.match(/\b(?:bis\s+(heute|morgen)\s+gültig|noch\s+bis\s+(heute|morgen)\s+gültig|endet\s+(heute|morgen|in\s+(\d+)\s+tagen?))\b/iu);
+    if (relativeEnd) {
+      const word = (relativeEnd[1] ?? relativeEnd[2] ?? relativeEnd[3]).toLocaleLowerCase('de-DE');
+      const days = word === 'heute' ? 0 : word === 'morgen' ? 1 : Number(relativeEnd[4]);
+      const endDate = new Date(`${today}T00:00:00.000Z`);
+      endDate.setUTCDate(endDate.getUTCDate() + days);
+      validUntil = endDate.toISOString().slice(0, 10);
+    }
+  }
+  if (validFrom && validFrom > planningDate) return 'upcoming';
+  if (validUntil) return validUntil >= planningDate ? 'active' : 'expired';
+  if (validFrom && validFrom <= planningDate) return 'active';
+  if (/\b(?:nur\s+noch\s+)?heute\s+gültig\b/iu.test(text)) return planningDate === today ? 'active' : 'expired';
+  if (/\b\d+\s+(?:tage?|wochen?)\s+gültig\b/iu.test(text)) return 'active';
   return 'unknown';
 }
 
-export function selectNettoMarketResult(values = [], { referenceDate = new Date(), foodTerms = DEFAULT_FOOD_TERMS, excludeTerms = DEFAULT_EXCLUDE_TERMS, nonFoodTerms = DEFAULT_NON_FOOD_TERMS } = {}) {
+export function selectNettoMarketResult(values = [], { referenceDate = new Date(), targetDate = null, foodTerms = DEFAULT_FOOD_TERMS, excludeTerms = DEFAULT_EXCLUDE_TERMS, nonFoodTerms = DEFAULT_NON_FOOD_TERMS } = {}) {
   const evaluated = values.map((value, index) => {
     const candidate = typeof value === 'string' ? { text: value } : (value ?? {});
     const text = normalizeText(candidate.text ?? candidate.innerText ?? '');
     const labels = uniqueStrings([...(Array.isArray(candidate.imageLabels) ? candidate.imageLabels.flatMap((image) => [image?.alt, image?.title]) : []), candidate.alt, candidate.title].map((label) => normalizeText(label ?? '')).filter(Boolean));
-    const validity = nettoSearchResultValidity(text, referenceDate);
+    const validity = nettoSearchResultValidity(text, referenceDate, targetDate);
     const combinedText = normalizeText([text, ...labels].join(' '));
     const onlineExclusive = /\b(?:online|exklusive\s+angebote)\b/iu.test(combinedText);
     const currentOffersLabel = labels.some((label) => /\baktuelle\s+angebote\b/iu.test(label));
@@ -340,13 +491,25 @@ function normalizeLocationText(value = '') {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function normalizeStreetMatch(value = '') {
+  return normalizeLocationText(value)
+    .replace(/\b(?:strasse|straße|str\.)(?=\s|$)/gu, 'str')
+    .replace(/\s+/gu, ' ')
+    .trim();
+}
+
 export function matchVisibleLocation(visibleLocation, expectedLocation = {}) {
   const visible = normalizeLocationText(visibleLocation);
   const city = normalizeLocationText(expectedLocation.city);
   const zip = normalizeText(expectedLocation.zip);
-  if (!visible || (!city && !zip)) return 'unknown';
-  if (city && zip) return visible.includes(city) && visible.includes(zip) ? 'matched' : 'mismatch';
-  return (city && visible.includes(city)) || (zip && visible.includes(zip)) ? 'matched' : 'mismatch';
+  const street = normalizeStreetMatch(expectedLocation.street);
+  const streetNumber = normalizeText(expectedLocation.streetNumber);
+  if (!visible || (!city && !zip && !street && !streetNumber)) return 'unknown';
+  if (city && !visible.includes(city)) return 'mismatch';
+  if (zip && !visible.includes(zip)) return 'mismatch';
+  if (street && !normalizeStreetMatch(visible).includes(street)) return 'mismatch';
+  if (streetNumber && !new RegExp('(^|\\s)' + streetNumber + '(?=$|[\\s,;])', 'u').test(visible)) return 'mismatch';
+  return 'matched';
 }
 
 export function slug(value = '') {
@@ -529,7 +692,7 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   if (!Array.isArray(blocks) || blocks.length < 2) return null;
   const rows = blocks.map((block) => ({
     ...block,
-    amount: parsePrice(block.amountText),
+    amount: parseGermanNumber(String(block.amountText ?? '').replace(/[^\d.,-]/g, '')),
     normalizedLabel: normalizeText(block.label).toLocaleLowerCase('de-DE'),
     conditions: normalizeText(block.conditions ?? '')
   }));
@@ -539,7 +702,10 @@ function readEdekaLabeledPriceBlocks(blocks, priceText = '') {
   const cardPrice = parsePriceDetails(priceText);
   if (!Number.isFinite(cardPrice.currentPrice)) return null;
   const appRows = offerRows.filter((row) => /\bapp(?:-preis)?\b/i.test(`${row.normalizedLabel} ${row.conditions}`));
-  const standardRows = offerRows.filter((row) => !appRows.includes(row));
+  const standardRows = offerRows.filter((row) => !appRows.includes(row))
+    .filter((row, index, rows) => rows.findIndex((candidate) => candidate.amount === row.amount
+      && candidate.conditions === row.conditions
+      && candidate.unitPriceText === row.unitPriceText) === index);
   if (appRows.length === 1 && standardRows.length === 1
       && cardPrice.currentPrice === appRows[0].amount
       && (regularRows.length <= 1)) {
@@ -599,8 +765,29 @@ export function parseOfferCount(value) {
   return parseOfferCountDetails(value).count;
 }
 
-export function marketCollectionStatus({ loadedCardCount = 0, locationStatus = 'unknown', targetReached = false, scrollExhausted = false, expectedCountKind = null } = {}) {
-  if (!loadedCardCount || locationStatus === 'mismatch') return 'failed';
+export function marketCollectionStatus({
+  loadedCardCount = 0,
+  locationStatus = 'unknown',
+  targetReached = false,
+  scrollExhausted = false,
+  expectedCountKind = null,
+  expectedPageCount = null,
+  loadedPageCount = null,
+  pageTraversalStatus = null
+} = {}) {
+  if (locationStatus === 'mismatch') return 'failed';
+  // A prospect-page counter is not a card counter. Reaching the end of a
+  // KaufDA scroll therefore cannot prove coverage when no page traversal
+  // evidence was recorded (the Netto 0/83 case in run #99).
+  if (expectedCountKind === 'prospect-pages') {
+    if (loadedPageCount == null || expectedPageCount == null) return 'incomplete';
+    const pagesComplete = Number.isInteger(loadedPageCount)
+      && Number.isInteger(expectedPageCount)
+      && loadedPageCount >= expectedPageCount
+      && pageTraversalStatus !== 'failed';
+    return pagesComplete && locationStatus === 'matched' ? 'complete' : 'incomplete';
+  }
+  if (!loadedCardCount) return 'failed';
   if (locationStatus !== 'matched') return 'incomplete';
   const scrollCanConfirmCoverage = expectedCountKind !== 'cards';
   return targetReached || (scrollCanConfirmCoverage && scrollExhausted) ? 'complete' : 'incomplete';
@@ -718,10 +905,27 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   const normalized = normalizeText(value);
   if (!normalized) return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
 
+  const approximateQuantity = normalized.match(/\b(?:ca\.?|circa|etwa|ungefähr)\s*(\d+(?:[,.]\d+)?)\s*(kg|g|liter|l|ml|cl)\b/i);
+  if (approximateQuantity) {
+    const rawUnit = approximateQuantity[2].toLocaleLowerCase('de-DE');
+    const unit = rawUnit === 'liter' ? 'l' : rawUnit;
+    return {
+      text: approximateQuantity[0],
+      value: null,
+      unit,
+      count: null,
+      itemValue: null,
+      itemUnit: unit,
+      ambiguous: true,
+      variants: []
+    };
+  }
+
   const variableWeight = normalized.match(/\b(?:versch\.?\s+gewichte|verschiedene\s+gewichte|variabel\s+gewichtet)\b/i);
   if (variableWeight) {
-    const example = normalized.slice(variableWeight.index).match(/z\.?\s*b\.?\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl)\b/i);
-    const unit = example?.[2]?.toLocaleLowerCase('de-DE') ?? null;
+    const example = normalized.slice(variableWeight.index).match(/z\.?\s*b\.?\s*(\d+(?:[,.]\d+)?)\s*(kg|g|liter|l|ml|cl)\b/i);
+    const exampleUnit = example?.[2]?.toLocaleLowerCase('de-DE') ?? null;
+    const unit = exampleUnit === 'liter' ? 'l' : exampleUnit;
     return {
       text: example ? `${variableWeight[0]}; z. B. ${example[1]} ${unit}` : variableWeight[0],
       value: null,
@@ -734,11 +938,30 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     };
   }
 
+  const repeatedUnitRange = normalized.match(REPEATED_UNIT_PACK_RANGE_RE);
+  if (repeatedUnitRange) {
+    const unit = repeatedUnitRange[2].toLocaleLowerCase('de-DE');
+    const variants = [...repeatedUnitRange[1].matchAll(/\d+(?:[,.]\d+)?/g)]
+      .map((match) => parseGermanMeasure(match[0]))
+      .filter((number) => number != null);
+    return {
+      text: repeatedUnitRange[1],
+      value: null,
+      unit,
+      count: null,
+      itemValue: null,
+      itemUnit: unit,
+      ambiguous: true,
+      variants
+    };
+  }
+
   const range = normalized.match(PACK_RANGE_RE);
   if (range) {
-    const unit = range[1].match(/(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
+    const rawUnit = range[1].match(/(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)(?:\s*[- ]?(?:packg?\.?|packung))?$/i)?.[1]?.replace('.', '').toLocaleLowerCase('de-DE') ?? null;
+    const unit = rawUnit === 'liter' ? 'l' : rawUnit;
     const variants = [...range[1].matchAll(/(\d+(?:[,.]\d+)?)/g)]
-      .map((match) => parseGermanNumber(match[1]))
+      .map((match) => parseGermanMeasure(match[1]))
       .filter((number) => number != null);
     return {
       text: range[1],
@@ -756,13 +979,13 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   if (explicitVariants.length > 1) {
     const units = uniqueStrings(explicitVariants.map((match) => match[2].toLocaleLowerCase('de-DE')));
     const uniqueVariants = explicitVariants.filter((match, index, matches) => {
-      const value = parseGermanNumber(match[1]);
+      const value = parseGermanMeasure(match[1]);
       const unit = match[2].toLocaleLowerCase('de-DE');
       return matches.findIndex((candidate) =>
-        parseGermanNumber(candidate[1]) === value && candidate[2].toLocaleLowerCase('de-DE') === unit
+        parseGermanMeasure(candidate[1]) === value && candidate[2].toLocaleLowerCase('de-DE') === unit
       ) === index;
     });
-    const variants = uniqueVariants.map((match) => parseGermanNumber(match[1]));
+    const variants = uniqueVariants.map((match) => parseGermanMeasure(match[1]));
     if (units.length === 1 && variants.every(Number.isFinite) && new Set(variants).size > 1) {
       return {
         text: uniqueVariants.map((match) => `${match[1]} ${units[0]}`).join(' / '),
@@ -777,11 +1000,31 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     }
   }
 
-  const multiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const multiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const nestedMultiplier = normalized.match(/\b(\d+)\s*[x×]\s*(\d+)\s*[x×]\s*(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl)\b/i);
+  if (nestedMultiplier) {
+    const outerCount = Number(nestedMultiplier[1]);
+    const unitsPerPack = Number(nestedMultiplier[2]);
+    const itemValue = parseGermanMeasure(nestedMultiplier[3]);
+    const itemUnit = nestedMultiplier[4].toLocaleLowerCase('de-DE') === 'liter' ? 'l' : nestedMultiplier[4].toLocaleLowerCase('de-DE');
+    const count = outerCount * unitsPerPack;
+    return {
+      text: nestedMultiplier[0],
+      value: itemValue == null ? null : Math.round(itemValue * count * 100) / 100,
+      unit: itemUnit,
+      count,
+      itemValue,
+      itemUnit,
+      ambiguous: false,
+      variants: []
+    };
+  }
+
   if (multiplier) {
     const count = Number(multiplier[1]);
-    const itemValue = parseGermanNumber(multiplier[2]);
-    const itemUnit = multiplier[3].replace('.', '').toLocaleLowerCase('de-DE');
+    const itemValue = parseGermanMeasure(multiplier[2]);
+    const rawItemUnit = multiplier[3].replace('.', '').toLocaleLowerCase('de-DE');
+    const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
     return {
       text: multiplier[0],
       value: itemValue == null ? null : Math.round(itemValue * count * 100) / 100,
@@ -797,12 +1040,13 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   // Einige KaufDA-Karten nennen die Multipack-Menge in der Preiszeile
   // (z. B. „12 Packungen für insgesamt 9,99 €“) und die Einzelpackung separat
   // (z. B. „1-l-Packung“). Die Zahl der Einheiten ist dann keine Größe.
-  const packCountMatch = normalized.match(/\b(\d+)\s*(?:packungen?|flaschen?|becher|dosen|gläser)\b/i);
+  const packCountInput = normalized.replace(/\bab\s+\d+\s+(?:packungen?|flaschen?|becher|dosen|gläser)\s+je\b/gi, ' ');
+  const packCountMatch = packCountInput.match(/\b(\d+)\s*(?:packungen?|flaschen?|becher|dosen|gläser)\b/i);
   if (packCountMatch) {
     const item = normalized.match(/(\d+(?:[,.]\d+)?)\s*[- ]?\s*(kg|g|l|ml|cl|stück|stk\.?)\s*(?:-?\s*(?:packung|flasche|becher|dose|glas))?/i);
     if (item) {
       const count = Number(packCountMatch[1]);
-      const itemValue = parseGermanNumber(item[1]);
+      const itemValue = parseGermanMeasure(item[1]);
       const itemUnit = item[2].replace('.', '').toLocaleLowerCase('de-DE');
       if (Number.isInteger(count) && count > 0 && itemValue != null) {
         return {
@@ -828,7 +1072,7 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     const normalizedFallbackUnit = String(fallbackUnit ?? '').toLocaleLowerCase('de-DE');
     const allowedFallbackUnits = new Set(['kg', 'g', 'l', 'ml', 'cl']);
     const bareQuantity = normalized.match(/\b(?:je|pro)\s*(\d+(?:[,.]\d+)?)\b/i);
-    const itemValue = bareQuantity ? parseGermanNumber(bareQuantity[1]) : null;
+    const itemValue = bareQuantity ? parseGermanMeasure(bareQuantity[1]) : null;
     if (allowedFallbackUnits.has(normalizedFallbackUnit) && Number.isFinite(itemValue) && itemValue > 0 && itemValue <= 1000) {
       return {
         text: `${bareQuantity[1]} ${normalizedFallbackUnit}`,
@@ -843,9 +1087,10 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
     }
     return { text: null, value: null, unit: null, count: null, itemValue: null, itemUnit: null, ambiguous: false, variants: [] };
   }
-  const match = text.match(/(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
-  const itemValue = match ? parseGermanNumber(match[1]) : null;
-  const itemUnit = match ? match[2].replace('.', '').toLocaleLowerCase('de-DE') : null;
+  const match = text.match(/(\d+(?:[,.]\d+)?)\s*[- ]?(kg|g|liter|l|ml|cl|stück|stk\.?|pack(?:ung)?|portion(?:en)?)/i);
+  const itemValue = match ? parseGermanMeasure(match[1]) : null;
+  const rawItemUnit = match ? match[2].replace('.', '').toLocaleLowerCase('de-DE') : null;
+  const itemUnit = rawItemUnit === 'liter' ? 'l' : rawItemUnit;
   return {
     text,
     value: itemValue,
@@ -862,14 +1107,24 @@ function parseLidlAlternativePackSize(value) {
   const normalized = normalizeText(value);
   if (!normalized) return null;
 
-  const slashAlternative = normalized.match(/\b(\d+(?:[,.]\d+)?)\s*(?:(kg|g|l|ml|cl|stück|stk\.?)\s*)?\/\s*(\d+(?:[,.]\d+)?)\s*(kg|g|l|ml|cl|stück|stk\.?)\b/i);
+  const quantityUnit = '(?:kg|g|l|ml|cl|stück|stk\\.?)';
+  const slashAlternative = normalized.match(new RegExp(
+    `\\b((?:\\d+(?:[,.]\\d+)?(?:\\s*${quantityUnit})?\\s*\\/\\s*)+\\d+(?:[,.]\\d+)?(?:\\s*${quantityUnit})?)\\s*(${quantityUnit})\\b`,
+    'i'
+  ));
   if (slashAlternative) {
-    const unit = slashAlternative[4].replace('.', '').toLocaleLowerCase('de-DE');
-    const leftUnit = slashAlternative[2]?.replace('.', '').toLocaleLowerCase('de-DE');
-    const variants = [slashAlternative[1], slashAlternative[3]].map(parseGermanNumber);
-    if ((!leftUnit || leftUnit === unit) && variants.every(Number.isFinite) && variants[0] !== variants[1]) {
+    const unit = slashAlternative[2].replace('.', '').toLocaleLowerCase('de-DE');
+    const explicitUnits = [...slashAlternative[1].matchAll(new RegExp(`\\b${quantityUnit}\\b`, 'gi'))]
+      .map((match) => match[0].replace('.', '').toLocaleLowerCase('de-DE'));
+    const rawVariants = [...slashAlternative[1].matchAll(/\d+(?:[,.]\d+)?/g)]
+      .map((match) => match[0]);
+    const variants = rawVariants.map(parseGermanNumber);
+    if (explicitUnits.every((candidate) => candidate === unit)
+      && variants.length > 1
+      && variants.every(Number.isFinite)
+      && new Set(variants).size > 1) {
       return {
-        text: `${slashAlternative[1]}/${slashAlternative[3]} ${unit}`,
+        text: `${rawVariants.join('/')} ${unit}`,
         value: null,
         unit,
         count: null,
@@ -935,7 +1190,7 @@ export function parseUnitPrice(value) {
     const amount = parseGermanNumber(match[2] ?? match[3]);
     return { amount, unit: unit === 'liter' ? 'l' : unit, text };
   }
-  const labelled = text.match(/\b(kg|g|l|ml|cl|stück|stk\.?)\s*[- ]?preis\s*:?\s*((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)/i);
+  const labelled = text.match(/\b(kg|g|l|ml|cl|stück|stk\.?)\s*[- ]?preis\s*(?:[:=]\s*)?((?:\d{1,3}(?:\.\d{3})+|\d+)(?:[,.]\d{1,2})?)/i);
   if (!labelled) return { amount: null, unit: null, text: text || null };
   return { amount: parseGermanNumber(labelled[2]), unit: labelled[1].replace('.', '').toLocaleLowerCase('de-DE'), text };
 }
@@ -945,7 +1200,7 @@ export function classifyFood(name, context = '', configInput = {}) {
   const text = `${normalizeText(name)} ${normalizeText(context)}`.trim();
   if (!config.foodOnly) return { label: 'food', confidence: 'unverified', reasons: ['foodOnly deaktiviert'], matches: [] };
 
-  const foodMatches = termsFound(text, config.classification.foodTerms);
+  const foodMatches = termsFound(text, config.classification.foodTerms, FOOD_TERM_INFLECTIONS);
   const nonFoodMatches = termsFound(text, [...config.excludeTerms, ...config.classification.nonFoodTerms]);
   const uncertainMatches = termsFound(text, config.classification.uncertainTerms);
   const includeTerms = config.includeTerms ?? [];
@@ -974,10 +1229,15 @@ export function isLikelyFood(name, options = {}, context = '') {
 }
 
 function chooseName(lines, explicitName = '') {
-  const ignored = /€|kg-preis|l-preis|uvp|gültig|angebot|produktbeschreibung|preisdetails|preis\s+pro\s+einheit|kaufda|mehr zu den|sortieren|^(aldi|edeka|lidl|penny|netto|kaufland|marktkauf)\b|^(aktuelle angebote|gutes für alle|wir lieben lebensmittel|lidl lohnt sich)$/i;
+  const ignored = /€|kg-preis|l-preis|uvp|gültig|angebot|produktbeschreibung|preisdetails|preis\s+pro\s+einheit|kaufda|mehr zu den|sortieren|^\d+(?:[,.]\d+)?\s*(?:kg|g|l|ml)\s*=|^je\s+\d+(?:[,.\/]\d+)?(?:\s*x)?\s*(?:kg|g|l|ml)\b|^(verschiedene sorten|versch\.\s+sorten\.?|spezialitäten|im aufsteller)$|^(aldi|edeka|lidl|penny|netto|kaufland|marktkauf)\b|^(aktuelle angebote|gutes für alle|wir lieben lebensmittel|lidl lohnt sich)$/i;
   if (explicitName && explicitName.length >= 2 && !ignored.test(explicitName)) return normalizeText(explicitName);
-  const candidates = lines
-    .map(normalizeText)
+  const normalizedLines = lines.map(normalizeText);
+  const joinedLines = normalizedLines.flatMap((line, index) => {
+    const next = normalizedLines[index + 1] ?? '';
+    return /[-–—]$/.test(line) && next ? [`${line}${next}`] : [line];
+  });
+  const hyphenatedCandidates = normalizedLines.flatMap((line) => [...line.matchAll(/\b([A-ZÄÖÜ][A-ZÄÖÜ0-9]+-)\s+(?:(?:UVP|AKTION|ANGEBOT)\s+|-\s*\d+\s*%\s+|\d+(?:[,.]\d+)?\s+)*([A-ZÄÖÜ][A-ZÄÖÜ0-9]+)\b/g)].map((match) => `${match[1]}${match[2]}`));
+  const candidates = [...joinedLines, ...hyphenatedCandidates]
     .filter((line) => line.length >= 2 && line.length <= 120 && !ignored.test(line));
   return candidates.sort((a, b) => b.length - a.length)[0] ?? null;
 }
@@ -1022,6 +1282,23 @@ function marketLabel(market) {
   return market.label ?? market.name ?? market.store ?? market.key ?? 'Unbekannter Markt';
 }
 
+
+function isPlanningReadyClassification(classification) {
+  return classification?.label === 'food' && classification?.confidence === 'high';
+}
+
+function hasPlanningPackEvidence(offer) {
+  if (offer.fieldStatus?.packSize === 'visible') return true;
+  const packaging = offer.evidence?.packaging;
+  const inference = packaging?.inferenceSource;
+  return offer.fieldStatus?.packSize === 'inferred'
+    && inference?.type === 'visible-unit'
+    && inference.unit === 'stück'
+    && /\bstück\b/i.test(inference.visibleText ?? '')
+    && Number(offer.packSizeValue) === 1
+    && String(offer.packSizeUnit ?? '').toLocaleLowerCase('de-DE') === 'stück';
+}
+
 export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt = new Date().toISOString()) {
   const config = configInput.classification ? configInput : mergeConfig(configInput);
   const categoryScopeActive = config.categoryScopeActive === true && config.offerCategoryMode === 'include-all';
@@ -1036,7 +1313,11 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const edekaPriceBlocks = market.key === 'Edeka-Zellingen'
     ? readEdekaLabeledPriceBlocks(raw.priceBlocks, raw.cardPriceText || raw.priceText || '')
     : null;
-  const visibleName = chooseName(lines, raw.name);
+  // The official EDEKA promotion event carries a structured product name.
+  // Keep it even when the retailer brand is a prefix (for example "EDEKA Bio").
+  const visibleName = raw.source === 'edeka-official-weekly-offers' && normalizeText(raw.name ?? '').length >= 2
+    ? normalizeText(raw.name)
+    : chooseName(lines, raw.name);
   const name = visibleName ?? (raw.imageProductStatus === 'verified' ? chooseName([], raw.imageProductName ?? '') : null);
   const reportedPrice = raw.price == null ? null : Number(raw.price);
   const productDescription = normalizeText(raw.productDescription || findProductDescriptionText(raw.text ?? text)) || null;
@@ -1104,7 +1385,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         ?? (appConditions.purchaseLimitText ? `XTRA: ${appConditions.purchaseLimitText}` : null)
     });
   }
-  const priceTextForParsing = kaufland && kauflandConditions.loyaltyPriceText
+  const priceTextForParsing = raw.couponPromotion === true
+    ? ''
+    : kaufland && kauflandConditions.loyaltyPriceText
     ? text.replace(kauflandConditions.loyaltyPriceText, ' ')
     : market.collectionMode === 'prospect'
       ? raw.priceText ?? ''
@@ -1140,9 +1423,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       unit = { amount, unit: pack.unit, text: raw.unitPriceText, inferred: true };
     }
   }
-  const edekaMinimumPurchaseBlocksPlanning = market.key === 'Edeka-Zellingen'
-    && Number.isFinite(edekaPriceBlocks?.minimumPurchaseQuantity)
-    && edekaPriceBlocks.minimumPurchaseQuantity > 1;
+  const minimumPurchaseQuantity = edekaPriceBlocks?.minimumPurchaseQuantity ?? raw.minimumPurchaseQuantity ?? null;
+  const minimumPurchaseBlocksPlanning = Number.isFinite(minimumPurchaseQuantity)
+    && minimumPurchaseQuantity > 1;
   const packUnitDimensionConflict = hasPackUnitDimensionConflict(pack.unit, unit.unit);
   const checkDiscountReconciliation = ['Edeka-Zellingen', 'Lidl-Zellingen'].includes(market.key)
     || (kaufland && market.collectionMode === 'tiles');
@@ -1178,10 +1461,12 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       : explicitWeightBasis && unit.unit === '100 g'
         ? unit.amount
         : null;
-  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice ?? kauflandConditions.loyaltyPrice;
+  const reportedLoyaltyPrice = edekaPriceBlocks?.loyaltyPrice
+    ?? kauflandConditions.loyaltyPrice
+    ?? (Number.isFinite(raw.loyaltyPrice) ? raw.loyaltyPrice : null);
   const loyaltyPriceConflict = hasConflictingAppPrice(price, reportedLoyaltyPrice, activationRequired);
   const loyaltyPrice = loyaltyPriceConflict ? null : reportedLoyaltyPrice;
-  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram;
+  const loyaltyProgram = edekaPriceBlocks?.loyaltyProgram ?? kauflandConditions.loyaltyProgram ?? raw.loyaltyProgram ?? null;
   const purchaseLimitText = edekaPriceBlocks?.purchaseLimitText ?? kauflandConditions.purchaseLimitText;
   const priceReviewReason = loyaltyPriceConflict
     ? 'Der zugeordnete App-Preis ist nicht niedriger als der Preis ohne App.'
@@ -1201,6 +1486,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const validity = raw.validity ?? parseValidity(raw.validityText || text, fetchedAt);
   const validFrom = raw.validFrom ?? validity.validFrom ?? null;
   const validUntil = raw.validUntil ?? raw.validTo ?? validity.validUntil ?? null;
+  const validityStatus = validFrom && validUntil ? 'complete' : validity.status;
+  const validityBlocksPlanning = market.requireCompleteValidityForPlanning === true && validityStatus !== 'complete';
+  const bindingBlocksPlanning = raw.bindingStatus === 'needs-review';
   const sourceUrl = raw.sourceUrl ?? market.url ?? null;
   const productNonFoodMatches = uniqueStrings([
     ...exactTermsFound(name ?? '', market.nonFoodProductTerms ?? []),
@@ -1213,14 +1501,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...productNonFoodMatches,
     ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
   ];
-  const classification = marketNonFoodOverrideMatches.length
-    ? {
-      label: 'nonfood',
-      confidence: 'high',
-      reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
-      matches: marketNonFoodOverrideMatches
-    }
-    : classifyFood(name ?? '', text, {
+  const textClassification = classifyFood(name ?? '', text, {
     ...config,
     excludeTerms: uniqueStrings([
       ...(config.excludeTerms ?? []).filter((term) => !(market.excludeTermsToIgnore ?? [])
@@ -1240,6 +1521,43 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       ]
     }
   });
+  const edekaCategory = raw.source === 'edeka-official-weekly-offers'
+    ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
+    : '';
+  const categoryConflict = textClassification.reasons?.some((reason) => /widersprechen sich|nichtlebensmittelmerkmal/i.test(reason));
+  const edekaCategoryClassification = edekaCategory === 'tiernahrung'
+    ? {
+      label: 'nonfood',
+      confidence: 'high',
+      reasons: ['Offizielle EDEKA-Warengruppe Tiernahrung; kein Lebensmittel für den menschlichen Verzehr.'],
+      matches: ['Tiernahrung']
+    }
+    : EDEKA_FOOD_CATEGORIES.has(edekaCategory) && textClassification.label === 'uncertain' && !categoryConflict
+      ? {
+        label: 'food',
+        confidence: 'high',
+        reasons: [`Offizielle EDEKA-Warengruppe: ${raw.sourceCategory}`],
+        matches: [raw.sourceCategory]
+      }
+      : null;
+  const independentlyVerifiedNettoFoodCard = market.key === 'Netto-Thuengersheim'
+    && raw.source === 'netto-official-prospect-pdf'
+    && raw.bindingStatus === 'verified';
+  const classification = marketNonFoodOverrideMatches.length
+    ? {
+      label: 'nonfood',
+      confidence: 'high',
+      reasons: [`Eindeutiges Nichtlebensmittelmerkmal: ${marketNonFoodOverrideMatches[0]}`],
+      matches: marketNonFoodOverrideMatches
+    }
+    : independentlyVerifiedNettoFoodCard
+      ? {
+        label: 'food',
+        confidence: 'high',
+        reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
+        matches: ['independently-verified-netto-card']
+      }
+    : edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
     product: name ? (imageOcrRequired && imageProductStatus !== 'verified' ? 'image-unverified' : 'visible') : 'missing',
@@ -1248,7 +1566,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     price: priceReviewReason || activationRequired || weightUnitUnknown ? 'needs-review' : Number.isFinite(price) ? 'visible' : 'missing',
     packSize: canInferPackUnit || canInferSinglePiece || canInferBarePiece ? 'inferred' : pack.ambiguous ? 'ambiguous' : pack.text && pack.value != null ? 'visible' : 'missing',
     unitPrice: unit.ambiguous ? 'ambiguous' : unit.inferred ? 'inferred' : Number.isFinite(unit.amount) ? 'visible' : 'missing',
-    validity: validity.status,
+    validity: validityStatus,
     source: validUrl(sourceUrl) ? 'visible' : 'missing'
   };
   const evidence = {
@@ -1267,10 +1585,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
       loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
       minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
-      minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
-      minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
-      minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
-      purchaseLimitText,
+      minimumPurchaseQuantity,
+      minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? raw.minimumPurchaseUnit ?? null,
+      minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? raw.minimumPurchaseText ?? null,
+      purchaseLimitText: purchaseLimitText ?? raw.purchaseLimitText ?? null,
       unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
       unitPriceUnit: unit.unit ?? null,
       ...(unit.inferred ? { inferenceSource: 'visible-offer-price-divided-by-visible-pack-size' } : {}),
@@ -1312,7 +1630,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     },
     validity: {
       visibleText: normalizeText(raw.validityText ?? validity.text ?? '').slice(0, 300) || null,
-      status: validity.status,
+      status: validityStatus,
       validFrom,
       validUntil
     },
@@ -1324,6 +1642,8 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   if (!Number.isFinite(price)) reasons.push('Angebotspreis fehlt oder ist ungültig.');
   if (pack.ambiguous) reasons.push('Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.');
   if (priceReviewReason) reasons.push(priceReviewReason);
+  if (validityBlocksPlanning) reasons.push('Gültigkeit ist für den Planungspreis nicht vollständig belegt.');
+  if (bindingBlocksPlanning) reasons.push('Produkt-, Preis- und Kartenbindung bleibt wegen räumlich nicht vollständig bestätigter PDF-Karte prüfpflichtig.');
   if (activationRequired) reasons.push('Rabatt erfordert eine Aktivierung; der Preis ist nicht ohne Weiteres verfügbar.');
   if (weightUnitUnknown) reasons.push('Gewichtsabhängiger Thekenpreis ohne erkennbare Bezugsmenge.');
   if (recognized && classification.label === 'nonfood') {
@@ -1368,6 +1688,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         unitPrice: Number.isFinite(unit.amount) ? unit.amount : null,
         validUntil,
         sourceUrl,
+        sourcePage: raw.sourcePage ?? null,
+        sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : inferKaufdaSourcePageNumber(raw.sourceUrl),
+        source: raw.source ?? 'kaufda-visible-public-page',
+        sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
         classification,
         fieldStatus,
         evidence,
@@ -1389,11 +1713,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const foodConfidenceBlocksPlanning = market.requireFoodConfidenceForPlanning === true
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
-    name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !edekaMinimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
-    && classification.label !== 'nonfood'
-    && (categoryScopeActive || (classification.label === 'food' && classification.confidence === 'high'))
+    name && Number.isFinite(price) && !packBlocksPlanning && !foodConfidenceBlocksPlanning && !priceReviewReason && !minimumPurchaseBlocksPlanning && validUrl(sourceUrl) && !activationRequired && !weightUnitUnknown && !explicitWeightBasis
+    && isPlanningReadyClassification(classification) && !validityBlocksPlanning && !bindingBlocksPlanning
     && (!imageOcrBlocksPlanning || imageProductStatus === 'verified')
-    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, kaufdaCalendarDate.format(new Date(fetchedAt)))
+    && isValidTimestamp(fetchedAt) && !isOutsideOfferPeriod({ validFrom, validUntil }, parseTargetDate(config.targetDate) ?? kaufdaCalendarDate.format(new Date(fetchedAt)))
   );
   const complete = planningReady;
   const offer = {
@@ -1417,10 +1740,10 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
     loyaltyPointsRequired: kauflandConditions.loyaltyPointsRequired,
     minimumPurchaseAmount: kauflandConditions.minimumPurchaseAmount,
-    minimumPurchaseQuantity: edekaPriceBlocks?.minimumPurchaseQuantity ?? null,
-    minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? null,
-    minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? null,
-    purchaseLimitText,
+    minimumPurchaseQuantity,
+    minimumPurchaseUnit: edekaPriceBlocks?.minimumPurchaseUnit ?? raw.minimumPurchaseUnit ?? null,
+    minimumPurchaseText: edekaPriceBlocks?.minimumPurchaseText ?? raw.minimumPurchaseText ?? null,
+    purchaseLimitText: purchaseLimitText ?? raw.purchaseLimitText ?? null,
     planningStatus: planningReady ? 'ready' : 'needs-review',
     currency: raw.currency ?? 'EUR',
     packSize: pack.text,
@@ -1433,7 +1756,8 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     unitPriceText: unit.text,
     sourceUrl,
     sourcePage: raw.sourcePage ?? null,
-    source: 'kaufda-visible-public-page',
+    sourcePageNumber: Number.isInteger(raw.sourcePageNumber) ? raw.sourcePageNumber : inferKaufdaSourcePageNumber(raw.sourceUrl),
+    source: raw.source ?? 'kaufda-visible-public-page',
     sourceId: raw.cardId ?? raw.productId ?? raw.sourceId ?? null,
     capturedAt: fetchedAt,
     fetchedAt,
@@ -2204,6 +2528,9 @@ function buildMarketResult(market, config, startedAt) {
     store: market.store ?? marketLabel(market),
     location: market.location ?? config.location,
     sourceUrl: market.url ?? null,
+    sourceMode: market.sourceMode ?? 'kaufda',
+    sourceStatus: 'not-attempted',
+    sourceProvenance: null,
     offerCategory: market.offerCategory ?? config.offerCategory ?? null,
     collectionMode: market.collectionMode ?? 'tiles',
     offerCategoryStatus: 'not-attempted',
@@ -2214,6 +2541,7 @@ function buildMarketResult(market, config, startedAt) {
     finishedAt: null,
     expectedCardCount: null,
     expectedPageCount: null,
+    loadedPageCount: 0,
     expectedCountKind: null,
     loadedCardCount: 0,
     imageOcrAttempted: 0,
@@ -2239,6 +2567,114 @@ function buildMarketResult(market, config, startedAt) {
   };
 }
 
+/** Run KaufDA only as an explicitly labelled fallback after an official source fails. */
+async function scanKaufdaFallbackPage(page, market, config, planningDate) {
+  if (!isKaufdaSourceUrl(market.url)) throw new Error('KaufDA-Fallback-URL ist nicht freigegeben.');
+  await page.goto(market.url, { waitUntil: 'domcontentloaded', timeout: market.navigationTimeoutMs ?? 90000 });
+  await page.waitForTimeout(market.initialWaitMs ?? 3500);
+  const initialFailure = kaufdaPageFailure(page.url());
+  if (initialFailure) throw new Error(initialFailure);
+  const marketResults = page.getByRole('listitem').filter({ hasText: market.store ?? market.label ?? market.key });
+  const marketResultCount = await marketResults.count();
+  if (!marketResultCount) throw new Error(`Kein KaufDA-Fallback-Treffer für ${market.label ?? market.key} gefunden.`);
+  const candidates = [];
+  for (let index = 0; index < marketResultCount; index += 1) {
+    candidates.push({ index, text: await marketResults.nth(index).innerText().catch(() => '') });
+  }
+  const scored = candidates.map((candidate) => ({
+    ...candidate,
+    score: scoreKaufdaMarketResult(candidate.text, { referenceDate: new Date(), targetDate: planningDate })
+  })).filter((candidate) => Number.isFinite(candidate.score));
+  if (!scored.length) throw new Error('KaufDA-Fallback lieferte keinen aktuell gültigen Treffer.');
+  const bestScore = Math.max(...scored.map((candidate) => candidate.score));
+  const best = scored.filter((candidate) => candidate.score === bestScore);
+  if (best.length !== 1) throw new Error('KaufDA-Fallback-Treffer ist für den Zielmarkt nicht eindeutig.');
+  await marketResults.nth(best[0].index).click();
+  await page.waitForTimeout(market.afterMarketClickWaitMs ?? 5000);
+  const offersTab = page.getByRole('tab', { name: /^Angebote$/i }).first();
+  const fallbackTab = page.getByRole('button', { name: /^Angebote\s*(?:\(|\d|$)/i }).first();
+  const tab = (await offersTab.count()) ? offersTab : fallbackTab;
+  if (!await tab.count()) throw new Error('KaufDA-Fallback-Angebotsansicht ist nicht sichtbar.');
+  await tab.click();
+  await page.waitForTimeout(market.afterOffersTabWaitMs ?? 2500);
+  const bodyText = await page.locator('body').innerText().catch(() => '');
+  const count = parseOfferCountDetails(bodyText);
+  const categoryScan = await activateOfferCategory(page, market, config);
+  const scan = await collectOffersFromPage(page, market, {
+    ...config,
+    categoryScopeActive: categoryScan.status === 'selected'
+  }, count.count, count.kind);
+  scan.offerCategory = categoryScan.label;
+  scan.offerCategoryStatus = categoryScan.status;
+  scan.categoryScoped = categoryScan.status === 'selected';
+  scan.collectionMode = 'tiles';
+  return {
+    ...scan,
+    sourceMode: 'kaufda-fallback',
+    sourceStatus: scan.completenessStatus === 'failed' ? 'failed' : 'fallback',
+    sourceUrl: page.url(),
+    fallbackSource: 'kaufda',
+    fallbackTargetDate: planningDate,
+    // Tile scrolling is not a proof that every offer card in the fallback
+    // issue was read.  Keep the fallback explicitly partial until a card
+    // count/coverage proof is available.
+    completenessStatus: 'incomplete',
+    sourceCoverageStatus: 'cards-read-offers-not-verified',
+    targetReached: false
+  };
+}
+
+function normalizeSourceProvenance(result, market) {
+  const existing = result.sourceProvenance ?? {};
+  result.sourceProvenance = {
+    primary: existing.primary ?? {
+      sourceMode: result.sourceMode ?? market.sourceMode ?? 'kaufda',
+      sourceUrl: result.sourceUrl ?? market.url ?? null,
+      status: result.sourceStatus ?? 'not-attempted'
+    },
+    fallback: existing.fallback ?? null
+  };
+  return result;
+}
+
+async function tryKaufdaFallback(browser, market, config, planningDate) {
+  if (market.fallbackSource !== 'kaufda' || !browser) return null;
+  const context = await browser.newContext(buildBrowserContextOptions(config, market));
+  const page = await context.newPage();
+  try {
+    return await scanKaufdaFallbackPage(page, market, config, planningDate);
+  } finally {
+    await context.close();
+  }
+}
+
+async function fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl }) {
+  if (!['failed', 'not-available'].includes(scan.sourceStatus) || market.fallbackSource !== 'kaufda') return scan;
+  const primaryError = scan.errors?.join('; ') || `Offizielle Quelle meldet ${scan.sourceStatus}.`;
+  try {
+    const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+    if (!fallback) throw new Error('Kein KaufDA-Fallback verfügbar.');
+    return {
+      ...fallback,
+      sourceProvenance: {
+        primary: { sourceMode: market.sourceMode, sourceUrl: primaryUrl, status: scan.sourceStatus, error: primaryError },
+        fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+      },
+      warnings: [`Offizielle Quelle meldet ${scan.sourceStatus}; KaufDA wurde als gekennzeichneter Fallback verwendet.`, ...(fallback.warnings ?? [])],
+      errors: fallback.errors ?? []
+    };
+  } catch (fallbackError) {
+    return {
+      ...scan,
+      sourceProvenance: {
+        primary: { sourceMode: market.sourceMode, sourceUrl: primaryUrl, status: scan.sourceStatus, error: primaryError },
+        fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) }
+      },
+      errors: [...(scan.errors ?? []), `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`]
+    };
+  }
+}
+
 export function assertSafeOutputTarget(configInput, outputPath, marketKey = null) {
   if (!marketKey || !outputPath) return;
   const config = mergeConfig(configInput);
@@ -2251,24 +2687,712 @@ export function assertSafeOutputTarget(configInput, outputPath, marketKey = null
   }
 }
 
-export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null } = {}) {
-  const config = mergeConfig(configInput);
+async function readAldiVisibleKaufdaLocation(market) {
+  if (!isKaufdaSourceUrl(market.url)) return null;
+  const response = await fetch(market.url, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok || !isKaufdaSourceUrl(response.url || market.url)) return null;
+  const html = await response.text();
+  const button = html.match(/<button\b[^>]*aria-label=["']Standort ändern["'][^>]*>/i)?.[0];
+  return button?.match(/\btitle=["']([^"']+)["']/i)?.[1]?.replaceAll('&amp;', '&').trim() ?? null;
+}
+
+async function scanAldiOfficialProspect(market, config, planningDate) {
+  const fetchedAt = new Date().toISOString();
+  const locationCheckStartedAt = Date.now();
+  let visibleLocation = null;
+  try { visibleLocation = await readAldiVisibleKaufdaLocation(market); } catch { /* location remains unknown; do not block official extraction */ }
+  const locationStatus = matchVisibleLocation(visibleLocation, market.location ?? config.location);
+  const locationCheckMs = Date.now() - locationCheckStartedAt;
+  const collected = await collectAldiOfficialProspect({ indexUrl: market.officialProspectUrl, targetDate: planningDate });
+  const base = {
+    sourceMode: 'aldi-official-prospect',
+    sourceStatus: collected.status,
+    sourceUrl: collected.metadata?.viewerUrl ?? market.officialProspectUrl,
+    officialIssueUrl: collected.selection?.candidate?.url ?? null,
+    issueValidityDates: collected.metadata?.validityDates ?? [],
+    expectedPageCount: collected.pagesExpected ?? null,
+    loadedPageCount: collected.pagesRead ?? 0,
+    sourceCoverageStatus: collected.status === 'available' ? 'pages-read-offers-not-verified' : collected.status,
+    hotspotCount: collected.hotspotCount ?? 0,
+    productHotspotCount: collected.productHotspotCount ?? 0,
+    unpricedProductCount: collected.unpricedProductCount ?? 0,
+    expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected ?? null,
+    loadedCardCount: collected.cards?.length ?? 0,
+    // A complete page traversal is not a visible card target.  Keep this
+    // false for prospect-page sources; completeness is represented by the
+    // page counters and sourceCoverageStatus instead.
+    targetReached: false,
+    locationStatus,
+    visibleLocation,
+    expectedLocation: market.location ?? config.location,
+    pageUrl: collected.metadata?.viewerUrl ?? null,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    timings: {
+      locationCheckMs,
+      sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfCacheHit: collected.pdfCacheHit ?? null,
+      pdfSha256: collected.pdfSha256 ?? null,
+      pdfExtractionMs: collected.pdfExtractionMs ?? null,
+      hotspotFetchMs: collected.hotspotFetchMs ?? null,
+      totalSourceMs: collected.totalMs ?? null,
+      ocrMs: 0
+    }
+  };
+  if (collected.status === 'not-available') {
+    return {
+      ...base,
+      completenessStatus: 'incomplete',
+      offers: [], reviewItems: [], recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [`Kein offizieller ALDI-Prospekt für ${planningDate} verfügbar.`], errors: []
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base,
+      sourceStatus: 'failed',
+      completenessStatus: 'failed',
+      offers: [], reviewItems: [], recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: collected.spreadErrors ?? ['ALDI-Prospekt konnte nicht vollständig gelesen werden.']
+    };
+  }
+
+  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, {
+    ...config,
+    categoryScopeActive: false,
+    targetDate: planningDate
+  }, fetchedAt));
+  let offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({
+    ...offer,
+    marketLocationStatus: locationStatus,
+    ...(locationStatus === 'matched' ? {} : { status: 'needs-review', reviewStatus: 'needs-review', planningStatus: 'needs-review' })
+  }));
+  const cardCountsByPdfPage = assessments.reduce((counts, assessment) => {
+    const pageNumber = assessment.offer?.sourcePageNumber ?? assessment.reviewItem?.sourcePageNumber;
+    if (!Number.isInteger(pageNumber)) return counts;
+    const entry = counts[pageNumber] ?? { cards: 0, food: 0, uncertain: 0, nonfood: 0, ready: 0, review: 0 };
+    entry.cards += 1;
+    if (assessment.classification?.label === 'food') entry.food += 1;
+    if (assessment.classification?.label === 'uncertain') entry.uncertain += 1;
+    if (assessment.classification?.label === 'nonfood') entry.nonfood += 1;
+    if (assessment.offer?.planningStatus === 'ready') entry.ready += 1;
+    else entry.review += 1;
+    counts[pageNumber] = entry;
+    return counts;
+  }, {});
+  const reviewItems = assessments.map((item) => item.reviewItem).filter((item) => item && item.classification?.label !== 'nonfood');
+  for (const assessment of assessments) {
+    if (assessment.offer?.planningStatus === 'needs-review') reviewItems.push(assessment.offer);
+  }
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
+  const recognizedOfferCount = assessments.filter((item) => item.recognized).length;
+  if (locationStatus === 'mismatch') offers = [];
+  const coverageComplete = collected.pagesRead === collected.pagesExpected;
+  const unresolved = reviewItems.length > 0 || unrecognizedCount > 0 || locationStatus !== 'matched';
+  // The official adapter proves page traversal, but not one-to-one offer-card
+  // coverage.  Do not claim complete until card coverage has its own evidence.
+  const cardCoverageVerified = collected.cardCoverageStatus === 'complete';
+  const completenessStatus = collected.status === 'available' && coverageComplete && cardCoverageVerified && !unresolved ? 'complete' : 'incomplete';
+  return {
+    ...base,
+    sourceStatus: collected.status,
+    completenessStatus,
+    recognizedOfferCount,
+    foodOfferCount: offers.length,
+    categoryOfferCount: offers.length,
+    uncertainCount,
+    rejectedCount: nonfoodCount + assessments.filter((item) => item.state === 'rejected' && item.classification?.label !== 'nonfood').length,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    cardCountsByPdfPage,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    warnings: [
+      ...(coverageComplete ? [] : [`Nur ${collected.pagesRead}/${collected.pagesExpected} Prospektseiten gelesen.`]),
+      ...(collected.status === 'incomplete' ? ['Der offizielle Viewer liefert keine verifizierte Preis-/Angebotskarte für jede Prospektseite; die vollständige Erfassung bleibt offen.'] : []),
+      ...(collected.unpricedProductCount ? [`${collected.unpricedProductCount} Viewer-Produktverknüpfungen hatten keinen Preis und wurden nicht als Angebot übernommen.`] : []),
+      ...(unresolved ? [`${reviewItems.length + unrecognizedCount} Angebotskarten bleiben prüfpflichtig.`] : []),
+      ...(locationStatus === 'unknown' ? ['KaufDA hat den Zielort in der öffentlichen Suche nicht sichtbar bestätigt; Preise bleiben prüfpflichtig.'] : [])
+    ],
+    errors: []
+  };
+}
+
+async function scanEdekaOfficialOffers(market, config, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectEdekaOfficialOffers({
+    marketUrl: market.officialMarketUrl,
+    storeId: market.officialStoreId,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate
+  });
+  const elapsedMs = Date.now() - startedAt;
+  const base = {
+    sourceMode: 'edeka-official-offers',
+    sourceUrl: collected.issueUrl ?? null,
+    officialIssueUrl: collected.issueUrl ?? null,
+    sourceStatus: collected.status,
+    expectedPageCount: null,
+    loadedPageCount: 0,
+    expectedCountKind: 'cards',
+    expectedCount: collected.expectedCardCount ?? null,
+    expectedCardCount: collected.expectedCardCount ?? null,
+    loadedCardCount: collected.loadedCardCount ?? 0,
+    targetReached: collected.targetReached === true,
+    collectionMode: 'official-offers',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    locationStatus: collected.status === 'mismatch' ? 'mismatch' : 'matched',
+    visibleLocation: collected.visibleAddress ?? null,
+    expectedLocation: market.officialAddress,
+    sourceCoverageStatus: collected.status === 'incomplete' ? 'offers-read-not-verified' : collected.status,
+    timings: { sourceAndPdfMs: elapsedMs, pdfExtractionMs: 0, hotspotFetchMs: 0, totalSourceMs: elapsedMs, ocrMs: 0 }
+  };
+  if (collected.status === 'not-available') {
+    return {
+      ...base,
+      completenessStatus: 'incomplete',
+      offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [`Kein offizieller EDEKA-Prospekt für ${planningDate} verfügbar.`], errors: []
+    };
+  }
+  if (collected.status === 'mismatch') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: [`Die offizielle EDEKA-Angebotsseite bestätigt nicht ${market.officialAddress}.`]
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0, reviewItemsTruncated: false,
+      recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0,
+      warnings: [], errors: ['Die offizielle EDEKA-Angebotsseite lieferte keine verwertbaren Angebotskarten.']
+    };
+  }
+  const assessments = collected.cards.map((raw) => assessOffer({ ...raw, imageProductStatus: 'not-required' }, market, {
+    ...config, categoryScopeActive: false, targetDate: planningDate
+  }, new Date().toISOString()));
+  const offers = assessments.map((item) => item.offer).filter(Boolean).map((offer) => ({ ...offer, marketLocationStatus: 'matched' }));
+  const reviewItems = assessments.flatMap((item) => [
+    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
+    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  ]);
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length + (collected.invalidCardCount ?? 0);
+  return {
+    ...base,
+    completenessStatus: 'incomplete',
+    recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: offers.length,
+    uncertainCount,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    warnings: [
+      collected.completenessNote,
+      ...(collected.invalidCardCount ? [`${collected.invalidCardCount} EDEKA-Karten hatten keinen eindeutigen Produkt- oder Preisdatensatz.`] : []),
+      ...(reviewItems.length || unrecognizedCount ? [`${reviewItems.length + unrecognizedCount} EDEKA-Angebote bleiben prüfpflichtig.`] : [])
+    ],
+    errors: []
+  };
+}
+
+async function scanNettoOfficialProspect(market, config, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectNettoOfficialProspect({ pdfUrl: market.officialProspectPdfUrl, viewerUrl: market.officialViewerUrl, storeId: market.officialStoreId, expectedAddress: market.officialAddress, validFrom: market.officialValidFrom ?? null, validUntil: market.officialValidUntil ?? null });
+  const assessedCards = collected.cards.map((raw) => {
+    const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
+    return { raw, assessment };
+  });
+  const assessments = assessedCards.map(({ assessment }) => assessment);
+  const offers = assessedCards.flatMap(({ raw, assessment }) => {
+    if (!assessment.offer) return [];
+    const independentlyVerified = raw.bindingStatus === 'verified'
+      && assessment.offer.status === 'verified'
+      && assessment.offer.planningStatus === 'ready'
+      && collected.locationStatus === 'matched';
+    return [{
+      ...assessment.offer,
+      marketLocationStatus: collected.locationStatus,
+      status: independentlyVerified ? 'verified' : 'needs-review',
+      reviewStatus: independentlyVerified ? 'ready' : 'needs-review',
+      planningStatus: independentlyVerified ? 'ready' : 'needs-review'
+    }];
+  });
+  const reviewItems = assessments.flatMap((item) => [
+    ...(item.reviewItem && item.classification?.label !== 'nonfood' ? [item.reviewItem] : []),
+    ...(item.offer?.planningStatus === 'needs-review' ? [item.offer] : [])
+  ]);
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const uncertainCount = assessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = assessments.filter((item) => item.state === 'unrecognized').length;
+  return {
+    sourceMode: 'netto-official-prospect', sourceUrl: collected.viewerUrl, officialIssueUrl: collected.viewerUrl,
+    sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
+    expectedPageCount: collected.pagesExpected, loadedPageCount: collected.pagesRead, expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected, loadedCardCount: collected.cards.length, targetReached: false,
+    collectionMode: 'official-prospect', offerCategory: null, offerCategoryStatus: 'not-attempted', categoryScoped: false,
+    locationStatus: collected.locationStatus, visibleLocation: collected.visibleAddress, expectedLocation: market.officialAddress,
+    completenessStatus: 'incomplete', recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: assessments.filter((item) => item.classification?.label === 'food').length, uncertainCount,
+    rejectedCount: nonfoodCount, unrecognizedCount, reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    cardCountsByPdfPage: collected.cards.reduce((counts, card) => { counts[card.sourcePageNumber] = (counts[card.sourcePageNumber] ?? 0) + 1; return counts; }, {}),
+    offers, reviewItems: reviewItems.slice(0, config.maxReviewItems), pdfSha256: collected.pdfSha256,
+    timings: { sourceAndPdfMs: collected.retrievalMs, pdfCacheHit: collected.pdfCacheHit, pdfExtractionMs: collected.pdfExtractionMs, totalSourceMs: collected.totalMs, ocrMs: 0 },
+    warnings: [
+      `Offizieller Netto-Prospekt gelesen: ${collected.pagesRead}/${collected.pagesExpected} Seiten; ${collected.cards.length} räumliche Preisanker.`,
+      `${collected.cards.filter((card) => card.bindingStatus === 'verified').length} Karten auf unabhängig abgeglichenen Seiten sind einzeln belegt; alle übrigen Karten bleiben needs-review und die Gesamtmarktabdeckung bleibt unvollständig.`
+    ],
+    errors: [], finishedAt: new Date().toISOString(), startedAt
+  };
+}
+
+async function scanKauflandOfficialIndex(market, config, planningDate) {
+  const collected = await collectKauflandOfficialProspect({
+    viewerUrl: market.officialViewerUrl,
+    flyerIdentifier: market.officialFlyerIdentifier,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate
+  });
+  const fetchedAt = new Date().toISOString();
+  const cardsById = new Map(collected.cards.map((card) => [card.cardId, card]));
+  const attachPageProvenance = (entry) => {
+    const card = cardsById.get(entry?.sourceId);
+    if (!entry || !card) return entry;
+    return {
+      ...entry,
+      evidence: {
+        ...(entry.evidence ?? {}),
+        source: {
+          ...(entry.evidence?.source ?? {}),
+          viewerPageNumber: card.viewerPageNumber,
+          viewerPageUrl: card.viewerPageUrl,
+          pdfPageNumber: card.pdfPageNumber
+        }
+      }
+    };
+  };
+  const assessments = collected.cards.map((card) => assessOffer({
+    cardId: card.cardId,
+    name: card.name,
+    text: [card.name, card.pdfText, card.pdfPriceText].filter(Boolean).join('\n'),
+    priceText: card.pdfPriceText ?? '',
+    packSizeText: card.pdfText ?? '',
+    source: 'kaufland-official-prospect-index',
+    sourceUrl: card.sourceUrl,
+    // sourcePage is the navigable viewer URL. sourcePageNumber is the
+    // physical PDF page; the viewer page number is retained in evidence.source.
+    sourcePage: card.viewerPageUrl,
+    sourcePageNumber: card.pdfPageNumber,
+    marketLocationStatus: collected.locationStatus,
+    imageProductStatus: 'not-required',
+    validFrom: collected.flyer?.metadataStartDate ?? null,
+    validUntil: collected.flyer?.metadataEndDate ?? null
+  }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, fetchedAt));
+  // DE4873 links can be emitted by the same official issue that is explicitly
+  // bound to target store 5103. They are accepted only after the independent
+  // target-store page is matched; otherwise every card remains review-only.
+  const detailLinkStatuses = collected.cards.map((card) => kauflandDetailLinkStatus(card.detailUrl, collected.locationStatus));
+  const detailLinksValidated = detailLinkStatuses.length > 0 && detailLinkStatuses.every((status) => status !== 'needs-review');
+  const offers = assessments.map((item) => attachPageProvenance(item.offer)).filter(Boolean).map((offer) => {
+    const evidenceSource = {
+      ...(offer.evidence?.source ?? {}),
+      detailLinkStore: 'DE4873',
+      targetStore: '5103',
+      status: detailLinksValidated ? 'validated-same-official-issue' : 'needs-review'
+    };
+    return detailLinksValidated ? {
+      ...offer,
+      marketLocationStatus: collected.locationStatus,
+      evidence: { ...offer.evidence, source: evidenceSource }
+    } : {
+      ...offer,
+      marketLocationStatus: collected.locationStatus,
+      status: 'needs-review',
+      reviewStatus: 'needs-review',
+      planningStatus: 'needs-review',
+      evidence: { ...offer.evidence, source: evidenceSource }
+    };
+  });
+  const reviewItems = [
+    ...offers,
+    ...assessments.map((item) => attachPageProvenance(item.reviewItem)).filter((item) => item && item.classification?.label !== 'nonfood')
+  ];
+  const offerCountByPdfPage = offers.reduce((counts, offer) => {
+    const pageNumber = offer?.sourcePageNumber ?? offer?.evidence?.source?.pdfPageNumber;
+    if (Number.isInteger(pageNumber)) counts[pageNumber] = (counts[pageNumber] ?? 0) + 1;
+    return counts;
+  }, {});
+  const nonfoodCount = assessments.filter((item) => item.classification?.label === 'nonfood').length;
+  const base = {
+    sourceMode: 'kaufland-official-index',
+    sourceUrl: market.officialViewerUrl,
+    officialIssueUrl: collected.flyer?.viewerUrl ?? null,
+    sourceStatus: collected.status,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    locationStatus: collected.locationStatus,
+    visibleLocation: collected.visibleAddress ?? null,
+    expectedLocation: market.officialAddress ?? market.location ?? config.location,
+    expectedPageCount: null,
+    loadedPageCount: collected.pages?.length ?? 0,
+    expectedCountKind: 'official-viewer-page-index',
+    expectedCount: null,
+    loadedCardCount: collected.cards?.length ?? 0,
+    targetReached: false,
+    completenessStatus: collected.status === 'failed' ? 'failed' : 'incomplete',
+    recognizedOfferCount: assessments.filter((item) => item.recognized).length,
+    foodOfferCount: assessments.filter((item) => item.classification?.label === 'food').length,
+    uncertainCount: assessments.filter((item) => item.classification?.label === 'uncertain').length,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount: assessments.filter((item) => item.state === 'unrecognized').length,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > config.maxReviewItems,
+    offerCountByPdfPage,
+    offers,
+    reviewItems: reviewItems.slice(0, config.maxReviewItems),
+    timings: { sourceAndPdfMs: collected.retrievalMs ?? null, totalSourceMs: collected.retrievalMs ?? null, pdfTextMs: collected.pdfExtractionMs ?? null, ocrMs: 0 },
+    warnings: collected.status === 'not-available' ? [`Kein offizieller Kaufland-Prospekt für ${planningDate} verfügbar.`] : [
+      ...(detailLinksValidated ? ['DE4873-Detail-Links stammen aus derselben offiziell auf DE5103 gebundenen Ausgabe; die Filialseite ist bestätigt.'] : ['Der offizielle Viewerindex enthält keine belegte Produkt-Preis-Zuordnung; Karten bleiben review-only.']),
+      ...(collected.pdfTextStatus === 'available' ? [`PDF-Text ordnet ${offers.length} Karten räumlich Produkt, Packung und Preis zu.`] : []),
+      ...(collected.pdfTextStatus === 'failed' ? ['Der offizielle Kaufland-PDF-Text konnte nicht gelesen werden; Karten bleiben ohne Preisbeleg review-only.'] : []),
+      ...(collected.locationStatus === 'matched' ? [] : ['Die offizielle Filialseite konnte die Nürnberger Straße 12 nicht sichtbar bestätigen; Standortstatus bleibt unknown.']),
+      ...(collected.promotionPageCount ? [`${collected.promotionPageCount} Promotionsseiten haben keinen strukturierten Produktkartenindex.`] : [])
+    ],
+    errors: []
+  };
+  if (collected.status === 'failed') base.errors = collected.errors ?? ['Kaufland-Viewerindex konnte nicht gelesen werden.'];
+  return base;
+}
+
+async function scanLidlOfficialProspect(market, config, planningDate) {
+  const startedAt = Date.now();
+  const collected = await collectLidlOfficialProspect({
+    indexUrl: market.officialProspectUrl,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate
+  });
+  const base = {
+    sourceMode: 'lidl-official-prospect',
+    sourceStatus: collected.status,
+    sourceUrl: collected.metadata?.apiUrl ?? market.officialProspectUrl,
+    officialIssueUrl: collected.metadata?.issueUrl ?? null,
+    issueValidityDates: collected.metadata ? [collected.metadata.validFrom, collected.metadata.validUntil] : [],
+    expectedPageCount: collected.pagesExpected ?? null,
+    loadedPageCount: collected.pagesRead ?? 0,
+    sourceCoverageStatus: collected.status === 'available' ? 'pages-read-offers-not-verified' : collected.status,
+    expectedCountKind: 'prospect-pages',
+    expectedCount: collected.pagesExpected ?? null,
+    loadedCardCount: 0,
+    // Page counts do not establish a visible card target.  The full-feed
+    // verifier must not treat prospect traversal as a card-target success.
+    targetReached: false,
+    locationStatus: collected.status === 'mismatch' ? 'mismatch' : collected.visibleAddress ? 'matched' : 'unknown',
+    visibleLocation: collected.visibleAddress ?? null,
+    expectedLocation: market.officialAddress,
+    pageUrl: collected.metadata?.issueUrl ?? null,
+    collectionMode: 'official-prospect',
+    offerCategory: null,
+    offerCategoryStatus: 'not-attempted',
+    categoryScoped: false,
+    timings: {
+      sourceAndPdfMs: collected.retrievalMs ?? null,
+      pdfCacheHit: collected.pdfCacheHit ?? null,
+      pdfSha256: collected.pdfSha256 ?? null,
+      pdfDownloadMs: collected.pdfDownloadMs ?? null,
+      sourceMetadataMs: collected.sourceMetadataMs ?? null,
+      pdfExtractionMs: collected.pdfExtractionMs ?? null,
+      hotspotFetchMs: 0,
+      totalSourceMs: collected.totalMs ?? Date.now() - startedAt,
+      ocrMs: 0
+    }
+  };
+  if (collected.status === 'mismatch') {
+    return {
+      ...base, completenessStatus: 'failed', offers: [], reviewItems: [], reviewItemCount: 0,
+      reviewItemsTruncated: false, recognizedOfferCount: 0, foodOfferCount: 0, uncertainCount: 0,
+      rejectedCount: 0, unrecognizedCount: 0, warnings: [],
+      errors: [`Die offizielle Lidl-Filialseite bestätigt nicht ${market.officialAddress}.`]
+    };
+  }
+  if (collected.status === 'failed') {
+    return {
+      ...base, sourceStatus: 'failed', completenessStatus: 'failed', offers: [], reviewItems: [],
+      reviewItemCount: 0, reviewItemsTruncated: false, recognizedOfferCount: 0, foodOfferCount: 0,
+      uncertainCount: 0, rejectedCount: 0, unrecognizedCount: 0, warnings: [],
+      errors: collected.errors ?? ['Der offizielle Lidl-Prospekt konnte nicht gelesen werden.']
+    };
+  }
+  const available = collected.status === 'available';
+  const referenceCounts = new Map([[2, 3], [3, 4], [5, 2], [17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
+  const segmentedPages = available ? collected.pages.map((page) => {
+    const options = {
+      validFrom: collected.metadata.validFrom,
+      validUntil: collected.metadata.validUntil,
+      pdfSha256: collected.pdfSha256
+    };
+    return {
+      pageNumber: page.pageNumber,
+      expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,
+      ...extractLidlProspectPageCards(page, options)
+    };
+  }) : [];
+  const segmentedCards = segmentedPages.flatMap((page) => page.cards);
+  const unmatchedPrices = segmentedPages.flatMap((page) => page.unmatchedPrices.map((item) => ({ ...item, pageNumber: page.pageNumber })));
+  const fetchedAt = new Date().toISOString();
+  const cardAssessments = segmentedCards.map((card) => assessOffer({
+    ...card,
+    name: card.product,
+    text: card.text,
+    price: card.price,
+    priceText: card.priceText,
+    packSizeText: card.packSizeText,
+    unitPriceText: card.unitPriceText,
+    validity: card.couponPromotion
+      ? { status: 'unknown', validFrom: null, validUntil: null, text: card.validityText }
+      : { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil, text: `Prospektseite ${card.sourcePageNumber}: ${card.validFrom} bis ${card.validUntil}` },
+    ...(card.couponPromotion ? { activationRequired: true, validityText: card.validityText } : {}),
+    sourceUrl: `${collected.metadata.issueUrl}#page=${card.sourcePageNumber}`,
+    source: 'lidl-official-prospect',
+    // Keep the page/card provenance split: sourcePage is a navigable page URL;
+    // the printed page and card identity remain in sourcePageNumber/sourceId.
+    sourcePage: `${collected.metadata.issueUrl}#page=${card.sourcePageNumber}`,
+    cardId: card.cardId
+  }, market, { ...config, targetDate: planningDate, categoryScopeActive: false }, fetchedAt));
+  const foodAssessments = cardAssessments.filter((item) => item.classification?.label !== 'nonfood');
+  const offers = foodAssessments.map((item) => item.offer).filter(Boolean).map((offer) => {
+    const card = segmentedCards.find((candidate) => candidate.cardId === offer.sourceId);
+    const cardLoyaltyPrice = Number.isFinite(card?.loyaltyPrice)
+      && Number.isFinite(offer.price)
+      && card.loyaltyPrice < offer.price
+      ? card.loyaltyPrice
+      : null;
+    return {
+      ...offer,
+      ...(cardLoyaltyPrice != null ? {
+        loyaltyPrice: cardLoyaltyPrice,
+        loyaltyProgram: card.loyaltyProgram,
+        loyaltyActivationRequired: false,
+        evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
+      } : {}),
+      // Propagate the independently verified store-page result to each
+      // offer.  Keeping this as `unknown` even after an exact address match
+      // makes merge verification reject every Lidl offer as a false mismatch.
+      marketLocationStatus: base.locationStatus,
+      status: 'needs-review',
+      reviewStatus: 'needs-review',
+      planningStatus: 'needs-review'
+    };
+  });
+  const reviewItems = foodAssessments.map((item) => {
+    const reviewItem = item.offer
+      ? offers.find((offer) => offer.sourceId === item.offer.sourceId) ?? item.reviewItem
+      : item.reviewItem;
+    const card = segmentedCards.find((candidate) => candidate.cardId === reviewItem?.sourceId);
+    const cardLoyaltyPrice = Number.isFinite(card?.loyaltyPrice)
+      && Number.isFinite(reviewItem?.price)
+      && card.loyaltyPrice < reviewItem.price
+      ? card.loyaltyPrice
+      : null;
+    return reviewItem && cardLoyaltyPrice != null
+      ? { ...reviewItem, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram, loyaltyActivationRequired: false }
+      : reviewItem;
+  }).filter(Boolean);
+  reviewItems.push(...unmatchedPrices.map((item) => ({
+    market: market.label,
+    sourceUrl: `${collected.metadata.issueUrl}#page=${item.pageNumber}`,
+    sourcePageNumber: item.pageNumber,
+    source: 'lidl-official-prospect',
+    evidence: { price: { visibleText: item.text, currentPrice: null } },
+    state: 'needs-review',
+    reasons: ['Preisanker liegt außerhalb aller dokumentierten Angebotskartenfelder.']
+  })));
+  const nonfoodCount = cardAssessments.filter((item) => item.classification?.label === 'nonfood' || item.state === 'rejected').length;
+  const uncertainCount = foodAssessments.filter((item) => item.classification?.label === 'uncertain').length;
+  const unrecognizedCount = foodAssessments.filter((item) => item.state === 'unrecognized').length;
+  const reviewLimit = Math.max(config.maxReviewItems, segmentedCards.length + unmatchedPrices.length);
+  const referencePages = segmentedPages.filter((page) => page.expectedFoodCount != null);
+  const referenceRecognized = referencePages.reduce((sum, page) => sum + cardAssessments.filter((assessment) =>
+    assessment.offer?.sourcePageNumber === page.pageNumber && assessment.classification?.label === 'food' && assessment.recognized).length, 0);
+  return {
+    ...base,
+    completenessStatus: 'incomplete',
+    loadedCardCount: segmentedCards.length,
+    expectedOfferCardCount: null,
+    layoutDetectedPageCount: segmentedPages.filter((page) => page.status === 'grid-detected').length,
+    auditedEmptyPageCount: segmentedPages.filter((page) => page.status === 'audited-empty').length,
+    unknownLayoutPageCount: segmentedPages.filter((page) => page.status === 'unknown-layout').length,
+    manualReferencePageCount: referencePages.length,
+    manualReferenceExpectedFoodCardCount: referencePages.reduce((sum, page) => sum + page.expectedFoodCount, 0),
+    manualReferenceRecognizedFoodCardCount: referenceRecognized,
+    recognizedOfferCount: foodAssessments.filter((item) => item.recognized).length,
+    foodOfferCount: foodAssessments.filter((item) => item.classification?.label === 'food').length,
+    uncertainCount,
+    rejectedCount: nonfoodCount,
+    unrecognizedCount,
+    reviewItemCount: reviewItems.length,
+    reviewItemsTruncated: reviewItems.length > reviewLimit,
+    offers,
+    reviewItems: reviewItems.slice(0, reviewLimit),
+    warnings: [
+      ...(collected.status === 'not-available' ? [`Kein offizieller Lidl-Aktionsprospekt für ${planningDate} verfügbar.`] : []),
+      ...(available ? [`Prospektseiten vollständig gelesen (${collected.pagesRead}/${collected.pagesExpected}); eine seitenzahlunabhängige Layoutsuche fand auf ${segmentedPages.filter((page) => page.status === 'grid-detected').length} Seiten regelmäßige Preis-/Kartengitter mit ${segmentedCards.length} Kartenfeldern. ${segmentedPages.filter((page) => page.status === 'audited-empty').length} Seiten sind für diese PDF-Version unabhängig als Food-Angebotsseiten ausgeschlossen; ${segmentedPages.filter((page) => page.status === 'unknown-layout').length} Seiten haben ein unbekanntes oder unregelmäßiges Layout und bleiben prüfpflichtig. Seitenabdeckung ist kein Nachweis vollständiger Angebotsabdeckung.`] : []),
+      ...(available && segmentedPages.some((page) => page.status === 'coupon-cards-review') ? [
+        `Couponseiten mit Review-Karten: ${segmentedPages.filter((page) => page.status === 'coupon-cards-review').map((page) => `S. ${page.pageNumber} (${page.cards.length} Karten; Preis und Coupon-Gültigkeit nicht vollständig gedruckt)`).join(', ')}. Diese Karten werden nicht als Festpreisangebote ausgegeben.`
+      ] : []),
+      ...segmentedPages.filter((page) => page.cards.length && page.expectedFoodCount != null).map((page) => {
+        const pageAssessments = cardAssessments.filter((assessment) => assessment.offer?.sourcePageNumber === page.pageNumber
+          || assessment.reviewItem?.sourcePageNumber === page.pageNumber);
+        const foodCandidates = pageAssessments.filter((item) => item.classification?.label !== 'nonfood');
+        const excludedCount = pageAssessments.length - foodCandidates.length;
+        return `Seite ${page.pageNumber}: ${foodCandidates.filter((item) => item.recognized).length}/${page.expectedFoodCount} manuell erwartete Lebensmittel-/Getränkekarten erkannt; ${excludedCount} Nonfood-/Tierfutter-Nachbarkarten ausgeschlossen.`;
+      }),
+      ...(available && segmentedPages.some((page) => page.status === 'unknown-layout') ? [
+        `Unbekannte Lidl-Layouts: ${segmentedPages.filter((page) => page.status === 'unknown-layout').map((page) => `S. ${page.pageNumber} (${page.reason})`).join(', ')}.`
+      ] : []),
+      ...(unmatchedPrices.length ? [`Die segmentierten Prospektseiten enthalten ${unmatchedPrices.length} Preisanker außerhalb der bekannten Kartenfelder; diese bleiben ungeordnet.`] : []),
+      ...(available && collected.textPageCount !== collected.pagesExpected ? [`PDF-Text ist nur auf ${collected.textPageCount}/${collected.pagesExpected} Seiten verfügbar; lokale OCR-/Layoutprüfung erforderlich.`] : []),
+      ...(available && collected.metadata?.regions?.some((region) => region.code === '0') ? ['Die Prospektmetadaten nennen Regioncode 0; eine gesonderte Zuordnung dieser Ausgabe zur Ziel-Filiale ist nicht belegt.'] : [])
+    ],
+    errors: []
+  };
+}
+export async function runParser(configInput, { outputPath = null, marketKey = null, headed = false, debugProspect = false, debugSpread = null, targetDate = null } = {}) {
+  const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
+  if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+  const config = mergeConfig({ ...configInput, targetDate: planningDate });
   assertSafeOutputTarget(config, outputPath, marketKey);
   if (debugSpread != null && (!Number.isInteger(debugSpread) || debugSpread < 1 || debugSpread % 2 === 0)) {
     throw new Error('--debug-spread muss die ungerade Startseite eines Spreads sein (z. B. 41).');
   }
   const { chromium } = await import('playwright');
-  const browser = await chromium.launch({ headless: !headed });
+  const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
+  const needsBrowser = selectedMarkets.some((market) => market.fallbackSource === 'kaufda'
+    || !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect', 'netto-official-prospect'].includes(market.sourceMode));
+  const browser = needsBrowser ? await chromium.launch({
+    headless: !headed,
+    ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
+  }) : null;
   const results = [];
   try {
     for (const market of config.markets) {
       if (marketKey && market.key !== marketKey) continue;
       const startedAt = new Date().toISOString();
       const result = buildMarketResult(market, config, startedAt);
+      if (market.sourceMode === 'aldi-official-prospect') {
+        try {
+          const scan = await scanAldiOfficialProspect(market, config, planningDate);
+          Object.assign(result, await fallbackUnavailableOfficialScan({
+            browser, market, config, planningDate, scan, primaryUrl: market.officialProspectUrl
+          }));
+        } catch (error) {
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, {
+              sourceProvenance: {
+                primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectUrl, status: 'failed', error: officialError },
+                fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+              },
+              warnings: [`Offizielle ALDI-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])],
+              errors: fallback.errors ?? []
+            });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode;
+            result.sourceStatus = 'failed';
+            result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle ALDI-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(normalizeSourceProvenance(result, market));
+        continue;
+      }
+      if (market.sourceMode === 'edeka-official-offers') {
+        try {
+          const scan = await scanEdekaOfficialOffers(market, config, planningDate);
+          Object.assign(result, await fallbackUnavailableOfficialScan({
+            browser, market, config, planningDate, scan, primaryUrl: market.officialMarketUrl
+          }));
+        } catch (error) {
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, {
+              sourceProvenance: {
+                primary: { sourceMode: market.sourceMode, sourceUrl: market.officialMarketUrl, status: 'failed', error: officialError },
+                fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus }
+              },
+              warnings: [`Offizielle EDEKA-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])],
+              errors: fallback.errors ?? []
+            });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode;
+            result.sourceStatus = 'failed';
+            result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialMarketUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle EDEKA-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
+        }
+        result.finishedAt = new Date().toISOString();
+        results.push(normalizeSourceProvenance(result, market));
+        continue;
+      }
+      if (market.sourceMode === 'kaufland-official-index') {
+        try { Object.assign(result, await scanKauflandOfficialIndex(market, config, planningDate)); }
+        catch (error) { result.sourceMode = market.sourceMode; result.sourceUrl = market.officialViewerUrl ?? null; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
+      }
+      if (market.sourceMode === 'lidl-official-prospect') {
+        try { Object.assign(result, await scanLidlOfficialProspect(market, config, planningDate)); }
+        catch (error) { result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed'; result.errors.push(error instanceof Error ? error.message : String(error)); }
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
+      }
+      if (market.sourceMode === 'netto-official-prospect') {
+        try {
+          const scan = await scanNettoOfficialProspect(market, config, planningDate);
+          Object.assign(result, await fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl: market.officialProspectPdfUrl }));
+        } catch (error) {
+          const officialError = error instanceof Error ? error.message : String(error);
+          try {
+            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
+            Object.assign(result, fallback, { sourceProvenance: { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus } }, warnings: [`Offizielle Netto-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])], errors: fallback.errors ?? [] });
+          } catch (fallbackError) {
+            result.sourceMode = market.sourceMode; result.sourceStatus = 'failed'; result.completenessStatus = 'failed';
+            result.sourceProvenance = { primary: { sourceMode: market.sourceMode, sourceUrl: market.officialProspectPdfUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', status: 'failed', error: fallbackError instanceof Error ? fallbackError.message : String(fallbackError) } };
+            result.errors.push(`Offizielle Netto-Quelle: ${officialError}`, `KaufDA-Fallback: ${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`);
+          }
+        }
+        result.finishedAt = new Date().toISOString(); results.push(normalizeSourceProvenance(result, market)); continue;
+      }
       if (!market.url) {
         result.errors.push('Keine KaufDA-URL konfiguriert.');
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
         continue;
       }
       const context = await browser.newContext(buildBrowserContextOptions(config, market));
@@ -2325,7 +3449,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
             candidateTexts.push(candidate);
           }
           if (nettoMarket) {
-            const selection = selectNettoMarketResult(candidateTexts, { referenceDate: new Date(), foodTerms: [...config.classification.foodTerms, ...(market.includeTerms ?? [])], excludeTerms: config.excludeTerms, nonFoodTerms: config.classification.nonFoodTerms });
+            const selection = selectNettoMarketResult(candidateTexts, { referenceDate: new Date(), targetDate: planningDate, foodTerms: [...config.classification.foodTerms, ...(market.includeTerms ?? [])], excludeTerms: config.excludeTerms, nonFoodTerms: config.classification.nonFoodTerms });
             if (selection.index == null) {
               const reason = selection.reason === 'ambiguous-current-offer-evidence' ? 'Mehrere aktuell gültige Netto-Angebotskacheln sind gleich plausibel.' : 'Kein aktuell gültiger Netto-Treffer mit eindeutigem Angebots- oder Lebensmittelbeleg gefunden.';
               throw new Error(`${reason} Es wurde kein Treffer geöffnet.`);
@@ -2334,12 +3458,33 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
           } else {
             let selectedScore = Number.NEGATIVE_INFINITY;
             for (let index = 0; index < candidateTexts.length; index += 1) {
-              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text);
+              const candidateScore = scoreKaufdaMarketResult(candidateTexts[index].text, { referenceDate: new Date(), targetDate: planningDate });
               if (candidateScore > selectedScore) { selectedIndex = index; selectedScore = candidateScore; }
             }
           }
           await marketResults.nth(selectedIndex).click();
           await page.waitForTimeout(market.afterMarketClickWaitMs ?? 5000);
+        }
+        if (market.sourceMode === 'aldi-official-prospect') {
+          const snapshot = await readKaufdaSnapshot(page, market);
+          const visibleLocation = snapshot.locationText ?? null;
+          const locationStatus = matchVisibleLocation(visibleLocation, market.location ?? config.location);
+          if (locationStatus === 'mismatch') {
+            Object.assign(result, {
+              sourceMode: market.sourceMode,
+              sourceStatus: 'failed',
+              visibleLocation,
+              locationStatus,
+              completenessStatus: 'failed',
+              errors: ['Der sichtbare KaufDA-Standort passt nicht zu ALDI SÜD Zellingen; offizielle Angebote wurden nicht übernommen.']
+            });
+          } else {
+            const scan = await scanAldiOfficialProspect(page, market, config, planningDate, locationStatus, visibleLocation);
+            Object.assign(result, scan);
+          }
+          result.finishedAt = new Date().toISOString();
+          results.push(normalizeSourceProvenance(result, market));
+          continue;
         }
         const selectedPageFailure = kaufdaPageFailure(page.url());
         if (selectedPageFailure) throw new Error(selectedPageFailure);
@@ -2373,25 +3518,26 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         }
         Object.assign(result, scan);
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
       } catch (error) {
+        if (market.sourceMode === 'aldi-official-prospect') result.sourceStatus = 'failed';
         result.errors.push(error instanceof Error ? error.message : String(error));
         result.finishedAt = new Date().toISOString();
-        results.push(result);
+        results.push(normalizeSourceProvenance(result, market));
       } finally {
         await context.close();
       }
     }
   } finally {
-    await browser.close();
+    await browser?.close();
   }
 
   const offers = dedupeOffers(results.flatMap((result) => result.offers ?? []));
   const document = buildOffersDocument({ config, results, offers });
   if (outputPath) {
     const validation = marketKey
-      ? validateOutputDocument(document, { allowEmptyOffers: true })
-      : validateFullOutputDocument(document, config);
+      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate })
+      : validateFullOutputDocument(document, config, planningDate);
     if (!validation.valid) throw new Error(`Angebotsdatei wird wegen fehlgeschlagener Markt-/Feed-Prüfung nicht geschrieben: ${validation.errors.join('; ')}`);
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     await fs.writeFile(outputPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
@@ -2424,6 +3570,9 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
     completenessStatus: errorCount === marketCount || !marketCount ? 'failed' : incompleteMarketCount ? 'incomplete' : 'complete',
     planningReadyOfferCount: normalizedOffers.filter((offer) => offer.planningStatus === 'ready').length,
     planningReviewOfferCount: normalizedOffers.filter((offer) => offer.planningStatus !== 'ready').length,
+    reviewItemCount: results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0),
+    reviewItemsTruncated: results.some((result) => result.reviewItemsTruncated === true)
+      || results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0) > config.maxReviewItems,
     planningCompletenessStatus: incompleteMarketCount > 0
       ? 'partial'
       : normalizedOffers.length
@@ -2443,15 +3592,17 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
   };
 }
 
-export function mergeMarketDocuments(configInput, documents = []) {
-  const config = mergeConfig(configInput);
+export function mergeMarketDocuments(configInput, documents = [], targetDate = null) {
+  const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
+  if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+  const config = mergeConfig({ ...configInput, targetDate: planningDate });
   if (documents.length !== config.markets.length) {
     throw new Error(`Erwartet wurden ${config.markets.length} Marktdateien, erhalten wurden ${documents.length}.`);
   }
   const configuredKeys = new Set(config.markets.map((market) => market.key));
   const documentsByMarket = new Map();
   documents.forEach((document, index) => {
-    const validation = validateOutputDocument(document, { allowEmptyOffers: true });
+    const validation = validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate });
     if (!validation.valid) {
       throw new Error(`Marktdatei ${index + 1} ist ungültig: ${validation.errors.join('; ')}`);
     }
@@ -2481,7 +3632,7 @@ export function mergeMarketDocuments(configInput, documents = []) {
     offers: results.flatMap((result) => result.offers),
     fetchedAt: new Date().toISOString()
   });
-  const validation = validateFullOutputDocument(merged, config);
+  const validation = validateFullOutputDocument(merged, config, planningDate);
   if (!validation.valid) throw new Error(`Zusammengeführter Gesamtfeed ist ungültig: ${validation.errors.join('; ')}`);
   return merged;
 }
@@ -2500,9 +3651,41 @@ export function validateConfig(configInput) {
     if (market.key) seenKeys.add(market.key);
     const collectionMode = market.collectionMode ?? 'tiles';
     const isKaufland = /kaufland/i.test(`${market.key ?? ''} ${market.store ?? ''} ${market.label ?? ''}`);
-    if (!['tiles', 'prospect'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode muss tiles oder prospect sein`);
+    if (!['tiles', 'prospect', 'official-prospect', 'official-offers'].includes(collectionMode)) errors.push(`markets[${index}].collectionMode ist nicht zulässig`);
     if (collectionMode === 'prospect' && !isKaufland) errors.push(`markets[${index}].collectionMode=prospect ist derzeit nur für Kaufland freigegeben`);
     const isAldiSued = market.key === 'Aldi-Sued-Zellingen';
+    const isEdeka = market.key === 'Edeka-Zellingen';
+    const isLidl = market.key === 'Lidl-Zellingen';
+    const isNetto = market.key === 'Netto-Thuengersheim';
+    if (market.sourceMode && !((market.sourceMode === 'aldi-official-prospect' && isAldiSued)
+        || (market.sourceMode === 'edeka-official-offers' && isEdeka)
+        || (market.sourceMode === 'kaufland-official-index' && isKaufland)
+        || (market.sourceMode === 'lidl-official-prospect' && isLidl)
+        || (market.sourceMode === 'netto-official-prospect' && isNetto))) errors.push(`markets[${index}].sourceMode ist für diesen Markt nicht freigegeben`);
+    if (market.sourceMode === 'aldi-official-prospect' && !isAldiOfficialUrl(market.officialProspectUrl)) errors.push(`markets[${index}].officialProspectUrl muss auf die offizielle ALDI-SÜD-Prospektseite zeigen`);
+    if (market.sourceMode === 'edeka-official-offers' && (!isEdekaOfficialUrl(market.officialMarketUrl)
+        || !/^\d{6,8}$/.test(String(market.officialStoreId ?? '')) || !market.officialAddress)) {
+      errors.push(`markets[${index}] benötigt für edeka-official-offers eine offizielle Markt-ID, URL und Filialadresse`);
+    }
+    if (market.sourceMode === 'kaufland-official-index'
+        && (!isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier)
+          || market.officialFlyerIdentifier !== 'DE_de_KDZ1_5103_D49'
+          || market.officialStoreId !== '5103'
+          || !/^https:\/\/filiale\.kaufland\.de\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(String(market.officialStoreUrl ?? ''))
+          || !/Nürnberger Straße 12/i.test(String(market.officialAddress
+            ?? market.location?.address
+            ?? `${market.location?.street ?? ''} ${market.location?.streetNumber ?? ''}`)))) {
+      errors.push(`markets[${index}] benötigt für kaufland-official-index den verifizierten Prospektviewer 5103 und die Zieladresse Nürnberger Straße 12`);
+    }
+    if (market.sourceMode === 'lidl-official-prospect' && (!isLidlProspectIndexUrl(market.officialProspectUrl)
+        || !isLidlOfficialUrl(market.officialStoreUrl) || !market.officialAddress)) {
+      errors.push(`markets[${index}] benötigt für lidl-official-prospect offizielle Prospekt-/Filial-URLs und eine Filialadresse`);
+    }
+    if (market.sourceMode === 'netto-official-prospect' && (!isNettoOfficialPdfUrl(market.officialProspectPdfUrl)
+        || !isNettoOfficialViewerUrl(market.officialViewerUrl, market.officialStoreId)
+        || String(market.officialStoreId) !== '4371' || !/Am Straßacker 1/i.test(String(market.officialAddress ?? '')))) {
+      errors.push(`markets[${index}] benötigt für netto-official-prospect die freigegebene PDF-/Viewer-Quelle und Filiale 4371`);
+    }
     const profileAllowed = (market.interpretationProfile === 'kaufland-v1' && isKaufland)
       || (market.interpretationProfile === 'aldi-sued-v1' && isAldiSued);
     if (market.interpretationProfile && !profileAllowed) errors.push(`markets[${index}].interpretationProfile ist für diesen Markt nicht zulässig`);
@@ -2512,7 +3695,7 @@ export function validateConfig(configInput) {
   return { valid: errors.length === 0, errors, config };
 }
 
-export function validateOutputDocument(document, { allowEmptyOffers = false } = {}) {
+export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null } = {}) {
   const summary = document?.summary ?? {};
   const errors = [];
   const offers = Array.isArray(document?.offers) ? document.offers : [];
@@ -2537,12 +3720,28 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
+    const sourceErrors = ['primary', 'fallback'].flatMap((key) => {
+      const source = market?.sourceProvenance?.[key];
+      if (source?.status !== 'failed' || !source.error) return [];
+      const detail = normalizeText(source.error)
+        .replace(/(https?:\/\/[^?\s]+)\?[^\s]*/giu, '$1?[redacted]')
+        .replace(/\b(access[-_]?token|api[-_]?key|token|secret|password|authorization|signature)\b\s*[:=]\s*[^&,;\s]+/giu, '$1=[redacted]')
+        .slice(0, 400);
+      return detail ? [`${source.sourceMode ?? key}: ${detail}`] : [];
+    });
+    if (['aldi-official-prospect', 'edeka-official-offers', 'netto-official-prospect'].includes(market?.sourceMode)
+        && market?.completenessStatus === 'complete'
+        && market?.sourceCoverageStatus !== 'cards-verified') {
+      errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) darf ohne belegte Angebotskartenabdeckung nicht complete sein.`);
+    }
     if (market?.completenessStatus === 'failed' || marketErrors.length > 0) {
-      const detail = marketErrors.length ? ` ${marketErrors.join(' ')}` : '';
+      const detail = [...marketErrors, ...sourceErrors].length ? ` ${[...marketErrors, ...sourceErrors].join(' ')}` : '';
       errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) ist fehlgeschlagen; ein Teilfeed darf nicht veröffentlicht werden.${detail}`);
     }
   });
   const marketByKey = new Map(markets.map((market) => [market?.marketKey, market]));
+  const planningDate = targetDate == null ? null : parseTargetDate(targetDate);
+  if (targetDate != null && !planningDate) errors.push('targetDate muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   offers.forEach((offer, index) => {
     const prefix = `offers[${index}]`;
     if (!offer || typeof offer !== 'object') {
@@ -2559,14 +3758,23 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
     if (offer.priceBasis === 'multipack-total' && (!Number.isInteger(offer.packCount) || offer.packCount < 2)) errors.push(`${prefix} kennzeichnet einen Multipack-Gesamtpreis ohne bestätigte Multipack-Menge.`);
     if (offer.priceBasis === 'weight-based-unit-unknown' && offer.planningStatus === 'ready') errors.push(`${prefix} darf ohne bestätigte Gewichtsbezugsmenge nicht planningStatus=ready tragen.`);
     const categoryScoped = offer.marketKey != null && marketByKey.get(offer.marketKey)?.categoryScoped === true;
+    if (offer.classification?.label === 'nonfood') errors.push(`${prefix} ist Nonfood und darf nicht im Lebensmittelfeed enthalten sein.`);
     if (!categoryScoped && offer.classification?.label !== 'food') errors.push(`${prefix} ist nicht als food klassifiziert.`);
+    if (offer.planningStatus === 'ready' && !isPlanningReadyClassification(offer.classification)) {
+      errors.push(`${prefix} darf planningStatus=ready nur mit classification=food und confidence=high tragen.`);
+    }
+    if (planningDate && offer.planningStatus === 'ready' && isOutsideOfferPeriod(offer, planningDate)) {
+      errors.push(`${prefix} liegt am ${planningDate} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
+    }
     if (!['matched', 'unknown'].includes(offer.marketLocationStatus)) errors.push(`${prefix}.marketLocationStatus ist nicht sicher.`);
-    if (!isKaufdaSourceUrl(offer.sourceUrl)) errors.push(`${prefix}.sourceUrl muss auf KaufDA zeigen.`);
+    if (!isAllowedPublishedSourceUrl(offer.sourceUrl, offer.marketKey)) {
+      errors.push(`${prefix}.sourceUrl ist für Markt ${offer.marketKey ?? 'unbekannt'} nicht freigegeben: ${offer.sourceUrl ?? 'fehlt'}.`);
+    }
     if (!isValidTimestamp(offer.capturedAt) || !isValidTimestamp(offer.fetchedAt)) errors.push(`${prefix} benötigt gültige Zeitstempel.`);
     if (!isValidDateOnly(offer.validFrom) || !isValidDateOnly(offer.validUntil)) errors.push(`${prefix} enthält ein ungültiges Gültigkeitsdatum.`);
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
     if (unexpectedFields.length) errors.push(`${prefix} enthält nicht veröffentlichbare Felder: ${unexpectedFields.join(', ')}.`);
-    if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || offer.fieldStatus?.packSize !== 'visible' || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
+    if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || !hasPlanningPackEvidence(offer) || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
       errors.push(`${prefix} darf nur mit gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs sind Packung und Bildbestätigung zusätzlich Pflicht.`);
     }
     if (offer.planningStatus !== 'ready' && offer.status === 'verified') errors.push(`${prefix} darf mit planningStatus=needs-review nicht verified sein.`);
@@ -2580,7 +3788,8 @@ export function validateOutputDocument(document, { allowEmptyOffers = false } = 
 }
 
 export function validateFullOutputDocument(document, configInput, referenceTime = new Date()) {
-  const { valid: _valid, errors, warnings } = validateOutputDocument(document);
+  const date = resolvePlanningDate(referenceTime);
+  const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date });
   const config = mergeConfig(configInput);
   const configuredMarkets = new Map(config.markets.map((market) => [market.key, market]));
   const marketByKey = new Map();
@@ -2615,16 +3824,12 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
   for (const key of configuredMarkets.keys()) {
     if (!marketByKey.has(key)) errors.push(`Konfigurierter Markt fehlt im Gesamtfeed: ${key}.`);
   }
-  const date = kaufdaCalendarDate.format(referenceTime);
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   for (const [index, offer] of offers.entries()) {
     if (!offer) continue;
     const market = marketByKey.get(offer.marketKey);
     if (!market || offer.market !== market.market || offer.store !== market.store || offer.marketLocationStatus !== market.locationStatus) {
       errors.push(`offers[${index}] passt nicht zum zugeordneten Markt im Gesamtfeed.`);
-    }
-    if (offer.planningStatus === 'ready' && isOutsideOfferPeriod(offer, date)) {
-      errors.push(`offers[${index}] liegt am ${date} außerhalb seiner Gültigkeit und darf nicht planungsbereit sein.`);
     }
   }
   return { valid: errors.length === 0, errors, warnings };

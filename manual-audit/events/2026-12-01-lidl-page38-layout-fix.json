@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "kaufda-audit-event/v1",
+  "event": "lidl-page38-layout-fix",
+  "recordedAt": "2026-12-01",
+  "market": "Lidl Zellingen",
+  "source": { "pdf": "/tmp/lidl-kw49-official.pdf", "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5", "page": 38 },
+  "diagnosis": "Sparse rows at different within-cell x positions created a phantom fourth column and rejected the page.",
+  "change": "The dynamic detector derives the column axis from the densest recurring row; sparse rows are aligned to that axis and remain review-only.",
+  "result": { "status": "grid-detected", "cards": 9, "unmatchedPrices": 0, "allNeedsReview": true },
+  "checks": { "npmTest": "10/10 test files passed", "configValidation": "valid for 5 markets", "gitDiffCheck": "passed" },
+  "decision": "Page 38 geometry is now captured without nearest-neighbor binding; independent product/price/app reconciliation remains open."
+}

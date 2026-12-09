@@ -4,7 +4,8 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parseCliArgs } from './cli-args.mjs';
-import { loadConfig, mergeConfig, mergeMarketDocuments, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
+import { runWorkflowCommand } from './workflow-cli.mjs';
+import { loadConfig, mergeConfig, mergeMarketDocuments, parseTargetDate, resolvePlanningDate, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
 
 function help() {
   console.log(`kaufda-parser ${'0.2.0'}
@@ -15,17 +16,31 @@ Befehle:
   parse     KaufDA-Seiten öffnen, Angebote laden und JSON schreiben
   merge     Einzelmarktergebnisse zu einem Gesamtfeed zusammenführen
   verify    Angebotsdatei auf sichere Veröffentlichung prüfen
+  status    Repository-, Dokument- und Feedstatus als JSON ausgeben
+  doctor    Lokale Sicherheits- und Dokumentationsprüfungen als JSON ausgeben
+  ci diagnose  Einen lokalen Actions-Run-Snapshot lesend diagnostizieren
+  audit page  Seitenbelege aus einer Abnahmedatei gezielt ausgeben
+  docs verify  Vollständigkeit lesbarer Dokumentdateien prüfen
+  docs append-status  Unveränderliches Statusereignis (standardmäßig dry-run)
+  all-check  Nur über den GitHub-App-Dispatcher (standardmäßig dry-run)
 
 Beispiele:
   node src/cli.mjs init --city Zellingen --zip 97225
   node src/cli.mjs validate --config kaufda-parser.config.json
   node src/cli.mjs parse --config kaufda-parser.config.json --output generated/offers.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Lidl-Zellingen --output generated/parts/Lidl-Zellingen.json
+  node src/cli.mjs parse --config kaufda-parser.config.json --market Lidl-Zellingen --review-limit 5000 --output generated/parts/Lidl-Zellingen.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --output generated/parts/Kaufland-Wuerzburg.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --debug-spread 41 --output generated/parts/Kaufland-Wuerzburg.json
+  node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
+  node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --input-dir generated/parts --output generated/offers.next.json
+  node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
   node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
   node src/cli.mjs verify --input generated/offers.json
   node src/cli.mjs parse --market Aldi-Sued --headed
+  node src/cli.mjs status --json
+  node src/cli.mjs docs append-status --message "Prüfung abgeschlossen" --dry-run
+  node src/cli.mjs all-check --ref codex/offer-feed-unified --target-date 2026-11-30
 `);
 }
 
@@ -107,6 +122,7 @@ async function main() {
   if (!command || command === 'help' || options.help) return help();
 
   if (command === 'init') return init(options);
+  if (await runWorkflowCommand(command, options)) return;
   const configPath = options.config ?? 'kaufda-parser.config.json';
   const config = await loadConfig(configPath);
   const check = validateConfig(config);
@@ -134,9 +150,11 @@ async function main() {
       process.exitCode = 1;
       return;
     }
+    const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
+    if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
     const result = options['allow-empty']
-      ? validateOutputDocument(document, { allowEmptyOffers: true })
-      : validateFullOutputDocument(document, config);
+      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate })
+      : validateFullOutputDocument(document, config, targetDate);
     result.warnings.forEach((warning) => console.warn(`Warnung: ${warning}`));
     if (!result.valid) {
       console.error(result.errors.join('\n'));
@@ -150,10 +168,12 @@ async function main() {
   }
   if (command === 'merge') {
     if (!check.valid) throw new Error(check.errors.join('; '));
+    const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
+    if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
     const inputDirectory = path.resolve(options['input-dir'] ?? path.join(config.output.directory, 'parts'));
     const inputFiles = (await fs.readdir(inputDirectory)).filter((name) => name.endsWith('.json')).sort();
     const documents = await Promise.all(inputFiles.map(async (name) => JSON.parse(await fs.readFile(path.join(inputDirectory, name), 'utf8'))));
-    const document = mergeMarketDocuments(config, documents);
+    const document = mergeMarketDocuments(config, documents, targetDate);
     const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     await fs.writeFile(outputPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
@@ -164,13 +184,23 @@ async function main() {
   if (command !== 'parse') return help();
   if (!check.valid) throw new Error(check.errors.join('; '));
 
+  let parseConfig = config;
+  if (options['review-limit'] != null) {
+    const reviewLimit = Number(options['review-limit']);
+    if (!Number.isInteger(reviewLimit) || reviewLimit < 1 || reviewLimit > 10000) {
+      throw new Error('--review-limit muss eine ganze Zahl zwischen 1 und 10000 sein.');
+    }
+    parseConfig = { ...config, maxReviewItems: reviewLimit };
+  }
+
   const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
-  const document = await runParser(config, {
+  const document = await runParser(parseConfig, {
     outputPath,
     marketKey: options.market ?? null,
     headed: Boolean(options.headed),
     debugProspect: Boolean(options['debug-prospect']),
-    debugSpread: options['debug-spread'] == null ? null : options['debug-spread'] === true ? Number.NaN : Number(options['debug-spread'])
+    debugSpread: options['debug-spread'] == null ? null : options['debug-spread'] === true ? Number.NaN : Number(options['debug-spread']),
+    targetDate: options.date == null ? null : String(options.date)
   });
   console.log(JSON.stringify(document.summary, null, 2));
   console.log(`Ausgabe: ${outputPath}`);

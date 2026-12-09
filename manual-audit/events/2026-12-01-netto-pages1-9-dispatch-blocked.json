@@ -1,0 +1,53 @@
+{
+  "eventType": "workflow-dispatch-blocker",
+  "eventId": "2026-12-01-netto-pages1-9-dispatch-blocked",
+  "recordedAt": "2026-12-01T10:05:00Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pr": 23,
+  "head": "cd9ad57daf5625286b10aa7096ca72aaea0f71e1",
+  "workflow": ".github/workflows/kaufda-offers.yml",
+  "requestedInputs": {
+    "scope": "netto",
+    "target_date": "2026-11-30",
+    "publish": false
+  },
+  "workflowContract": {
+    "scopeOptionPresent": true,
+    "targetDateInputPresent": true,
+    "allowedScopes": [
+      "all-check",
+      "all",
+      "lidl",
+      "aldi-sued",
+      "edeka",
+      "netto",
+      "kaufland"
+    ]
+  },
+  "dispatch": {
+    "status": "not-started",
+    "reason": "GitHub App dispatcher could not authenticate in this execution environment; GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID and GITHUB_APP_PRIVATE_KEY are not present.",
+    "secretValuesLogged": false
+  },
+  "artifact": {
+    "status": "not-available",
+    "reason": "No current Netto market run was started on the requested head; previous artifacts are not reused as current evidence."
+  },
+  "acceptance": {
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "expectedFoodBlocks": 47,
+    "status": "pending-run"
+  },
+  "nextStep": "Run the existing App dispatcher from a trusted environment with the three secrets injected securely, using ref=codex/offer-feed-unified, scope=netto, target-date=2026-11-30; then compare the same-head Netto artifact against the three independent events."
+}

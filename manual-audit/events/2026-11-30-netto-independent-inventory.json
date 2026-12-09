@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "event": "netto-independent-pdf-inventory",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "storeId": "4371",
+    "market": "Netto Thüngersheim",
+    "address": "Am Straßacker 1, 97291 Thüngersheim",
+    "period": {
+      "from": "2026-11-30",
+      "until": "2026-12-05"
+    },
+    "pageCount": 83,
+    "sha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "manifest": "manual-audit/netto-2026-11-30-independent.json",
+    "sourceUrl": "https://wochenprospekt.netto-online.de/hz49_kisa/page/3?storeid=4371",
+    "status": "reusable"
+  },
+  "independentInventory": {
+    "pagesWithEvidence": 74,
+    "candidateCardEvidenceCount": 419,
+    "fullyManuallyConfirmedPages": 0,
+    "status": "independent-evidence-inventory-needs-review",
+    "interpretation": "candidate text/bbox evidence is not a completed visual card Soll-Liste"
+  },
+  "parserArtifact": {
+    "artifact": "/tmp/netto-artifact/parts/Netto-Thuengersheim.json",
+    "sourceMode": "kaufda",
+    "sourceStatus": "not-attempted",
+    "targetPageCount": 83,
+    "loadedPageCount": 0,
+    "targetCardCount": 0,
+    "loadedCardCount": 117,
+    "completenessStatus": "incomplete",
+    "recognizedOfferCount": 106,
+    "planningReadyOfferCount": 56,
+    "planningReviewOfferCount": 49,
+    "reviewItems": 12,
+    "mismatch": "KaufDA tiles are not a page/card-complete substitute for the official PDF inventory"
+  },
+  "boundedNextStep": {
+    "task": "Bind a small, manually checked Netto PDF page packet (pages 1-3 and 72-83) to product/price/pack/conditions before expanding.",
+    "acceptance": "Every visible food card in the packet has an independent card id and either a complete same-card binding or needs-review reason; no ready promotion from ambiguous text.",
+    "forbidden": [
+      "all-check",
+      "merge",
+      "feed publish",
+      "proxy bypass",
+      "source or security rule relaxation"
+    ]
+  }
+}

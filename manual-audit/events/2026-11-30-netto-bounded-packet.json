@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "event": "netto-bounded-packet",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "packet": "manual-audit/netto-2026-11-30-packet-1-3-72-83.json",
+  "selectedPages": [
+    1,
+    2,
+    3,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "candidateCardEvidenceCount": 52,
+  "sourceSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+  "result": "independent candidate evidence retained; no visual card confirmation and no ready promotion",
+  "parserGap": "KaufDA artifact has targetCardCount=0, loadedPageCount=0 and sourcePageNumber=null for its offers",
+  "next": "Manually confirm each packet card and bind product/pack/price/conditions, then compare to parser output",
+  "blockedActions": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "event": "aldi-page5-hotspot-gap",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "market": "ALDI SÜD Zellingen",
+    "page": 5,
+    "validity": "2026-11-30–2026-12-05",
+    "independentSoll": "manual-audit/aldi-pages4-5-audit.json",
+    "expectedFoodCards": 6,
+    "expectedNonfoodCards": 2,
+    "missingFoodCards": [
+      "Heinz Tomato Ketchup 400 ml – 1,49 €",
+      "Dr. Oetker Backmischung 380/430 g – 2,00 €"
+    ]
+  },
+  "parserEvidence": {
+    "artifact": "/tmp/aldi-official-pilot.json",
+    "page5RecognizedCards": [
+      "IGLO Schlemmerfilet",
+      "IGLO Rahm-Spinat",
+      "MELITTA Filterkaffee",
+      "FUZE TEA Eistee"
+    ],
+    "page5RecognizedFoodCount": 4,
+    "hotspotModel": "official product hotspots",
+    "pageTraversal": "34/34",
+    "sourcePageNumber": 5
+  },
+  "diagnosis": "The official hotspot payload exposes four page-5 food products; the two independently visible cards are absent from the product-hotspot records. No safe product/price binding can be inferred from neighboring cards.",
+  "nextBoundedTask": {
+    "task": "Add a targeted rendered-page/OCR fallback for ALDI page cards absent from hotspots, using page 5 as the fixture.",
+    "acceptance": "The fallback either binds Heinz and Dr. Oetker to their own card regions or emits explicit needs-review records; it must not borrow a neighboring price or mark the cards ready without same-card evidence."
+  },
+  "status": "incomplete",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish",
+    "classification relaxation"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "schema-fix-netto-source-mode",
+  "recordedAt": "2026-12-02T09:00:00Z",
+  "run": {
+    "id": 46845054008,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46845054008",
+    "head": "1a81d1b1dbfc6a02175a21caf1121e595808bbe9",
+    "ref": "codex/offer-feed-unified",
+    "scope": "netto",
+    "targetDate": "2026-11-30",
+    "artifact": "market-Netto-Thuengersheim",
+    "artifactId": 15586450958
+  },
+  "failure": {
+    "stage": "Marktergebnis prüfen",
+    "message": "Schema /markets/0/sourceMode: must be equal to one of the allowed values",
+    "cause": "Schema enum omitted the parser's documented valid value netto-official-prospect; parser output was not changed."
+  },
+  "fix": {
+    "schema": "schemas/vorratskompass-offers-v1.schema.json adds netto-official-prospect",
+    "regression": "tests/parser.test.mjs accepts netto-official-prospect and rejects netto-official-pdf"
+  },
+  "validation": {
+    "npmTest": "pending",
+    "configValidation": "pending",
+    "diffCheck": "pending",
+    "noDispatch": true,
+    "noMerge": true,
+    "noPublish": true
+  }
+}

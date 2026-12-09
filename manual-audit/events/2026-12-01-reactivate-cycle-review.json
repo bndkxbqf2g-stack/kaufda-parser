@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "event": "2026-12-01-reactivate-cycle-review",
+  "recordedAt": "2026-12-01",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "pr": 23,
+  "remote": {
+    "head": "670705ed7a23311e7bdbdfbcc997e2cead389181",
+    "draft": true,
+    "mergeable": false,
+    "prCiRunsForHead": []
+  },
+  "priorEvidence": {
+    "nettoPdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "nettoCiRuns": [
+      "46509991417",
+      "46510053387"
+    ],
+    "priorAllCheck": "46285594863"
+  },
+  "developmentDecision": "All five new market artifacts are not required for independent parser development; they are required for full acceptance only. Existing original PDFs, fixtures, anchor lists and regression tests are reusable.",
+  "localVerification": {
+    "checkout": "/tmp/kaufda-parser-work",
+    "workingTree": "uncommitted changes present; not pushed from this check",
+    "npmTest": "9/9 test files passed",
+    "config": "valid",
+    "diffCheck": "passed"
+  },
+  "blockedAcceptance": [
+    "ALDI: independent full card coverage; page 5/24 gaps remain",
+    "Lidl: 52 unknown layouts and location proof; page 19 artifact interpretation corrected but global coverage open",
+    "EDEKA: 248 structured anchors, no physical page denominator",
+    "Netto: 83-page PDF reusable, but artifact has no physical PDF card anchors",
+    "Kaufland: DE5103 confirmed and DE4873 same-issue rule bounded; full 57-page card/price acceptance open"
+  ],
+  "nextBoundedTask": "Use existing original sources to close one market/page packet at a time; do not start all-check until independent five-market evidence is complete.",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

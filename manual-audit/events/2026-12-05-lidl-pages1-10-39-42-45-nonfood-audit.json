@@ -1,0 +1,63 @@
+{
+  "eventType": "current-prospect-empty-page-audit",
+  "eventId": "2026-12-05-lidl-pages1-10-39-42-45-nonfood-audit",
+  "recordedAt": "2026-12-05T07:05:00Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageCount": 79
+  },
+  "method": [
+    "Verified the local official PDF bytes against the SHA-256 recorded by the current-prospect source report.",
+    "Rendered pages 1, 10, 39, 42, and 45 from those exact PDF bytes and reviewed their full page images.",
+    "Compared the visible content with the PDF text layer and positions.",
+    "Added exact-hash-gated audited-empty handling and regression checks for these pages."
+  ],
+  "auditedPages": [
+    { "pdfPage": 1, "visibleContent": "Lidl Plus Advent calendar promotion with daily app coupons and a general maximum-savings headline; no individual food offer cards.", "foodOfferCards": 0, "parserTreatment": "audited-empty" },
+    { "pdfPage": 10, "visibleContent": "HÄUSSLING pillows and duvets; household bedding products only.", "foodOfferCards": 0, "parserTreatment": "audited-empty" },
+    { "pdfPage": 39, "visibleContent": "Lidl Plus partner offers for Shell fuel and Dyn streaming; no food products.", "foodOfferCards": 0, "parserTreatment": "audited-empty" },
+    { "pdfPage": 42, "visibleContent": "Lidl Photos products and a minimum-order discount; no food products.", "foodOfferCards": 0, "parserTreatment": "audited-empty" },
+    { "pdfPage": 45, "visibleContent": "Cookware and kitchen accessories (pots, pans, and a hob cover); no food products.", "foodOfferCards": 0, "parserTreatment": "audited-empty" }
+  ],
+  "sourceVersionGuard": "Only apply these exclusions when the prospect PDF SHA-256 exactly matches the source hash above; other versions remain unknown-layout.",
+  "verification": {
+    "targetedLidlTests": "30/30 passed under Node 24.22.2",
+    "fullTestSuite": "187/187 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "followupAllCheck": {
+      "runId": 47469594909,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47469594909",
+      "headSha": "7cd9e0d7c7beceda45b3539fced500d2fe6b0d1c",
+      "scope": "all-check",
+      "targetDate": "2026-12-05",
+      "fiveMarketJobs": "passed",
+      "verifyFeed": "passed",
+      "publish": "skipped",
+      "lidl": {
+        "loadedPages": 79,
+        "loadedCards": 392,
+        "auditedEmptyPageCount": 14,
+        "unknownLayoutPages": [2, 3],
+        "completenessStatus": "incomplete"
+      },
+      "allMarkets": {
+        "loadedCardCount": 1820,
+        "foodOfferCount": 539,
+        "planningReadyOfferCount": 267,
+        "incompleteMarketCount": 5,
+        "completenessStatus": "incomplete",
+        "planningCompletenessStatus": "partial"
+      }
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "These five pages contain no food offer cards for this exact PDF. Pages 2 and 3 still contain coupon-based food promotions and remain open; this audit does not establish full Lidl or five-market completeness."
+}

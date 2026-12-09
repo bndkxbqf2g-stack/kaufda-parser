@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "event": "kaufland-de4873-same-issue-validation",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "market": "Kaufland Nürnberger Straße 12, Würzburg-Grombühl",
+    "targetStore": "DE5103",
+    "officialFlyer": "/tmp/kaufland-5103.json",
+    "flyerRegions": [
+      "5103"
+    ],
+    "flyerPages": 59,
+    "officialStorePage": "wuerzburg-grombuehl-5103.html",
+    "visibleIssueText": "Würzburg-Grombühl Nürnberger Straße; Würzburg-Lengfeld Industriestraße 3-5"
+  },
+  "evidence": {
+    "detailLinks": "DE4873 links occur in the same official DE5103 flyer issue",
+    "standaloneRule": "DE4873 alone remains insufficient; exact target-store page must be matched first"
+  },
+  "implementation": {
+    "files": [
+      "src/kaufland-official.mjs",
+      "src/index.mjs",
+      "tests/kaufland-official.test.mjs"
+    ],
+    "behavior": "DE4873 detail links are accepted as same-official-issue only when locationStatus=matched; unknown/mismatch remains needs-review"
+  },
+  "verification": {
+    "npmTest": "9/9 test files passed",
+    "config": "valid",
+    "diffCheck": "passed"
+  },
+  "status": "incomplete",
+  "remaining": [
+    "full DE5103 card/price/page acceptance",
+    "ambiguous cards remain needs-review",
+    "no complete five-market acceptance"
+  ],
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

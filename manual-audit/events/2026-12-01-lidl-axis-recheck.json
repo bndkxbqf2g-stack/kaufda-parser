@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "kaufda-audit-event/v1",
+  "event": "lidl-axis-recheck",
+  "recordedAt": "2026-12-01",
+  "market": "Lidl Zellingen",
+  "source": { "pdf": "/tmp/lidl-kw49-official.pdf", "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5", "pages": [38, 43, 44, 47, 62, 67] },
+  "result": [
+    { "page": 38, "status": "grid-detected", "cards": 9, "unmatchedPrices": 0 },
+    { "page": 43, "status": "grid-detected", "cards": 6, "unmatchedPrices": 0 },
+    { "page": 44, "status": "grid-detected", "cards": 4, "unmatchedPrices": 0 },
+    { "page": 47, "status": "grid-detected", "cards": 6, "unmatchedPrices": 0 },
+    { "page": 62, "status": "grid-detected", "cards": 7, "unmatchedPrices": 0 },
+    { "page": 67, "status": "grid-detected", "cards": 5, "unmatchedPrices": 0 }
+  ],
+  "remainingUnknownPages": [39, 42, 50, 65, 66, 70, 71, 77],
+  "decision": "Only bounded geometry was improved; all extracted cards remain review-only until independent visual product/pack/price reconciliation."
+}

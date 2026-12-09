@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "event": "workflow-cli-implementation",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "codeCommit": "d620c123859e923c6e44f43ec6119ab491337e0a",
+  "pullRequest": 23,
+  "draft": true,
+  "changes": [
+    "AGENTS.md",
+    "src/cli.mjs",
+    "src/workflow-cli.mjs",
+    "tests/workflow-cli.test.mjs",
+    "docs/skills/",
+    "docs/workflow-cli.md",
+    "manual-audit/events/"
+  ],
+  "localChecks": {
+    "npmTest": "9/9 test files passed",
+    "configValidation": "passed for five markets",
+    "cliHelp": "passed",
+    "dryRuns": ["docs append-status", "all-check"],
+    "gitDiffCheck": "passed"
+  },
+  "actions": {
+    "ciForCodeCommit": "not yet available"
+  },
+  "safety": {
+    "allCheckStarted": false,
+    "merge": false,
+    "feedPublished": false,
+    "historicalFeedsChanged": false
+  },
+  "openAcceptance": "Independent complete five-market prospect/card acceptance remains open."
+}

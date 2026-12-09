@@ -1,0 +1,70 @@
+{
+  "eventType": "parser-classification-fix",
+  "eventId": "2026-12-05-lidl-page73-classification-false-negatives",
+  "recordedAt": "2026-12-05T01:47:27Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "sourceEvidence": {
+    "eventId": "2026-12-05-lidl-pages72-73-current-prospect-audit",
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pageNumber": 73,
+    "independentlyVerifiedCards": [
+      { "product": "Cevapcici", "price": 6.99, "pack": "Je 800 g" },
+      { "product": "Cordon-Bleu-Schnitte", "price": 6.99, "pack": "Je 1 kg" },
+      { "product": "Frisches Schweinegeschnetzeltes", "price": 4.99, "pack": "Je 800 g" }
+    ]
+  },
+  "beforeCorrection": {
+    "page73ExpectedFoodCards": 7,
+    "page73OfferRecords": 4,
+    "missingOfferRecords": [
+      { "product": "Cevapcici", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" },
+      { "product": "Cordon-Bleu-Schnitte", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" },
+      { "product": "Frisches Schweinegeschnetzeltes", "classification": "uncertain", "reason": "Kein ausreichendes Lebensmittelmerkmal sichtbar" }
+    ]
+  },
+  "change": {
+    "foodTermsAdded": ["cevapcici", "cordon-bleu", "geschnetzeltes"],
+    "test": "The three exact source-confirmed page-73 cards are assessed end-to-end and must classify as food and produce offer records."
+  },
+  "localVerification": {
+    "targetedLidlTests": "27/27 passed",
+    "fullTestSuite": "184/184 passed under Node 24.22.2",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed"
+  },
+  "followupAllCheck": {
+    "runId": 47463708876,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47463708876",
+    "headSha": "7b9fa0b3d6fcf5815b2e5770c69a0e2b7fecbfcd",
+    "scope": "all-check",
+    "targetDate": "2026-12-05",
+    "testAndConfigValidation": "passed",
+    "fiveMarketJobs": "passed",
+    "verifyFeed": "passed",
+    "publish": "skipped",
+    "lidl": {
+      "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+      "page72ExpectedAndOutputCards": 4,
+      "page73ExpectedAndOutputCards": 7,
+      "page73FalseNegativeCardsNowOutput": ["Cevapcici", "Cordon-Bleu-Schnitte", "Frisches Schweinegeschnetzeltes"],
+      "page73UnknownLayouts": 17,
+      "completenessStatus": "incomplete"
+    },
+    "allMarkets": {
+      "loadedCardCount": 1815,
+      "foodOfferCount": 535,
+      "planningReadyOfferCount": 267,
+      "incompleteMarketCount": 5,
+      "completenessStatus": "incomplete",
+      "planningCompletenessStatus": "partial"
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "The three exact Lidl page-73 cards reappeared in the nonpublishing all-check output with expected products, prices, packs, unit prices where printed, and 2026-12-03 through 2026-12-05 validity. This does not establish complete Lidl or five-market coverage."
+}

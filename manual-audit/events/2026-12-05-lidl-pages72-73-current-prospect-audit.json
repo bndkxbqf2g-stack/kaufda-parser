@@ -1,0 +1,84 @@
+{
+  "eventType": "current-prospect-page-audit",
+  "eventId": "2026-12-05-lidl-pages72-73-current-prospect-audit",
+  "recordedAt": "2026-12-05T01:31:07Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "currentRun": {
+    "runId": 47459905939,
+    "runUrl": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47459905939",
+    "headSha": "4ffa6dcff748719f90bccb75386397d88a873b0b",
+    "marketArtifactId": 15906423062,
+    "sourcePdfArtifactId": 15906118486,
+    "artifactExpiresAt": "2026-12-06T01:14:16Z",
+    "scope": "lidl",
+    "assembleFeed": false,
+    "publish": false,
+    "officialFlyerIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfUrl": "https://assets.leaflets.schwarz/leaflets/pdfs/01a22d89-85be-73c9-b89e-d091800bddef/Aktionsprospekt-30-11-2026-05-12-2026-01.pdf",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pdfByteLength": 67713915,
+    "expectedPageCount": 79,
+    "loadedPageCount": 79
+  },
+  "independentAudit": {
+    "method": [
+      "Verified the downloaded PDF bytes against the SHA-256 in the Lidl parser report.",
+      "Confirmed the PDF page count with the PDF text reader.",
+      "Rendered official pages 72 and 73 at 2x scale and visually checked each food card, price, pack text, and printed validity banner.",
+      "Compared the visual cards with the text-layer item coordinates and the market artifact from the same run."
+    ],
+    "pageValidity": {
+      "printed": "Ab Do. 3.12. bis Sa. 5.12.",
+      "normalizedFrom": "2026-12-03",
+      "normalizedUntil": "2026-12-05"
+    },
+    "page72Expected": [
+      { "product": "Mandarinen/Clementinen", "price": 0.95, "pack": "Je 1 kg" },
+      { "product": "Deutsche Speisekartoffeln, vorwiegend festkochend", "price": 2.29, "pack": "Je 2,5 kg" },
+      { "product": "Cherrystrauchtomaten", "price": 2.99, "loyaltyPrice": 2.79, "pack": "Je 500 g" },
+      { "product": "Himbeeren", "price": 1.79, "pack": "Je 125 g" }
+    ],
+    "page73Expected": [
+      { "product": "METZGERFRISCH Hähnchen Hackfleisch Gewürzt.", "price": 4.99, "pack": "Je 800 g" },
+      { "product": "FISCHERSTOLZ MSC Thunfisch Filetportionen", "price": 4.49, "pack": "Je 200 g" },
+      { "product": "Frisches T-Bone Steak", "price": 9.79, "packText": "Ca. 445 g", "packStatus": "ambiguous", "unitPriceText": "kg-Preis = 21.99", "unitPrice": 21.99 },
+      { "product": "Cevapcici", "price": 6.99, "pack": "Je 800 g" },
+      { "product": "Cordon-Bleu-Schnitte", "price": 6.99, "pack": "Je 1 kg" },
+      { "product": "Frisches Schweinegeschnetzeltes", "price": 4.99, "pack": "Je 800 g" },
+      { "product": "Frische Hähnchen-Oberkeulen-Minutensteaks", "price": 3.33, "pack": "Je 360 g" }
+    ]
+  },
+  "beforeCorrection": {
+    "page72ParserCards": 0,
+    "page73ParserCards": 3,
+    "missingFoodCards": 8,
+    "incorrectBinding": {
+      "product": "Frische Hähnchen-Oberkeulen-Minutensteaks",
+      "parserPrice": 4.99,
+      "officialPrice": 3.33,
+      "neighboringCard": "Frisches Schweinegeschnetzeltes",
+      "neighborPrice": 4.99
+    }
+  },
+  "localCorrectionEvidence": {
+    "page72Cards": 4,
+    "page73Cards": 7,
+    "unmatchedPriceAnchors": 0,
+    "validityApplied": "2026-12-03 through 2026-12-05",
+    "approximateTbonePackRemainsNeedsReview": true,
+    "unknownPdfHashesFailClosedForPages72And73": true,
+    "targetedTests": { "passed": 112, "failed": 0 },
+    "fullSuitePendingAtRecordTime": true
+  },
+  "remainingLimits": [
+    "The national Lidl prospect is not assigned to the configured Lidl branch; offers are not automatically planning-ready.",
+    "The other 77 pages of this PDF still lack independent complete card/field acceptance.",
+    "The remaining unknown Lidl layouts and all other configured markets still prevent five-market acceptance."
+  ],
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false
+}

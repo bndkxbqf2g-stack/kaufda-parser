@@ -1,0 +1,83 @@
+{
+  "eventType": "current-prospect-coupon-page-audit",
+  "eventId": "2026-12-05-lidl-pages2-3-coupon-review-audit",
+  "recordedAt": "2026-12-05T03:02:02Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/netto-page10-20261205",
+  "market": "Lidl-Zellingen",
+  "targetDate": "2026-12-05",
+  "source": {
+    "officialProspectIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "officialProspectUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+    "pages": [2, 3],
+    "pageCount": 79
+  },
+  "method": [
+    "Verified the local official PDF bytes against the SHA-256 recorded by the current-prospect source report.",
+    "Reviewed the rendered images and extracted text coordinates for pages 2 and 3 from those exact PDF bytes.",
+    "Bound each coupon promotion only to its printed calendar date, discount/free-item label, and named product examples within the corresponding visual card region.",
+    "Ran the implemented extractors against the exact PDF bytes: page 2 returned 3 anchored coupon cards and page 3 returned 4; each remained price-free and had unknown coupon validity.",
+    "Checked the printed footnotes: coupon expiry and minimum-purchase terms are not completely shown on the cards; page 3 explicitly directs users to the Lidl Plus app and says coupons are redeemable once."
+  ],
+  "cards": [
+    { "pdfPage": 2, "cardId": "p2-belbake-coupon", "calendarDate": "12.12.", "offer": "25% auf Belbake", "examples": ["Weizenmehl", "Mandelkerne", "Bourbon Vanilleschote"] },
+    { "pdfPage": 2, "cardId": "p2-backwaren-coupon", "calendarDate": "14.12.", "offer": "30% auf Backwaren", "examples": ["Berliner", "Bauernmildes", "Bioland Vollkorn-Körner-Krusti"] },
+    { "pdfPage": 2, "cardId": "p2-alesto-coupon", "calendarDate": "19.12.", "offer": "30% auf Alesto", "examples": ["Cashew", "Walnusskerne", "Mandeln"] },
+    { "pdfPage": 3, "cardId": "p3-favorina-free-coupon", "calendarDate": "5.12.", "offer": "Favorina Kleiner Weihnachtsmann gratis ab 10 € Einkauf" },
+    { "pdfPage": 3, "cardId": "p3-christmas-star-free-coupon", "calendarDate": "7.12.", "offer": "Mini-Weihnachtsstern oder Fin Carré Schokolade gratis ab 10 € Einkauf; Abbildung ähnlich" },
+    { "pdfPage": 3, "cardId": "p3-milbona-coupon", "calendarDate": "4.12.", "offer": "20% auf Milbona", "examples": ["Schlagsahne", "Gouda", "H-Milch"] },
+    { "pdfPage": 3, "cardId": "p3-wine-coupon", "calendarDate": "17.12.", "offer": "30% auf Weine in der Filiale" }
+  ],
+  "parserTreatment": {
+    "status": "coupon-cards-review",
+    "price": null,
+    "validFrom": null,
+    "validUntil": null,
+    "activationRequired": true,
+    "couponValidity": "unknown until checked in Lidl Plus app",
+    "reason": "Printed calendar dates are not coupon redemption windows. Percentage coupons have no printed fixed price, and 'gratis ab 10 € Einkauf' is a purchase condition rather than a 10 € offer price or a zero-price item.",
+    "feedOffersCreated": 0
+  },
+  "verification": {
+    "targetedLidlTests": "32/32 passed under Node 24.22.2",
+    "fullTestSuite": "189/189 passed under Node 24.22.2",
+    "exactOfficialPdf": "2/2 pages matched the reviewed coupon cards; 7/7 remained review-only",
+    "marketConfig": "5 markets valid",
+    "diffCheck": "passed",
+    "followupAllCheck": {
+      "runId": 47471376751,
+      "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47471376751",
+      "headSha": "8c78300d8993571a11e5c4237a1ed6b268a98a9a",
+      "scope": "all-check",
+      "targetDate": "2026-12-05",
+      "testAndConfigValidation": "passed",
+      "fiveMarketJobs": "passed",
+      "verifyFeed": "passed",
+      "publish": "skipped",
+      "lidl": {
+        "loadedPages": "79/79",
+        "loadedCards": 399,
+        "couponCardsOnPages2And3": 7,
+        "manualReferencePages": 8,
+        "manualReferenceExpectedFoodCards": 49,
+        "manualReferenceRecognizedFoodCards": 20,
+        "unknownLayoutPages": 0,
+        "auditedEmptyPages": 14,
+        "completenessStatus": "incomplete"
+      },
+      "allMarkets": {
+        "loadedCardCount": 1827,
+        "recognizedOfferCount": 1072,
+        "foodOfferCount": 539,
+        "planningReadyOfferCount": 267,
+        "incompleteMarketCount": 5,
+        "completenessStatus": "incomplete",
+        "planningCompletenessStatus": "partial"
+      }
+    }
+  },
+  "feedPublished": false,
+  "mergeOrDeploymentPerformed": false,
+  "decision": "All seven coupon cards on pages 2 and 3 are now identified from this exact PDF and remain review-only. Coupon-specific redemption dates and exact minimum-spend terms are incomplete in the printed source, so no planning-ready coupon offer is emitted. This does not establish Lidl or five-market completeness."
+}

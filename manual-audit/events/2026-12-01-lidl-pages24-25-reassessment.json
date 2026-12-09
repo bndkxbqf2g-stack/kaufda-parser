@@ -1,0 +1,163 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "lidl-pages24-25-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T06:08:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "4e87ea0ee213dd3c5160cb2eb4599e4658691e7b",
+  "scope": "Lidl Zellingen official PDF pages 24-25",
+  "source": {
+    "type": "official-lidl-pdf",
+    "url": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "localPath": "/tmp/prospect_sources/lidl-2026-11-30.pdf",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pdfPages": 78,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentExpected": {
+    "page24": [
+      {
+        "product": "MILBONA Schmelzkäsescheiben",
+        "pack": "300 g",
+        "price": "1.49 EUR"
+      },
+      {
+        "product": "MILBONA Frischkäse Der Sahnige",
+        "pack": "300 g",
+        "price": "1.39 EUR",
+        "conditions": "Lidl Plus; normal 1.69 EUR"
+      },
+      {
+        "product": "MILBONA Käse-Snack",
+        "pack": "220 g",
+        "price": "1.99 EUR",
+        "conditions": "Lidl Plus; normal 2.69 EUR"
+      },
+      {
+        "product": "MILBONA Gouda Holland",
+        "pack": "450 g",
+        "price": "2.79 EUR"
+      },
+      {
+        "product": "MILBONA Gouda",
+        "pack": "600 g",
+        "price": "2.89 EUR"
+      },
+      {
+        "product": "MILBONA Käse",
+        "pack": "150 g",
+        "price": "0.89 EUR"
+      },
+      {
+        "product": "BIOLAND Käse",
+        "pack": "ca. 209 g",
+        "price": "3.09 EUR"
+      },
+      {
+        "product": "BIOLAND Käse",
+        "pack": "200 g",
+        "price": "1.89 EUR",
+        "conditions": "Lidl Plus; normal 2.29 EUR"
+      },
+      {
+        "product": "MILBONA Weißkäse",
+        "pack": "1.5 kg, Abtropfgewicht 1 kg",
+        "price": "5.99 EUR"
+      }
+    ],
+    "page25": [
+      {
+        "product": "FAVORINA Weihnachtsmann",
+        "pack": "200 g",
+        "price": "1.79 EUR"
+      },
+      {
+        "product": "FAVORINA Weihnachtsmann",
+        "pack": "130 g",
+        "price": "1.59 EUR"
+      },
+      {
+        "product": "FAVORINA Kleiner Weihnachtsmann",
+        "pack": "75 g",
+        "price": "0.79 EUR"
+      },
+      {
+        "product": "SMARTIES Riesenrolle",
+        "pack": "120 g",
+        "price": "1.49 EUR"
+      },
+      {
+        "product": "FERRERO Küsschen",
+        "pack": "89 g",
+        "price": "4.29 EUR"
+      },
+      {
+        "product": "FERRERO Raffaello Geschenkpackung",
+        "pack": "120 g",
+        "price": "5.99 EUR"
+      }
+    ],
+    "excludedNonfood": [
+      {
+        "product": "FAVORINA Musikalische Plüschfigur",
+        "pack": "je Stück",
+        "price": "12.99 EUR",
+        "reason": "nonfood"
+      }
+    ]
+  },
+  "parserArtifact": {
+    "path": "/tmp/lidl-artifact/parts/Lidl-Zellingen.json",
+    "page24": {
+      "promotedOffers": 3,
+      "records": [
+        {
+          "product": "MILBONA Schmelzkäse-Aktion",
+          "pack": "300 g",
+          "price": "1.49 EUR",
+          "sourceId": "p24-row-1-c1",
+          "planningStatus": "needs-review"
+        },
+        {
+          "product": "BIOLAND Käse",
+          "pack": "200 g",
+          "price": "1.89 EUR",
+          "sourceId": "p24-row-3-c1",
+          "planningStatus": "needs-review"
+        },
+        {
+          "product": "MILBONA Weißkäse",
+          "pack": "150 g",
+          "price": "0.89 EUR",
+          "sourceId": "p24-row-2-c3",
+          "planningStatus": "needs-review"
+        }
+      ]
+    },
+    "page25": {
+      "promotedOffers": 0,
+      "reviewRecords": 0
+    }
+  },
+  "reconciliation": {
+    "expectedFoodCards": 15,
+    "expectedNonfoodCards": 1,
+    "artifactRawFoodRecords": 3,
+    "missingFoodCards": 12,
+    "extraFoodCards": 0,
+    "wrongPriceOrPackBindings": 1,
+    "wrongBinding": "MILBONA Weißkäse artifact says 150 g/0.89 EUR, but the page24 card is 1.5 kg/5.99 EUR; this is a confirmed price/pack mismatch",
+    "planningReady": 0,
+    "planningReview": 3,
+    "conclusion": "Page24 has 9 food cards; only 3 raw records exist and one is bound to the wrong product/pack/price. Page25 has 6 food cards and one nonfood card; the artifact has no records."
+  },
+  "interpretation": {
+    "validity": "Page24 cards valid 2026-11-30 to 2026-12-05; page25 cards valid from 2026-11-30.",
+    "conditions": "Lidl Plus prices remain conditional on the same card and are not separate products.",
+    "layout": "Page24 is a nine-card cheese grid; page25 is a six-card confectionery grid plus one nonfood card. Nearest-neighbor price assignment is unsafe."
+  },
+  "tests": {
+    "parserCodeChanged": false,
+    "priorLocalBaseline": "npm test 10/10; focused Lidl/parser tests passed; config valid; git diff --check passed"
+  },
+  "decision": "No parser change from this evidence alone. Keep Lidl incomplete; quarantine the confirmed Weißkäse misbinding and add a bounded regression before any all-check."
+}

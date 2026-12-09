@@ -1,0 +1,27 @@
+{
+  "eventType": "edeka-source-mismatch",
+  "recordedAt": "2026-12-02T12:15:00Z",
+  "pullRequest": 23,
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "897f4f126183fecb7ad0ad9ea517c683f6ea5967",
+  "market": "EDEKA Trabold Zellingen, Markt-ID 023738",
+  "manifestSnapshot": {
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "sha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed"
+  },
+  "liveFetch": {
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "sha256": "a58067a8136a853f8fb0d7a1775ce61b1e07ff441ad6394ab6ad6e22fa449426",
+    "bytes": 1842042,
+    "method": "HTTPS GET with browser-like User-Agent",
+    "date": "2026-12-02"
+  },
+  "decision": {
+    "useLiveAsSoll": false,
+    "reason": "Live bytes do not match the manifest snapshot; using them would mix prospect issues and invalidate the independent denominator.",
+    "parserChange": false,
+    "edekaStatus": "blocked-for-new-card-batch",
+    "allCheckAllowed": false
+  },
+  "nextStep": "Restore or retrieve the exact manifest snapshot with SHA-256 6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed before reviewing another EDEKA card batch."
+}

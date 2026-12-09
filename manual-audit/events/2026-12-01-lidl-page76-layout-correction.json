@@ -1,0 +1,36 @@
+{
+  "eventId": "lidl-pages76-layout-correction-2026-12-01",
+  "recordedAt": "2026-12-01T07:32:00Z",
+  "branch": "codex/offer-feed-unified",
+  "codeHead": "4447ece061d597ef4b926493cf4464d4c32bfe8f",
+  "supersedesEvent": "2026-12-01-lidl-pages51-78-reassessment",
+  "sourceSha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+  "page": 76,
+  "independentSoll": {
+    "totalCards": 10,
+    "foodCards": 8,
+    "nonfoodCards": 2,
+    "food": [
+      "Iglo Filegro",
+      "Patros Weißkäse XXL",
+      "Bresso Frischkäse",
+      "Wiesbauer Fleisch-/Brühwurstaufschnitt",
+      "Kinder Schoko-Bons XXL",
+      "Kinder Riegel",
+      "Mövenpick Der Himmlische",
+      "Gerolsteiner Mineralwasser"
+    ],
+    "nonfood": [
+      "Toppits Frischhaltefolie",
+      "Fairy Spülmittelkonzentrat"
+    ]
+  },
+  "parserAfterFix": {
+    "status": "grid-detected",
+    "cards": 10,
+    "unmatchedPrices": 0,
+    "states": "all needs-review",
+    "reason": "row-recurring column axis merges the isolated top Toppits price into the stable 3-column axis; no automatic ready promotion"
+  },
+  "safety": "Product classification and exact card-level conditions remain independent review work; no feed completeness or publication claim."
+}

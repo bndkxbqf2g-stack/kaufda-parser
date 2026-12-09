@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+
+const SECRET_PARAM = /(?:access[_-]?token|api[_-]?key|token|secret|password|authorization|signature|sig|cookie|session|credential|bearer|jwt)/i;
+const SAFE_URL_PARAMS = new Set(['storeid', 'market', 'issue', 'prospect', 'flyer', 'id', 'page', '_crrouted']);
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+    for (const key of [...url.searchParams.keys()]) {
+      if (!SAFE_URL_PARAMS.has(key.toLowerCase()) || SECRET_PARAM.test(key)) url.searchParams.set(key, '[redacted]');
+    }
+    url.username = '';
+    url.password = '';
+    return url.href;
+  } catch {
+    return redact(value);
+  }
+}
+
+function redact(value) {
+  return String(value ?? '')
+    .replace(/(https?:\/\/[^\s?]+)\?[^\s]*/giu, (_match, base) => safeUrl(`${base}?redacted=1`))
+    .replace(/\b(access[_-]?token|api[_-]?key|token|secret|password|authorization|signature|cookie|session)\b\s*[:=]\s*[^&,;\s]+/giu, '$1=[redacted]');
+}
+
+function sanitize(value) {
+  if (typeof value === 'string') {
+    if (/^https?:\/\//i.test(value)) return safeUrl(value);
+    return redact(value);
+  }
+  if (Array.isArray(value)) return value.map(sanitize);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value)
+      .filter(([key]) => !SECRET_PARAM.test(key))
+      .map(([key, item]) => [key, sanitize(item)]));
+  }
+  return value;
+}
+
+function fingerprint(marketKey, candidate) {
+  const reasons = Array.isArray(candidate.reasons) ? candidate.reasons.join('|') : String(candidate.reason ?? '');
+  const identity = [
+    marketKey,
+    candidate.sourcePage ?? candidate.sourceUrl ?? '',
+    candidate.sourcePageNumber ?? '',
+    candidate.name ?? candidate.product ?? '',
+    candidate.price ?? '',
+    candidate.packSize ?? candidate.pack ?? '',
+    reasons
+  ].join('|').toLocaleLowerCase('de-DE');
+  return createHash('sha256').update(identity).digest('hex');
+}
+
+function candidateKey(candidate) {
+  return candidate.id ?? fingerprint(candidate.marketKey ?? '', candidate);
+}
+
+function sourcePageNumber(candidate) {
+  const explicit = candidate.sourcePageNumber ?? candidate.pageNumber ?? candidate.page;
+  if (explicit != null) return explicit;
+  const match = String(candidate.sourcePage ?? candidate.sourceUrl ?? '').match(/#page=(\d+)/i);
+  return match ? Number(match[1]) : null;
+}
+
+export function buildParserReviewReport({
+  expectedMarketKeys = [],
+  marketDocuments = {},
+  marketDiagnostics = {},
+  generatedAt = new Date().toISOString(),
+  targetDate = null,
+  parserVersion = null,
+  parserCommit = null,
+  workflowRunId = null,
+  workflowRunUrl = null
+} = {}) {
+  const markets = expectedMarketKeys.map((marketKey) => {
+    const document = marketDocuments[marketKey] ?? null;
+    const market = document?.markets?.find((item) => item.marketKey === marketKey) ?? document?.markets?.[0] ?? null;
+    const diagnostic = marketDiagnostics[marketKey] ?? {};
+    const candidates = new Map();
+    for (const item of [...(document?.reviewItems ?? []), ...(document?.offers ?? []).filter((offer) => offer.planningStatus === 'needs-review')]) {
+      if (!item || typeof item !== 'object') continue;
+      const clean = sanitize({ ...item, marketKey: item.marketKey ?? marketKey });
+      candidates.set(candidateKey(clean), clean);
+    }
+    const parseErrors = Array.isArray(market?.errors) ? market.errors.map(redact) : [];
+    const diagnosticError = diagnostic.status === 'failed' && diagnostic.errorLog
+      ? redact(diagnostic.errorLog.split(/\r?\n/).filter(Boolean).slice(-8).join('\n'))
+      : null;
+    if (diagnosticError && !parseErrors.includes(diagnosticError)) parseErrors.push(diagnosticError);
+    const reviewItemsTruncated = market?.reviewItemsTruncated === true
+      || (Number(market?.reviewItemCount) > Number(document?.reviewItems?.length ?? 0));
+    const sourceUrl = sanitize(market?.sourceUrl ?? null);
+    const officialIssueUrl = sanitize(market?.officialIssueUrl ?? null);
+    const blockers = [];
+    if (!document || !market) blockers.push('Marktergebnis fehlt im Workflow-Artefakt.');
+    if (market && !['available', 'incomplete'].includes(market.sourceStatus)) blockers.push(`Offizielle Marktquelle ist nicht verfügbar (Status: ${market.sourceStatus ?? 'unbekannt'}).`);
+    if (market && !sourceUrl && !officialIssueUrl) blockers.push('Offizielle Prospekt-/Quellen-URL fehlt.');
+    if (market?.locationStatus && market.locationStatus !== 'matched') blockers.push(`Marktzuordnung ist nicht bestätigt (Status: ${market.locationStatus}).`);
+    return {
+      marketKey,
+      resultAvailable: Boolean(document && market),
+      targetDate: diagnostic.targetDate ?? targetDate,
+      parserExitCode: Number.isInteger(diagnostic.exitCode) ? diagnostic.exitCode : null,
+      sourceMode: market?.sourceMode ?? null,
+      sourceStatus: market?.sourceStatus ?? diagnostic.status ?? (document && market ? 'unknown' : 'missing-result'),
+      completenessStatus: market?.completenessStatus ?? 'missing-result',
+      blockers,
+      prospectVersion: sanitize({
+        ...(market?.prospectId != null ? { prospectId: market.prospectId } : {}),
+        ...(market?.prospectVersion != null ? { prospectVersion: market.prospectVersion } : {}),
+        ...(market?.prospectTitle != null ? { prospectTitle: market.prospectTitle } : {}),
+        ...(market?.edition != null ? { edition: market.edition } : {}),
+        ...(market?.issueId != null ? { issueId: market.issueId } : {}),
+        ...(market?.layoutVersion != null ? { layoutVersion: market.layoutVersion } : {}),
+        ...(market?.pdfSha256 != null ? { pdfSha256: market.pdfSha256 } : {}),
+        ...(market?.sourcePdfSha256 != null ? { sourcePdfSha256: market.sourcePdfSha256 } : {}),
+        ...(market?.timings?.pdfSha256 != null ? { pdfSha256: market.timings.pdfSha256 } : {}),
+        ...(market?.issueValidityDates != null ? { issueValidityDates: market.issueValidityDates } : {}),
+        ...(market?.validFrom != null ? { validFrom: market.validFrom } : {}),
+        ...(market?.validUntil != null ? { validUntil: market.validUntil } : {})
+      }),
+      sourceUrl,
+      officialIssueUrl,
+      sourceCoverageStatus: market?.sourceCoverageStatus ?? null,
+      locationStatus: market?.locationStatus ?? 'unknown',
+      loadedPageCount: market?.loadedPageCount ?? null,
+      expectedPageCount: market?.expectedPageCount ?? null,
+      loadedCardCount: market?.loadedCardCount ?? null,
+      recognizedOfferCount: market?.recognizedOfferCount ?? 0,
+      uncertainCount: market?.uncertainCount ?? 0,
+      unrecognizedCount: market?.unrecognizedCount ?? 0,
+      reviewItemCount: market?.reviewItemCount ?? candidates.size,
+      reviewItemsIncluded: candidates.size,
+      reviewItemsTruncated,
+      errors: parseErrors,
+      warnings: (market?.warnings ?? []).map(redact),
+      candidates: [...candidates.values()].map((candidate) => ({
+        ...candidate,
+        fingerprint: fingerprint(marketKey, candidate),
+        sourceReference: {
+          url: sanitize(candidate.sourceUrl ?? candidate.sourcePage ?? candidate.officialIssueUrl ?? null),
+          pageNumber: sourcePageNumber(candidate)
+        }
+      }))
+    };
+  });
+  const missingMarketKeys = markets.filter((market) => !market.resultAvailable || market.sourceStatus === 'missing-result').map((market) => market.marketKey);
+  const allCandidatesComplete = missingMarketKeys.length === 0 && markets.every((market) => !market.reviewItemsTruncated);
+  return {
+    reportSchemaVersion: 'kaufda-parser-review/v1',
+    generatedAt,
+    targetDate,
+    parserVersion,
+    parserCommit,
+    workflowRunId,
+    workflowRunUrl: sanitize(workflowRunUrl),
+    expectedMarketKeys,
+    marketCount: markets.length,
+    missingMarketKeys,
+    reviewDataComplete: allCandidatesComplete,
+    reviewItemsTruncated: markets.some((market) => market.reviewItemsTruncated),
+    issueCount: markets.reduce((count, market) => count + market.errors.length + market.warnings.length, 0),
+    blockerCount: markets.reduce((count, market) => count + market.blockers.length, 0),
+    candidateCount: markets.reduce((count, market) => count + market.candidates.length, 0),
+    markets
+  };
+}
+
+async function main() {
+  const inputDir = path.resolve(process.env.INPUT_DIR ?? 'generated');
+  const outputPath = path.resolve(process.env.OUTPUT_PATH ?? path.join(inputDir, 'diagnostics/parser-review.json'));
+  const expectedMarketKeys = JSON.parse(process.env.EXPECTED_MARKETS ?? '[]');
+  if (!Array.isArray(expectedMarketKeys) || expectedMarketKeys.some((key) => typeof key !== 'string')) {
+    throw new Error('EXPECTED_MARKETS muss ein JSON-Array aus Markt-Schlüsseln sein.');
+  }
+  const marketDocuments = {};
+  const marketDiagnostics = {};
+  let parserVersion = null;
+  try {
+    parserVersion = JSON.parse(await fs.readFile(path.join(process.cwd(), 'package.json'), 'utf8')).version ?? null;
+  } catch {}
+  for (const marketKey of expectedMarketKeys) {
+    const partPath = path.join(inputDir, 'parts', `${marketKey}.json`);
+    const diagnosticPath = path.join(inputDir, 'diagnostics', `${marketKey}.json`);
+    try { marketDocuments[marketKey] = JSON.parse(await fs.readFile(partPath, 'utf8')); } catch { marketDocuments[marketKey] = null; }
+    try { marketDiagnostics[marketKey] = JSON.parse(await fs.readFile(diagnosticPath, 'utf8')); } catch { marketDiagnostics[marketKey] = {}; }
+  }
+  const report = buildParserReviewReport({
+    expectedMarketKeys,
+    marketDocuments,
+    marketDiagnostics,
+    targetDate: process.env.TARGET_DATE ?? null,
+    parserVersion,
+    parserCommit: process.env.GITHUB_SHA ?? null,
+    workflowRunId: process.env.GITHUB_RUN_ID ?? null,
+    workflowRunUrl: process.env.GITHUB_RUN_URL ?? null
+  });
+  await fs.mkdir(path.dirname(outputPath), { recursive: true });
+  await fs.writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  console.log(JSON.stringify({ reportPath: outputPath, marketCount: report.marketCount, candidateCount: report.candidateCount, reviewDataComplete: report.reviewDataComplete, missingMarketKeys: report.missingMarketKeys }, null, 2));
+  if (!report.reviewDataComplete) process.exitCode = 2;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  });
+}

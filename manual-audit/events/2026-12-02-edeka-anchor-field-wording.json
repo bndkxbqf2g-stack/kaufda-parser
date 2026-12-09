@@ -1,0 +1,20 @@
+{
+  "eventType": "documentation-reconciliation",
+  "eventId": "edeka-248-anchor-vs-field-review-2026-12-02",
+  "recordedAt": "2026-12-02T09:35:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "aaad5b902a891d049e5e8e2be46431cac45dceb5",
+  "source": {
+    "snapshotSha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed",
+    "denominatorEvent": "manual-audit/events/2026-12-01-edeka-denominator-verification.json",
+    "acceptanceFile": "manual-audit/acceptance-2026-11-30.md"
+  },
+  "discrepancy": {
+    "acceptanceWording": "248/248 Kartenanker unabhängig geprüft",
+    "fieldEvidence": "5 Karten vollständig mit Produkt, Packung, Preis und Bedingungen belegt; 41 Karten ohne direkten Zahlenpreis bzw. bedingt; übrige Karten nicht als vollständig feldgeprüft belegt",
+    "interpretation": "248/248 bezeichnet Anchor-/Kategorieabdeckung, nicht vollständige Produkt-/Preis-/Packungs-/Bedingungs-/Food-Feldprüfung.",
+    "physicalPageDenominator": "nicht belegt"
+  },
+  "decision": "EDEKA bleibt incomplete; keine Vollständigkeits- oder ready-Freigabe aus der Anchor-Zahl.",
+  "action": "Acceptance-Dokumentation muss die Begriffe Anchor-Abdeckung und Feldabgleich getrennt führen; kein Parsercode geändert."
+}

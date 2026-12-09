@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "event": "aldi-pdf-text-fallback-ci-status",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "head": "f68d5ed3b350327b0f1217e55ce362bafaea175a",
+  "actions": {
+    "query": "github_fetch_commit_workflow_runs (pull_request-filtered)",
+    "workflowRuns": [],
+    "interpretation": "Kein PR-CI-Lauf für den neuen Head nachgewiesen; lokale Tests bleiben der einzige Nachweis dieses Fixes."
+  },
+  "status": "incomplete",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish"
+  ]
+}

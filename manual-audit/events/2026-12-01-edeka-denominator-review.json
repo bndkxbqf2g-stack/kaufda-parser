@@ -1,0 +1,49 @@
+{
+  "eventType": "manual-audit",
+  "eventId": "edeka-denominator-review-2026-12-01",
+  "recordedAt": "2026-12-01T06:10:00Z",
+  "branch": "codex/offer-feed-unified",
+  "reviewedHead": "531d2f9f73c291fc3e0b480baa01b5e74e44d345",
+  "scope": "EDEKA Trabold Zellingen official structured offer source",
+  "source": {
+    "type": "official-edeka-html",
+    "url": "https://www.edeka.de/maerkte/023738/angebote/",
+    "market": "EDEKA Trabold, Würzburger Straße 100, 97225 Zellingen",
+    "sha256": "6f1a73594a13c294db32b272d8d072e7526c222b5430815fd5c983381fd455ed",
+    "bytes": 2064559,
+    "validity": "2026-11-30/2026-12-05"
+  },
+  "independentEvidence": {
+    "sourceCardAnchors": 248,
+    "directCardAnchorsWithProductPricePackAndConditions": 5,
+    "examples": [
+      "Salatgurke",
+      "Müllermilch",
+      "Storck Toffifee",
+      "Mövenpick Caffè Crema",
+      "Clementinen with EDEKA-App and max. 3 crates"
+    ],
+    "pageDenominator": null,
+    "independentFoodDenominator": null
+  },
+  "parserArtifact": {
+    "artifactRun": 46285594863,
+    "artifactId": 15319188715,
+    "sha256": "ded70901d682ad3c477ad02f90e22abf8f59f012a7a771750bdd325e93b7acaf",
+    "loadedCards": 248,
+    "recognizedCards": 248,
+    "sourcePageNumbers": null,
+    "targetPageCount": 0,
+    "classificationCounts": "123 food, 94 uncertain (historical artifact summary)",
+    "completeness": "incomplete"
+  },
+  "reconciliation": {
+    "technicalCardCount": "248/248 source anchors are technically mirrored",
+    "independentSollList": "not complete; HTML source has no visible prospect-page/card-region denominator",
+    "missingCards": "not determinable without independent denominator",
+    "extraCards": "not determinable without independent denominator",
+    "wrongBindings": "not safely classifiable from source alone",
+    "conclusion": "EDEKA remains incomplete. Parser output is not treated as an independent Soll-Liste; no completeness claim or ready promotion."
+  },
+  "decision": "No parser change. Need an official page/card-region denominator or a secured official PDF with page/card evidence before EDEKA can pass the five-market acceptance."
+}

@@ -1,0 +1,61 @@
+{
+  "eventType": "nonpublishing-five-market-followup",
+  "eventId": "2026-12-05-netto-page3-followup-allcheck-47486231403",
+  "recordedAt": "2026-12-05T05:56:30Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "workflowRun": {
+    "id": 47486231403,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47486231403",
+    "headSha": "23ea5e43b21f5cd8c7ef3c65cb05f24086ac23ec",
+    "targetDate": "2026-12-05",
+    "scope": "all-check",
+    "conclusion": "success",
+    "marketJobs": "5/5 success",
+    "verifyFeed": "success",
+    "publish": "skipped"
+  },
+  "allMarkets": {
+    "loadedCardCount": 1798,
+    "recognizedOfferCount": 1500,
+    "foodOfferCount": 596,
+    "planningReadyOfferCount": 264,
+    "incompleteMarketCount": 5,
+    "errorCount": 0,
+    "completenessStatus": "incomplete"
+  },
+  "nettoPage3": {
+    "officialPdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "expectedVisibleTiers": 9,
+    "outputTierCards": 9,
+    "allCardsMatchOfficialFields": true,
+    "checkedFields": ["product", "packSize", "price", "previousPrice", "discountAmount", "unitPriceText", "minimumPurchaseQuantity", "minimumPurchaseUnit", "minimumPurchaseText", "validFrom", "validUntil"],
+    "perItemPackSizes": {
+      "Schloss Bier": "6 x 0,5 Liter",
+      "albi Saft oder Nektar": "1 Liter",
+      "Red Bull Energy Drink": "0,355 Liter"
+    },
+    "minimumPurchaseQuantities": [null, 2, 3, 2, 4, 6, 2, 4, 6],
+    "planningStatus": ["ready", "needs-review", "needs-review", "needs-review", "needs-review", "needs-review", "needs-review", "needs-review", "needs-review"]
+  },
+  "correction": {
+    "foundInRun": 47485630615,
+    "issue": "minimum-purchase phrases such as 'ab 4 Packungen je' were interpreted as multi-item pack sizes; 0,355 Liter was also rounded to 0,36",
+    "fixedInCommit": "23ea5e43b21f5cd8c7ef3c65cb05f24086ac23ec",
+    "regression": "pack size is retained per item; minimum quantity stays separate; 0,355 l remains exact"
+  },
+  "markets": [
+    { "marketKey": "Lidl-Zellingen", "loadedCardCount": 399, "recognizedOfferCount": 315, "foodOfferCount": 150, "uncertainCount": 189, "unrecognizedCount": 24, "completenessStatus": "incomplete" },
+    { "marketKey": "Aldi-Sued-Zellingen", "loadedCardCount": 214, "recognizedOfferCount": 209, "foodOfferCount": 98, "uncertainCount": 61, "unrecognizedCount": 5, "completenessStatus": "incomplete" },
+    { "marketKey": "Edeka-Zellingen", "loadedCardCount": 233, "recognizedOfferCount": 215, "foodOfferCount": 173, "uncertainCount": 12, "unrecognizedCount": 18, "completenessStatus": "incomplete" },
+    { "marketKey": "Netto-Thuengersheim", "loadedCardCount": 505, "recognizedOfferCount": 503, "foodOfferCount": 63, "uncertainCount": 440, "unrecognizedCount": 2, "completenessStatus": "incomplete" },
+    { "marketKey": "Kaufland-Wuerzburg", "loadedCardCount": 447, "recognizedOfferCount": 258, "foodOfferCount": 191, "uncertainCount": 191, "unrecognizedCount": 189, "completenessStatus": "incomplete" }
+  ],
+  "verification": {
+    "localTests": "193/193 passed under Node 24.22.2",
+    "configuration": "valid for five markets",
+    "gitDiffCheck": "passed before commit",
+    "feedPublished": false,
+    "mergeOrDeploymentPerformed": false
+  },
+  "decision": "The corrected parser output matches all nine independently audited page-3 price tiers. The technical all-check succeeded, but all five markets remain incomplete; this is not complete-prospect acceptance."
+}

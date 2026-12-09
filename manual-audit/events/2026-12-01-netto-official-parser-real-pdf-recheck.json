@@ -1,0 +1,23 @@
+{
+  "event": "netto-official-parser-real-pdf-recheck",
+  "recordedAt": "2026-12-01",
+  "source": {
+    "pdf": "https://view.publitas.com/100989/3576546/pdfs/3ee86651-66d9-4bac-a223-ae60bc2037d3.pdf",
+    "storeId": "4371",
+    "pdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c"
+  },
+  "method": "readProspectPdfTextPages plus src/netto-official.mjs; no KaufDA artifact data used",
+  "result": {
+    "page79": {"expectedCards": 3, "priceCandidates": 3, "safeProductPackBindings": 0},
+    "page80": {"expectedCards": 8, "priceCandidates": 8, "safeProductPackBindings": 0},
+    "page81": {"expectedCards": 1, "priceCandidates": 1, "safeProductPackBindings": 0}
+  },
+  "observedIssues": [
+    "PDF.js coordinates place product labels and price blocks in different horizontal regions; nearest-text heuristics select neighboring cards.",
+    "Previous-price/UVP text and footer text can be mistaken for product candidates.",
+    "Page 81 has a valid price/page anchor but no safe product/pack association."
+  ],
+  "decision": "Do not integrate the pilot into src/index.mjs or the Netto config. Keep all candidates needs-review.",
+  "nextBoundedTask": "Replace nearest-text association with explicit card-region segmentation derived from same-page geometry, then require a unique product+pack+price match before emitting a bound card.",
+  "gate": "No all-check, merge or feed publication."
+}

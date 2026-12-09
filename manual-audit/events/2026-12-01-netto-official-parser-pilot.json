@@ -1,0 +1,33 @@
+{
+  "event": "netto-official-parser-pilot",
+  "recordedAt": "2026-12-01",
+  "remote": {
+    "pullRequest": 23,
+    "branch": "codex/offer-feed-unified",
+    "moduleCommit": "fac71b4f827066abf3a4dfdbc968445fd171010a",
+    "testCommit": "e4cd2783b2d49cd4e0f844337f7ebf618833d939",
+    "headAfterPilot": "e4cd2783b2d49cd4e0f844337f7ebf618833d939"
+  },
+  "files": [
+    "src/netto-official.mjs",
+    "tests/netto-official.test.mjs"
+  ],
+  "scope": {
+    "pages": [79, 80, 81],
+    "expectedCards": 12,
+    "source": "official Netto PDF storeid=4371",
+    "behavior": "physical sourcePageNumber is retained; product/pack/price binding remains needs-review and fail-closed"
+  },
+  "localVerification": {
+    "checkoutHead": "e4eafd4c329492ff18206216033929f5278a069f",
+    "npmTest": "10/10 test files passed",
+    "configValidation": "5 markets valid",
+    "diffCheck": "passed",
+    "remoteCiForHead": "not verified"
+  },
+  "integration": {
+    "status": "not-integrated",
+    "reason": "The normal Netto market path is still KaufDA tile-based; this pilot intentionally does not change config, index, workflows or feeds."
+  },
+  "gate": "No all-check, merge or feed publication."
+}

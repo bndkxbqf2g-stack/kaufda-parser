@@ -1,0 +1,39 @@
+{
+  "eventType": "netto-single-run-validation",
+  "eventId": "netto-run133-schemafix-validation-2026-12-02",
+  "recordedAt": "2026-12-02T09:43:00Z",
+  "run": {
+    "id": 46853558314,
+    "number": 133,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/46853558314",
+    "head": "d3d094c59dbea2bc69962cf4fc66d15210e7a757",
+    "ref": "codex/offer-feed-unified",
+    "scope": "netto",
+    "targetDate": "2026-11-30",
+    "artifactId": 15588819149,
+    "artifactDigest": "sha256:534dee12a2ae6740c7d990fa90472f14361fcdcea112e7dfddef8f73408e7e98"
+  },
+  "result": {
+    "technicalConclusion": "success",
+    "sourceMode": "netto-official-prospect",
+    "sourceStatus": "available",
+    "locationStatus": "matched",
+    "expectedPageCount": 83,
+    "loadedPageCount": 83,
+    "targetCardCount": 0,
+    "loadedCardCount": 534,
+    "recognizedOfferCount": 0,
+    "foodOfferCount": 0,
+    "reviewItemCount": 534,
+    "reviewItemsTruncated": true,
+    "sourceCoverageStatus": "pages-read-cards-not-verified",
+    "completenessStatus": "incomplete",
+    "planningReadyOfferCount": 0
+  },
+  "interpretation": "Schema fix is validated by the live Netto run. The artifact does not prove card completeness; all 534 candidates remain needs-review and the truncated review list blocks acceptance.",
+  "gates": {
+    "allCheck": false,
+    "merge": false,
+    "publish": false
+  }
+}

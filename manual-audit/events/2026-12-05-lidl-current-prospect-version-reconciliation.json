@@ -1,0 +1,44 @@
+{
+  "eventType": "source-version-reconciliation",
+  "eventId": "2026-12-05-lidl-current-prospect-version-reconciliation",
+  "recordedAt": "2026-12-05T00:53:59Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "market": "Lidl-Zellingen",
+  "currentRun": {
+    "runId": 47455768774,
+    "runUrl": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47455768774",
+    "artifactId": 15904423037,
+    "artifactName": "market-Lidl-Zellingen",
+    "targetDate": "2026-12-05",
+    "headSha": "5218db361c15c0238f585bd075a88875447523a8",
+    "officialFlyerIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-103c56",
+    "expectedPageCount": 79,
+    "sourceUrl": "https://endpoints.leaflets.schwarz/v4/flyer?version=4&flyer_identifier=aktionsprospekt-30-11-2026-05-12-2026-103c56&client=lidl",
+    "officialIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+    "pdfPage72OutputCount": 0,
+    "pdfPage73OutputCount": 3,
+    "inconsistentCandidate": {
+      "product": "METZGERFRISCH Frische Hähnchen Oberkeulen Minutensteaks",
+      "productDescription": "800 g METZGERFRISCH Frische Hähnchen Oberkeulen Minutensteaks",
+      "pack": "360 g",
+      "price": 4.99,
+      "status": "needs-review"
+    }
+  },
+  "priorIndependentAudit": {
+    "officialFlyerIdentifier": "aktionsprospekt-30-11-2026-05-12-2026-3bde78",
+    "sourceUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-3bde78/ar/0?_ab=1&lf=HHZ",
+    "pdfSha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pageCount": 78,
+    "independentFoodCardCountPages72to73": 11
+  },
+  "verification": {
+    "currentPdfDirectFetch": "HTTP 403 in this environment",
+    "oldAuditAppliedToCurrentEdition": false,
+    "currentPageCardCompletenessClaimed": false,
+    "parserCodeChanged": false,
+    "feedPublished": false
+  },
+  "nextStep": "Retrieve the exact current official PDF from the successful parser execution, verify its SHA-256 and 79-page count, independently audit pages 72-73, then add a source-specific golden fixture and parser correction only for verified card boundaries."
+}

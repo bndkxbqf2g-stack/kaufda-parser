@@ -1,0 +1,1614 @@
+{
+  "sourcePdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+  "parserArtifact": "local retained market artifact (run id not embedded)",
+  "method": "sourcePage page parameter mapped to PDF page; product-token presence only, not visual card proof",
+  "summary": {
+    "offers": 103,
+    "pageMapped": 103,
+    "textMatched": 97,
+    "weakOrMissing": 6,
+    "ready": 53,
+    "review": 50
+  },
+  "offers": [
+    {
+      "id": "netto-thuengersheim:8aa4d4b0de7dc76929e9",
+      "page": 1,
+      "product": "Krönung",
+      "price": 4.49,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "kronung",
+        "kaffee",
+        "gemahlen",
+        "ganze",
+        "bohnen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:4c5ab0da156dfc6d891d",
+      "page": 57,
+      "product": "Mineralwasser",
+      "price": 4.99,
+      "pack": "12 x 0,75 L",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "mineralwasser",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3617db1729e37ab1e0b8",
+      "page": 66,
+      "product": "Entenbrustfilet",
+      "price": 0.99,
+      "pack": "250g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "entenbrustfilet",
+        "pariert",
+        "haut",
+        "kuchenfertig",
+        "250g"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:a2e0255f9af4ee5d8903",
+      "page": 8,
+      "product": "Hähnchen-Oberkeulensteaks",
+      "price": 2.99,
+      "pack": "400 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "hahnchen",
+        "oberkeulensteaks",
+        "ohne",
+        "haut",
+        "ohne",
+        "knochen",
+        "natur"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:653d2b1aaeb3e5f1831d",
+      "page": 5,
+      "product": "Tomaten",
+      "price": 1.39,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "tomaten",
+        "niederlande",
+        "spanien",
+        "schale"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:2e439b24a00b65037882",
+      "page": 7,
+      "product": "Clementinen",
+      "price": 3.49,
+      "pack": "2.3kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "clementinen",
+        "griechenland",
+        "spanien",
+        "steige"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:63df58d9e39d0fabe0c0",
+      "page": 65,
+      "product": "Kuchenmix",
+      "price": 7.99,
+      "pack": "820 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.5,
+      "matchedTokens": [
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:aefdca560c6b679b5fc7",
+      "page": 68,
+      "product": "H-Vollmilch",
+      "price": 9,
+      "pack": "12 x 1 L",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "vollmilch",
+        "fett",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:7f2629e13f459ff63dac",
+      "page": 28,
+      "product": "Neuseeländische Lammlachse",
+      "price": 3.29,
+      "pack": "200 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "neuseelandische",
+        "lammlachse",
+        "neuseeland",
+        "mariniert"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:783a8d9909776406ca3b",
+      "page": 56,
+      "product": "Kräuterlikör oder Winteredition",
+      "price": 9.99,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.8333333333333334,
+      "matchedTokens": [
+        "krauterlikor",
+        "oder",
+        "liter",
+        "liter",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:815382f733d74bf2dfad",
+      "page": 33,
+      "product": "Spaghetti",
+      "price": 0.79,
+      "pack": "500 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.5714285714285714,
+      "matchedTokens": [
+        "italienische",
+        "teigwaren",
+        "italienische",
+        "teigwaren"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3c0c745ed58af1a0a592",
+      "page": 81,
+      "product": "Pommes",
+      "price": 1.79,
+      "pack": "125 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "pommes"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:02bd8276d3c03d83d0f9",
+      "page": 15,
+      "product": "Schoko Winterkissen",
+      "price": 0.89,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "schoko",
+        "winterkissen",
+        "gefullt",
+        "nougat",
+        "weißer",
+        "schokolade"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:f8589e9ee7a489607790",
+      "page": 25,
+      "product": "Rocher",
+      "price": 4.99,
+      "pack": "250 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "rocher"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:f293b1067cc27a4ede84",
+      "page": 1,
+      "product": "Toffifee",
+      "price": 0.88,
+      "pack": "125 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "toffifee"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:68f22260ea137179c66e",
+      "page": 14,
+      "product": "Hummer",
+      "price": 9.99,
+      "pack": "350 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "hummer",
+        "tiefgekuhlt",
+        "ganz",
+        "gekocht"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:e10bcc84ebfd82cfaf5c",
+      "page": 68,
+      "product": "Bella Crema",
+      "price": 9.99,
+      "pack": "1 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "bella",
+        "crema",
+        "ganze",
+        "kaffeebohnen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:5c1ea762565fe536e1b4",
+      "page": 40,
+      "product": "d'Oro Espresso",
+      "price": 10,
+      "pack": "51 – 54 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.9230769230769231,
+      "matchedTokens": [
+        "coffeeballs",
+        "sind",
+        "gartenkompostierbar",
+        "coffeeballs",
+        "sind",
+        "gartenkompostierbar",
+        "coffeeballs",
+        "sind"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:90b82ef8628345703dfb",
+      "page": 29,
+      "product": "Manuka Honig",
+      "price": 16.99,
+      "pack": "250 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.5,
+      "matchedTokens": [
+        "manuka",
+        "honig"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:5d2f75cacfa416cc0006",
+      "page": 67,
+      "product": "Coca-Cola oder Fanta",
+      "price": 1.11,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "coca",
+        "cola",
+        "oder",
+        "fanta",
+        "teilw",
+        "koffeinhaltig",
+        "liter",
+        "zzgl"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:581e772a44130fa1fde8",
+      "page": 58,
+      "product": "Zwiebeln",
+      "price": 2.69,
+      "pack": "3 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "zwiebeln",
+        "deutschland",
+        "sack"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:2fa0421ebcaa20a89056",
+      "page": 68,
+      "product": "Likör",
+      "price": 8.99,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "likor",
+        "liter",
+        "liter",
+        "liter",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:d0fde6da56bda7d61d80",
+      "page": 8,
+      "product": "Saftbraten vom Jungbullen",
+      "price": 1.29,
+      "pack": "1 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.75,
+      "matchedTokens": [
+        "saftbraten",
+        "jungbullen",
+        "vakuumverpackt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:214a41f3470cc008a001",
+      "page": 35,
+      "product": "Alb-Perle Mineralwasser",
+      "price": 3.29,
+      "pack": "12 x 1 L",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.8,
+      "matchedTokens": [
+        "perle",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:1d01184b5056f8f9de28",
+      "page": 64,
+      "product": "Kaffee Pads",
+      "price": 6.79,
+      "pack": "333 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "kaffee",
+        "pads"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:61bd95cc87304e4ad7fd",
+      "page": 12,
+      "product": "Gnocchetti",
+      "price": 1.99,
+      "pack": "500 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "gnocchetti",
+        "gekuhlt",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:61e0ecf9615275d89a92",
+      "page": 8,
+      "product": "Mais-Hähnchen",
+      "price": 4.29,
+      "pack": "1,4 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "mais",
+        "hahnchen",
+        "ganz"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:939fefd748bbed717d1d",
+      "page": 1,
+      "product": "Weihnachtsmann",
+      "price": 0.85,
+      "pack": "45 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "weihnachtsmann"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b3ea4c3d97cb98998050",
+      "page": 1,
+      "product": "Kiwi grün",
+      "price": 0.12,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.8571428571428571,
+      "matchedTokens": [
+        "kiwi",
+        "grun",
+        "griechenland",
+        "italien",
+        "unverpackt",
+        "stuck"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:e57b8ef54b02b704af87",
+      "page": 66,
+      "product": "Löslicher Bohnenkaffee",
+      "price": 4.99,
+      "pack": "200 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.5,
+      "matchedTokens": [
+        "loslicher"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:87d0a1f5942442c0ba1e",
+      "page": 37,
+      "product": "Advocaat",
+      "price": 5.79,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "advocaat",
+        "eierlikor",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:000c99fbc560d155ac8a",
+      "page": 8,
+      "product": "Entrecôte vom Jungbullen",
+      "price": 2.19,
+      "pack": "300 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "entrecote",
+        "jungbullen",
+        "marmoriert",
+        "garantiert",
+        "tage",
+        "gereift"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3538bd08f028cc2dbf60",
+      "page": 28,
+      "product": "Knusprige Ente",
+      "price": 4.99,
+      "pack": "320 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "knusprige",
+        "ente",
+        "tiefgekuhlt",
+        "halbe",
+        "ente",
+        "haut",
+        "ohne",
+        "knochen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:7474ed412763d55548d3",
+      "page": 58,
+      "product": "Speisekartoffeln",
+      "price": 4.99,
+      "pack": "7,5 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "speisekartoffeln",
+        "deutschland",
+        "kocheigenschaften",
+        "sack"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:fdb5284c9cc4f5e2dc99",
+      "page": 2,
+      "product": "Feine Butter",
+      "price": 0.99,
+      "pack": "250 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "feine",
+        "butter",
+        "gekuhlt",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:117f6e8508b6ec4928f5",
+      "page": 2,
+      "product": "Fix Spaghetti Bolognese",
+      "price": 0.44,
+      "pack": "32 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:eefc3edf617a47274e9a",
+      "page": 30,
+      "product": "Schottischer Räucherlachs",
+      "price": 3.49,
+      "pack": "100 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.75,
+      "matchedTokens": [
+        "schottischer",
+        "raucherlachs",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:beb20f87abde1fc8d61f",
+      "page": 1,
+      "product": "Premium Pils",
+      "price": 15.77,
+      "pack": "20 x 0,5 L",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "premium",
+        "pils",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:8452d2590cdce95639d1",
+      "page": 8,
+      "product": "Schweine-Schnitzel",
+      "price": 5.99,
+      "pack": "900 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.6,
+      "matchedTokens": [
+        "schweine",
+        "schnitzel",
+        "paniert"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:7c4de0c1fbbc0d8e7285",
+      "page": 64,
+      "product": "Weihnachtskaffee",
+      "price": 4.99,
+      "pack": "200 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:b78178a719aefd0ba693",
+      "page": 35,
+      "product": "Biologisches Erfrischungsgetränk",
+      "price": 8.49,
+      "pack": "12 x 0,33 L",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.8,
+      "matchedTokens": [
+        "biologisches",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:94b25951c9f298f32065",
+      "page": 66,
+      "product": "Taschki Pelmeni",
+      "price": 3.69,
+      "pack": "1 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.8,
+      "matchedTokens": [
+        "taschki",
+        "pelmeni",
+        "tiefgekuhlt",
+        "fullungen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:8152bba36187cb8ea4a9",
+      "page": 68,
+      "product": "Schweine-Rücken",
+      "price": 2.2,
+      "pack": "1,7 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.75,
+      "matchedTokens": [
+        "schweine",
+        "rucken",
+        "schwarte",
+        "ohne",
+        "knochen",
+        "vakuumverpackt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:68d9524bed48008d38d3",
+      "page": 65,
+      "product": "Comtess Kuchen",
+      "price": 1.79,
+      "pack": "350 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "comtess",
+        "kuchen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:ebaac9f7c4039919e765",
+      "page": 59,
+      "product": "Wachteln",
+      "price": 9.9,
+      "pack": "21g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "wachteln",
+        "spanien",
+        "kuchenfertig",
+        "protein",
+        "100g"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:fd0569ce13d226489f26",
+      "page": 25,
+      "product": "Lindor Pralinenkugeln",
+      "price": 2,
+      "pack": "375 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.5,
+      "matchedTokens": [
+        "lindor"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:1d0607d91cdd5a467447",
+      "page": 58,
+      "product": "Möhren",
+      "price": 1.29,
+      "pack": "2 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "mohren",
+        "deutschland",
+        "beutel"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:90a519c1ff4f9ae1a271",
+      "page": 39,
+      "product": "Pralinenmischung",
+      "price": 5.49,
+      "pack": "28 Stück",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:9a998721d2e3a66f6b70",
+      "page": 26,
+      "product": "Jack Daniels & Cola",
+      "price": 9.99,
+      "pack": "6 x 0,33 L",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "jack",
+        "daniels",
+        "cola",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:7f9d6c0c0b783134a6cd",
+      "page": 66,
+      "product": "Zucchini",
+      "price": 1.29,
+      "pack": "1 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "zucchini",
+        "marokko",
+        "spanien"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:c2ba0f026e3fa8b70d69",
+      "page": 6,
+      "product": "Grapefruit",
+      "price": 1.49,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "grapefruit",
+        "spanien"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:a8e87d3fbf375ec35dea",
+      "page": 1,
+      "product": "Hähnchen-Brustfilet",
+      "price": 7.99,
+      "pack": "1 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "hahnchen",
+        "brustfilet",
+        "mager"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:0321ec81eae04d870790",
+      "page": 60,
+      "product": "Lava Cake",
+      "price": 2.49,
+      "pack": "2 x 90 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "lava",
+        "cake",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:0c38811132359df0c3a1",
+      "page": 8,
+      "product": "Bayerische Puten-Schnitzel",
+      "price": 4.79,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "bayerische",
+        "puten",
+        "schnitzel",
+        "mager",
+        "dunn",
+        "geschnitten"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:40c0d5f155431f3588b6",
+      "page": 14,
+      "product": "Mälzer & Fu Eis",
+      "price": 3.99,
+      "pack": "500 ml",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "malzer",
+        "tiefgekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3ef5ebdd5ea4a76a6b3c",
+      "page": 24,
+      "product": "Party Crunch",
+      "price": 1.99,
+      "pack": "130 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "party",
+        "crunch"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:fd6683d60d7fb166690e",
+      "page": 36,
+      "product": "Echter Übersee-Rum",
+      "price": 8.49,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "echter",
+        "ubersee",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:a8ebd2186eba1d966bd1",
+      "page": 16,
+      "product": "Laugenstange mit Käse",
+      "price": 0.39,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "laugenstange",
+        "kase",
+        "stuck"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:7f5a098916658455017e",
+      "page": 33,
+      "product": "Pesto",
+      "price": 1.49,
+      "pack": "190 – 400 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "pesto"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b08bef96b342afbde757",
+      "page": 33,
+      "product": "Haferflocken",
+      "price": 0.79,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:b9d0e0223afe1883a257",
+      "page": 19,
+      "product": "Clementinen",
+      "price": 2.79,
+      "pack": "1 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "clementinen",
+        "spanien",
+        "netz"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:cbdfc3a68abfa8de3811",
+      "page": 80,
+      "product": "Quarkiger Genuss Erdbeere",
+      "price": 1.49,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.8,
+      "matchedTokens": [
+        "quarkiger",
+        "genuss",
+        "gekuhlt",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:464cd0733dbc72a16d6a",
+      "page": 57,
+      "product": "Heidelbeeren",
+      "price": 3.99,
+      "pack": "300 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "heidelbeeren",
+        "peru",
+        "simbabwe",
+        "schale"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:d465ea0a74d2ecf95be6",
+      "page": 4,
+      "product": "Erdbeeren",
+      "price": 2.99,
+      "pack": "250 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "erdbeeren",
+        "griechenland",
+        "schale",
+        "agypten",
+        "schale"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:0a930891b3c1a755adce",
+      "page": 27,
+      "product": "Barrelaia Toscana IGT",
+      "price": 4.99,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.9,
+      "matchedTokens": [
+        "barrelaia",
+        "toscana",
+        "italien",
+        "toskana",
+        "cuvee",
+        "rotwein",
+        "halbtrocken",
+        "dunklem"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b1fce0e056cb22d82c8a",
+      "page": 59,
+      "product": "Ganzer Steinbutt",
+      "price": 2.79,
+      "pack": "1,5 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "ganzer",
+        "steinbutt",
+        "spanien",
+        "edler",
+        "plattfisch",
+        "kuchenfertig",
+        "ausgenommen",
+        "nachhaltiger"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:43622b532819eee42151",
+      "page": 2,
+      "product": "Paprika rot",
+      "price": 1.29,
+      "pack": "500 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "paprika",
+        "spanien",
+        "marokko"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:50e32e357832d8f9f862",
+      "page": 60,
+      "product": "Frische Bergbauern Milch 1,5% Fett",
+      "price": 1.11,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "frische",
+        "bergbauern",
+        "milch",
+        "fett",
+        "gekuhlt",
+        "liter",
+        "gekuhlt",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b4b633605796193fe764",
+      "page": 59,
+      "product": "Schweine-Schinkenbraten",
+      "price": 5.99,
+      "pack": "1,2 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.8,
+      "matchedTokens": [
+        "schweine",
+        "schinkenbraten",
+        "nuss",
+        "vakuumverpackt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:079d252a6bbaae91d1f4",
+      "page": 28,
+      "product": "Obst",
+      "price": 1.79,
+      "pack": "300 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "obst",
+        "tiefgekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:13f74e8c3cf3c128c97a",
+      "page": 35,
+      "product": "Apfel",
+      "price": 0.49,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "apfel",
+        "wasser",
+        "geschmack",
+        "liter",
+        "zzgl",
+        "pfand",
+        "wasser",
+        "geschmack"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:0168f803dbd8524b3663",
+      "page": 35,
+      "product": "Premium Pilsener",
+      "price": 9.99,
+      "pack": "20 x 0,5 L",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "premium",
+        "pilsener",
+        "liter",
+        "zzgl",
+        "pfand",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:79064f55882f26446ab4",
+      "page": 29,
+      "product": "Premium Olivenöl Extra Virgin",
+      "price": 6.99,
+      "pack": "500 ml",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "premium",
+        "olivenol",
+        "extra",
+        "virgin"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:a0133d6ef9bbf9cfdc80",
+      "page": 33,
+      "product": "Tintenfischringe",
+      "price": 4.99,
+      "pack": "225 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "tintenfischringe",
+        "tiefgekuhlt",
+        "tiefgekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:e9d48cf59c53be062b7e",
+      "page": 19,
+      "product": "Orangen",
+      "price": 2.99,
+      "pack": "1,5 kg",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "orangen",
+        "spanien",
+        "netz"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:de228731e465585122fa",
+      "page": 5,
+      "product": "Gurken",
+      "price": 0.69,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "gurken",
+        "spanien",
+        "stuck"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:f794308699e18e1676b2",
+      "page": 17,
+      "product": "Finntoastbrötchen Roggen",
+      "price": 1.11,
+      "pack": "260 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "finntoastbrotchen",
+        "roggen",
+        "meersalz",
+        "verfeinert"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:297822e68b8a393d3814",
+      "page": 36,
+      "product": "Echter Übersee-Rum",
+      "price": 6.99,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "echter",
+        "ubersee",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:927e5cae91d890908c6d",
+      "page": 4,
+      "product": "Passionsfrüchte",
+      "price": 1.99,
+      "pack": "3 Stück",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "passionsfruchte",
+        "kolumbien",
+        "exotische",
+        "fruchte",
+        "stuck",
+        "schale"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:9058380c0762cd7b69ab",
+      "page": 10,
+      "product": "Geflügelbratwurst",
+      "price": 3.69,
+      "pack": "5 x 80 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "geflugelbratwurst"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:0408cebf9f6f74f9e044",
+      "page": 38,
+      "product": "Crunchy Flakes",
+      "price": 2.29,
+      "pack": "250 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "crunchy",
+        "flakes"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:71b9c48a2a2b8e60ef20",
+      "page": 57,
+      "product": "Fruchtgummi",
+      "price": 0.69,
+      "pack": "160 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "fruchtgummi"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:c3b6229148e6846cb49d",
+      "page": 34,
+      "product": "Coca-Cola",
+      "price": 3.99,
+      "pack": "6 x 0,33 L",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0.8333333333333334,
+      "matchedTokens": [
+        "coca",
+        "cola",
+        "teilw",
+        "liter",
+        "zzgl",
+        "pfand",
+        "teilw",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:e053c4c5690c63aff57d",
+      "page": 66,
+      "product": "Ravioli",
+      "price": 1.79,
+      "pack": "800 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "ravioli"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:364e453eb7266c20b051",
+      "page": 24,
+      "product": "Kracher",
+      "price": 1.29,
+      "pack": "200 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "kracher"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3a029295dcc3a7273f7c",
+      "page": 64,
+      "product": "Crema e gusto",
+      "price": 4.49,
+      "pack": "250 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "crema",
+        "gusto",
+        "kaffee",
+        "gemahlen"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:169ff87ef878ebca1b10",
+      "page": 68,
+      "product": "Hell",
+      "price": 13.99,
+      "pack": "20 x 0,5 L",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "hell",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:12968d175278893effd5",
+      "page": 26,
+      "product": "Jules Mumm",
+      "price": 3.99,
+      "pack": null,
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "jules",
+        "mumm",
+        "liter",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:af205254c8a8a06f1c57",
+      "page": 9,
+      "product": "XXL Schweineschnitzel",
+      "price": 2.69,
+      "pack": "250 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:d524b9260267a9b6e700",
+      "page": 3,
+      "product": "Saft oder Nektar",
+      "price": 1.11,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "saft",
+        "oder",
+        "nektar",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:9dca00d063bd5c4ec0cd",
+      "page": 9,
+      "product": "Schwarzwälder Schinken",
+      "price": 1.99,
+      "pack": "2 x 100 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "schwarzwalder",
+        "schinken",
+        "handgesalzen",
+        "uber",
+        "tannenreisig",
+        "gerauchert"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:723f732f9c945208cc83",
+      "page": 65,
+      "product": "Wholegrain Biscuits",
+      "price": 1.99,
+      "pack": "230 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "wholegrain",
+        "biscuits"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b44eb3c7309733dceaaa",
+      "page": 8,
+      "product": "Rinder-Hackfleisch",
+      "price": 9.49,
+      "pack": "18g",
+      "classification": "food",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "rinder",
+        "hackfleisch",
+        "braten",
+        "protein",
+        "100g"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:d715faf6337dcc6e1608",
+      "page": 65,
+      "product": "Madeleines",
+      "price": 1.49,
+      "pack": "175 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "madeleines"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:daf699ba4b0bfa9105a0",
+      "page": 24,
+      "product": "Weihnachtsmann",
+      "price": 1.99,
+      "pack": "70 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0,
+      "matchedTokens": []
+    },
+    {
+      "id": "netto-thuengersheim:125d12734ea296880096",
+      "page": 58,
+      "product": "Birnen",
+      "price": 2.22,
+      "pack": "1,5 kg",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "birnen",
+        "belgien",
+        "niederlande",
+        "beutel"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:3d6524953ca4e5b8ae49",
+      "page": 35,
+      "product": "Apfelschorle",
+      "price": 0.89,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "apfelschorle",
+        "liter",
+        "zzgl",
+        "pfand"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:b75fa28bc8c22ce4f871",
+      "page": 15,
+      "product": "Buttercroissant",
+      "price": 1,
+      "pack": "3 Stück",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "buttercroissant",
+        "stuck"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:54f33d56072fafc164f1",
+      "page": 37,
+      "product": "Original Cream Liqueur",
+      "price": 5.49,
+      "pack": null,
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "original",
+        "cream",
+        "liqueur",
+        "sahnelikor",
+        "liter"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:4410c199da11d92f7e16",
+      "page": 80,
+      "product": "Frische Tortelloni Spinat-Ricotta",
+      "price": 1.69,
+      "pack": "400 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.6666666666666666,
+      "matchedTokens": [
+        "frische",
+        "tortelloni",
+        "gekuhlt",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:18ad31c3be56233fb9ae",
+      "page": 80,
+      "product": "Delikatess Fleischsalat",
+      "price": 1.49,
+      "pack": "400 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "delikatess",
+        "fleischsalat",
+        "gekuhlt"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:98928b5c641602293937",
+      "page": 5,
+      "product": "Snackradieschen",
+      "price": 0.66,
+      "pack": "200 g",
+      "classification": "food",
+      "planningStatus": "ready",
+      "pdfTextMatch": 1,
+      "matchedTokens": [
+        "snackradieschen",
+        "italien",
+        "niederlande",
+        "beutel"
+      ]
+    },
+    {
+      "id": "netto-thuengersheim:fce09b02aaf08c5b24fd",
+      "page": 13,
+      "product": "Plätzchenteig",
+      "price": 1.99,
+      "pack": "300 g",
+      "classification": "uncertain",
+      "planningStatus": "needs-review",
+      "pdfTextMatch": 0.5,
+      "matchedTokens": [
+        "gekuhlt"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "event": "aldi-page24-combined-price-layout",
+  "recordedAt": "2026-11-30",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "branch": "codex/offer-feed-unified",
+  "source": {
+    "market": "ALDI SÜD Zellingen",
+    "pdf": "/tmp/prospect_sources/aldi-2026-11-30.pdf.actual",
+    "page": 24,
+    "validity": "ab 2026-12-04",
+    "independentSoll": "manual-audit/acceptance-2026-11-30.md"
+  },
+  "implementation": {
+    "files": [
+      "src/aldi-official.mjs",
+      "tests/aldi-official.test.mjs"
+    ],
+    "change": "PDF fallback recognizes single combined price tokens such as 6.99*; candidates remain bindingStatus=needs-review"
+  },
+  "observation": {
+    "combinedPriceTokenSupport": true,
+    "diagnosticCandidates": [
+      {
+        "name": "AUFSTELLER Les Premiers",
+        "price": 7.99
+      },
+      {
+        "name": "LYTTOS",
+        "price": 16.99
+      },
+      {
+        "name": "FRISCHFLEISCH KI-generiert",
+        "price": 29.99
+      }
+    ],
+    "interpretation": "Spatial card association remains ambiguous on this page; these are not accepted as complete card bindings."
+  },
+  "verification": {
+    "npmTest": "9/9 test files passed",
+    "config": "valid",
+    "diffCheck": "passed"
+  },
+  "status": "incomplete",
+  "forbidden": [
+    "all-check",
+    "merge",
+    "feed publish",
+    "planning-ready promotion"
+  ]
+}

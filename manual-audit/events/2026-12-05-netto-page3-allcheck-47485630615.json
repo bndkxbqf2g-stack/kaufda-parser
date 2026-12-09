@@ -1,0 +1,54 @@
+{
+  "eventType": "nonpublishing-five-market-followup",
+  "eventId": "2026-12-05-netto-page3-allcheck-47485630615",
+  "recordedAt": "2026-12-05T05:49:30Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "workflowRun": {
+    "id": 47485630615,
+    "url": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/47485630615",
+    "headSha": "654d861d78ca3158855b89f2dc5dd6a0a5893d63",
+    "targetDate": "2026-12-05",
+    "scope": "all-check",
+    "conclusion": "success",
+    "marketJobs": "5/5 success",
+    "verifyFeed": "success",
+    "publish": "skipped"
+  },
+  "allMarkets": {
+    "loadedCardCount": 1798,
+    "recognizedOfferCount": 1500,
+    "foodOfferCount": 596,
+    "planningReadyOfferCount": 264,
+    "incompleteMarketCount": 5,
+    "errorCount": 0,
+    "completenessStatus": "incomplete"
+  },
+  "markets": [
+    { "marketKey": "Lidl-Zellingen", "loadedCardCount": 399, "recognizedOfferCount": 315, "foodOfferCount": 150, "uncertainCount": 189, "unrecognizedCount": 24, "completenessStatus": "incomplete" },
+    { "marketKey": "Aldi-Sued-Zellingen", "loadedCardCount": 214, "recognizedOfferCount": 209, "foodOfferCount": 98, "uncertainCount": 61, "unrecognizedCount": 5, "completenessStatus": "incomplete" },
+    { "marketKey": "Edeka-Zellingen", "loadedCardCount": 233, "recognizedOfferCount": 215, "foodOfferCount": 173, "uncertainCount": 12, "unrecognizedCount": 18, "completenessStatus": "incomplete" },
+    { "marketKey": "Netto-Thuengersheim", "loadedCardCount": 505, "recognizedOfferCount": 503, "foodOfferCount": 63, "uncertainCount": 440, "unrecognizedCount": 2, "completenessStatus": "incomplete" },
+    { "marketKey": "Kaufland-Wuerzburg", "loadedCardCount": 447, "recognizedOfferCount": 258, "foodOfferCount": 191, "uncertainCount": 191, "unrecognizedCount": 189, "completenessStatus": "incomplete" }
+  ],
+  "nettoPage3": {
+    "officialPdfSha256": "0cc05fd3f2767eaeec0d8e4d157742124be5dbc5fa2d04bdc45dc3d4962c903c",
+    "expectedVisibleTiers": 9,
+    "outputTierCards": 9,
+    "tiersWithCorrectPackSize": 5,
+    "tiersWithPackSizeContaminatedByMinimumQuantity": [
+      "netto-p3-albi-saft-q4",
+      "netto-p3-albi-saft-q6",
+      "netto-p3-red-bull-q4",
+      "netto-p3-red-bull-q6"
+    ],
+    "quantityThresholdsWereSeparatelyPresent": true,
+    "matchesIndependentPageAudit": false
+  },
+  "verification": {
+    "workflowTestsAndConfig": "passed",
+    "feedPublished": false,
+    "mergeOrDeploymentPerformed": false,
+    "followupAfterPackSizeFix": "successful; see event 2026-12-05-netto-page3-followup-allcheck-47486231403"
+  },
+  "decision": "The nonpublishing run passed technically and emitted all nine page-3 tiers, but four tier cards incorrectly multiplied the visible single-item pack by the minimum purchase count. This was corrected and verified by follow-up all-check 47486231403; page-level acceptance is recorded there. All five markets remain incomplete."
+}

@@ -1,0 +1,71 @@
+{
+  "eventId": "lidl-pages1-4-promotions-reassessment-2026-12-01",
+  "recordedAt": "2026-12-01T08:05:00Z",
+  "branch": "codex/offer-feed-unified",
+  "codeHead": "4ed5fb5a2eaa9ea724b2a6e4935eb088fe32ee56",
+  "source": {
+    "type": "official Lidl PDF",
+    "sha256": "f95c131db1bbeaea14849623bf12c699ff5a96f267d30983fed501d820e692e5",
+    "pages": "1-4",
+    "validity": "2026-11-30..2026-12-05"
+  },
+  "independentSoll": [
+    {
+      "page": 1,
+      "classification": "Lidl Plus Adventskalender promotion",
+      "foodCards": 0,
+      "conditionalActions": [
+        {
+          "condition": "Coupons 01.12.–24.12.2026; individual validity/minimum purchase conditions only in app",
+          "headline": "up to 800 € savings"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "classification": "conditional Lidl Plus coupon page",
+      "foodCards": 0,
+      "conditionalActions": [
+        {
+          "condition": "30% bakery coupon on 14.12."
+        },
+        {
+          "condition": "25% Belbake coupon on 12.12."
+        },
+        {
+          "condition": "30% Alesto coupon on 19.12."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "classification": "conditional Lidl Plus coupon page",
+      "foodCards": 0,
+      "conditionalActions": [
+        {
+          "condition": "Favorina mini Santa free from 10 € purchase on 05.12."
+        },
+        {
+          "condition": "Mini poinsettia or Fin Carré chocolate free from 10 € purchase on 07.12."
+        },
+        {
+          "condition": "20% Milbona coupon on 04.12."
+        },
+        {
+          "condition": "30% wine coupon on 17.12."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "classification": "competition/editorial",
+      "foodCards": 0
+    }
+  ],
+  "parserComparison": {
+    "pages": "1-4",
+    "status": "unknown-layout/no price cards accepted",
+    "decision": "No product offer should be generated from coupon headlines or competition page."
+  },
+  "decision": "These pages are not food-offer card pages. Coupon actions remain separate conditional promotions and do not enter product-card completeness."
+}

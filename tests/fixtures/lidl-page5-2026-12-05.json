@@ -1,0 +1,742 @@
+{
+  "sourceIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-30-11-2026-05-12-2026-103c56/ar/0?_ab=1&lf=HHZ",
+  "sourcePdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+  "targetDate": "2026-12-05",
+  "pageCount": 79,
+  "expectedValidity": {
+    "validFrom": "2026-11-30",
+    "validUntil": "2026-12-05"
+  },
+  "page": {
+    "pageNumber": 5,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "Twist & Go:",
+        "x": 14.284799999999997,
+        "y": 439.018,
+        "width": 29.862000000000005,
+        "height": 7
+      },
+      {
+        "text": "ca. 5 Sek. mixen",
+        "x": 14.284799999999997,
+        "y": 431.017,
+        "width": 41.00740000000001,
+        "height": 7
+      },
+      {
+        "text": "und direkt aus dem",
+        "x": 14.284799999999997,
+        "y": 423.016,
+        "width": 48.64089999999999,
+        "height": 7
+      },
+      {
+        "text": "Becher genießen",
+        "x": 14.28479999999999,
+        "y": 415.01500000000004,
+        "width": 45.486000000000004,
+        "height": 7
+      },
+      {
+        "text": "TURBO-",
+        "x": 14.223100000000002,
+        "y": 346.4329,
+        "width": 32.21000000000001,
+        "height": 10
+      },
+      {
+        "text": "TWISTER",
+        "x": 14.223100000000002,
+        "y": 334.9329,
+        "width": 36.82900000000001,
+        "height": 10
+      },
+      {
+        "text": "Mixbecher",
+        "x": 14.173100000000012,
+        "y": 323.4329,
+        "width": 41.66,
+        "height": 10
+      },
+      {
+        "text": "Einfache Dreh",
+        "x": 14.173200000000001,
+        "y": 312.7321,
+        "width": 41.7912,
+        "height": 8
+      },
+      {
+        "text": "bewegung aktiviert",
+        "x": 14.173200000000001,
+        "y": 303.7321,
+        "width": 57.49599999999999,
+        "height": 8
+      },
+      {
+        "text": "Power SpinMechanik.",
+        "x": 14.173200000000001,
+        "y": 294.7321,
+        "width": 64.688,
+        "height": 8
+      },
+      {
+        "text": "8 Mixflügel für",
+        "x": 14.173199999999994,
+        "y": 285.7321,
+        "width": 44.04,
+        "height": 8
+      },
+      {
+        "text": "optimale Durch",
+        "x": 14.173199999999994,
+        "y": 276.7321,
+        "width": 43.57599999999998,
+        "height": 8
+      },
+      {
+        "text": "mischung. Aus",
+        "x": 14.173199999999994,
+        "y": 267.7321,
+        "width": 43.47200000000001,
+        "height": 8
+      },
+      {
+        "text": "laufsicher und",
+        "x": 14.173200000000001,
+        "y": 258.7321,
+        "width": 42.6952,
+        "height": 8
+      },
+      {
+        "text": "spülmaschinen",
+        "x": 14.173200000000001,
+        "y": 249.7321,
+        "width": 45.096000000000004,
+        "height": 8
+      },
+      {
+        "text": "geeignet. Ca.",
+        "x": 14.173200000000001,
+        "y": 240.7321,
+        "width": 38.98399999999999,
+        "height": 8
+      },
+      {
+        "text": "650 ml. Je Stück",
+        "x": 14.173200000000001,
+        "y": 231.7321,
+        "width": 45.71199999999998,
+        "height": 8
+      },
+      {
+        "text": "Erhältlich",
+        "x": 17.716500000000003,
+        "y": 395.9271,
+        "width": 39.12299999999999,
+        "height": 9
+      },
+      {
+        "text": "seit So. 29.11.",
+        "x": 17.71650000000001,
+        "y": 386.9271,
+        "width": 51.866999999999976,
+        "height": 9
+      },
+      {
+        "text": "-46%",
+        "x": 65.698,
+        "y": 268.0128,
+        "width": 44.44000000000001,
+        "height": 20
+      },
+      {
+        "text": "UVP",
+        "x": 119.2792,
+        "y": 276.3124,
+        "width": 17.334000000000003,
+        "height": 9
+      },
+      {
+        "text": "14.99",
+        "x": 119.2792,
+        "y": 267.3124,
+        "width": 20.493000000000002,
+        "height": 9
+      },
+      {
+        "text": "7.99*",
+        "x": 62.1343943,
+        "y": 231.72223939999998,
+        "width": 53.4398664,
+        "height": 39.9999
+      },
+      {
+        "text": "©2026 Seven.One Entertainment Group GmbH. Lizenz durch: Seven.One Commerce; www.seven.one",
+        "x": 148.8186,
+        "y": 231.7323,
+        "width": 159.60865995000012,
+        "height": 4.2795
+      },
+      {
+        "text": "Immer sonntags",
+        "x": 14.173200000000001,
+        "y": 541.1901,
+        "width": 47.76264509999999,
+        "height": 6.4223
+      },
+      {
+        "text": "um 18.15 Uhr",
+        "x": 14.173199999999994,
+        "y": 533.48334,
+        "width": 36.68417759999999,
+        "height": 6.4223
+      },
+      {
+        "text": "in SAT.1 & auf Joyn",
+        "x": 14.296799999999998,
+        "y": 509.1966,
+        "width": 43.06017369999999,
+        "height": 5.3233
+      },
+      {
+        "text": "Kauf dir den",
+        "x": 14.173200000000001,
+        "y": 581.3343,
+        "width": 118.96187382,
+        "height": 21.0258
+      },
+      {
+        "text": "Millionendeal",
+        "x": 14.173200000000001,
+        "y": 560.3085,
+        "width": 134.68706964000003,
+        "height": 21.0258
+      },
+      {
+        "text": "Gewinner-",
+        "x": 39.2265,
+        "y": 474.7773,
+        "width": 34.64928478037922,
+        "height": 7.735942125559111
+      },
+      {
+        "text": "artikel der Show",
+        "x": 30.667639100000002,
+        "y": 466.42401160000003,
+        "width": 52.89914584878574,
+        "height": 7.735942125559111
+      },
+      {
+        "text": "vom So. 29.11.",
+        "x": 36.9765,
+        "y": 459.1104,
+        "width": 41.52975694503419,
+        "height": 7.735942125559111
+      },
+      {
+        "text": "-40%",
+        "x": 224.6597,
+        "y": 106.4281,
+        "width": 45.24000000000001,
+        "height": 20
+      },
+      {
+        "text": "24.99",
+        "x": 279.2929,
+        "y": 110.1395,
+        "width": 21.834000000000028,
+        "height": 9
+      },
+      {
+        "text": "F",
+        "x": 301.1266,
+        "y": 113.13650000000001,
+        "width": 2.738934,
+        "height": 5.247
+      },
+      {
+        "text": "14.99*",
+        "x": 220.93419999999998,
+        "y": 70.13749999999999,
+        "width": 72.44000000000003,
+        "height": 40
+      },
+      {
+        "text": "F",
+        "x": 221.2258,
+        "y": 64.6909,
+        "width": 1.7346582000000001,
+        "height": 3.498
+      },
+      {
+        "text": "Letzter Preis auf lidl.de",
+        "x": 222.894,
+        "y": 62.692899999999995,
+        "width": 53.76810000000015,
+        "height": 6
+      },
+      {
+        "text": "zum Drucktermin",
+        "x": 222.894,
+        "y": 56.692899999999995,
+        "width": 41.09700000000023,
+        "height": 6
+      },
+      {
+        "text": "-41%",
+        "x": 379.9909,
+        "y": 106.4729,
+        "width": 40.680000000000014,
+        "height": 20
+      },
+      {
+        "text": "16.99",
+        "x": 429.9307,
+        "y": 110.18430000000001,
+        "width": 20.628000000000004,
+        "height": 9
+      },
+      {
+        "text": "F",
+        "x": 450.5584,
+        "y": 113.1813,
+        "width": 2.738934,
+        "height": 5.247
+      },
+      {
+        "text": "9.99*",
+        "x": 376.39119999999997,
+        "y": 70.1824,
+        "width": 58.28,
+        "height": 40
+      },
+      {
+        "text": "F",
+        "x": 377.0079,
+        "y": 64.6909,
+        "width": 1.7346582000000001,
+        "height": 3.498
+      },
+      {
+        "text": "Letzter Preis auf lidl.de",
+        "x": 378.676,
+        "y": 62.692899999999995,
+        "width": 53.76810000000025,
+        "height": 6
+      },
+      {
+        "text": "zum Drucktermin",
+        "x": 378.676,
+        "y": 56.692899999999995,
+        "width": 41.09700000000029,
+        "height": 6
+      },
+      {
+        "text": "Deutschlands",
+        "x": 167.2441,
+        "y": 706.6479,
+        "width": 278.60800000000006,
+        "height": 44
+      },
+      {
+        "text": "günstigste",
+        "x": 167.2441,
+        "y": 668.6319000000001,
+        "width": 216.0796,
+        "height": 44
+      },
+      {
+        "text": "Walnusskerne",
+        "x": 167.2441,
+        "y": 624.6319000000001,
+        "width": 283.8,
+        "height": 44
+      },
+      {
+        "text": "k)",
+        "x": 448.8412,
+        "y": 647.3079,
+        "width": 9.689459999999974,
+        "height": 11.66
+      },
+      {
+        "text": "0.85*",
+        "x": 13.530000000000001,
+        "y": 53.8583,
+        "width": 58.440000000000005,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 71.9687,
+        "y": 74.9363,
+        "width": 4.925184,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 76.8939,
+        "y": 75.8583,
+        "width": 2.1075000000000004,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 16.931600000000003,
+        "y": 106.4159,
+        "width": 37.713,
+        "height": 6.5
+      },
+      {
+        "text": "-55%",
+        "x": 16.931600000000003,
+        "y": 90.4159,
+        "width": 42.2,
+        "height": 20
+      },
+      {
+        "text": "1 l = 18.89",
+        "x": 9.694400000000002,
+        "y": 53.8583,
+        "width": 27.94569999999999,
+        "height": 6.7
+      },
+      {
+        "text": "UVP",
+        "x": 44.67400000000001,
+        "y": 140.4715,
+        "width": 11.556000000000001,
+        "height": 6
+      },
+      {
+        "text": "1.89",
+        "x": 44.67400000000001,
+        "y": 134.4715,
+        "width": 10.283999999999999,
+        "height": 6
+      },
+      {
+        "text": "0.99*",
+        "x": 16.931600000000003,
+        "y": 117.964,
+        "width": 30.039999999999992,
+        "height": 20
+      },
+      {
+        "text": "-47%",
+        "x": 18.670499999999997,
+        "y": 136.1834,
+        "width": 21.430000000000007,
+        "height": 10
+      },
+      {
+        "text": "MILKA",
+        "x": 17.060499999999998,
+        "y": 178.60340000000002,
+        "width": 27.590000000000007,
+        "height": 10
+      },
+      {
+        "text": "Weihnachtsmann",
+        "x": 17.010499999999993,
+        "y": 167.10340000000002,
+        "width": 68.91999999999999,
+        "height": 10
+      },
+      {
+        "text": "Je 45 g",
+        "x": 17.0079,
+        "y": 156.4016,
+        "width": 20.99200000000001,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 22.00",
+        "x": 17.0079,
+        "y": 147.4016,
+        "width": 35.311200000000014,
+        "height": 8
+      },
+      {
+        "text": "Ab Mo. 30.11.",
+        "x": 43.4118,
+        "y": 205.6238,
+        "width": 70.788,
+        "height": 12
+      },
+      {
+        "text": "Ab Mo. 30.11.",
+        "x": 198.6087,
+        "y": 205.6238,
+        "width": 70.78799999999998,
+        "height": 12
+      },
+      {
+        "text": "Ab Do. 3.12.",
+        "x": 357.7475,
+        "y": 205.6238,
+        "width": 62.90279999999997,
+        "height": 12
+      },
+      {
+        "text": "SILVERCREST",
+        "x": 166.4609,
+        "y": 87.8937,
+        "width": 51.4400000000001,
+        "height": 10
+      },
+      {
+        "text": "Raclette-Grill",
+        "x": 166.4109,
+        "y": 76.3937,
+        "width": 49.49999999999986,
+        "height": 10
+      },
+      {
+        "text": "Typ „SRGS 1400",
+        "x": 166.411,
+        "y": 65.6929,
+        "width": 43.615199999999945,
+        "height": 8
+      },
+      {
+        "text": "F1“. Je Stück",
+        "x": 166.411,
+        "y": 56.692899999999995,
+        "width": 32.67999999999995,
+        "height": 8
+      },
+      {
+        "text": "ESMARA",
+        "x": 320.3648,
+        "y": 78.8937,
+        "width": 34.42000000000008,
+        "height": 10
+      },
+      {
+        "text": "Boots",
+        "x": 320.3148,
+        "y": 67.3937,
+        "width": 22.22999999999999,
+        "height": 10
+      },
+      {
+        "text": "Je Paar",
+        "x": 320.3149,
+        "y": 56.692899999999995,
+        "width": 21.463999999999988,
+        "height": 8
+      },
+      {
+        "text": "ALESTO",
+        "x": 300.5223,
+        "y": 289.287,
+        "width": 30.710000000000086,
+        "height": 10
+      },
+      {
+        "text": "Walnusskerne",
+        "x": 300.47229999999996,
+        "y": 277.787,
+        "width": 55.34900000000004,
+        "height": 10
+      },
+      {
+        "text": "Naturbelassen.",
+        "x": 300.4724,
+        "y": 267.0862,
+        "width": 44.536000000000016,
+        "height": 8
+      },
+      {
+        "text": "Je 200 g",
+        "x": 300.4724,
+        "y": 258.0862,
+        "width": 25.623999999999956,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 7.45",
+        "x": 300.4724,
+        "y": 249.08620000000002,
+        "width": 30.031999999999957,
+        "height": 8
+      },
+      {
+        "text": "k)",
+        "x": 300.4724,
+        "y": 238.39729999999997,
+        "width": 1.9792850000000002,
+        "height": 2.915
+      },
+      {
+        "text": "Bezogen auf den Grundpreis (Preis je 1 kg), verglichen mit anderen Walnuss-",
+        "x": 302.816,
+        "y": 236.7323,
+        "width": 142.22350000000014,
+        "height": 5
+      },
+      {
+        "text": "kernen des überregionalen Lebensmitteleinzelhandels. Stand: 13.11.2026.",
+        "x": 302.816,
+        "y": 231.7323,
+        "width": 135.433,
+        "height": 5
+      },
+      {
+        "text": "-40%",
+        "x": 175.465,
+        "y": 313.2963,
+        "width": 101.79000000000002,
+        "height": 45
+      },
+      {
+        "text": "2.49",
+        "x": 296.4709,
+        "y": 321.9925,
+        "width": 38.00925,
+        "height": 20.25
+      },
+      {
+        "text": "1.49*",
+        "x": 167.56379999999996,
+        "y": 231.7098,
+        "width": 118.44000000000003,
+        "height": 90
+      },
+      {
+        "text": "Tiefpreis",
+        "x": 109.4477,
+        "y": 188.7642,
+        "width": 31.256479241770826,
+        "height": 8.449980870984264
+      },
+      {
+        "text": "Garantie",
+        "x": 106.6943,
+        "y": 179.5497,
+        "width": 38.03586387222613,
+        "height": 9.900016624733516
+      },
+      {
+        "text": "Ab Mo. 30.11. bis Sa. 5.12.",
+        "x": 184.1816,
+        "y": 763.6576,
+        "width": 257.2296999999999,
+        "height": 23
+      },
+      {
+        "text": "Filial-Angebote:",
+        "x": 141.7323,
+        "y": 27.238599999999998,
+        "width": 31.854500000000026,
+        "height": 5
+      },
+      {
+        "text": "Lidl Dienstleistung GmbH & Co. KG, Bonfelder Str. 2, 74206 Bad Wimpfen. Namen und Anschrift der regional tätigen",
+        "x": 174.64180000000002,
+        "y": 27.238599999999998,
+        "width": 214.69250000000002,
+        "height": 5
+      },
+      {
+        "text": "Unternehmen unter www.lidl.de/filialsuche oder 030 2200 5500. NonFood-Aktionsartikel nicht in Kleinstfilialen (lidl.de/kleinstfilialen) erhältlich.",
+        "x": 141.7323,
+        "y": 21.938599999999994,
+        "width": 270.5250000000002,
+        "height": 5
+      },
+      {
+        "text": "Online-Angebote:",
+        "x": 141.7323,
+        "y": 16.638599999999997,
+        "width": 35.45450000000001,
+        "height": 5
+      },
+      {
+        "text": "Lidl Digital Deutschland GmbH & Co. KG, Bonfelder Straße 2, 74206 Bad Wimpfen.",
+        "x": 178.2418,
+        "y": 16.638599999999997,
+        "width": 152.30800000000005,
+        "height": 5
+      },
+      {
+        "text": "Unser Unternehmen ist Bio-zertifiziert durch DE-ÖKO-006.",
+        "x": 141.7323,
+        "y": 11.3386,
+        "width": 109.25850000000004,
+        "height": 5
+      },
+      {
+        "text": "AUSGABE 49/2026",
+        "x": 409.7886,
+        "y": 11.3386,
+        "width": 43.811400000000006,
+        "height": 6
+      },
+      {
+        "text": "Mehr auf lidl.de",
+        "x": 51.0236,
+        "y": 18.3386,
+        "width": 67.08600000000001,
+        "height": 9
+      },
+      {
+        "text": "HHZ – 49/2026 – DE",
+        "x": 51.0236,
+        "y": 11.3386,
+        "width": 45.990000000000016,
+        "height": 6
+      }
+    ]
+  },
+  "expectedCards": [
+    {
+      "cardId": "p5-twister-mixbecher",
+      "product": "TURBO-TWISTER Mixbecher",
+      "price": 7.99,
+      "packSizeText": "Je Stück"
+    },
+    {
+      "cardId": "p5-alesto-walnusskerne",
+      "product": "ALESTO Walnusskerne Naturbelassen",
+      "price": 1.49,
+      "packSizeText": "Je 200 g",
+      "state": "needs-review"
+    },
+    {
+      "cardId": "p5-milka-weihnachtsmann",
+      "product": "MILKA Weihnachtsmann",
+      "price": 0.99,
+      "packSizeText": "Je 45 g",
+      "referencePrice": {
+        "label": "UVP",
+        "value": 1.89
+      },
+      "loyaltyPrice": 0.85
+    },
+    {
+      "cardId": "p5-silvercrest-raclette",
+      "product": "SILVERCREST Raclette-Grill",
+      "price": 14.99,
+      "packSizeText": "Je Stück",
+      "referencePrice": {
+        "label": "Letzter Preis auf lidl.de zum Drucktermin",
+        "value": 24.99
+      }
+    },
+    {
+      "cardId": "p5-esmara-boots",
+      "product": "ESMARA Boots",
+      "price": 9.99,
+      "packSizeText": "Je Paar",
+      "referencePrice": {
+        "label": "Letzter Preis auf lidl.de zum Drucktermin",
+        "value": 16.99
+      }
+    }
+  ]
+}
