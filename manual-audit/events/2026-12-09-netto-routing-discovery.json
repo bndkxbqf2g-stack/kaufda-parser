@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "kaufda-parser-source-audit/v1",
+  "observedAt": "2026-12-09",
+  "market": "Netto Thüngersheim",
+  "storeId": "4371",
+  "officialStoreUrl": "https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371",
+  "resolver": {
+    "type": "Publitas custom-routing JSON used by the official Netto viewer",
+    "scriptUrl": "https://scripts.publitas.com/netto-online/custom-routing/redirect.js",
+    "issueIndexUrl": "https://scripts.publitas.com/netto-online/custom-routing/hz50.json",
+    "issueIndexHttpStatus": 200,
+    "issueIndexEntryCount": 3599,
+    "storeEntry": "4371 -> hz50_kisa_grp66c5ff1088d6943c381e"
+  },
+  "viewer": {
+    "url": "https://wochenprospekt.netto-online.de/hz50_kisa_grp66c5ff1088d6943c381e/page/1?storeid=4371&_crRouted=1",
+    "httpStatus": 200,
+    "validityText": "Montag 07.12. – Samstag 12.12.26",
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-12",
+    "pageCount": 76,
+    "pdfUrl": "https://view.publitas.com/100989/3592518/pdfs/18b59156-050c-42af-91ab-cf29c7a8bc92.pdf",
+    "pdfSha256": "419c356ad8038c7016f317c86e1af51b1ada747c0e11e82f7775bec42010236a"
+  },
+  "conclusion": "A weekly, store-specific Netto prospect can be resolved from the official viewer routing data instead of pinning its changing issue URL. The resolver must stop on missing mappings, HTTP errors, a mismatching week/store, an unapproved PDF host, or validity that does not cover the target date.",
+  "feedPublished": false
+}

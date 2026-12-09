@@ -2,6 +2,153 @@ import { fetchProspectPdf, readProspectPdfTextPages } from './prospect-pdf.mjs';
 
 const NETTO_PDF_HOSTS = new Set(['view.publitas.com', 'publitas.com']);
 const NETTO_VIEWER_HOST = 'wochenprospekt.netto-online.de';
+const NETTO_ROUTING_BASE = 'https://scripts.publitas.com/netto-online/custom-routing';
+const NETTO_FETCH_HEADERS = {
+  accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+  'accept-language': 'de-DE,de;q=0.9,en;q=0.7',
+  'user-agent': 'Mozilla/5.0 (compatible; Vorratskompass-Angebotsfeed/1.0; +https://github.com/bndkxbqf2g-stack/kaufda-parser)'
+};
+
+function parseCalendarDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? ''))) return null;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value ? parsed : null;
+}
+
+function nettoIsoWeek(value) {
+  const date = parseCalendarDate(value);
+  if (!date) return null;
+  const thursday = new Date(date);
+  thursday.setUTCDate(thursday.getUTCDate() + 3 - ((thursday.getUTCDay() + 6) % 7));
+  const firstThursday = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 4));
+  firstThursday.setUTCDate(firstThursday.getUTCDate() + 3 - ((firstThursday.getUTCDay() + 6) % 7));
+  return 1 + Math.round((thursday - firstThursday) / 604800000);
+}
+
+export function nettoRoutingIndexUrl(targetDate) {
+  const week = nettoIsoWeek(targetDate);
+  return week ? `${NETTO_ROUTING_BASE}/hz${week}.json` : null;
+}
+
+function htmlDecode(value) {
+  return String(value ?? '')
+    .replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'")
+    .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&ndash;', '–')
+    .replaceAll('&#x2F;', '/').replaceAll('&#47;', '/');
+}
+
+function dateFromNettoParts(day, month, rawYear, fallbackYear) {
+  const year = rawYear == null ? fallbackYear : Number(rawYear) < 100 ? 2000 + Number(rawYear) : Number(rawYear);
+  const date = new Date(Date.UTC(year, Number(month) - 1, Number(day)));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) return null;
+  return date;
+}
+
+function readNettoValidity(description, targetDate) {
+  const target = parseCalendarDate(targetDate);
+  if (!target) return { status: 'invalid-date', validFrom: null, validUntil: null, text: description };
+  const year = target.getUTCFullYear();
+  const range = /(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\.?\s*(?:-|–|—|bis)\s*(?:(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\s+)?(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\.?/giu;
+  const matches = [];
+  for (const match of String(description ?? '').matchAll(range)) {
+    const [, fromDay, fromMonth, rawFromYear, untilDay, untilMonth, rawUntilYear] = match;
+    for (let candidateYear = year - 1; candidateYear <= year + 1; candidateYear += 1) {
+      if (rawFromYear && (Number(rawFromYear) < 100 ? 2000 + Number(rawFromYear) : Number(rawFromYear)) !== candidateYear) continue;
+      const validFrom = dateFromNettoParts(fromDay, fromMonth, rawFromYear, candidateYear);
+      if (!validFrom) continue;
+      const initialUntilYear = rawUntilYear == null
+        ? (Number(untilMonth) < Number(fromMonth) || (Number(untilMonth) === Number(fromMonth) && Number(untilDay) < Number(fromDay)) ? candidateYear + 1 : candidateYear)
+        : Number(rawUntilYear) < 100 ? 2000 + Number(rawUntilYear) : Number(rawUntilYear);
+      const validUntil = dateFromNettoParts(untilDay, untilMonth, rawUntilYear, initialUntilYear);
+      if (!validUntil) continue;
+      const elapsedDays = (validUntil - validFrom) / 86400000;
+      if (elapsedDays < 0 || elapsedDays > 14) continue;
+      if (validFrom <= target && validUntil >= target) {
+        const precedingWeekday = String(description ?? '').slice(Math.max(0, match.index - 16), match.index)
+          .match(/(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\s*$/iu)?.[0] ?? '';
+        matches.push({ validFrom: validFrom.toISOString().slice(0, 10), validUntil: validUntil.toISOString().slice(0, 10), text: `${precedingWeekday}${match[0]}` });
+      }
+    }
+  }
+  const unique = [...new Map(matches.map((item) => [`${item.validFrom}/${item.validUntil}`, item])).values()];
+  if (unique.length === 1) return { status: 'covers-target-date', ...unique[0], text: String(description ?? '').slice(0, 500) };
+  return { status: unique.length > 1 ? 'ambiguous-validity' : 'target-date-not-listed', validFrom: null, validUntil: null, text: String(description ?? '').slice(0, 500) };
+}
+
+function metaContent(html, name) {
+  const tag = String(html ?? '').match(new RegExp(`<meta\\b(?=[^>]*\\bname=["']${name}["'])[^>]*>`, 'i'))?.[0];
+  return tag?.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? '';
+}
+
+/** Read the dynamic PDF link and visible validity dates from the official Publitas viewer page. */
+export function readNettoViewerMetadata(html, viewerUrl, targetDate) {
+  let parsedViewerUrl;
+  try { parsedViewerUrl = new URL(viewerUrl); } catch { return { status: 'invalid-source' }; }
+  const storeId = parsedViewerUrl.searchParams.get('storeid');
+  if (typeof html !== 'string' || !isNettoOfficialViewerUrl(parsedViewerUrl.href, storeId)) return { status: 'invalid-source' };
+  const rawPdf = html.match(/["']downloadPdfUrl["']\s*:\s*["']([^"']+)["']/i)?.[1] ?? null;
+  let pdfUrl = null;
+  if (rawPdf) {
+    try {
+      const candidate = new URL(htmlDecode(rawPdf), viewerUrl);
+      if (isNettoOfficialPdfUrl(candidate.href)) pdfUrl = candidate.href;
+    } catch { /* malformed or untrusted PDF URL */ }
+  }
+  const description = htmlDecode(metaContent(html, 'description'));
+  const validity = readNettoValidity(description, targetDate);
+  const pageCount = Number(html.match(/["']numPages["']\s*:\s*(\d+)/i)?.[1]);
+  const metadataAvailable = Boolean(pdfUrl) && Number.isInteger(pageCount) && pageCount > 0;
+  return {
+    status: !metadataAvailable ? 'incomplete-metadata' : validity.status === 'covers-target-date' ? 'available' : validity.status,
+    viewerUrl: parsedViewerUrl.href,
+    pdfUrl,
+    pageCount: Number.isInteger(pageCount) && pageCount > 0 ? pageCount : null,
+    validityText: validity.text ?? description,
+    validFrom: validity.validFrom,
+    validUntil: validity.validUntil,
+    validityStatus: validity.status
+  };
+}
+
+/** Resolve the store-specific issue through the public routing JSON used by Netto's viewer. */
+export async function discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl = globalThis.fetch } = {}) {
+  if (!/^\d+$/.test(String(storeId ?? ''))) throw new Error('Netto storeid fehlt oder ist ungültig.');
+  const issueIndexUrl = nettoRoutingIndexUrl(targetDate);
+  if (!issueIndexUrl) throw new Error('Netto-Zieldatum ist ungültig.');
+  const week = nettoIsoWeek(targetDate);
+  const indexResponse = await fetchImpl(issueIndexUrl, { signal: AbortSignal.timeout(30000), headers: NETTO_FETCH_HEADERS });
+  let finalIndexUrl;
+  try { finalIndexUrl = new URL(indexResponse.url || issueIndexUrl); } catch { finalIndexUrl = null; }
+  if (!indexResponse.ok || finalIndexUrl?.protocol !== 'https:' || finalIndexUrl?.hostname !== 'scripts.publitas.com'
+      || finalIndexUrl?.pathname !== `/netto-online/custom-routing/hz${week}.json`) {
+    throw new Error(`Netto-Routingindex HZ${week} antwortete mit HTTP ${indexResponse.status}.`);
+  }
+  let routes;
+  try { routes = await indexResponse.json(); } catch { throw new Error(`Netto-Routingindex HZ${week} enthält kein gültiges JSON.`); }
+  const routePath = routes?.[String(storeId)];
+  if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
+    throw new Error(`Netto-Routingindex HZ${week} enthält keinen eindeutigen Prospekt für storeid ${storeId}.`);
+  }
+  const viewerUrl = new URL(`/${routePath}/page/1`, `https://${NETTO_VIEWER_HOST}`);
+  viewerUrl.searchParams.set('storeid', String(storeId));
+  viewerUrl.searchParams.set('_crRouted', '1');
+  const viewerResponse = await fetchImpl(viewerUrl.href, { signal: AbortSignal.timeout(30000), headers: NETTO_FETCH_HEADERS });
+  const finalViewerUrl = new URL(viewerResponse.url || viewerUrl.href);
+  if (!viewerResponse.ok || !isNettoOfficialViewerUrl(finalViewerUrl.href, storeId)
+      || finalViewerUrl.pathname !== `/${routePath}/page/1`) {
+    throw new Error(`Netto-Prospektviewer HZ${week} antwortete mit HTTP ${viewerResponse.status}.`);
+  }
+  const metadata = readNettoViewerMetadata(await viewerResponse.text(), viewerResponse.url || viewerUrl.href, targetDate);
+  if (metadata.status !== 'available') throw new Error(`Netto-Prospekt HZ${week} ist für ${targetDate} nicht eindeutig bestätigt (${metadata.status}).`);
+  return {
+    ...metadata,
+    storeId: String(storeId),
+    issueIndexUrl,
+    issuePath: routePath,
+    targetDate,
+    sourceMode: 'netto-official-routing'
+  };
+}
 
 export function isNettoOfficialPdfUrl(value) {
   try {
@@ -610,21 +757,33 @@ export function extractNettoOfficialIssuePageCards(page, {
 
 /** Read the verified official PDF; unsegmented anchors stay review-only. */
 export async function collectNettoOfficialProspect({
-  pdfUrl, viewerUrl, storeId, expectedAddress = null, validFrom = null, validUntil = null,
+  pdfUrl = null, viewerUrl = null, storeId, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
   fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
   cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
 } = {}) {
+  let issueIndexUrl = null;
+  let issuePath = null;
+  let validityText = null;
+  let viewerPageCount = null;
+  if (targetDate) {
+    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl });
+    ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, validityText, pageCount: viewerPageCount } = discovered);
+  }
   if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
   if (!isNettoOfficialViewerUrl(viewerUrl, storeId)) throw new Error('Netto-Viewer-URL oder storeid ist nicht freigegeben.');
   const startedAt = Date.now();
   const download = await fetchProspectPdf(pdfUrl, { fetchImpl, allowUrl: isNettoOfficialPdfUrl, cacheDir });
   const extractionStartedAt = Date.now();
   const pages = await pdfReader(download.bytes);
+  if (viewerPageCount != null && pages.length !== viewerPageCount) {
+    throw new Error(`Netto-Prospektviewer meldet ${viewerPageCount} Seiten, die PDF enthält ${pages.length}.`);
+  }
   const cards = pages.flatMap((page) => extractNettoOfficialIssuePageCards(page, {
     sourceUrl: viewerUrl, validFrom, validUntil, pdfSha256: download.sha256, storeId
   }));
   return {
-    status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, storeId: String(storeId), expectedAddress,
+    status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, issueIndexUrl, issuePath, storeId: String(storeId), expectedAddress,
+    validFrom, validUntil, validityText, viewerPageCount,
     visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,
     pagesRead: pages.length, cards, cardCoverageStatus: 'unverified', sourceCoverageStatus: 'pages-read-cards-not-verified',
     pdfSha256: download.sha256, pdfCacheHit: download.cacheHit, pdfExtractionMs: Date.now() - extractionStartedAt,
