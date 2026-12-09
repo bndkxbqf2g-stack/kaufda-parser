@@ -106,6 +106,7 @@ test('preserves distinct anonymous same-page price anchors and deduplicates only
   assert.equal(report.reviewDataComplete, true);
   assert.equal(report.markets[0].reviewItemCount, 3);
   assert.equal(report.markets[0].reviewItemsIncluded, 2);
+  assert.equal(report.markets[0].reviewItemsDeduplicatedCount, 1);
   assert.equal(report.markets[0].candidates.length, 2);
   assert.notEqual(report.markets[0].candidates[0].fingerprint, report.markets[0].candidates[1].fingerprint);
   assert.deepEqual(report.markets[0].candidates.map((candidate) => candidate.evidence.price.visibleText).sort(), ['2.79*', '2.99*']);

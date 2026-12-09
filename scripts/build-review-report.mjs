@@ -96,10 +96,17 @@ export function buildParserReviewReport({
     const document = marketDocuments[marketKey] ?? null;
     const market = document?.markets?.find((item) => item.marketKey === marketKey) ?? document?.markets?.[0] ?? null;
     const diagnostic = marketDiagnostics[marketKey] ?? {};
+    const sourceReviewItems = (document?.reviewItems ?? [])
+      .filter((item) => item && typeof item === 'object')
+      .map((item) => sanitize({ ...item, marketKey: item.marketKey ?? marketKey }));
+    const sourceReviewItemKeys = new Set(sourceReviewItems.map(candidateKey));
     const candidates = new Map();
-    for (const item of [...(document?.reviewItems ?? []), ...(document?.offers ?? []).filter((offer) => offer.planningStatus === 'needs-review')]) {
+    const offerReviewItems = (document?.offers ?? [])
+      .filter((offer) => offer?.planningStatus === 'needs-review')
+      .map((offer) => sanitize({ ...offer, marketKey: offer.marketKey ?? marketKey }));
+    for (const clean of [...sourceReviewItems, ...offerReviewItems]) {
+      const item = clean;
       if (!item || typeof item !== 'object') continue;
-      const clean = sanitize({ ...item, marketKey: item.marketKey ?? marketKey });
       const key = candidateKey(clean);
       const existing = candidates.get(key);
       candidates.set(key, existing && Array.isArray(existing.reasons) && !Array.isArray(clean.reasons)
@@ -154,7 +161,8 @@ export function buildParserReviewReport({
       uncertainCount: market?.uncertainCount ?? 0,
       unrecognizedCount: market?.unrecognizedCount ?? 0,
       reviewItemCount: market?.reviewItemCount ?? candidates.size,
-      reviewItemsIncluded: candidates.size,
+      reviewItemsIncluded: sourceReviewItemKeys.size,
+      reviewItemsDeduplicatedCount: Math.max(0, sourceReviewItems.length - sourceReviewItemKeys.size),
       reviewItemsTruncated,
       errors: parseErrors,
       warnings: (market?.warnings ?? []).map(redact),
