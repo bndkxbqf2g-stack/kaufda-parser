@@ -69,6 +69,69 @@ function candidateKey(candidate) {
   return candidate.id ?? fingerprint(candidate.marketKey ?? '', candidate);
 }
 
+function reviewBlockerKind(reason) {
+  const text = String(reason ?? '');
+  if (/Preisanker liegt außerhalb aller dokumentierten Kartenfelder/i.test(text)) return 'unbound-price-anchor';
+  if (/Produkt-, Preis- und Kartenbindung bleibt|Preisanker.*nicht eindeutig|Preis.*nicht eindeutig/i.test(text)) return 'ambiguous-product-price-binding';
+  if (/Grundpreiseinheit und Packungseinheit widersprechen/i.test(text)) return 'conflicting-price-pack-evidence';
+  return null;
+}
+
+function stableBlockerId(blocker) {
+  return createHash('sha256').update(stableSerialize(blocker)).digest('hex');
+}
+
+function deriveReviewBlockers({ marketKey, candidates, warnings, sourceUrl, officialIssueUrl }) {
+  const blockers = [];
+  const sourceFallback = officialIssueUrl ?? sourceUrl ?? null;
+  const add = (blocker) => {
+    const normalized = { ...blocker, id: stableBlockerId(blocker) };
+    if (!blockers.some((item) => item.id === normalized.id)) blockers.push(normalized);
+  };
+
+  for (const candidate of candidates) {
+    const reasons = Array.isArray(candidate.reasons) ? candidate.reasons : [candidate.reason].filter(Boolean);
+    for (const reason of reasons) {
+      const type = reviewBlockerKind(reason);
+      if (!type) continue;
+      add({
+        type,
+        marketKey,
+        detail: reason,
+        candidateFingerprint: candidate.fingerprint,
+        sourceReference: candidate.sourceReference
+      });
+    }
+  }
+
+  for (const warning of warnings) {
+    const match = String(warning).match(/Unbekannte [^:]*Layouts?:\\s*(.+)$/i);
+    if (!match) continue;
+    const entries = match[1].split(/,\\s*(?=S\\.\\s*\\d+\\s*\\()/);
+    for (const entry of entries) {
+      const page = entry.match(/S\\.\\s*(\\d+)\\s*\\(([^)]+)\\)/);
+      if (!page) continue;
+      const pageNumber = Number(page[1]);
+      let url = sourceFallback;
+      if (url) {
+        try {
+          const parsed = new URL(url);
+          parsed.hash = `page=${pageNumber}`;
+          url = parsed.href;
+        } catch { /* retain the official source URL as provided */ }
+      }
+      add({
+        type: 'unknown-layout',
+        marketKey,
+        detail: `Unbekanntes Layout: ${page[2]}`,
+        sourceReference: { url: sanitize(url), pageNumber }
+      });
+    }
+  }
+
+  return blockers;
+}
+
 function sourcePageNumber(candidate) {
   const explicit = candidate.sourcePageNumber ?? candidate.pageNumber ?? candidate.page;
   if (explicit != null) return explicit;
@@ -127,6 +190,22 @@ export function buildParserReviewReport({
     if (market && !['available', 'incomplete'].includes(market.sourceStatus)) blockers.push(`Offizielle Marktquelle ist nicht verfügbar (Status: ${market.sourceStatus ?? 'unbekannt'}).`);
     if (market && !sourceUrl && !officialIssueUrl) blockers.push('Offizielle Prospekt-/Quellen-URL fehlt.');
     if (market?.locationStatus && market.locationStatus !== 'matched') blockers.push(`Marktzuordnung ist nicht bestätigt (Status: ${market.locationStatus}).`);
+    const warnings = (market?.warnings ?? []).map(redact);
+    const reportCandidates = [...candidates.values()].map((candidate) => ({
+      ...candidate,
+      fingerprint: fingerprint(marketKey, candidate),
+      sourceReference: {
+        url: sanitize(candidate.sourceUrl ?? candidate.sourcePage ?? candidate.officialIssueUrl ?? officialIssueUrl ?? sourceUrl ?? null),
+        pageNumber: sourcePageNumber(candidate)
+      }
+    }));
+    const reviewBlockers = deriveReviewBlockers({
+      marketKey,
+      candidates: reportCandidates,
+      warnings,
+      sourceUrl,
+      officialIssueUrl
+    });
     return {
       marketKey,
       resultAvailable: Boolean(document && market),
@@ -136,6 +215,7 @@ export function buildParserReviewReport({
       sourceStatus: market?.sourceStatus ?? diagnostic.status ?? (document && market ? 'unknown' : 'missing-result'),
       completenessStatus: market?.completenessStatus ?? 'missing-result',
       blockers,
+      reviewBlockers,
       sourceVersion: sanitize(market?.sourceVersion ?? null),
       prospectVersion: sanitize({
         ...(market?.prospectId != null ? { prospectId: market.prospectId } : {}),
@@ -166,15 +246,8 @@ export function buildParserReviewReport({
       reviewItemsDeduplicatedCount: Math.max(0, sourceReviewItems.length - sourceReviewItemKeys.size),
       reviewItemsTruncated,
       errors: parseErrors,
-      warnings: (market?.warnings ?? []).map(redact),
-      candidates: [...candidates.values()].map((candidate) => ({
-        ...candidate,
-        fingerprint: fingerprint(marketKey, candidate),
-        sourceReference: {
-          url: sanitize(candidate.sourceUrl ?? candidate.sourcePage ?? candidate.officialIssueUrl ?? null),
-          pageNumber: sourcePageNumber(candidate)
-        }
-      }))
+      warnings,
+      candidates: reportCandidates
     };
   });
   const missingMarketKeys = markets.filter((market) => !market.resultAvailable || market.sourceStatus === 'missing-result').map((market) => market.marketKey);
@@ -200,7 +273,8 @@ export function buildParserReviewReport({
     reviewDataComplete: allCandidatesComplete,
     reviewItemsTruncated: markets.some((market) => market.reviewItemsTruncated),
     issueCount: markets.reduce((count, market) => count + market.errors.length + market.warnings.length, 0),
-    blockerCount: markets.reduce((count, market) => count + market.blockers.length, 0),
+    blockerCount: markets.reduce((count, market) => count + market.blockers.length + market.reviewBlockers.length, 0),
+    reviewBlockerCount: markets.reduce((count, market) => count + market.reviewBlockers.length, 0),
     candidateCount: markets.reduce((count, market) => count + market.candidates.length, 0),
     markets
   };
