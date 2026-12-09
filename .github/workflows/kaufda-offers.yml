@@ -138,7 +138,7 @@ jobs:
           date_args=()
           if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
           set +e
-          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" "${date_args[@]}" --output "generated/parts/$MARKET_KEY.json" > "generated/diagnostics/$MARKET_KEY.log" 2>&1
+          node src/cli.mjs parse --config kaufda-parser.config.json --market "$MARKET_KEY" --review-limit 5000 "${date_args[@]}" --output "generated/parts/$MARKET_KEY.json" > "generated/diagnostics/$MARKET_KEY.log" 2>&1
           exit_code=$?
           set -e
           printf '%s\n' "$exit_code" > "generated/diagnostics/$MARKET_KEY.exit-code"
@@ -247,6 +247,42 @@ jobs:
       - name: Marktfehler erneut sichtbar machen
         if: steps.parse.outcome == 'failure'
         run: exit 1
+
+  parser-review-report:
+    needs: [parse-market, select-markets]
+    if: always() && needs.select-markets.outputs.assemble_feed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+      - name: Marktartefakte laden
+        id: download
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: market-*
+          path: generated
+          merge-multiple: true
+      - name: Vollständigen Parser-Review-Bericht erstellen
+        id: report
+        continue-on-error: true
+        env:
+          EXPECTED_MARKETS: ${{ needs.select-markets.outputs.market_keys }}
+          TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/build-review-report.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: parser-review-${{ github.run_id }}
+          path: generated/diagnostics/parser-review.json
+          if-no-files-found: error
+          retention-days: 7
 
   verify-feed:
     needs: [parse-market, select-markets]

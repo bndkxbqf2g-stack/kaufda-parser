@@ -29,6 +29,7 @@ Beispiele:
   node src/cli.mjs validate --config kaufda-parser.config.json
   node src/cli.mjs parse --config kaufda-parser.config.json --output generated/offers.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Lidl-Zellingen --output generated/parts/Lidl-Zellingen.json
+  node src/cli.mjs parse --config kaufda-parser.config.json --market Lidl-Zellingen --review-limit 5000 --output generated/parts/Lidl-Zellingen.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --output generated/parts/Kaufland-Wuerzburg.json
   node src/cli.mjs parse --config kaufda-parser.config.json --market Kaufland-Wuerzburg --debug-prospect --debug-spread 41 --output generated/parts/Kaufland-Wuerzburg.json
   node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
@@ -183,8 +184,17 @@ async function main() {
   if (command !== 'parse') return help();
   if (!check.valid) throw new Error(check.errors.join('; '));
 
+  let parseConfig = config;
+  if (options['review-limit'] != null) {
+    const reviewLimit = Number(options['review-limit']);
+    if (!Number.isInteger(reviewLimit) || reviewLimit < 1 || reviewLimit > 10000) {
+      throw new Error('--review-limit muss eine ganze Zahl zwischen 1 und 10000 sein.');
+    }
+    parseConfig = { ...config, maxReviewItems: reviewLimit };
+  }
+
   const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
-  const document = await runParser(config, {
+  const document = await runParser(parseConfig, {
     outputPath,
     marketKey: options.market ?? null,
     headed: Boolean(options.headed),

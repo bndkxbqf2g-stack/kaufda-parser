@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildParserReviewReport } from '../scripts/build-review-report.mjs';
+
+const markets = ['Netto-Thuengersheim', 'Kaufland-Wuerzburg'];
+
+test('Reviewbericht enthält Fehler, Review-Kandidaten, Marktquelle und Deduplizierung', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: markets,
+    generatedAt: '2026-12-09T08:00:00.000Z',
+    targetDate: '2026-12-09',
+    parserVersion: '0.2.0',
+    parserCommit: 'abc123',
+    workflowRunId: '77',
+    workflowRunUrl: 'https://github.com/example/repo/actions/runs/77',
+    marketDocuments: {
+      'Netto-Thuengersheim': {
+        summary: { reviewItemsTruncated: false },
+        markets: [{
+          marketKey: 'Netto-Thuengersheim', sourceMode: 'netto-official-prospect', sourceStatus: 'available',
+          completenessStatus: 'incomplete', sourceUrl: 'https://wochenprospekt.netto-online.de/current',
+          officialIssueUrl: 'https://wochenprospekt.netto-online.de/current?page=3', locationStatus: 'matched',
+          prospectVersion: 'HZ50-KISA', sourcePdfSha256: 'a'.repeat(64), validFrom: '2026-12-03', validUntil: '2026-12-09',
+          loadedPageCount: 76, expectedPageCount: 76, loadedCardCount: 12, recognizedOfferCount: 2,
+          uncertainCount: 1, unrecognizedCount: 1, reviewItemCount: 1, reviewItemsTruncated: false,
+          warnings: ['1 Karte hat eine unbestätigte Preisbindung.'], errors: []
+        }],
+        reviewItems: [{ id: 'netto-1', marketKey: 'Netto-Thuengersheim', name: 'Zitronen', price: 1.11, sourcePage: 'https://wochenprospekt.netto-online.de/current#page=3' }],
+        offers: [{ id: 'netto-1', marketKey: 'Netto-Thuengersheim', product: 'Zitronen', price: 1.11, planningStatus: 'needs-review', sourcePage: 'https://wochenprospekt.netto-online.de/current#page=3' }]
+      },
+      'Kaufland-Wuerzburg': {
+        summary: { reviewItemsTruncated: false },
+        markets: [{ marketKey: 'Kaufland-Wuerzburg', sourceMode: 'kaufland-official-index', sourceStatus: 'available', completenessStatus: 'complete', reviewItemCount: 0, reviewItemsTruncated: false, warnings: [], errors: [] }],
+        reviewItems: [], offers: []
+      }
+    }
+  });
+
+  assert.equal(report.reviewDataComplete, true);
+  assert.equal(report.missingMarketKeys.length, 0);
+  assert.equal(report.candidateCount, 1);
+  assert.equal(report.parserVersion, '0.2.0');
+  assert.equal(report.parserCommit, 'abc123');
+  assert.equal(report.markets[0].candidates[0].product, 'Zitronen');
+  assert.equal(report.markets[0].candidates[0].fingerprint.length, 64);
+  assert.equal(report.markets[0].loadedPageCount, 76);
+  assert.equal(report.markets[0].prospectVersion.prospectVersion, 'HZ50-KISA');
+  assert.equal(report.markets[0].prospectVersion.sourcePdfSha256, 'a'.repeat(64));
+  assert.equal(report.markets[0].candidates[0].sourceReference.pageNumber, 3);
+});
+
+test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unvollständig', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen', 'Aldi-Sued-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{ marketKey: 'Lidl-Zellingen', sourceStatus: 'available', reviewItemCount: 51, reviewItemsTruncated: true }],
+        reviewItems: [{ id: 'lidl-1', name: 'Test' }], offers: []
+      }
+    }
+  });
+
+  assert.equal(report.reviewDataComplete, false);
+  assert.deepEqual(report.missingMarketKeys, ['Aldi-Sued-Zellingen']);
+  assert.equal(report.reviewItemsTruncated, true);
+  assert.ok(report.markets[0].blockers.length > 0);
+  assert.ok(report.blockerCount > 0);
+});
+
+test('Fehlerausgaben und URLs werden vor dem Speichern redigiert', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Aldi-Sued-Zellingen'],
+    marketDiagnostics: {
+      'Aldi-Sued-Zellingen': {
+        status: 'failed',
+        errorLog: 'request failed https://example.test/path?access_token=secret-value\nauthorization: bearer-secret'
+      }
+    }
+  });
+  const serialized = JSON.stringify(report);
+  assert.equal(serialized.includes('secret-value'), false);
+  assert.equal(serialized.includes('bearer-secret'), false);
+  assert.match(serialized, /redacted/);
+});
+
+test('Review-Kandidaten bleiben vollständig und Quellen-URLs behalten nur freigegebene Parameter', () => {
+  const longName = 'Produktkarte '.repeat(200);
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Lidl-Zellingen'],
+    marketDocuments: {
+      'Lidl-Zellingen': {
+        markets: [{ marketKey: 'Lidl-Zellingen', sourceStatus: 'available', reviewItemCount: 1, reviewItemsTruncated: false }],
+        reviewItems: [{ id: 'lidl-1', name: longName, sourcePage: 'https://example.test/prospect?storeid=4371&authToken=topsecret#page=12', sourcePageNumber: 12 }],
+        offers: []
+      }
+    }
+  });
+
+  const candidate = report.markets[0].candidates[0];
+  assert.equal(candidate.name, longName);
+  assert.equal(candidate.sourceReference.pageNumber, 12);
+  assert.match(candidate.sourceReference.url, /storeid=4371/);
+  assert.equal(JSON.stringify(report).includes('topsecret'), false);
+});
