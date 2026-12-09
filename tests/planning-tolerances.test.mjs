@@ -158,7 +158,7 @@ test('vollständig belegte offizielle Kartenbindung blockiert kein Angebot mehr'
 
 test('eine mehrdeutige Netto-Packung bleibt trotz belegter Kartenbindung prüfpflichtig', () => {
   const offer = assessOffer(
-    nettoCard({ packSizeText: '500 g - 1 kg Netz', productDescription: '500 g - 1 kg Netz', text: 'Zitronen Italien/Spanien, Kl. I\\n500 g - 1 kg Netz\\n1,11 €' }),
+    nettoCard({ packSizeText: 'versch. Sorten, 375g - 500g', productDescription: 'versch. Sorten, 375g - 500g', text: 'Zitronen Italien/Spanien, Kl. I\\nversch. Sorten, 375g - 500g\\n1,11 €' }),
     netto,
     config,
     '2026-12-09T08:00:00Z'
