@@ -373,6 +373,30 @@ test('nutzt eindeutige offizielle EDEKA-Warengruppen für unbekannte Lebensmitte
   }
 });
 
+test('erkennt im offiziellen EDEKA-Obst-und-Gemüseangebot gelistete Frischware', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: false });
+  const examples = [
+    ['Gut & Günstig Mango „Palmer“', 'aus Brasilien, Kl. I, Stück', 'mango'],
+    ['Gut & Günstig Möhren', 'aus Deutschland, Kl. I, 2 kg Packung', 'möhre'],
+    ['EDEKA Regional Fränkischer Porree', 'Kl. I, Stück', 'porree'],
+    ['EDEKA Herzstücke Tafelbirnen „Xenia“', 'aus Deutschland, Kl. I, 1 kg', 'birne']
+  ];
+
+  for (const [itemName, description, expectedMatch] of examples) {
+    const raw = parseEdekaOfficialOfferPage(page({ itemName, itemCategory: 'Sonstiges' })
+      .replace('verschiedene Sorten, 400 ml', description), {
+      storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+    }).cards[0];
+    const assessment = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z');
+    assert.equal(assessment.classification.label, 'food', itemName);
+    assert.equal(assessment.classification.confidence, 'high', itemName);
+    assert.ok(assessment.classification.matches.includes(expectedMatch), itemName);
+  }
+});
+
 test('EDEKA-Warengruppen überstimmen keine eindeutigen Nonfood- oder Mischkategorien', () => {
   const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
   const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
