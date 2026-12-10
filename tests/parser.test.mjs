@@ -944,6 +944,43 @@ test('Kaufland-Kachelangebote mit mehrdeutiger Packung oder unsicherer Warengrup
   assert.equal(pork.offer.planningStatus, 'needs-review');
 });
 
+test('Kaufland-Fußtext „Alle Artikel ohne Deko“ beeinflusst die Produktklassifikation nicht', () => {
+  const kaufland = {
+    key: 'Kaufland-Wuerzburg',
+    store: 'Kaufland',
+    collectionMode: 'prospect',
+    interpretationProfile: 'kaufland-v1'
+  };
+  const config = mergeConfig();
+  const chips = assessOffer({
+    cardId: 'kaufland-lays-chips-page-footer',
+    source: 'kaufland-official-prospect-index',
+    name: "LAY'S Chips",
+    productDescription: 'Kartoffelchips Classic',
+    text: "LAY'S Chips\nKartoffelchips Classic\n0,89 €\nje 110 - 150-g-Packg.\nAlle Artikel ohne Deko. Abbildungen ähnlich. Irrtum vorbehalten.",
+    priceText: '0,89 €',
+    packSizeText: 'je 110 - 150-g-Packg.',
+    sourcePage: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/64',
+    sourcePageNumber: 64
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(chips.offer.classification.label, 'food');
+  assert.equal(chips.offer.classification.confidence, 'high');
+
+  const decoration = assessOffer({
+    cardId: 'kaufland-deko-kerze-page-footer',
+    source: 'kaufland-official-prospect-index',
+    name: 'Deko-Kerze',
+    productDescription: 'Deko-Kerze',
+    text: 'Deko-Kerze\n5,99 €\nAlle Artikel ohne Deko.',
+    priceText: '5,99 €',
+    sourcePage: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/64',
+    sourcePageNumber: 64
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(decoration.offer.classification.label, 'nonfood');
+});
+
 test('Kaufland-Prospekt übernimmt keinen Preis aus einem Seitenkopf ohne Kachelpreis', () => {
   const result = assessOffer({
     cardId: 'kaufland-empty-price-tile',

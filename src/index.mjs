@@ -1537,7 +1537,12 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...productNonFoodMatches,
     ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
   ];
-  const textClassification = classifyFood(name ?? '', text, {
+  // Kaufland prospect page text may include the legal footer "Alle Artikel ohne Deko".
+  // It describes the leaflet photography, not the current product card.
+  const classificationContext = raw.source === 'kaufland-official-prospect-index'
+    ? text.replace(/\bAlle Artikel ohne Deko\b/gi, ' ')
+    : text;
+  const textClassification = classifyFood(name ?? '', classificationContext, {
     ...config,
     excludeTerms: uniqueStrings([
       ...(config.excludeTerms ?? []).filter((term) => !(market.excludeTermsToIgnore ?? [])
