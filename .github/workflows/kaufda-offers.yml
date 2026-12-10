@@ -40,8 +40,11 @@ on:
     - cron: '15 7 * * *'
 
 concurrency:
-  group: kaufda-offers
+  # Feed- und Review-Cron teilen Main, aber müssen beide in Reihenfolge laufen.
+  # queue:max verhindert, dass ein neuer wartender Cron den älteren ersetzt.
+  group: kaufda-offers-${{ github.ref }}
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
