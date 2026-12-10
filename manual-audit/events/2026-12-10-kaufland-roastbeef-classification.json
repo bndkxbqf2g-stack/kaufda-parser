@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "parser-acceptance-evidence/v1",
+  "recordedAt": "2026-12-10",
+  "marketKey": "Kaufland-Wuerzburg",
+  "targetDate": "2026-12-10",
+  "officialSourceUrl": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+  "officialSourceFields": {
+    "store": "Kaufland Würzburg-Grombühl, Nürnberger Straße 12, 97076 Würzburg",
+    "issue": "DE_de_KDZ1_5103_D50",
+    "validity": { "from": "2026-12-07", "until": "2026-12-12" },
+    "offerName": "K-PURLAND Roastbeef vom Jungbullen",
+    "priceEurPerKg": 19.99
+  },
+  "reviewArtifact": {
+    "workflowRunId": 48511772325,
+    "parserCommit": "daf7c5057d1df3b2c14b0d0a72e9738a5aff83c1",
+    "sourceVersionSha256": "c41cbdfdff71f06f801881ac1589acbd810484de9ec5968a635f5b5f6a53349",
+    "sourcePageNumber": 3,
+    "candidateText": "K-PURLAND Roastbeef vom Jungbullen AKTION K-PURLAND Roastbeef nur vom Jungbullen, am Stück, zart und gereift, gekühlt je kg 19.99 *",
+    "classificationBefore": "uncertain"
+  },
+  "acceptedInterpretation": {
+    "rule": "Roastbeef is an unambiguous food term and must be classified as food with high confidence.",
+    "scope": "Classification only. The card does not show a fixed pack size; pack size and unit price remain null, and planningStatus remains needs-review.",
+    "noInferences": [
+      "No fixed pack size inferred from the per-kilogram price.",
+      "No unit price or readiness promoted beyond the visible source evidence."
+    ]
+  },
+  "verification": {
+    "nodeVersion": "v24.22.2",
+    "testCommand": "npm test",
+    "testsPassed": 224,
+    "testsFailed": 0,
+    "configValidation": "5 markets valid",
+    "gitDiffCheck": "passed"
+  }
+}
