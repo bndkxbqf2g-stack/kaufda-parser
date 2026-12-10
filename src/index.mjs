@@ -73,7 +73,7 @@ export const DEFAULT_FOOD_TERMS = [
   'babybel', 'gnocchi', 'spezi',
   'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete', 'pfannengericht', 'pfannengerichte',
   'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
-  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
+  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè', 'bohne'
 ];
 
 const FOOD_TERM_INFLECTIONS = {
@@ -85,7 +85,8 @@ const FOOD_TERM_INFLECTIONS = {
   kartoffel: ['n'],
   kiwi: ['s'],
   champignon: ['s'],
-  leberpastete: ['n']
+  leberpastete: ['n'],
+  bohne: ['n']
 };
 
 const EDEKA_FOOD_CATEGORIES = new Set([
