@@ -105,6 +105,66 @@ test('unbekannte Layouts und mehrdeutige Produkt-/Preisbindungen werden als konk
   assert.ok(blockers.every((item) => item.id.length === 64));
 });
 
+test('klassifiziert jeden Review-Grund und markiert needs-review-Kandidaten ohne Grund', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Edeka-Zellingen'],
+    marketDocuments: {
+      'Edeka-Zellingen': {
+        markets: [{ marketKey: 'Edeka-Zellingen', sourceStatus: 'available', officialIssueUrl: 'https://www.edeka.de/maerkte/023738/angebote/', reviewItemsTruncated: false }],
+        reviewItems: [
+          {
+            id: 'edeka-unclear-product',
+            product: null,
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-unclear',
+            reasons: ['Unklare Produktbezeichnung: versch. sorten']
+          },
+          {
+            id: 'edeka-missing-price',
+            product: 'Beispielartikel',
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-price',
+            reasons: ['Angebotspreis fehlt oder ist ungültig.']
+          },
+          {
+            id: 'edeka-weighted-price',
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-weighted',
+            reasons: ['Gewichtsabhängiger Thekenpreis ohne erkennbare Bezugsmenge.']
+          },
+          {
+            id: 'edeka-new-reason',
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-new',
+            reasons: ['Neue Prüfregel ohne bestehende Zuordnung']
+          },
+          {
+            id: 'edeka-no-reason',
+            planningStatus: 'needs-review',
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-no-reason'
+          },
+          {
+            id: 'edeka-ready',
+            planningStatus: 'ready',
+            product: 'Bestätigter Artikel',
+            sourcePage: 'https://www.edeka.de/maerkte/023738/angebote/#angebot-ready'
+          }
+        ],
+        offers: []
+      }
+    }
+  });
+
+  const blockers = report.markets[0].reviewBlockers;
+  assert.deepEqual(blockers.map((item) => item.type), [
+    'missing-or-ambiguous-product-name',
+    'missing-or-invalid-offer-price',
+    'missing-reference-quantity',
+    'unclassified-review-reason',
+    'review-candidate-without-reason'
+  ]);
+  assert.ok(blockers.every((item) => item.candidateFingerprint && item.sourceReference?.url));
+  assert.equal(blockers[4].sourceReference.url.endsWith('#angebot-no-reason'), true);
+  assert.equal(report.reviewBlockerCount, 5);
+  assert.equal(report.blockerCount, 5);
+});
+
 test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unvollständig', () => {
   const report = buildParserReviewReport({
     expectedMarketKeys: ['Lidl-Zellingen', 'Aldi-Sued-Zellingen'],

@@ -74,7 +74,16 @@ function reviewBlockerKind(reason) {
   if (/Preisanker liegt außerhalb aller dokumentierten .*kartenfelder/i.test(text)) return 'unbound-price-anchor';
   if (/Produkt-, Preis- und Kartenbindung bleibt|Preisanker.*nicht eindeutig|Preis.*nicht eindeutig/i.test(text)) return 'ambiguous-product-price-binding';
   if (/Grundpreiseinheit und Packungseinheit widersprechen/i.test(text)) return 'conflicting-price-pack-evidence';
-  return null;
+  if (/Unklare Produktbezeichnung|Produktname fehlt/i.test(text)) return 'missing-or-ambiguous-product-name';
+  if (/Angebotspreis fehlt oder ist ungültig/i.test(text)) return 'missing-or-invalid-offer-price';
+  if (/Mehrere Packungsgrößen sichtbar/i.test(text)) return 'ambiguous-pack-size';
+  if (/Gültigkeit ist .*nicht vollständig belegt/i.test(text)) return 'incomplete-offer-validity';
+  if (/Gewichtsabhängiger Thekenpreis .*(?:keine|ohne) erkennbare Bezugsmenge/i.test(text)) return 'missing-reference-quantity';
+  if (/Kein ausreichendes Lebensmittelmerkmal sichtbar/i.test(text)) return 'uncertain-food-classification';
+  if (/Lebensmittel- und Nichtlebensmittelmerkmale widersprechen/i.test(text)) return 'conflicting-food-classification';
+  if (/Rabatt erfordert eine Aktivierung/i.test(text)) return 'conditional-offer-price';
+  if (/App-Preis ist nicht niedriger als der Preis ohne App/i.test(text)) return 'inconsistent-loyalty-price';
+  return 'unclassified-review-reason';
 }
 
 function stableBlockerId(blocker) {
@@ -90,12 +99,22 @@ function deriveReviewBlockers({ marketKey, candidates, warnings, sourceUrl, offi
   };
 
   for (const candidate of candidates) {
-    const reasons = Array.isArray(candidate.reasons) ? candidate.reasons : [candidate.reason].filter(Boolean);
-    for (const reason of reasons) {
-      const type = reviewBlockerKind(reason);
-      if (!type) continue;
+    const reasons = [...new Set([
+      ...(Array.isArray(candidate.reasons) ? candidate.reasons : []),
+      candidate.reason
+    ].filter((reason) => typeof reason === 'string' && reason.trim()))];
+    if (!reasons.length && [candidate.planningStatus, candidate.reviewStatus, candidate.status].includes('needs-review')) {
       add({
-        type,
+        type: 'review-candidate-without-reason',
+        marketKey,
+        detail: 'Kandidat ist als needs-review markiert, enthält aber keinen maschinenlesbaren Review-Grund.',
+        candidateFingerprint: candidate.fingerprint,
+        sourceReference: candidate.sourceReference
+      });
+    }
+    for (const reason of reasons) {
+      add({
+        type: reviewBlockerKind(reason),
         marketKey,
         detail: reason,
         candidateFingerprint: candidate.fingerprint,
