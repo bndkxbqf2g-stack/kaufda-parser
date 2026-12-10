@@ -1363,7 +1363,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...lines.filter((line) => (PACK_RE.test(line)
       || (market.normalizeLiterPackUnit === true && /\b\d+(?:[,.]\d+)?\s*liter\b/i.test(line)))
       && !UNIT_PRICE_LINE_RE.test(line))
-  ].filter(Boolean).join('\n');
+  ].filter(Boolean).map((value) => raw.source === 'edeka-official-weekly-offers'
+    ? value.replace(/\bhöchstabgabemenge\b[^,\n]{0,80}?\b\d+(?:[,.]\d+)?\s*(?:kg|g|liter|l|ml|cl|kartons?|packungen?|netze?|flaschen?|stück|stk\.?|gläser?|dosen?)\b/gi, ' ')
+    : value).join('\n');
   let unit = appPriceBlocks ? parseUnitPrice(appPriceBlocks.standard.unitPriceText)
     : edekaPriceBlocks?.unitPriceText ? parseUnitPrice(edekaPriceBlocks.unitPriceText)
     : raw.unitPrice == null ? parseUnitPrice(raw.unitPriceText || findLine(lines, UNIT_PRICE_LINE_RE))

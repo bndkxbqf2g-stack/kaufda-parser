@@ -68,6 +68,26 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(assessment.planningStatus, 'ready');
 });
 
+test('trennt eine App-Höchstabgabemenge von der Packungsgröße bei Stückware', () => {
+  const html = page({ itemName: 'Kaki „Rojo Brillante“', itemPrice: 0.59 })
+    .replace('verschiedene Sorten, 400 ml', 'Höchstabgabemenge zum App Preis: 3 Stück, Stück');
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  const raw = result.cards[0];
+  assert.equal(raw.productDescription, 'Höchstabgabemenge zum App Preis: 3 Stück, Stück');
+  assert.match(raw.priceBlocks[0].conditions, /Höchstabgabemenge zum App Preis: 3 Stück/);
+
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: true, offerCategoryMode: 'include-all' });
+  const assessment = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z').offer;
+  assert.equal(assessment.pack, '1 Stück');
+  assert.equal(assessment.packSizeValue, 1);
+  assert.equal(assessment.purchaseLimitText, '3 Stück zum App-Preis');
+});
+
 test('bindet EDEKA-Review-Metadaten an den Hash des abgerufenen offiziellen Angebotsseiten-Snapshots', async () => {
   const html = page();
   const result = await collectEdekaOfficialOffers({
