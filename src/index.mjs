@@ -73,7 +73,7 @@ export const DEFAULT_FOOD_TERMS = [
   'babybel', 'gnocchi', 'spezi',
   'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete', 'pfannengericht', 'pfannengerichte',
   'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
-  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
+  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè', 'gyros'
 ];
 
 const FOOD_TERM_INFLECTIONS = {
