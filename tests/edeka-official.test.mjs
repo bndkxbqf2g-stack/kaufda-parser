@@ -68,6 +68,30 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(assessment.planningStatus, 'ready');
 });
 
+test('trennt eine App-Höchstabgabemenge von der Packungsgröße bei Stückware', () => {
+  const html = page({ itemName: 'Kaki „Rojo Brillante“', itemPrice: 0.59 })
+    .replace('verschiedene Sorten, 400 ml', 'Höchstabgabemenge zum App Preis: 3 Stück, Stück');
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  const raw = result.cards[0];
+  assert.equal(raw.productDescription, 'Höchstabgabemenge zum App Preis: 3 Stück, Stück');
+  assert.match(raw.priceBlocks[0].conditions, /Höchstabgabemenge zum App Preis: 3 Stück/);
+
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: true, offerCategoryMode: 'include-all' });
+  const assessmentResult = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z');
+  const assessment = assessmentResult.offer;
+  assert.equal(assessment.pack, '1 Stück');
+  assert.equal(assessment.packSizeValue, 1);
+  assert.equal(assessment.purchaseLimitText, '3 Stück zum App-Preis');
+  assert.equal(assessmentResult.classification.label, 'food');
+  assert.equal(assessmentResult.classification.confidence, 'high');
+  assert.ok(assessmentResult.classification.matches.includes('kaki'));
+});
+
 test('bindet EDEKA-Review-Metadaten an den Hash des abgerufenen offiziellen Angebotsseiten-Snapshots', async () => {
   const html = page();
   const result = await collectEdekaOfficialOffers({
@@ -346,6 +370,30 @@ test('nutzt eindeutige offizielle EDEKA-Warengruppen für unbekannte Lebensmitte
     assert.equal(assessment.classification.label, 'food', itemName);
     assert.equal(assessment.classification.confidence, 'high', itemName);
     assert.deepEqual(assessment.classification.matches, [itemCategory], itemName);
+  }
+});
+
+test('erkennt im offiziellen EDEKA-Obst-und-Gemüseangebot gelistete Frischware', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: false });
+  const examples = [
+    ['Gut & Günstig Mango „Palmer“', 'aus Brasilien, Kl. I, Stück', 'mango'],
+    ['Gut & Günstig Möhren', 'aus Deutschland, Kl. I, 2 kg Packung', 'möhre'],
+    ['EDEKA Regional Fränkischer Porree', 'Kl. I, Stück', 'porree'],
+    ['EDEKA Herzstücke Tafelbirnen „Xenia“', 'aus Deutschland, Kl. I, 1 kg', 'birne']
+  ];
+
+  for (const [itemName, description, expectedMatch] of examples) {
+    const raw = parseEdekaOfficialOfferPage(page({ itemName, itemCategory: 'Sonstiges' })
+      .replace('verschiedene Sorten, 400 ml', description), {
+      storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+    }).cards[0];
+    const assessment = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z');
+    assert.equal(assessment.classification.label, 'food', itemName);
+    assert.equal(assessment.classification.confidence, 'high', itemName);
+    assert.ok(assessment.classification.matches.includes(expectedMatch), itemName);
   }
 });
 
