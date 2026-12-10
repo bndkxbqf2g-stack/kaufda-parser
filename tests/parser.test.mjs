@@ -2452,6 +2452,11 @@ test('Kaufland-Zieladresse bindet ausschließlich Nürnberger Straße 12 und leh
 });
 
 
+test('EDEKA-Kaffeebohnen werden anhand der belegten Produktbezeichnung als Lebensmittel erkannt', () => {
+  const result = classifyFood('Krönung Aroma-Bohnen', 'versch. Sorten, ganze Bohnen, 500g');
+  assert.equal(result.label, 'food');
+});
+
 test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
   assert.notEqual(classifyFood('CRIVIT Ski-Handschuhe', 'wasserdicht und warm gefüttert').label, 'food');
   assert.notEqual(classifyFood('SENSIPLAST Wärmflasche', 'Tiefpreis Garantie').label, 'food');
