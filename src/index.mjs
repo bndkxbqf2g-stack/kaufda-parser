@@ -58,7 +58,7 @@ export const DEFAULT_EXCLUDE_TERMS = [
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten', 'cevapcici', 'cordon-bleu', 'geschnetzeltes',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'roastbeef', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten', 'cevapcici', 'cordon-bleu', 'geschnetzeltes',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
