@@ -1,3 +1,8 @@
+test('ALDI-SÜD-Gyros wird als Lebensmittel erkannt', () => {
+  const result = classifyFood('MEINE METZGEREI Schweine-Gyros', '500-g-Packung, nach Gyros-Art gewürzt');
+  assert.equal(result.label, 'food');
+});
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Ajv2020 from 'ajv/dist/2020.js';
