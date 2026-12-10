@@ -1472,9 +1472,31 @@ test('Packung und Angebotspreis reichen für die Rezeptplanung ohne Grundpreis o
 test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensmittel', () => {
   assert.equal(classifyFood('Salami').label, 'food');
   assert.equal(classifyFood('BBQ Spare Ribs vom Schwein').label, 'food');
-  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks']) {
+  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks', 'K-PURLAND Roastbeef vom Jungbullen']) {
     assert.equal(classifyFood(item).label, 'food', `${item} muss als Lebensmittel erkannt werden`);
   }
+  const roastbeef = assessOffer({
+    name: 'K-PURLAND Roastbeef vom Jungbullen',
+    text: 'AKTION K-PURLAND Roastbeef nur vom Jungbullen, am Stück, zart und gereift, gekühlt je kg 19,99 €',
+    price: 19.99,
+    sourceUrl: 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html',
+    sourcePageNumber: 3,
+    validFrom: '2026-12-07',
+    validUntil: '2026-12-12'
+  }, {
+    key: 'Kaufland-Wuerzburg',
+    label: 'Kaufland Würzburg-Grombühl',
+    store: 'Kaufland',
+    collectionMode: 'prospect',
+    requirePackForPlanning: true,
+    requireFoodConfidenceForPlanning: true
+  }, mergeConfig(), '2026-12-10T07:00:00Z').offer;
+  assert.equal(roastbeef.classification.label, 'food');
+  assert.equal(roastbeef.classification.confidence, 'high');
+  assert.equal(roastbeef.fieldStatus.packSize, 'missing');
+  assert.equal(roastbeef.packSize, null);
+  assert.equal(roastbeef.unitPrice, null);
+  assert.equal(roastbeef.planningStatus, 'needs-review');
   assert.equal(isLikelyFood('BBQ Spare Ribs vom Schwein', mergeConfig()), true);
   assert.equal(classifyFood('Schwein').label, 'uncertain');
   assert.equal(classifyFood('Rotwein').label, 'nonfood');
