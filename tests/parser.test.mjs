@@ -964,8 +964,8 @@ test('Kaufland-Fußtext „Alle Artikel ohne Deko“ beeinflusst die Produktklas
     sourcePageNumber: 64
   }, kaufland, config, fixture.capturedAt);
 
-  assert.equal(chips.offer.classification.label, 'food');
-  assert.equal(chips.offer.classification.confidence, 'high');
+  assert.equal(chips.classification.label, 'food');
+  assert.equal(chips.classification.confidence, 'high');
 
   const decoration = assessOffer({
     cardId: 'kaufland-deko-kerze-page-footer',
@@ -978,7 +978,7 @@ test('Kaufland-Fußtext „Alle Artikel ohne Deko“ beeinflusst die Produktklas
     sourcePageNumber: 64
   }, kaufland, config, fixture.capturedAt);
 
-  assert.equal(decoration.offer.classification.label, 'nonfood');
+  assert.equal(decoration.classification.label, 'nonfood');
 });
 
 test('Kaufland-Prospekt übernimmt keinen Preis aus einem Seitenkopf ohne Kachelpreis', () => {
