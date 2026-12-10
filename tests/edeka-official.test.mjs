@@ -82,10 +82,14 @@ test('trennt eine App-Höchstabgabemenge von der Packungsgröße bei Stückware'
   const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
   const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
   const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: true, offerCategoryMode: 'include-all' });
-  const assessment = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z').offer;
+  const assessmentResult = assessOffer(raw, market, config, '2026-11-29T12:00:00.000Z');
+  const assessment = assessmentResult.offer;
   assert.equal(assessment.pack, '1 Stück');
   assert.equal(assessment.packSizeValue, 1);
   assert.equal(assessment.purchaseLimitText, '3 Stück zum App-Preis');
+  assert.equal(assessmentResult.classification.label, 'food');
+  assert.equal(assessmentResult.classification.confidence, 'high');
+  assert.ok(assessmentResult.classification.matches.includes('kaki'));
 });
 
 test('bindet EDEKA-Review-Metadaten an den Hash des abgerufenen offiziellen Angebotsseiten-Snapshots', async () => {
