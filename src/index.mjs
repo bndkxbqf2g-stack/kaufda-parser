@@ -627,14 +627,17 @@ function hasNamedAldiPriceVariants(raw, market) {
 }
 
 function hasPackUnitDimensionConflict(packUnit, priceUnit) {
-  const dimension = (unit) => /^(?:kg|g)$/i.test(String(unit ?? ''))
+  const packDimension = unitDimension(packUnit);
+  const priceDimension = unitDimension(priceUnit);
+  return Boolean(packDimension && priceDimension && packDimension !== priceDimension);
+}
+
+function unitDimension(unit) {
+  return /^(?:kg|g)$/i.test(String(unit ?? ''))
     ? 'mass'
     : /^(?:l|ml|cl|liter)$/i.test(String(unit ?? ''))
       ? 'volume'
       : null;
-  const packDimension = dimension(packUnit);
-  const priceDimension = dimension(priceUnit);
-  return Boolean(packDimension && priceDimension && packDimension !== priceDimension);
 }
 
 function parseKauflandConditions(value = '') {
@@ -1103,6 +1106,31 @@ export function parsePackSize(value, { fallbackUnit = null } = {}) {
   };
 }
 
+function resolveKauflandPackForUnit(packEvidenceText, priceUnit) {
+  const expectedDimension = unitDimension(priceUnit);
+  if (!expectedDimension) return null;
+
+  // Unit-price labels such as "1 kg = 2.39" are not package-size evidence.
+  const candidateText = String(packEvidenceText ?? '')
+    .replace(/\b(?:1\s*)?(?:kg|g|l|ml|cl)\s*=(?=\s*\d)/gi, ' =');
+
+  const ranges = [...candidateText.matchAll(new RegExp(PACK_RANGE_RE.source, 'gi'))]
+    .map((match) => parsePackSize(match[0]))
+    .filter((pack) => unitDimension(pack.unit) === expectedDimension);
+  // A range in the matching unit can describe real product variants. Keep it
+  // ambiguous rather than selecting one endpoint from a mixed text region.
+  if (ranges.length) return null;
+
+  const candidates = [...candidateText.matchAll(new RegExp(PACK_RE.source, 'gi'))]
+    .map((match) => parsePackSize(match[0]))
+    .filter((pack) => pack.text && !pack.ambiguous && unitDimension(pack.unit) === expectedDimension);
+  const unique = [...new Map(candidates.map((pack) => [
+    `${pack.value ?? ''}|${pack.unit}|${pack.count ?? ''}|${pack.itemValue ?? ''}`,
+    pack
+  ])).values()];
+  return unique.length === 1 ? unique[0] : null;
+}
+
 function parseLidlAlternativePackSize(value) {
   const normalized = normalizeText(value);
   if (!normalized) return null;
@@ -1391,13 +1419,16 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const canInferBarePiece = market.inferPackFromBareStueck === true
     && !visiblePack.text
     && /\bstück\b/i.test(packEvidenceText);
-  const pack = canInferPackUnit
+  let pack = canInferPackUnit
     ? parsePackSize(normalizedPackInput, { fallbackUnit: unit.unit })
     : canInferSinglePiece
       ? parsePackSize('1 Stück')
       : canInferBarePiece
         ? parsePackSize('1 Stück')
       : visiblePack;
+  if (kaufland && hasPackUnitDimensionConflict(pack.unit, unit.unit)) {
+    pack = resolveKauflandPackForUnit(packEvidenceText, unit.unit) ?? pack;
+  }
   const kauflandConditions = kaufland ? parseKauflandConditions(text) : {
     loyaltyPrice: null,
     loyaltyPriceText: null,

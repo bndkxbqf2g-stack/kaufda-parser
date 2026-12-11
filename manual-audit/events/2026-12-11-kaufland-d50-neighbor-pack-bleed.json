@@ -1,0 +1,38 @@
+{
+  "event": "confirmed-kaufland-neighbor-pack-size-contamination",
+  "reviewedAt": "2026-12-11",
+  "workflowRunId": "48866776700",
+  "parserCommit": "daf7c5057d1df3b2c14b0d0a72e9738a5aff83c1",
+  "store": "DE5103",
+  "edition": "DE_de_KDZ1_5103_D50",
+  "officialPdfSha256": "c41cbdfd78724624b8a06eb3ceb8bc091fb4f2a3a4d640c40ef6c632533df349",
+  "cases": [
+    {
+      "candidateFingerprint": "74445fb1e6b6334e2445d8e454cd3fbd36b861d1cb8cb4a1ee2ba08b96e096f9",
+      "viewerPage": 35,
+      "pdfPage": 33,
+      "source": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/35",
+      "product": "IGLO Apfel-Rotkohl",
+      "visibleCardEvidence": "750-g-Packung, Angebot 1,79 €, Grundpreis 2,39 €/kg",
+      "neighborEvidence": "Nutella/Kinder Bueno Eis, 455–470 ml",
+      "parserIssue": "Die Packungsgrößenauswahl übernahm die benachbarte Volumenangabe und löste dadurch einen falschen Einheitenkonflikt aus."
+    },
+    {
+      "candidateFingerprint": "5b8e07e477b5f0cc4a59b07aa87e88ca13f84e0c4b1937ed8eea35828ec60b2e",
+      "viewerPage": 55,
+      "pdfPage": 53,
+      "source": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/55",
+      "product": "HEAD & SHOULDERS Shampoo XXL",
+      "visibleCardEvidence": "800-ml-Flasche, Angebot 7,99 €, Grundpreis 9,99 €/l",
+      "neighborEvidence": "VITAKRAFT Hundesnack, 200–250 g",
+      "parserIssue": "Die Packungsgrößenauswahl übernahm die benachbarte Gewichtsangabe und löste dadurch einen falschen Einheitenkonflikt aus."
+    }
+  ],
+  "correctionRule": "Bei Kaufland wird ein Einheitenkonflikt nur dann anhand des sichtbaren Grundpreises aufgelöst, wenn genau eine nicht mehrdeutige Packungsgröße in der Textregion dieselbe Mengendimension hat. Packungsbereiche oder mehrere passende Größen bleiben prüfpflichtig.",
+  "regression": "tests/parser.test.mjs: Kaufland-Kachelangebote mit mehrdeutiger Packung oder unsicherer Warengruppe",
+  "limitations": [
+    "Diese Entscheidung ist auf die beiden geprüften Fälle der Prospektversion D50 begrenzt; sie bestätigt keine vollständige Kaufland-Abdeckung.",
+    "Der historische Laufbericht wurde nicht nachträglich geändert. Die Wirkung wird erst anhand eines neuen nicht veröffentlichenden Laufs auf dem korrigierten Commit geprüft.",
+    "Andere Märkte und weitere Blocker bleiben unverändert prüfpflichtig."
+  ]
+}

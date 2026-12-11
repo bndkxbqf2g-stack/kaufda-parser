@@ -931,6 +931,49 @@ test('Kaufland-Kachelangebote mit mehrdeutiger Packung oder unsicherer Warengrup
   assert.equal(bueno.reviewItem.fieldStatus.price, 'needs-review');
   assert.match(bueno.reviewItem.reasons.join(' '), /Packungseinheit widersprechen sich/);
 
+  const mixedUnitCards = [
+    {
+      name: 'IGLO Apfel-Rotkohl',
+      text: 'IGLO Apfel-Rotkohl 1,79 € je 750-g-Packg. (1 kg = 2.39) NUTELLA oder KINDER Bueno Eis je 455 - 470-ml-Becher (1 l = 8.49 - 8.77)',
+      priceText: '1,79 €',
+      packSizeText: 'IGLO Apfel-Rotkohl je 750-g-Packg. (1 kg = 2.39) NUTELLA oder KINDER Bueno Eis je 455 - 470-ml-Becher (1 l = 8.49 - 8.77)',
+      unitPriceText: '(1 kg = 2.39)',
+      expectedPack: '750-g-Packg'
+    },
+    {
+      name: 'HEAD & SHOULDERS Shampoo XXL',
+      text: 'HEAD & SHOULDERS Shampoo je 800-ml-Fl. (1 l = 9.99) VITAKRAFT Hundesnack 3,99 € je 200 - 250-g-Packg. (1 kg = 15.96 - 19.95)',
+      priceText: '7,99 €',
+      packSizeText: 'HEAD & SHOULDERS Shampoo je 800-ml-Fl. (1 l = 9.99) VITAKRAFT Hundesnack je 200 - 250-g-Packg. (1 kg = 15.96 - 19.95)',
+      unitPriceText: '(1 l = 9.99)',
+      expectedPack: '800-ml'
+    }
+  ];
+  for (const card of mixedUnitCards) {
+    const resolved = assessOffer({
+      ...card,
+      sourceUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/35',
+      sourcePage: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/35',
+      marketLocationStatus: 'matched'
+    }, kaufland, config, fixture.capturedAt).offer;
+    assert.equal(resolved.packSize, card.expectedPack, card.name);
+    assert.equal(resolved.fieldStatus.price, 'visible', card.name);
+    assert.equal(resolved.price, card.name.startsWith('IGLO') ? 1.79 : 7.99, card.name);
+    assert.equal(resolved.evidence.price.reviewReason, undefined, card.name);
+  }
+
+  const sameDimensionAmbiguityAssessment = assessOffer({
+    name: 'Mehrere Packungsvarianten',
+    text: 'Mehrere Packungsvarianten 750-g-Packg. 500-g-Packg. 455-ml-Becher',
+    priceText: '1,79 €',
+    packSizeText: '750-g-Packg. 500-g-Packg. 455-ml-Becher',
+    unitPriceText: '(1 kg = 2.39)',
+    sourceUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/35'
+  }, kaufland, config, fixture.capturedAt);
+  const sameDimensionAmbiguity = sameDimensionAmbiguityAssessment.offer ?? sameDimensionAmbiguityAssessment.reviewItem;
+  assert.equal(sameDimensionAmbiguity.fieldStatus.packSize, 'ambiguous');
+  assert.equal(sameDimensionAmbiguity.planningStatus, 'needs-review');
+
   const pork = assessOffer({
     cardId: 'kaufland-schweinebauch-unclassified',
     name: 'Schweinebauch',

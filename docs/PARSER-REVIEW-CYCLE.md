@@ -8,6 +8,10 @@ Die Marktparser erhalten für diesen Lauf `--review-limit 5000`. Die Berichtsers
 
 Zusätzlich enthält jeder Markt `reviewBlockers` als strukturierte Liste. Unbekannte Seitenlayouts werden mit Typ `unknown-layout`, konkreter Seite und Quellenanker aufgeführt. Nicht eindeutig gebundene Preisanker/Karten sowie widersprüchliche Packungs-/Preisbelege erhalten eigene Typen, Kandidaten-Fingerprint und denselben Seitenbeleg wie der Kandidat. `reviewBlockerCount` zählt diese Befunde; `blockerCount` fasst technische und inhaltliche Blocker zusammen. Warnungen und Kandidaten bleiben erhalten, werden durch diese Blockerliste aber nicht ersetzt.
 
+## Lernen aus bestätigten Fehlalarmen
+
+Ein bestätigter Fehlalarm wird nur anhand einer konkret geprüften Originalseite korrigiert. Die Regel bleibt möglichst eng, wird mit Quelle/Prospektversion und einem Regressionstest dokumentiert und lässt nicht abgedeckte oder mehrdeutige Fälle weiterhin in `needs-review`. Der Parser darf weder ganze Fehlertypen ausblenden noch nur die Anzeige eines Blockers unterdrücken. Kandidaten und Prüfhistorie bleiben maschinenlesbar erhalten; nach einer Korrektur zeigt ein neuer nicht veröffentlichender Lauf, ob genau dieser Befund verschwunden ist und andere Unsicherheiten sichtbar bleiben.
+
 ## Geplanter ChatGPT-Ablauf
 
 Die tägliche ChatGPT-Aufgabe soll nach Abschluss des regulären, geplanten Fünf-Märkte-Laufs den neuesten passenden Lauf und dessen Review-Artefakt abrufen. Sie verarbeitet Märkte einzeln: Ein fehlendes Ergebnis setzt `reviewDataComplete` für den Gesamtbericht auf `false`, darf aber belegte Kandidaten aus anderen vollständigen Marktartefakten nicht pauschal blockieren.

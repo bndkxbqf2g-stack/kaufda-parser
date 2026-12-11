@@ -132,6 +132,13 @@ Die unabhängige Soll-Liste für Seiten 52–57 ist in der Abnahmedatei ergänzt
 - Acceptance-Dokumentation wurde mit der aktuellen DE4873-Gleichbehandlung präzisiert: Commit `de80f1991a2517cee36d99ab481587bd13ce85a1`. Historische Sperrformulierungen sind als historische Befunde markiert; die aktuelle Regel steht oben in der Abnahmedatei.
 
 
+## 2026-12-11 Kaufland D50 – benachbarte Packungsgrößen
+
+- Im nicht veröffentlichenden Fünf-Markt-Bericht #48866776700 wurden zwei `conflicting-price-pack-evidence`-Kandidaten visuell mit der offiziellen Ausgabe `DE_de_KDZ1_5103_D50` und ihrem PDF-Hash `c41cbdfd78724624b8a06eb3ceb8bc091fb4f2a3a4d640c40ef6c632533df349` abgeglichen: IGLO Apfel-Rotkohl auf Viewer-Seite 35/PDF-Seite 33 sowie HEAD & SHOULDERS auf Viewer-Seite 55/PDF-Seite 53. In beiden Fällen stammte die widersprechende Packungsgröße aus einer benachbarten Karte.
+- Auf einem isolierten Task-Branch wählt die Kaufland-Bewertung eine Packungsgröße aus der sichtbaren Textregion nur dann neu, wenn genau eine nicht mehrdeutige Packung zur sichtbaren Grundpreiseinheit passt. Mehrere passende Größen, Variantenbereiche und der bisherige Bueno-Nachbarschaftsfall bleiben prüfpflichtig. Der historische Bericht wurde nicht überschrieben; die Korrektur ist im Event `manual-audit/events/2026-12-11-kaufland-d50-neighbor-pack-bleed.json` versioniert.
+- Der gezielte Regressionstest und `npm test` (224/224), die Konfigurationsprüfung für fünf Märkte sowie `git diff --check` bestehen auf dem Task-Branch. Es wurde kein neuer Parser-Workflow gestartet, kein Feed veröffentlicht, kein Merge und kein Deployment ausgeführt. Die Fünf-Markt-Abnahme bleibt offen.
+
+
 ## Dokumentationssynchronisierung – 2026-11-30
 
 Der vorherige Statusinhalt wurde vollständig über den Git-Tree/Blob-Weg gelesen und unverändert als Präfix beibehalten. Geprüfter Branch-Head vor diesem Commit: `d28ceeb48a348a696f5f8af607b8cb67eb031078`. Geprüfte Datei: Blob `549a513e3cb9e5bbfc1fd23b15ad685594a40370`, Git-Größe 10.130 Bytes.
