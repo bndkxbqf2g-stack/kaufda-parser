@@ -1,0 +1,38 @@
+{
+  "event": "confirmed-kaufland-neighbor-discount-contamination",
+  "reviewedAt": "2026-12-12",
+  "workflowRunId": "48905790262",
+  "workflowRunUrl": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/48905790262",
+  "parserCommit": "21a2ece9e87b42c8400b26a3bea263517514768e",
+  "store": "DE5103",
+  "edition": "DE_de_KDZ1_5103_D50",
+  "officialPdfSha256": "c41cbdfd78724624b8a06eb3ceb8bc091fb4f2a3a4d640c40ef6c632533df349",
+  "case": {
+    "candidateFingerprint": "43ee14718771f8b4acfa5d390ccc040a601677ab921eda43be948892c0178ff7",
+    "viewerPage": 35,
+    "pdfPage": 33,
+    "source": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/35",
+    "product": "IGLO Apfel-Rotkohl",
+    "visibleCardEvidence": "750-g-Packung, Angebot 1,79 €, Vorpreis 2,69 €, Grundpreis 2,39 €/kg, Rabattaufdruck -33 %",
+    "neighborEvidence": "Darunterliegende Nutella/Kinder Bueno-Eiskarte mit eigenem Rabattaufdruck -27 %",
+    "parserIssue": "Der großzügige vertikale Kartenbereich enthielt den benachbarten Rabattaufdruck, obwohl im Bereich kein zugehöriger Nutella-Angebotspreis lag. Der zweite Aufdruck machte den direkt sichtbaren IGLO-Preis mehrdeutig."
+  },
+  "change": {
+    "path": "src/kaufland-official.mjs",
+    "rule": "Ein Rabattaufdruck zählt nur dann für die Kartenmehrdeutigkeit, wenn ihm innerhalb von 12 Prozentpunkten darunter ein sichtbarer Preis im selben Kartenbereich zugeordnet ist. Nicht benachbarte Preisfelder bleiben ausgeschlossen.",
+    "regression": "tests/kaufland-official.test.mjs: Kaufland ignoriert einen räumlich nicht zugeordneten Rabattaufdruck der Nachbarkarte"
+  },
+  "verification": {
+    "officialPdf": "SHA-256 matches the report's D50 edition; PDF text coordinates confirm 1.79 and 2.69 beneath the -33% badge, while the Nutella -27% badge is lower and its prices are outside the card region.",
+    "kauflandTests": "16/16 passed",
+    "fullTestSuite": "225/225 passed on Node 24.22.2",
+    "config": "5 configured markets valid",
+    "diffCheck": "passed"
+  },
+  "coverage": {
+    "scope": "single confirmed IGLO card price-binding case",
+    "dailyReport": "593 review blockers remain; this change does not establish full Kaufland or five-market completeness.",
+    "publication": "not performed",
+    "parserWorkflow": "not started"
+  }
+}
