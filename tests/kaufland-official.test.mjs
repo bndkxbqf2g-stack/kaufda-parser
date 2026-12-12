@@ -142,6 +142,29 @@ test('Kaufland trennt einen tieferen Kartenpreis trotz schmalem oberen Produktli
   assert.equal(enriched[0].pdfPriceEvidence.currentPrice, 2.29);
 });
 
+test('Kaufland ignoriert einen räumlich nicht zugeordneten Rabattaufdruck der Nachbarkarte', () => {
+  const [card] = parseKauflandFlyerPayload(payload({ pages: [
+    page(1),
+    page(2, { links: [productLink('iglo', {
+      title: 'IGLO Apfel-Rotkohl', left: 68.04979, top: 16.1209, width: 19.5021, height: 7.8086
+    })] })
+  ] }), { viewerUrl, targetDate: '2026-11-30' }).cards;
+  const [enriched] = enrichKauflandCardsFromPdf([card], [{
+    pageNumber: 2, width: 481.89, height: 793.701,
+    items: [
+      { text: '-33%', x: 427.0557, y: 637.4199, width: 38.8024, height: 15.5833 },
+      { text: '1.79', x: 433.069, y: 612.7559, width: 26.7756, height: 14.167 },
+      { text: '2.69', x: 439.6784, y: 625.8071, width: 13.5569, height: 7.083 },
+      // The Nutella card is lower in the same column. Its badge is within
+      // the generous image-link region, while its price lies below it.
+      { text: '-27%', x: 427.0868, y: 449.6955, width: 38.7401, height: 15.5833 }
+    ]
+  }]);
+  assert.equal(enriched.pdfPriceText, '1,79 € statt 2,69 €');
+  assert.equal(enriched.pdfPriceEvidence.currentPrice, 1.79);
+  assert.equal(enriched.pdfPriceEvidence.previousPrice, 2.69);
+});
+
 test('Kaufland verwendet die reale PROMOTION-Positionierung 12/13 für die physische PDF-Seite', () => {
   const pages = Array.from({ length: 17 }, (_, index) => {
     const number = index + 1;

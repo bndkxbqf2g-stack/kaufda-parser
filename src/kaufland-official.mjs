@@ -199,6 +199,17 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
     const directXtraLabels = items.filter((item) => /^\s*xtra\s*:/i.test(cleanPdfText(item.text))
       || /kaufland\s*card|\bxtra\b.*(?:preis|%)/i.test(cleanPdfText(item.text)));
     const allDiscountLabels = items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text)));
+    // A broad image link can include a neighboring card's discount badge
+    // below the linked product. Only let badges near a visible price on the
+    // same card participate in the card-level ambiguity check.
+    const relevantDiscountLabels = allDiscountLabels.filter((label) => {
+      const labelTop = pdfItemTop(label, page);
+      return uniquePrices.some((price) => {
+        const priceTop = pdfItemTop(price, page);
+        return Number.isFinite(labelTop) && Number.isFinite(priceTop)
+          && priceTop >= labelTop && priceTop - labelTop <= 12;
+      });
+    });
     const xtraReferenceTop = xtraReference ? pdfItemTop(xtraReference, page) : null;
     const discountLabels = xtraReference && Number.isFinite(xtraReferenceTop)
       ? items.filter((item) => /^[-–—]?\d{1,2}%$/.test(cleanPdfText(item.text))
@@ -222,7 +233,7 @@ export function enrichKauflandCardsFromPdf(cards = [], pdfPages = []) {
       const bDistance = Math.abs(pdfItemTop(b, page) - labelTop);
       return aDistance - bDistance;
     })[0] ?? null;
-    const discountPriceCount = allDiscountLabels.length;
+    const discountPriceCount = relevantDiscountLabels.length;
     const ambiguousDiscountPrices = (discountPriceCount > 1
       && !loyalty
       && uniquePrices.length >= 2)
