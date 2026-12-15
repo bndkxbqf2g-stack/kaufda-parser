@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-15",
+  "fetchedAt": "2026-12-15T18:31:55.550Z",
+  "purpose": "non-publishing live parser and coverage audit after the user installed missing Playwright system libraries",
+  "repositoryHead": "bb7f8498f4dab2a285a4bcf4ead73662c68b9c41",
+  "run": {
+    "command": "node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-12-15 --debug-prospect --review-limit 10000 --output /tmp/kaufda-parser-five-market-audit-2026-12-15.json",
+    "marketCount": 5,
+    "marketSuccessCount": 5,
+    "errorCount": 0,
+    "completenessStatus": "incomplete",
+    "planningCompletenessStatus": "partial",
+    "loadedCardCount": 1769,
+    "recognizedOfferCount": 1163,
+    "foodOfferCount": 563,
+    "planningReadyOfferCount": 303,
+    "planningReviewOfferCount": 260,
+    "reviewItemCount": 1557,
+    "reviewItemsTruncated": false
+  },
+  "verification": {
+    "focusedTests": "105/105 passed",
+    "fullTestSuite": "229/229 passed",
+    "headlessChromiumSmoke": "passed; loaded a local inert HTML page and closed the browser",
+    "configuredMarkets": 5,
+    "auditJsonValid": true,
+    "diffCheck": "clean"
+  },
+  "markets": [
+    {
+      "market": "Lidl Zellingen",
+      "sourceMode": "lidl-official-prospect",
+      "sourceStatus": "available",
+      "locationStatus": "matched",
+      "completenessStatus": "incomplete",
+      "expectedPages": 75,
+      "loadedPages": 75,
+      "loadedCards": 262,
+      "unknownLayoutPages": 32,
+      "manualReferenceExpectedFoodCards": 49,
+      "manualReferenceRecognizedFoodCards": 12,
+      "independentCoverageStatus": "pages-read-offers-not-verified"
+    },
+    {
+      "market": "ALDI SÜD Zellingen",
+      "sourceMode": "aldi-official-prospect",
+      "sourceStatus": "incomplete",
+      "locationStatus": "matched",
+      "completenessStatus": "incomplete",
+      "expectedPages": 40,
+      "loadedPages": 40,
+      "loadedCards": 248,
+      "reviewItems": 127,
+      "independentCoverageStatus": "incomplete"
+    },
+    {
+      "market": "EDEKA Zellingen",
+      "sourceMode": "edeka-official-offers",
+      "sourceStatus": "incomplete",
+      "locationStatus": "matched",
+      "completenessStatus": "incomplete",
+      "expectedOfferCards": 238,
+      "loadedOfferCards": 238,
+      "reviewItems": 106,
+      "independentCoverageStatus": "offers-read-not-verified"
+    },
+    {
+      "market": "Netto Thüngersheim",
+      "sourceMode": "netto-official-prospect",
+      "sourceStatus": "available",
+      "locationStatus": "matched",
+      "completenessStatus": "incomplete",
+      "expectedPages": 80,
+      "loadedPages": 80,
+      "loadedCards": 515,
+      "independentlyComparedCards": 0,
+      "independentCoverageStatus": "pages-read-cards-not-verified"
+    },
+    {
+      "market": "Kaufland Würzburg-Grombühl",
+      "sourceMode": "kaufland-official-index",
+      "sourceStatus": "available",
+      "locationStatus": "matched",
+      "completenessStatus": "incomplete",
+      "loadedViewerPages": 126,
+      "loadedCards": 506,
+      "expectedCardCount": null,
+      "promotionPagesWithoutStructuredProductIndex": 2,
+      "independentCoverageStatus": "partial; only the affected Dallmayr/orange cards on PDF page 3 independently compared"
+    }
+  ],
+  "decision": {
+    "feedPublished": false,
+    "workflowStarted": false,
+    "mergeOrDeployment": false,
+    "reason": "All five markets remain incomplete and independent full-market coverage is unproven."
+  }
+}

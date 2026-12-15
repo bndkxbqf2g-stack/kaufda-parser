@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "parser-source-evidence/v1",
+  "capturedAt": "2026-12-15",
+  "market": "Netto-Thuengersheim",
+  "storeId": "4371",
+  "targetDate": "2026-12-15",
+  "prospect": {
+    "publication": "hz51_kisa_grp41cf6dc376b0bf1c037b",
+    "viewerUrl": "https://wochenprospekt.netto-online.de/hz51_kisa_grp41cf6dc376b0bf1c037b/page/1?storeid=4371&_crRouted=1",
+    "pdfSha256": "9863c53fc6c53020b6b873dbe46d1fce9dbe2c379c643ea9b49163b36d2b56ba",
+    "pageCount": 80,
+    "issueValidFrom": "2026-12-14",
+    "issueValidUntil": "2026-12-19"
+  },
+  "independentAudit": {
+    "method": "Official PDF page renders were visually compared with the PDF.js text positions. The daily heading, product, pack, current price and printed UVP were matched within each full-page card region.",
+    "pages": [
+      {
+        "pageNumber": 6,
+        "printedValidity": "Dienstag, 15.12.2026",
+        "validFrom": "2026-12-15",
+        "validUntil": "2026-12-15",
+        "cards": [
+          { "product": "Speisekürbis Hokkaido", "description": "Deutschland, Kl. I", "pack": "1 kg lose", "price": 0.88, "previousPrice": 1.29 }
+        ]
+      },
+      {
+        "pageNumber": 7,
+        "printedValidity": "Mittwoch, 16.12.2026",
+        "validFrom": "2026-12-16",
+        "validUntil": "2026-12-16",
+        "cards": [
+          { "product": "Avocado", "description": "Kolumbien/Marokko, Kl. I; Sorte: Siehe Verpackung", "pack": "1 kg Netz", "price": 2.99, "previousPrice": 3.99, "label": "XXL" }
+        ]
+      }
+    ],
+    "scope": "Only these two daily cards on pages 6 and 7 are audited. This does not establish full Netto coverage or five-market completeness."
+  },
+  "verification": {
+    "fixtures": [
+      "tests/fixtures/netto-hz51-page6-2026-12-15.json",
+      "tests/fixtures/netto-hz51-page7-2026-12-15.json"
+    ],
+    "regression": "tests/netto-official.test.mjs: exact product/pack/price/UVP and one-day validity; wrong hash and changed daily heading fail closed; Wednesday offer is not planning-ready on Tuesday.",
+    "tests": { "netto": "18/18 passed", "fullSuite": "237/237 passed" },
+    "nonPublishingSingleMarketRun": {
+      "targetDate": "2026-12-15",
+      "marketSuccessCount": 1,
+      "locationStatus": "matched",
+      "pagesRead": "80/80",
+      "priceAnchors": 515,
+      "recognizedOffers": 95,
+      "foodOffers": 50,
+      "planningReadyOffers": 13,
+      "planningReviewOffers": 37,
+      "verifiedCardsOnPages4Through7": 15,
+      "completenessStatus": "incomplete",
+      "output": "/tmp/kaufda-netto-hz51-final-2026-12-15.json"
+    },
+    "feedPublished": false
+  }
+}

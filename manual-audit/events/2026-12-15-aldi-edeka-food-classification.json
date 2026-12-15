@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "parser-acceptance-evidence/v1",
+  "observedAt": "2026-12-15",
+  "targetDate": "2026-12-15",
+  "change": "Add exact food stems and observed plural inflections so current official produce and food offers are not left uncertain.",
+  "markets": [
+    {
+      "marketKey": "Aldi-Sued-Zellingen",
+      "beforeSummary": {
+        "marketCount": 1,
+        "marketSuccessCount": 1,
+        "recognizedOfferCount": 248,
+        "foodOfferCount": 126,
+        "categoryOfferCount": 126,
+        "offerScope": "food-classification",
+        "uncertainCount": 69,
+        "rejectedCount": 53,
+        "unrecognizedCount": 0,
+        "targetCardCount": 0,
+        "targetPageCount": 40,
+        "loadedCardCount": 248,
+        "targetReachedCount": 0,
+        "incompleteMarketCount": 1,
+        "errorCount": 0,
+        "completenessStatus": "incomplete",
+        "planningReadyOfferCount": 68,
+        "planningReviewOfferCount": 58,
+        "reviewItemCount": 127,
+        "reviewItemsTruncated": false,
+        "planningCompletenessStatus": "partial"
+      },
+      "afterSummary": {
+        "marketCount": 1,
+        "marketSuccessCount": 1,
+        "recognizedOfferCount": 248,
+        "foodOfferCount": 136,
+        "categoryOfferCount": 136,
+        "offerScope": "food-classification",
+        "uncertainCount": 59,
+        "rejectedCount": 53,
+        "unrecognizedCount": 0,
+        "targetCardCount": 0,
+        "targetPageCount": 40,
+        "loadedCardCount": 248,
+        "targetReachedCount": 0,
+        "incompleteMarketCount": 1,
+        "errorCount": 0,
+        "completenessStatus": "incomplete",
+        "planningReadyOfferCount": 75,
+        "planningReviewOfferCount": 61,
+        "reviewItemCount": 120,
+        "reviewItemsTruncated": false,
+        "planningCompletenessStatus": "partial"
+      },
+      "correctedCards": [
+        {
+          "product": "NUR NUR NATUR Bio-Karotten",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/2-3",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81168617",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.11,
+              "pack": "1-kg",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "FARMER NATURALS Cashewkerne",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/8-9",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81168674",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 2,
+              "pack": "200-g-Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "MEINE METZGEREI Gulasch",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/16-17",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169360",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 6.69,
+              "pack": "500-g-Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            },
+            {
+              "price": 4.99,
+              "pack": "1-kg-Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "DELIKATO Mayonnaise",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/16-17",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169354",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.29,
+              "pack": "500-ml",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "FARMER NATURALS Walnusskerne",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/18-19",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169370",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 4.99,
+              "pack": "500-g-Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "FARMER NATURALS Studentenfutter",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/18-19",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169371",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 3.99,
+              "pack": "500-g-Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "NUR NUR NATUR Bio-Dinkel-Spaghetti",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/36-37",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169442",
+          "validFrom": "2026-12-14",
+          "validUntil": null,
+          "pricesAndPacks": [
+            {
+              "price": 1.45,
+              "pack": "500-g-Packung",
+              "classification": "food",
+              "planningStatus": "needs-review",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "NUR NUR NATUR Bio-Rotkohl oder -Sauerkraut",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://prospekt.aldi-sued.de/kw51-26-op-mp/page/36-37",
+          "sourceUrl": "https://prospekt.aldi-sued.de/kw51-26-op-mp/product/81169446",
+          "validFrom": "2026-12-14",
+          "validUntil": null,
+          "pricesAndPacks": [
+            {
+              "price": 1.49,
+              "pack": "550-g",
+              "classification": "food",
+              "planningStatus": "needs-review",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "marketKey": "Edeka-Zellingen",
+      "beforeSummary": {
+        "marketCount": 1,
+        "marketSuccessCount": 1,
+        "recognizedOfferCount": 215,
+        "foodOfferCount": 168,
+        "categoryOfferCount": 168,
+        "offerScope": "food-classification",
+        "uncertainCount": 26,
+        "rejectedCount": 23,
+        "unrecognizedCount": 23,
+        "targetCardCount": 238,
+        "targetPageCount": 0,
+        "loadedCardCount": 238,
+        "targetReachedCount": 1,
+        "incompleteMarketCount": 1,
+        "errorCount": 0,
+        "completenessStatus": "incomplete",
+        "planningReadyOfferCount": 132,
+        "planningReviewOfferCount": 36,
+        "reviewItemCount": 83,
+        "reviewItemsTruncated": false,
+        "planningCompletenessStatus": "partial"
+      },
+      "afterSummary": {
+        "marketCount": 1,
+        "marketSuccessCount": 1,
+        "recognizedOfferCount": 215,
+        "foodOfferCount": 178,
+        "categoryOfferCount": 178,
+        "offerScope": "food-classification",
+        "uncertainCount": 16,
+        "rejectedCount": 23,
+        "unrecognizedCount": 23,
+        "targetCardCount": 238,
+        "targetPageCount": 0,
+        "loadedCardCount": 238,
+        "targetReachedCount": 1,
+        "incompleteMarketCount": 1,
+        "errorCount": 0,
+        "completenessStatus": "incomplete",
+        "planningReadyOfferCount": 142,
+        "planningReviewOfferCount": 36,
+        "reviewItemCount": 73,
+        "reviewItemsTruncated": false,
+        "planningCompletenessStatus": "partial"
+      },
+      "correctedCards": [
+        {
+          "product": "Tafeltrauben hell",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-09c56cd5-6a8b-4741-acb0-8f957116f804",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-09c56cd5-6a8b-4741-acb0-8f957116f804",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.99,
+              "pack": "500g",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "KoRo gefriergetrocknete Erdbeerscheiben",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-1621b858-329b-41b7-919b-f88e3307eace",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-1621b858-329b-41b7-919b-f88e3307eace",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 7.99,
+              "pack": "100 g Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Rotkohl",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-eacf7661-c26a-4619-8c9a-32937840f5fe",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-eacf7661-c26a-4619-8c9a-32937840f5fe",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 0.69,
+              "pack": "1 kg",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Gut & Günstig Möhren",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-d63f9e94-5c5f-4522-96d8-466da45315cc",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-d63f9e94-5c5f-4522-96d8-466da45315cc",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.49,
+              "pack": "2 kg Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Gut & Günstig Tafeltrauben hell kernlos",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-f1bebb95-b5bd-41cb-8e39-f04695c23c14",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-f1bebb95-b5bd-41cb-8e39-f04695c23c14",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.99,
+              "pack": "500 g Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Fränkische frische Rote Bete",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-5538cbf4-5ad0-4fcb-89ca-6bb51a9cb354",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-5538cbf4-5ad0-4fcb-89ca-6bb51a9cb354",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.49,
+              "pack": "1 kg",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Spitzkohl",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-74a2e2c9-2240-45b1-8fbe-4537f519862e",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-74a2e2c9-2240-45b1-8fbe-4537f519862e",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.49,
+              "pack": "1 Stück",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Driscoll's Himbeeren",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-605a3bb1-8cc9-4e0a-98c9-3cd97e5ead39",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-605a3bb1-8cc9-4e0a-98c9-3cd97e5ead39",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 2.99,
+              "pack": "200 g Packung",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "EDEKA Regional Fränkischer Knollensellerie",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-105d5610-2e1b-4989-b472-023635c61a0f",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-105d5610-2e1b-4989-b472-023635c61a0f",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 1.49,
+              "pack": "1 kg",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        },
+        {
+          "product": "Laugenzopf",
+          "previousClassification": "uncertain",
+          "sourcePage": "https://www.edeka.de/maerkte/023738/angebote/#angebot-b36cce50-2795-4aa8-a693-9edc0066dc42",
+          "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/#angebot-b36cce50-2795-4aa8-a693-9edc0066dc42",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-19",
+          "pricesAndPacks": [
+            {
+              "price": 0.29,
+              "pack": "1 Stück",
+              "classification": "food",
+              "planningStatus": "ready",
+              "marketLocationStatus": "matched"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "test": "node --test --test-name-pattern=aktuelle ALDI- und EDEKA-Frischwaren tests/parser.test.mjs",
+    "status": "passed",
+    "feedPublished": false
+  }
+}

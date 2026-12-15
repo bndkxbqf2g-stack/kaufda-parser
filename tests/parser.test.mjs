@@ -35,6 +35,7 @@ import {
   scoreKaufdaMarketResult,
   selectNettoMarketResult,
   scaleOcrLinesToViewport,
+  runParser,
   validateConfig,
   validateFullOutputDocument,
   validateOutputDocument
@@ -131,6 +132,22 @@ test('Kaufland und Netto verwenden sichtbare Angebotskacheln; Prospektdiagnose b
     } : candidate)
   };
   assert.equal(validateConfig(kauflandIndexConfig).valid, true);
+  const kauflandUpcomingIssueConfig = {
+    ...kauflandIndexConfig,
+    markets: kauflandIndexConfig.markets.map((candidate) => candidate.key === kaufland.key ? {
+      ...candidate,
+      officialViewerUrl: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D51-P/ar/5103',
+      officialFlyerIdentifier: 'DE_de_KDZ1_5103_D51-P'
+    } : candidate)
+  };
+  assert.equal(validateConfig(kauflandUpcomingIssueConfig).valid, true);
+  const invalidKauflandIdentifier = validateConfig({
+    ...kauflandUpcomingIssueConfig,
+    markets: kauflandUpcomingIssueConfig.markets.map((candidate) => candidate.key === kaufland.key
+      ? { ...candidate, officialFlyerIdentifier: 'DE_de_KDZ1_5103_D51-OTHER' }
+      : candidate)
+  });
+  assert.equal(invalidKauflandIdentifier.valid, false);
   const wrongKauflandViewer = validateConfig({
     ...kauflandIndexConfig,
     markets: kauflandIndexConfig.markets.map((candidate) => candidate.key === kaufland.key
@@ -1585,6 +1602,34 @@ test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensm
   assert.notEqual(classifyFood('Kaffeevollautomat').label, 'food');
 });
 
+test('aktuelle ALDI- und EDEKA-Frischwaren und Lebensmittel werden als food erkannt', () => {
+  const observedCurrentOffers = [
+    'NUR NUR NATUR Bio-Karotten',
+    'Gut & Günstig Möhren',
+    'Tafeltrauben hell',
+    'Gut & Günstig Tafeltrauben hell kernlos',
+    'KoRo gefriergetrocknete Erdbeerscheiben',
+    'Rotkohl',
+    'Fränkische frische Rote Bete',
+    'Spitzkohl',
+    'Driscoll’s Himbeeren',
+    'EDEKA Regional Fränkischer Knollensellerie',
+    'Laugenzopf',
+    'FARMER NATURALS Cashewkerne',
+    'MEINE METZGEREI Gulasch',
+    'DELIKATO Mayonnaise',
+    'FARMER NATURALS Walnusskerne',
+    'FARMER NATURALS Studentenfutter',
+    'NUR NUR NATUR Bio-Dinkel-Spaghetti',
+    'NUR NUR NATUR Bio-Rotkohl oder -Sauerkraut'
+  ];
+  for (const product of observedCurrentOffers) {
+    const result = classifyFood(product);
+    assert.equal(result.label, 'food', `${product} muss als Lebensmittel erkannt werden`);
+    assert.equal(result.confidence, 'high', `${product} soll hohe Klassifikationssicherheit haben`);
+  }
+});
+
 test('Prospektkarten verwerfen Grundpreiszeilen als Produktnamen', () => {
   const config = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json'), 'utf8'));
   const lidl = config.markets.find((candidate) => candidate.key === 'Lidl-Zellingen');
@@ -2480,6 +2525,46 @@ test('Einzelmarktlauf darf den konfigurierten Gesamtfeed nicht überschreiben', 
   );
   assert.doesNotThrow(() => assertSafeOutputTarget(config, path.resolve('tmp/lidl.json'), 'Lidl-Zellingen'));
   assert.throws(() => assertSafeOutputTarget(config, path.resolve('tmp/lidl.json'), 'missing-market'), /Unbekannter Markt/);
+});
+
+test('offizielle Marktquellen starten Chromium erst, wenn der KaufDA-Fallback benötigt wird', async () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const marketConfig = sourceConfig.markets.find((candidate) => candidate.key === 'Edeka-Zellingen');
+  const marketConfigWithFallback = { ...marketConfig, fallbackSource: 'kaufda' };
+  const config = { ...sourceConfig, markets: [marketConfigWithFallback] };
+  const event = ['show_promotion', {
+    promotion_id: '16300000',
+    promotion_item_name: 'Müllermilch',
+    promotion_item_price: 0.59,
+    promotion_item_expiration_date: '2026-12-19T00:00:00Z',
+    promotion_item_included_products: ['40000000'],
+    promotion_item_category: 'Molkereiprodukte',
+    promotion_variant: 'NATIONAL'
+  }];
+  const tracking = JSON.stringify(event).replaceAll('"', '&quot;');
+  const html = `<h2>Angebote der Woche</h2><p>Gültig vom <strong>14.12.2026</strong> bis zum <strong>19.12.2026</strong>.</p>
+    <p>Marktadresse: <a href="/maerkte/${marketConfig.officialStoreId}/">${marketConfig.officialAddress}</a></p>
+    <article data-tracking-event="${tracking}"><a href="#angebot-product-1">Müllermilch</a><p>verschiedene Sorten, 400 ml</p></article>`;
+  const originalFetch = globalThis.fetch;
+  const originalExecutablePath = process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH;
+  globalThis.fetch = async (url) => ({
+    ok: true,
+    url: String(url),
+    headers: new Headers(),
+    text: async () => html
+  });
+  process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH = '/definitely/missing/chromium';
+  try {
+    const result = await runParser(config, { marketKey: 'Edeka-Zellingen', targetDate: '2026-12-15' });
+    assert.equal(result.markets[0].sourceStatus, 'incomplete');
+    assert.equal(result.markets[0].loadedCardCount, 1);
+    assert.equal(result.markets[0].errors.length, 0);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalExecutablePath == null) delete process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH;
+    else process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH = originalExecutablePath;
+  }
 });
 
 test('Konfiguration wird verständlich validiert', () => {

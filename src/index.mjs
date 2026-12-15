@@ -17,7 +17,9 @@ import {
   collectLidlOfficialProspect,
   extractLidlProspectPageCards,
   isLidlOfficialUrl,
-  isLidlProspectIndexUrl
+  isLidlProspectIndexUrl,
+  getLidlManualReferenceFoodCardCount,
+  resolveLidlOfferLocationStatus
 } from './lidl-official.mjs';
 import { collectNettoOfficialProspect, isNettoOfficialViewerUrl, nettoRoutingIndexUrl } from './netto-official.mjs';
 
@@ -64,6 +66,8 @@ export const DEFAULT_FOOD_TERMS = [
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
   'kartoffel', 'tomate', 'gurke', 'gurken', 'paprika', 'möhre', 'karotte', 'brokkoli',
   'salat', 'gemüse', 'obst', 'apfel', 'banane', 'orange', 'beere', 'pizza',
+  'traube', 'erdbeer', 'rotkohl', 'rote bete', 'spitzkohl', 'himbeere', 'sellerie', 'laugenzopf',
+  'cashew', 'gulasch', 'mayonnaise', 'walnuss', 'studentenfutter', 'dinkel', 'spaghetti', 'sauerkraut',
   'sonnenblumenöl', 'rapsöl', 'olivenöl', 'speiseöl', 'pflanzenöl',
   'suppe', 'soße', 'sauce', 'saucen', 'sauces', 'konfitüre', 'marmelade', 'honig', 'schokolade',
   'schoko', 'keks', 'kuchen', 'eis', 'chips', 'snack', 'kaffee', 'tee', 'saft', 'wasser',
@@ -80,6 +84,10 @@ const FOOD_TERM_INFLECTIONS = {
   orange: ['n'],
   banane: ['n'],
   tomate: ['n'],
+  karotte: ['n'],
+  möhre: ['n'],
+  traube: ['n'],
+  himbeere: ['n'],
   clementine: ['n'],
   zitrone: ['n'],
   kartoffel: ['n'],
@@ -2714,8 +2722,10 @@ function normalizeSourceProvenance(result, market) {
   return result;
 }
 
-async function tryKaufdaFallback(browser, market, config, planningDate) {
-  if (market.fallbackSource !== 'kaufda' || !browser) return null;
+async function tryKaufdaFallback(getBrowser, market, config, planningDate) {
+  if (market.fallbackSource !== 'kaufda') return null;
+  const browser = await getBrowser();
+  if (!browser) return null;
   const context = await browser.newContext(buildBrowserContextOptions(config, market));
   const page = await context.newPage();
   try {
@@ -2725,11 +2735,11 @@ async function tryKaufdaFallback(browser, market, config, planningDate) {
   }
 }
 
-async function fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl }) {
+async function fallbackUnavailableOfficialScan({ getBrowser, market, config, planningDate, scan, primaryUrl }) {
   if (!['failed', 'not-available'].includes(scan.sourceStatus) || market.fallbackSource !== 'kaufda') return scan;
   const primaryError = scan.errors?.join('; ') || `Offizielle Quelle meldet ${scan.sourceStatus}.`;
   try {
-    const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+    const fallback = await tryKaufdaFallback(getBrowser, market, config, planningDate);
     if (!fallback) throw new Error('Kein KaufDA-Fallback verfügbar.');
     return {
       ...fallback,
@@ -3202,7 +3212,10 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     // Page counts do not establish a visible card target.  The full-feed
     // verifier must not treat prospect traversal as a card-target success.
     targetReached: false,
-    locationStatus: collected.status === 'mismatch' ? 'mismatch' : collected.visibleAddress ? 'matched' : 'unknown',
+    locationStatus: collected.status === 'mismatch' ? 'mismatch' : resolveLidlOfferLocationStatus({
+      storeLocationStatus: collected.locationStatus,
+      prospectBranchBindingStatus: collected.metadata?.branchBindingStatus ?? 'unknown'
+    }),
     visibleLocation: collected.visibleAddress ?? null,
     expectedLocation: market.officialAddress,
     pageUrl: collected.metadata?.issueUrl ?? null,
@@ -3239,7 +3252,6 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     };
   }
   const available = collected.status === 'available';
-  const referenceCounts = new Map([[2, 3], [3, 4], [5, 2], [17, 12], [18, 11], [19, 8], [20, 8], [22, 1]]);
   const segmentedPages = available ? collected.pages.map((page) => {
     const options = {
       validFrom: collected.metadata.validFrom,
@@ -3248,7 +3260,7 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
     };
     return {
       pageNumber: page.pageNumber,
-      expectedFoodCount: referenceCounts.get(page.pageNumber) ?? null,
+      expectedFoodCount: getLidlManualReferenceFoodCardCount(collected.pdfSha256, page.pageNumber),
       ...extractLidlProspectPageCards(page, options)
     };
   }) : [];
@@ -3290,9 +3302,8 @@ async function scanLidlOfficialProspect(market, config, planningDate) {
         loyaltyActivationRequired: false,
         evidence: { ...offer.evidence, price: { ...offer.evidence?.price, loyaltyPrice: cardLoyaltyPrice, loyaltyProgram: card.loyaltyProgram } }
       } : {}),
-      // Propagate the independently verified store-page result to each
-      // offer.  Keeping this as `unknown` even after an exact address match
-      // makes merge verification reject every Lidl offer as a false mismatch.
+      // The national prospect is not assigned to a branch, even when the
+      // independently checked store page matches the configured address.
       marketLocationStatus: base.locationStatus,
       status: 'needs-review',
       reviewStatus: 'needs-review',
@@ -3382,12 +3393,15 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   }
   const { chromium } = await import('playwright');
   const selectedMarkets = config.markets.filter((market) => !marketKey || market.key === marketKey);
-  const needsBrowser = selectedMarkets.some((market) => market.fallbackSource === 'kaufda'
-    || !['aldi-official-prospect', 'edeka-official-offers', 'kaufland-official-index', 'lidl-official-prospect', 'netto-official-prospect'].includes(market.sourceMode));
-  const browser = needsBrowser ? await chromium.launch({
-    headless: !headed,
-    ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
-  }) : null;
+  let browser = null;
+  const getBrowser = async () => {
+    if (browser) return browser;
+    browser = await chromium.launch({
+      headless: !headed,
+      ...(process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.KAUFDA_CHROMIUM_EXECUTABLE_PATH } : {})
+    });
+    return browser;
+  };
   const results = [];
   try {
     for (const market of config.markets) {
@@ -3398,12 +3412,12 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         try {
           const scan = await scanAldiOfficialProspect(market, config, planningDate);
           Object.assign(result, await fallbackUnavailableOfficialScan({
-            browser, market, config, planningDate, scan, primaryUrl: market.officialProspectUrl
+            getBrowser, market, config, planningDate, scan, primaryUrl: market.officialProspectUrl
           }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
-            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            const fallback = await tryKaufdaFallback(getBrowser, market, config, planningDate);
             if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
             Object.assign(result, fallback, {
               sourceProvenance: {
@@ -3429,12 +3443,12 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         try {
           const scan = await scanEdekaOfficialOffers(market, config, planningDate);
           Object.assign(result, await fallbackUnavailableOfficialScan({
-            browser, market, config, planningDate, scan, primaryUrl: market.officialMarketUrl
+            getBrowser, market, config, planningDate, scan, primaryUrl: market.officialMarketUrl
           }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
-            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            const fallback = await tryKaufdaFallback(getBrowser, market, config, planningDate);
             if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
             Object.assign(result, fallback, {
               sourceProvenance: {
@@ -3470,11 +3484,11 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         const primarySourceUrl = nettoRoutingIndexUrl(planningDate) ?? market.officialStoreUrl ?? null;
         try {
           const scan = await scanNettoOfficialProspect(market, config, planningDate);
-          Object.assign(result, await fallbackUnavailableOfficialScan({ browser, market, config, planningDate, scan, primaryUrl: primarySourceUrl }));
+          Object.assign(result, await fallbackUnavailableOfficialScan({ getBrowser, market, config, planningDate, scan, primaryUrl: primarySourceUrl }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);
           try {
-            const fallback = await tryKaufdaFallback(browser, market, config, planningDate);
+            const fallback = await tryKaufdaFallback(getBrowser, market, config, planningDate);
             if (!fallback) throw new Error('Kein KaufDA-Fallback konfiguriert.');
             Object.assign(result, fallback, { sourceProvenance: { primary: { sourceMode: market.sourceMode, sourceUrl: primarySourceUrl, status: 'failed', error: officialError }, fallback: { sourceMode: 'kaufda-fallback', sourceUrl: fallback.sourceUrl, status: fallback.sourceStatus } }, warnings: [`Offizielle Netto-Quelle fehlgeschlagen; KaufDA wurde als gekennzeichneter Fallback verwendet: ${officialError}`, ...(fallback.warnings ?? [])], errors: fallback.errors ?? [] });
           } catch (fallbackError) {
@@ -3491,7 +3505,8 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
         results.push(normalizeSourceProvenance(result, market));
         continue;
       }
-      const context = await browser.newContext(buildBrowserContextOptions(config, market));
+      const browserForMarket = await getBrowser();
+      const context = await browserForMarket.newContext(buildBrowserContextOptions(config, market));
       const page = await context.newPage();
       try {
         await page.goto(market.url, { waitUntil: 'domcontentloaded', timeout: market.navigationTimeoutMs ?? 90000 });
@@ -3765,7 +3780,7 @@ export function validateConfig(configInput) {
     }
     if (market.sourceMode === 'kaufland-official-index'
         && ((market.officialViewerUrl && !isKauflandOfficialViewerUrl(market.officialViewerUrl, market.officialFlyerIdentifier))
-          || (market.officialFlyerIdentifier && !/^DE_de_KDZ1_5103_D\d+$/.test(market.officialFlyerIdentifier))
+          || (market.officialFlyerIdentifier && !/^DE_de_KDZ1_5103_D\d+(?:-P)?$/.test(market.officialFlyerIdentifier))
           || market.officialStoreId !== '5103'
           || !/^https:\/\/filiale\.kaufland\.de\/service\/filiale\/wuerzburg-grombuehl-5103\.html$/i.test(String(market.officialStoreUrl ?? ''))
           || !/Nürnberger Straße 12/i.test(String(market.officialAddress

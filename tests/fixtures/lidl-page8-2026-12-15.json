@@ -1,0 +1,250 @@
+{
+  "sourceIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-14-12-2026-19-12-2026-c6980b/ar/0",
+  "sourcePdfSha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+  "targetDate": "2026-12-15",
+  "validFrom": "2026-12-14",
+  "validUntil": "2026-12-19",
+  "page": {
+    "pageNumber": 8,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "Frische vom",
+        "x": 14.173200000000001,
+        "y": 611.4655,
+        "width": 251.61540000000005,
+        "height": 46
+      },
+      {
+        "text": "Rekordsieger",
+        "x": 14.173200000000001,
+        "y": 563.4875000000001,
+        "width": 282.67,
+        "height": 46
+      },
+      {
+        "text": "a)",
+        "x": 299.1405,
+        "y": 580.1245,
+        "width": 11.03560699999998,
+        "height": 13.409
+      },
+      {
+        "text": "lohnt sich.",
+        "x": 14.173200000000001,
+        "y": 523.4656,
+        "width": 136.3725,
+        "height": 28.5
+      },
+      {
+        "text": "a)",
+        "x": 454.6596,
+        "y": 714.8936,
+        "width": 4.802,
+        "height": 7
+      },
+      {
+        "text": "Granatapfel",
+        "x": 14.173200000000001,
+        "y": 94.3937,
+        "width": 46.729,
+        "height": 10
+      },
+      {
+        "text": "Ursprung: Türkei/",
+        "x": 14.173200000000001,
+        "y": 83.6929,
+        "width": 52.080000000000005,
+        "height": 8
+      },
+      {
+        "text": "Spanien",
+        "x": 14.173200000000001,
+        "y": 74.6929,
+        "width": 23.888,
+        "height": 8
+      },
+      {
+        "text": "Klasse I",
+        "x": 14.173200000000001,
+        "y": 65.6929,
+        "width": 22.856,
+        "height": 8
+      },
+      {
+        "text": "Je Stück",
+        "x": 14.173200000000001,
+        "y": 56.692899999999995,
+        "width": 24.424000000000007,
+        "height": 8
+      },
+      {
+        "text": "Aktion",
+        "x": 97.48,
+        "y": 141.362,
+        "width": 110.3904,
+        "height": 36
+      },
+      {
+        "text": "0.89*",
+        "x": 89.79199999999999,
+        "y": 56.670500000000004,
+        "width": 133.82999999999998,
+        "height": 90
+      },
+      {
+        "text": "zz)",
+        "x": 43.5176,
+        "y": 479.7319,
+        "width": 6.2584584,
+        "height": 6.1599
+      },
+      {
+        "text": "Orangen",
+        "x": 243.77949999999998,
+        "y": 94.3938,
+        "width": 34.29999999999998,
+        "height": 10
+      },
+      {
+        "text": "Ursprung: Spanien",
+        "x": 243.77949999999998,
+        "y": 83.693,
+        "width": 55.21600000000003,
+        "height": 8
+      },
+      {
+        "text": "Klasse I",
+        "x": 243.77949999999998,
+        "y": 74.693,
+        "width": 22.85600000000001,
+        "height": 8
+      },
+      {
+        "text": "Je 2 kg",
+        "x": 243.77949999999998,
+        "y": 65.693,
+        "width": 20.511999999999993,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 1.-",
+        "x": 243.77949999999998,
+        "y": 56.693,
+        "width": 24.5992,
+        "height": 8
+      },
+      {
+        "text": "2 kg",
+        "x": 338.7926,
+        "y": 141.362,
+        "width": 68.25600000000001,
+        "height": 36
+      },
+      {
+        "text": "1.99*",
+        "x": 331.18409999999994,
+        "y": 56.670500000000004,
+        "width": 122.31000000000002,
+        "height": 90
+      },
+      {
+        "text": "Ab Mo. 14.12. bis Sa. 19.12.",
+        "x": 100.8168,
+        "y": 763.6576,
+        "width": 266.6367,
+        "height": 23
+      },
+      {
+        "text": "6",
+        "x": 51.0236,
+        "y": 18.3386,
+        "width": 5.31,
+        "height": 9
+      },
+      {
+        "text": "HHZ – 51/2026 – DE",
+        "x": 51.0236,
+        "y": 11.3386,
+        "width": 45.084000000000024,
+        "height": 6
+      },
+      {
+        "text": "a)",
+        "x": 109.9554,
+        "y": 39.2367,
+        "width": 2.399628,
+        "height": 3.3231
+      },
+      {
+        "text": "Im Auftrag des FRUCHTHANDEL MAGAZIN hat YouGov im Frühjahr 2026 insgesamt 7.000 Haushalte nach ihrer Meinung zum Obst- und Gemüseangebot",
+        "x": 112.79220000000001,
+        "y": 37.3386,
+        "width": 340.80780000000027,
+        "height": 5.7
+      },
+      {
+        "text": "der verschiedenen Handelsgruppen, einschließlich der Kategorie Discount, und in verschiedenen Kategorien befragt. Im Gegensatz zu vielen anderen",
+        "x": 119.1542,
+        "y": 30.8386,
+        "width": 334.44600000000037,
+        "height": 5.7
+      },
+      {
+        "text": "Preisen wird hier nicht das einzelne Geschäft oder die einzelne Abteilung, sondern die Leistung der gesamten Handelsgruppe bewertet. Lidl hat den",
+        "x": 123.27000000000001,
+        "y": 24.3386,
+        "width": 330.3300000000003,
+        "height": 5.7
+      },
+      {
+        "text": "Retail Award 2026 in der Kategorie Discount erhalten. Mehr Informationen zum Retail Award 2026 und zu den Retail Awards",
+        "x": 176.5424,
+        "y": 17.8386,
+        "width": 277.05780000000044,
+        "height": 5.7
+      },
+      {
+        "text": "2016, 2017, 2019, 2020, 2021, 2022, 2023, 2024 und 2025 unter lidl.de/retail",
+        "x": 207.2639,
+        "y": 11.3386,
+        "width": 167.7690000000001,
+        "height": 5.7
+      },
+      {
+        "text": "zz)",
+        "x": 376.299,
+        "y": 13.236699999999999,
+        "width": 3.5539680000000002,
+        "height": 3.3231
+      },
+      {
+        "text": "Gilt für den Artikel „Granatapfel“",
+        "x": 380.9711,
+        "y": 11.3386,
+        "width": 72.77280000000015,
+        "height": 5.7
+      }
+    ]
+  },
+  "visualAudit": {
+    "cards": [
+      {
+        "cardId": "p8-granatapfel",
+        "product": "Granatapfel",
+        "price": 0.89,
+        "packSizeText": "Je Stück",
+        "unitPriceText": null
+      },
+      {
+        "cardId": "p8-orangen",
+        "product": "Orangen",
+        "price": 1.99,
+        "packSizeText": "Je 2 kg",
+        "unitPriceText": "1 kg = 1.-"
+      }
+    ],
+    "notes": "Die Originalseite zeigt genau zwei Food-Angebotskarten im unteren Bildbereich; der Preis-/Einheitstext ist in den PDF-Textankern räumlich derselben linken bzw. rechten Karte zugeordnet. Der Award-Banner und die Fußnoten liegen außerhalb der Kartenregionen."
+  }
+}

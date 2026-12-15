@@ -1,0 +1,53 @@
+{
+  "eventType": "current-prospect-page-card-audit",
+  "observedAt": "2026-12-15",
+  "market": "Lidl Zellingen",
+  "targetDate": "2026-12-15",
+  "officialIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-14-12-2026-19-12-2026-c6980b/ar/0",
+  "pdf": {
+    "sha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+    "pageCount": 75,
+    "pageNumber": 8
+  },
+  "independentAudit": {
+    "method": [
+      "rendered original PDF page inspected visually",
+      "PDF text layer and positions compared with printed card regions"
+    ],
+    "visibleFoodCardCount": 2,
+    "cards": [
+      {
+        "cardId": "p8-granatapfel",
+        "product": "Granatapfel",
+        "priceEur": 0.89,
+        "packText": "Je Stück",
+        "unitPriceText": null,
+        "validFrom": "2026-12-14",
+        "validUntil": "2026-12-19"
+      },
+      {
+        "cardId": "p8-orangen",
+        "product": "Orangen",
+        "priceEur": 1.99,
+        "packText": "Je 2 kg",
+        "unitPriceText": "1 kg = 1.-",
+        "validFrom": "2026-12-14",
+        "validUntil": "2026-12-19"
+      }
+    ],
+    "boundaryNotes": "The award banner and its explanatory footnotes are outside the two offer regions. The page-8 extractor only accepts this exact PDF SHA-256; a different version remains unknown-layout."
+  },
+  "regressions": {
+    "testFile": "tests/lidl-official.test.mjs",
+    "fixture": "tests/fixtures/lidl-page8-2026-12-15.json",
+    "assertions": [
+      "exact PDF hash required",
+      "both products, prices, packs, unit price, and validity match the original page",
+      "award footnotes are excluded from card text",
+      "both cards classify as high-confidence food and produce offers",
+      "unrecognized PDF hashes fail closed with the visible price anchors unmatched"
+    ]
+  },
+  "scopeLimit": "This page audit does not establish full Lidl or five-market coverage; the other 31 pages reported unknown in the 15 December run remain open.",
+  "publication": "not performed"
+}

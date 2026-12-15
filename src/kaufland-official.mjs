@@ -20,12 +20,23 @@ function safeHttpsUrl(value, host) {
   }
 }
 
+function safeKauflandDetailUrl(value) {
+  const filialeUrl = safeHttpsUrl(value, CARD_HOST);
+  if (filialeUrl) return filialeUrl;
+  const viewerUrl = safeHttpsUrl(value, VIEWER_HOST);
+  if (!viewerUrl || viewerUrl.search || viewerUrl.hash
+    || !/^\/pdp\/detail\.storeName=DE4873\.articleId=\d{8}\.advertisingWeek=\d{1,2}\.html$/i.test(viewerUrl.pathname)) {
+    return null;
+  }
+  return viewerUrl;
+}
+
 function isApprovedFlyerIdentifier(value) {
-  return /^DE_de_KDZ1_5103_D\d+$/.test(String(value ?? ''));
+  return /^DE_de_KDZ1_5103_D\d+(?:-P)?$/.test(String(value ?? ''));
 }
 
 function flyerIdentifierFromViewerUrl(url) {
-  return url?.pathname.match(/^\/de-DE\/(DE_de_KDZ1_5103_D\d+)\/ar\/5103\/?$/)?.[1] ?? null;
+  return url?.pathname.match(/^\/de-DE\/(DE_de_KDZ1_5103_D\d+(?:-P)?)\/ar\/5103\/?$/)?.[1] ?? null;
 }
 
 function hasExpectedViewerPath(url, flyerIdentifier = null) {
@@ -62,7 +73,7 @@ function positive(value) {
 function readCard(link, page, pdfPageNumber, viewerUrl) {
   if (link?.displayType !== 'product' || typeof link.id !== 'string' || !link.id.trim()) return null;
   const title = String(link.title ?? link.productDetails?.title ?? '').trim();
-  const detailUrl = safeHttpsUrl(link.url, CARD_HOST);
+  const detailUrl = safeKauflandDetailUrl(link.url);
   const bounds = ['left', 'top', 'width', 'height'].map((key) => Number(link[key]));
   if (!title || !detailUrl || bounds.some((value) => !Number.isFinite(value))
     || bounds[0] < 0 || bounds[1] < 0 || bounds[2] <= 0 || bounds[3] <= 0
@@ -119,9 +130,11 @@ function cardPdfRegion(card, page, pageCards) {
   const rightNeighbors = pageCards
     .filter((candidate) => candidate !== card
       && candidate.bounds.left >= x1 - 0.1
-      // A lower-row link is not a horizontal neighbour for this card.
-      && candidate.bounds.top < bottom
-      && candidate.bounds.top + candidate.bounds.height > top)
+      // Product image links in the same visual row can have a tiny vertical
+      // gap. Keep those links as neighbours so a neighbouring column does
+      // not expand this card's PDF text corridor across both products.
+      && candidate.bounds.top <= bottom + 1
+      && candidate.bounds.top + candidate.bounds.height >= top - 1)
     .sort((a, b) => a.bounds.left - b.bounds.left);
   // Official links often cover only the product image. Use the midpoint to a
   // same-row neighbour (or the page edge) so its adjacent price label remains
@@ -469,7 +482,7 @@ export async function collectKauflandOfficialProspect({
     if (locationStatus !== 'matched' || !storePageHtml) {
       throw new Error('Kaufland-Ausgabe kann ohne bestätigte offizielle Filialseite nicht dynamisch ausgewählt werden.');
     }
-    const officialLinks = [...new Set([...storePageHtml.matchAll(/https:\/\/leaflets\.kaufland\.com\/de-DE\/(DE_de_KDZ1_5103_D\d+)\/ar\/5103/gi)]
+    const officialLinks = [...new Set([...storePageHtml.matchAll(/https:\/\/leaflets\.kaufland\.com\/de-DE\/(DE_de_KDZ1_5103_D\d+(?:-P)?)\/ar\/5103/gi)]
       .map((match) => match[0]))];
     if (!officialLinks.length) throw new Error('Auf der bestätigten Kaufland-Filialseite wurde kein offizieller Prospektlink für DE5103 gefunden.');
     const matches = [];

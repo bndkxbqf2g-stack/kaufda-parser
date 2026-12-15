@@ -1,0 +1,32 @@
+{
+  "eventType": "lidl-reference-denominator-version-correction",
+  "observedAt": "2026-12-15",
+  "targetDate": "2026-12-15",
+  "currentPdfSha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+  "historicalPdfSha256": "061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf",
+  "correction": "The previously reported 51 expected / 14 recognized count incorrectly applied manually audited page counts from the historical 30.11.–05.12. PDF to the current 14.12.–19.12. PDF by page number alone.",
+  "currentEditionManualReferences": {
+    "page8": { "expectedFoodCards": 2, "recognizedFoodCards": 2, "auditEvent": "manual-audit/events/2026-12-15-lidl-page8-fruit-cards.json" },
+    "page17": { "expectedFoodCards": 7, "recognizedFoodCards": 7, "auditFixture": "tests/fixtures/lidl-page17-2026-12-15.json" },
+    "totalExpected": 9,
+    "totalRecognized": 9
+  },
+  "singleMarketVerification": {
+    "output": "/tmp/kaufda-lidl-page17-correction-2026-12-15.json",
+    "loadedPages": 75,
+    "loadedCards": 266,
+    "manualReferenceExpectedFoodCardCount": 9,
+    "manualReferenceRecognizedFoodCardCount": 9,
+    "unknownLayoutPageCount": 31,
+    "locationStatus": "unknown",
+    "planningReadyOfferCount": 0,
+    "completenessStatus": "incomplete"
+  },
+  "fiveMarketFinalGate": {
+    "command": "node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-12-15 --review-limit 5000 --output /tmp/kaufda-five-market-final-audit-2026-12-15.json",
+    "result": "rejected-before-output-write",
+    "reason": "Lidl-Zellingen: Der sichtbare Marktstandort ist nicht bestätigt.",
+    "outputWritten": false
+  },
+  "publication": "not performed"
+}

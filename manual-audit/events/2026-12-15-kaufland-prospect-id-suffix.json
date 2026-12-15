@@ -1,0 +1,71 @@
+{
+  "event": "confirmed-kaufland-official-prospect-identifier-suffix-regression",
+  "reviewedAt": "2026-12-15",
+  "workflowRunId": "49455844542",
+  "workflowRunNumber": 221,
+  "targetStore": "DE5103",
+  "targetDate": "2026-12-15",
+  "officialStorePage": "https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html",
+  "officialViewerUrl": "https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D51-P/ar/5103",
+  "prospectValidity": {
+    "from": "2026-12-13",
+    "through": "2026-12-19",
+    "evidence": "Official viewer title observed in Chromium"
+  },
+  "runFailure": "The confirmed DE5103 store page was reported to have no official prospect link.",
+  "rootCause": "Discovery, viewer-path parsing, and config validation accepted only identifiers ending in D<number>; the official D51-P identifier was rejected.",
+  "change": {
+    "paths": [
+      "src/kaufland-official.mjs",
+      "src/index.mjs"
+    ],
+    "rules": [
+      "Accept the officially observed optional -P suffix while retaining the DE5103 identifier, official viewer host, exact /ar/5103 path, and store-address checks. Other suffixes remain rejected.",
+      "Accept the official leaflets.kaufland.com PDP detail route only for the exact DE4873 product path shape; keep requiring the matched official DE5103 branch prospect.",
+      "Treat right-hand product links separated by at most 1 percentage point vertically as adjacent when bounding PDF text regions, so tightly staggered neighboring columns do not merge."
+    ]
+  },
+  "regressions": [
+    "tests/kaufland-official.test.mjs: dynamically discovers the dated D51-P prospect and rejects an unrecognized suffix",
+    "tests/parser.test.mjs: validates D51-P config and rejects an unrecognized suffix",
+    "tests/kaufland-official.test.mjs: accepts only the official viewer PDP route",
+    "tests/kaufland-official.test.mjs: keeps the nearly touching Dallmayr and orange prospect columns separate and binds 500 g, 5.49 EUR, prior 9.99 EUR, XTRA 4.99 EUR"
+  ],
+  "verification": {
+    "kauflandTests": "19/19 passed",
+    "fullTestSuite": "228/228 passed",
+    "config": "5 configured markets valid",
+    "diffCheck": "passed"
+  },
+  "localRun": {
+    "scope": "Kaufland-Wuerzburg only",
+    "targetDate": "2026-12-15",
+    "prospectResolved": true,
+    "storeMatched": true,
+    "loadedViewerPages": 126,
+    "loadedOfferCards": 506,
+    "foodOfferCount": 149,
+    "planningReadyCount": 103,
+    "reviewOfferCount": 46,
+    "officialPdfSha256": "8f7c076a40b3f4f1ec7adb32879bb7aa3e73b67351917dffc113c8d52853f609",
+    "completeness": "incomplete",
+    "technicalErrors": 0,
+    "warnings": [
+      "The official viewer index did not provide a complete expected product-card/page count.",
+      "Two promotion pages had no structured product-card index.",
+      "The target run does not establish full prospect coverage or five-market completeness.",
+      "149 cards received spatial product/pack/price text associations, but those counts are not independently validated across the whole prospect.",
+      "Dallmayr on official PDF page 3 now matches 500 g, 5.49 EUR, previous 9.99 EUR and XTRA 4.99 EUR; the adjacent orange 2 kg pack text is excluded."
+    ],
+    "publication": "not performed"
+  },
+  "limitations": [
+    "Chromium confirmed the official DE5103 viewer and issue validity; page-3 card fields were checked against the official PDF text layer and coordinates, not a complete visual audit of all pages.",
+    "Only the Dallmayr/orange cards on official PDF page 3 received this independent field check; the other 505 loaded cards remain unaudited against the source.",
+    "The run has no expected total page/card count, so 126 viewer pages and 506 indexed cards do not prove complete prospect coverage.",
+    "No parser workflow was started; this change has no new five-market live coverage evidence.",
+    "No feed was published; all-market completeness remains unproven."
+  ],
+  "publication": "not performed",
+  "workflowStarted": false
+}

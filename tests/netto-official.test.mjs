@@ -469,6 +469,118 @@ test('Netto binds product, pack and split price tokens by observed PDF row inste
   assert.ok(cards.every((card) => card.bindingStatus === 'needs-review'));
 });
 
+test('Netto HZ51 pages 4–5 bind all 13 current produce cards to exact PDF regions and source hash', () => {
+  const expected = {
+    4: [
+      ['hz51-p4-strawberries', 'Erdbeeren', 'Griechenland/Ägypten, Kl. I', '250 g Schale', 2.99, 3.79, '(11.96 / kg)'],
+      ['hz51-p4-bananas', 'Chiquita Bananen', 'Costa Rica/Ecuador', '1 kg', 1.99, 2.49, null],
+      ['hz51-p4-grapes', 'Trauben hell', 'Brasilien/Südafrika, Kl. I; kernlos', '500 g Schale', 2.22, 2.69, '(4.44 / kg)'],
+      ['hz51-p4-red-kiwi', 'Jingold Kiwi rot', null, '3er Schale', 1.69, null, null],
+      ['hz51-p4-clementines', 'Clementinen', 'Italien/Spanien, Kl. I', '1 kg Netz', 1.49, 1.99, null],
+      ['hz51-p4-tomatoes', 'Minipflaumentomaten', 'Marokko/Spanien, Kl. I', '500 g Schale', 1.79, 2.49, '(3.58 / kg)'],
+      ['hz51-p4-lemons', 'Bio Zitronen', 'Italien/Spanien, Kl. II', '500 g Netz', 1.11, 1.59, '(2.22 / kg)']
+    ],
+    5: [
+      ['hz51-p5-cucumbers', 'Bio Gurken', 'Bulgarien/Spanien, Kl. II', 'Stück', 0.88, 0.99, null],
+      ['hz51-p5-mushrooms', 'Champignons weiß', 'Niederlande/Polen, Kl. I', '400 g Schale', 1.69, 1.99, '(4.23 / kg)'],
+      ['hz51-p5-broccoli', 'Brokkoli', 'Italien/Spanien, Kl. I', '500 g Schale', 1.29, null, '(2.58 / kg)'],
+      ['hz51-p5-apples', 'Äpfel rot', 'Deutschland, Kl. II', '2 kg Beutel', 2.49, 2.99, '(1.25 / kg)'],
+      ['hz51-p5-carrots', 'Möhren', 'Deutschland, Kl. I', '2 kg Beutel', 1.19, 1.79, '(0.60 / kg)'],
+      ['hz51-p5-onions', 'Zwiebeln', 'Deutschland, Kl. II', '5 kg Sack', 3.99, 4.99, '(0.80 / kg)']
+    ]
+  };
+  for (const pageNumber of [4, 5]) {
+    const fixture = JSON.parse(readFileSync(new URL(`./fixtures/netto-hz51-page${pageNumber}-2026-12-15.json`, import.meta.url), 'utf8'));
+    const options = {
+      sourceUrl: fixture.sourceUrl, validFrom: '2026-12-14', validUntil: '2026-12-19',
+      pdfSha256: fixture.pdfSha256, storeId: '4371'
+    };
+    const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+    assert.deepEqual(cards.map((card) => [
+      card.cardId, card.product, card.productDescription, card.packSize, card.price,
+      card.priceDetails?.previousPrice ?? null, card.unitPriceText ?? null
+    ]), expected[pageNumber]);
+    assert.equal(cards.length, expected[pageNumber].length);
+    assert.ok(cards.every((card) => card.sourcePageNumber === pageNumber && card.bindingStatus === 'verified'));
+
+    const wrongHash = extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'different-pdf' });
+    assert.ok(wrongHash.every((card) => card.bindingStatus === 'needs-review'));
+    const changed = cards.map((card, index) => ({ ...card, bindingStatus: 'needs-review', ...(index === 0 ? { price: 99 } : {}) }));
+    assert.ok(applyNettoVerifiedPageAudit(changed, options).every((card) => card.bindingStatus === 'needs-review'));
+  }
+
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz51-page4-2026-12-15.json', import.meta.url), 'utf8'));
+  const missingVisiblePack = {
+    ...fixture.page,
+    items: fixture.page.items.filter((item) => item.text !== '3er Schale')
+  };
+  const unverified = extractNettoOfficialIssuePageCards(missingVisiblePack, {
+    sourceUrl: fixture.sourceUrl, validFrom: '2026-12-14', validUntil: '2026-12-19',
+    pdfSha256: fixture.pdfSha256, storeId: '4371'
+  });
+  assert.equal(unverified.find((card) => card.cardId === 'hz51-p4-red-kiwi')?.packSize, null);
+  assert.ok(unverified.every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-15' });
+  const assessments = [4, 5].flatMap((pageNumber) => {
+    const pageFixture = JSON.parse(readFileSync(new URL(`./fixtures/netto-hz51-page${pageNumber}-2026-12-15.json`, import.meta.url), 'utf8'));
+    return extractNettoOfficialIssuePageCards(pageFixture.page, {
+      sourceUrl: pageFixture.sourceUrl, validFrom: '2026-12-14', validUntil: '2026-12-19',
+      pdfSha256: pageFixture.pdfSha256, storeId: '4371'
+    }).map((card) => ({ card, assessment: assessOffer({ ...card, sourceUrl: card.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-15T10:00:00Z') }));
+  });
+  assert.ok(assessments.every(({ assessment }) => assessment.recognized));
+  assert.ok(assessments.every(({ assessment }) => assessment.offer?.classification.label === 'food'));
+  assert.equal(assessments.filter(({ assessment }) => assessment.offer?.planningStatus === 'needs-review').length, 1);
+  assert.equal(assessments.find(({ card }) => card.product === 'Jingold Kiwi rot')?.assessment.offer?.planningStatus, 'needs-review');
+  assert.ok(assessments.filter(({ card }) => card.product !== 'Jingold Kiwi rot').every(({ assessment }) => assessment.offer?.planningStatus === 'ready'));
+});
+
+test('Netto HZ51 daily offers on pages 6–7 require the printed weekday and carry one-day validity', () => {
+  const expected = {
+    6: ['hz51-p6-hokkaido-pumpkin', 'Speisekürbis Hokkaido', 'Deutschland, Kl. I', '1 kg lose', 0.88, 1.29, '2026-12-15'],
+    7: ['hz51-p7-avocado', 'Avocado', 'Kolumbien/Marokko, Kl. I, Sorte: Siehe Verpackung', '1 kg Netz', 2.99, 3.99, '2026-12-16']
+  };
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-15' });
+
+  for (const pageNumber of [6, 7]) {
+    const fixture = JSON.parse(readFileSync(new URL(`./fixtures/netto-hz51-page${pageNumber}-2026-12-15.json`, import.meta.url), 'utf8'));
+    const options = {
+      sourceUrl: fixture.sourceUrl, validFrom: '2026-12-14', validUntil: '2026-12-19',
+      pdfSha256: fixture.pdfSha256, storeId: '4371'
+    };
+    const [card] = extractNettoOfficialIssuePageCards(fixture.page, options);
+    const [id, product, description, pack, price, previousPrice, validDate] = expected[pageNumber];
+    assert.deepEqual([
+      card.cardId, card.product, card.productDescription, card.packSize, card.price,
+      card.priceDetails?.previousPrice, card.validFrom, card.validUntil
+    ], [id, product, description, pack, price, previousPrice, validDate, validDate]);
+    assert.equal(card.bindingStatus, 'verified');
+
+    const wrongHash = extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'wrong-hash' });
+    assert.ok(wrongHash.every((candidate) => candidate.bindingStatus === 'needs-review'));
+    const wrongHeaderPage = {
+      ...fixture.page,
+      items: fixture.page.items.map((item) => item.text === (pageNumber === 6 ? 'Dienstag, 15.12.2026' : 'Mittwoch, 16.12.2026')
+        ? { ...item, text: 'Tagesangebot' } : item)
+    };
+    assert.ok(extractNettoOfficialIssuePageCards(wrongHeaderPage, options)
+      .every((candidate) => candidate.bindingStatus === 'needs-review'));
+
+    const assessment = assessOffer({ ...card, sourceUrl: card.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-15T10:00:00Z');
+    if (pageNumber === 6) {
+      assert.equal(assessment.offer?.planningStatus, 'ready');
+    } else {
+      assert.notEqual(assessment.offer?.planningStatus, 'ready');
+      assert.equal(assessment.offer?.validFrom, '2026-12-16');
+    }
+  }
+});
+
 test('Netto verifies only the exact independently audited cards for the matching official PDF hash', () => {
   const rows = [
     [79, 'Beilagensalat', '1 kg', 2.29], [79, 'Dressing', '250 ml', 0.79], [79, 'Salatschale', '300 g', 2.29],

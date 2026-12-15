@@ -16,12 +16,14 @@ import {
   extractLidlPage73Cards,
   extractLidlCouponCalendarCards,
   extractLidlProspectPageCards,
+  getLidlManualReferenceFoodCardCount,
   extractLidlProspectLinks,
   readLidlStoreAddress,
+  resolveLidlOfferLocationStatus,
   selectLidlOverviewProspect,
   selectLidlProspectForDate
 } from '../src/lidl-official.mjs';
-import { assessOffer, buildOffersDocument, loadConfig, mergeConfig, validateConfig, validateOutputDocument } from '../src/index.mjs';
+import { assessOffer, buildOffersDocument, classifyFood, loadConfig, mergeConfig, validateConfig, validateOutputDocument } from '../src/index.mjs';
 
 const storeUrl = 'https://www.lidl.de/s/de-DE/filialen/zellingen/am-guessgraben-2/';
 const indexUrl = 'https://endpoints.leaflets.schwarz/v4/overview?client_locale=lidl%2Fde-DE';
@@ -53,6 +55,8 @@ const page22Golden = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page22-
 const currentLidlPage23 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page23-2026-12-09.json', import.meta.url), 'utf8'));
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
+const currentLidlPage8 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page8-2026-12-15.json', import.meta.url), 'utf8'));
+const currentLidlPage17 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-2026-12-15.json', import.meta.url), 'utf8'));
 const currentLidlPages17To22 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages17-22-current-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlCouponPages = [
   {
@@ -648,6 +652,113 @@ test('segments the single Lidl page 22 chocolate card and leaves headline/refere
   assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
 });
 
+test('segments the two fruit offers on the exact current Lidl page 8 and excludes award footnotes', async () => {
+  const { page, sourcePdfSha256, sourceIssueUrl, visualAudit } = currentLidlPage8;
+  assert.equal(page.pageNumber, 8);
+  assert.equal(sourcePdfSha256, '0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2');
+  const result = extractLidlProspectPageCards(page, { pdfSha256: sourcePdfSha256 });
+  assert.equal(result.status, 'grid-detected');
+  assert.equal(result.cards.length, visualAudit.cards.length);
+  assert.equal(getLidlManualReferenceFoodCardCount(sourcePdfSha256, page.pageNumber), visualAudit.cards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  for (const expected of visualAudit.cards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing ${expected.cardId}`);
+    assert.equal(card.product, expected.product);
+    assert.equal(card.price, expected.price);
+    assert.equal(card.packSizeText, expected.packSizeText);
+    assert.equal(card.unitPriceText, expected.unitPriceText);
+    assert.equal(card.validFrom, '2026-12-14');
+    assert.equal(card.validUntil, '2026-12-19');
+    assert.equal(card.bindingStatus, 'verified');
+    assert.doesNotMatch(card.text, /Retail Award|YouGov|gesamten Handelsgruppen/i);
+  }
+
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  for (const expected of visualAudit.cards) {
+    const card = cards.get(expected.cardId);
+    const assessment = assessOffer({
+      ...card,
+      name: card.product,
+      text: card.text,
+      price: card.price,
+      priceText: card.priceText,
+      packSizeText: card.packSizeText,
+      source: 'lidl-official-prospect',
+      sourceUrl: `${sourceIssueUrl}#page=8`,
+      sourcePageNumber: 8,
+      validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil }
+    }, market, { ...config, targetDate: '2026-12-15', categoryScopeActive: false }, '2026-12-15T00:00:00Z');
+    assert.equal(assessment.classification.label, 'food', expected.cardId);
+    assert.equal(assessment.classification.confidence, 'high', expected.cardId);
+    assert.ok(assessment.offer, `${expected.cardId} should be retained as a verified market offer`);
+    assert.equal(assessment.offer.marketKey, 'Lidl-Zellingen');
+    assert.equal(assessment.offer.fieldStatus.product, 'visible');
+    assert.equal(assessment.offer.fieldStatus.imageProduct, 'not-required');
+  }
+});
+
+test('segments all seven food cards on the exact current Lidl page 17 and binds manual reference counts to PDF versions', () => {
+  const { page, sourcePdfSha256, visualAudit } = currentLidlPage17;
+  assert.equal(page.pageNumber, 17);
+  assert.equal(sourcePdfSha256, '0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2');
+  const result = extractLidlProspectPageCards(page, {
+    pdfSha256: sourcePdfSha256,
+    validFrom: '2026-12-14',
+    validUntil: '2026-12-19'
+  });
+  assert.equal(result.cards.length, visualAudit.cards.length);
+  assert.deepEqual(result.unmatchedPrices, []);
+  assert.equal(getLidlManualReferenceFoodCardCount(sourcePdfSha256, page.pageNumber), 7);
+  assert.equal(getLidlManualReferenceFoodCardCount('061179bc15ad3e443c2019d7da9918d78e37325ae636179f645613eda0342cbf', 17), 12);
+  assert.equal(getLidlManualReferenceFoodCardCount(sourcePdfSha256, 18), null);
+
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  for (const expected of visualAudit.cards) {
+    const card = cards.get(expected.cardId);
+    assert.ok(card, `missing ${expected.cardId}`);
+    assert.equal(card.product, expected.product);
+    assert.equal(card.price, expected.price);
+    assert.equal(card.packSizeText, expected.packSizeText);
+    assert.equal(card.bindingStatus, 'verified');
+  }
+  assert.equal(cards.get('p17-minutensteaks').loyaltyPrice, 4.99);
+  assert.equal(cards.get('p17-minutensteaks').unitPriceText, '1 kg = 18.72');
+  assert.equal(cards.get('p17-minutensteaks').loyaltyUnitPriceText, '1 kg = 15.59');
+  assert.equal(cards.get('p17-haehnchenfluegel').loyaltyPrice, 4.49);
+  assert.equal(cards.get('p17-haehnchenfluegel').unitPriceText, '1 kg = 4.99');
+  assert.equal(cards.get('p17-haehnchenfluegel').loyaltyUnitPriceText, '1 kg = 4.08');
+  assert.equal(cards.get('p17-bratwurst').state, 'needs-review');
+  assert.match(cards.get('p17-bratwurst').reasons.join(' '), /Standardpackung 400 g/);
+  assert.equal(extractLidlProspectPageCards(page, { pdfSha256: 'unverified' }).status, 'unknown-layout');
+});
+
+test('classifies the visually verified Schweinebauch card as food for Lidl', () => {
+  const config = JSON.parse(fs.readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  assert.ok(market.foodTerms.includes('schweinebauch'));
+  const classification = classifyFood('Frischer Schweinebauch', '', {
+    ...config,
+    classification: {
+      ...config.classification,
+      foodTerms: [...config.classification.foodTerms, ...market.foodTerms]
+    }
+  });
+  assert.equal(classification.label, 'food');
+  assert.equal(classification.confidence, 'high');
+});
+
+test('keeps current Lidl page 8 in unknown-layout for any other PDF version', () => {
+  const result = extractLidlProspectPageCards(currentLidlPage8.page, { pdfSha256: '0'.repeat(64) });
+  assert.equal(result.status, 'unknown-layout');
+  assert.equal(result.reason, 'unverified-source-version');
+  assert.deepEqual(result.cards, []);
+  assert.equal(result.unmatchedPrices.length, 2);
+});
+
 test('binds all ten cards on the exact Lidl page 23 and excludes its long footer from milk cards', () => {
   const { page, sourcePdfSha256, expectedCards, expectedValidity } = currentLidlPage23;
   assert.equal(sourcePdfSha256, '664e046ad34d76fd378b011380c18031253b2c23cc2bbc09dd3199c73192ab09');
@@ -954,6 +1065,21 @@ test('reports an absent target-week prospect without confusing it with a locatio
   assert.equal(result.status, 'not-available');
   assert.equal(result.locationStatus, 'unknown');
   assert.equal(absent.calls.length, 1);
+});
+
+test('binds Lidl offers to a branch only when the prospect itself confirms that branch', () => {
+  assert.equal(resolveLidlOfferLocationStatus({
+    storeLocationStatus: 'matched',
+    prospectBranchBindingStatus: 'unknown'
+  }), 'unknown');
+  assert.equal(resolveLidlOfferLocationStatus({
+    storeLocationStatus: 'matched',
+    prospectBranchBindingStatus: 'verified'
+  }), 'matched');
+  assert.equal(resolveLidlOfferLocationStatus({
+    storeLocationStatus: 'unknown',
+    prospectBranchBindingStatus: 'verified'
+  }), 'unknown');
 });
 
 test('enables the official Lidl source only for the configured Zellingen branch', async () => {
