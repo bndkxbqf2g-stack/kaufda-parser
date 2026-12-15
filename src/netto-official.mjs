@@ -421,12 +421,16 @@ function extractNettoCardRegion(page, regionSpec, options) {
   const nameAnchor = Array.isArray(regionSpec.nameAnchor) && regionSpec.nameAnchor.length === 2
     ? { ...anchor, x: Number(regionSpec.nameAnchor[0]), top: Number(regionSpec.nameAnchor[1]) }
     : anchor;
-  const { name, pack } = nameAnchor ? productAndPack(regionalPage, nameAnchor, {
+  const { name, pack: detectedPack } = nameAnchor ? productAndPack(regionalPage, nameAnchor, {
     restrictX: false,
     ignoreRegionOverlayLabels: regionSpec.ignoreRegionOverlayLabels === true,
     ignoreNameLines: regionSpec.ignoreNameLines ?? [],
     includeUnitOnlyPiece: regionSpec.includeUnitOnlyPiece === true
   }) : { name: null, pack: null };
+  const pack = typeof regionSpec.expectedPack === 'string'
+    && regionalPage.items.some((item) => itemText(item) === regionSpec.expectedPack)
+    ? regionSpec.expectedPack
+    : detectedPack;
   const expectedProductVisible = Array.isArray(regionSpec.expectedProductParts)
     && regionSpec.expectedProductParts.every((part) => regionalPage.items.some((item) => normalizeNettoText(itemText(item)).includes(normalizeNettoText(part))));
   const product = expectedProductVisible || regionSpec.expectedProductFromVisual === true
@@ -478,9 +482,9 @@ function extractNettoCardRegion(page, regionSpec, options) {
     sourcePage: nettoOfficialPageUrl(options.sourceUrl, page.pageNumber),
     sourcePageNumber: page.pageNumber,
     sourceId: regionSpec.cardId ?? `pdf-page-${page.pageNumber}-card-${regionSpec.index ?? 1}`,
-    validityText: options.validityText ?? null,
-    validFrom: options.validFrom ?? null,
-    validUntil: options.validUntil ?? null,
+    validityText: regionSpec.validityText ?? options.validityText ?? null,
+    validFrom: regionSpec.validFrom ?? options.validFrom ?? null,
+    validUntil: regionSpec.validUntil ?? options.validUntil ?? null,
     bindingStatus: 'needs-review',
     bindingReason: anchors.length !== 1 && !regionSpec.priceRegion ? 'Kartenregion enthält keinen eindeutig einzelnen Aktionspreis.' : (!name || !pack ? 'Produkt- oder Packungsbeleg fehlt innerhalb derselben Kartenregion.' : 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.')
   };
@@ -519,6 +523,80 @@ const VERIFIED_NETTO_PAGE_4_REGIONS = Object.freeze([
     priceDetails: { currentPrice: 1.11, previousPrice: 1.49, discountAmount: 0.38, type: 'discount-with-previous' }
   }
 ]);
+
+const VERIFIED_NETTO_HZ51_AUDIT = Object.freeze({
+  pdfSha256: '9863c53fc6c53020b6b873dbe46d1fce9dbe2c379c643ea9b49163b36d2b56ba',
+  viewerPath: '/hz51_kisa_grp41cf6dc376b0bf1c037b/page/1',
+  cardsByPage: Object.freeze({
+    4: Object.freeze([
+      ['hz51-p4-strawberries', 'Erdbeeren', 'Griechenland/Ägypten, Kl. I', '250 g Schale', 2.99, 3.79, '(11.96 / kg)'],
+      ['hz51-p4-bananas', 'Chiquita Bananen', 'Costa Rica/Ecuador', '1 kg', 1.99, 2.49, null],
+      ['hz51-p4-grapes', 'Trauben hell', 'Brasilien/Südafrika, Kl. I; kernlos', '500 g Schale', 2.22, 2.69, '(4.44 / kg)'],
+      ['hz51-p4-red-kiwi', 'Jingold Kiwi rot', null, '3er Schale', 1.69, null, null],
+      ['hz51-p4-clementines', 'Clementinen', 'Italien/Spanien, Kl. I', '1 kg Netz', 1.49, 1.99, null],
+      ['hz51-p4-tomatoes', 'Minipflaumentomaten', 'Marokko/Spanien, Kl. I', '500 g Schale', 1.79, 2.49, '(3.58 / kg)'],
+      ['hz51-p4-lemons', 'Bio Zitronen', 'Italien/Spanien, Kl. II', '500 g Netz', 1.11, 1.59, '(2.22 / kg)']
+    ]),
+    5: Object.freeze([
+      ['hz51-p5-cucumbers', 'Bio Gurken', 'Bulgarien/Spanien, Kl. II', 'Stück', 0.88, 0.99, null],
+      ['hz51-p5-mushrooms', 'Champignons weiß', 'Niederlande/Polen, Kl. I', '400 g Schale', 1.69, 1.99, '(4.23 / kg)'],
+      ['hz51-p5-broccoli', 'Brokkoli', 'Italien/Spanien, Kl. I', '500 g Schale', 1.29, null, '(2.58 / kg)'],
+      ['hz51-p5-apples', 'Äpfel rot', 'Deutschland, Kl. II', '2 kg Beutel', 2.49, 2.99, '(1.25 / kg)'],
+      ['hz51-p5-carrots', 'Möhren', 'Deutschland, Kl. I', '2 kg Beutel', 1.19, 1.79, '(0.60 / kg)'],
+      ['hz51-p5-onions', 'Zwiebeln', 'Deutschland, Kl. II', '5 kg Sack', 3.99, 4.99, '(0.80 / kg)']
+    ])
+  }),
+  dailyCardsByPage: Object.freeze({
+    6: Object.freeze([
+      ['hz51-p6-hokkaido-pumpkin', 'Speisekürbis Hokkaido', 'Deutschland, Kl. I', '1 kg lose', 0.88, 1.29, '2026-12-15', '2026-12-15']
+    ]),
+    7: Object.freeze([
+      ['hz51-p7-avocado', 'Avocado', 'Kolumbien/Marokko, Kl. I, Sorte: Siehe Verpackung', '1 kg Netz', 2.99, 3.99, '2026-12-16', '2026-12-16']
+    ])
+  })
+});
+
+const VERIFIED_NETTO_HZ51_PAGE_4_REGIONS = Object.freeze([
+  { cardId: 'hz51-p4-strawberries', region: [0, 330, 375, 395], priceRegion: [300, 340, 370, 370], previousPriceRegion: [345, 373, 375, 392], unitPriceRegion: [15, 377, 90, 392], nameAnchor: [60, 350], expectedProductParts: ['Erdbeeren'], expectedProduct: 'Erdbeeren', productDescription: 'Griechenland/Ägypten, Kl. I' },
+  { cardId: 'hz51-p4-bananas', region: [375, 140, 566, 215], priceRegion: [485, 160, 545, 190], previousPriceRegion: [520, 198, 555, 215], nameAnchor: [410, 185], expectedProductParts: ['Chiquita Bananen'], expectedProduct: 'Chiquita Bananen', productDescription: 'Costa Rica/Ecuador' },
+  { cardId: 'hz51-p4-grapes', region: [375, 220, 566, 390], priceRegion: [485, 340, 545, 370], previousPriceRegion: [520, 375, 555, 390], unitPriceRegion: [485, 310, 545, 325], nameAnchor: [510, 285], expectedProductParts: ['Trauben hell'], expectedProduct: 'Trauben hell', productDescription: 'Brasilien/Südafrika, Kl. I; kernlos' },
+  { cardId: 'hz51-p4-red-kiwi', region: [0, 515, 375, 575], priceRegion: [300, 520, 370, 550], nameAnchor: [65, 545], expectedProductParts: ['Jingold Kiwi rot'], expectedProduct: 'Jingold Kiwi rot', expectedPack: '3er Schale' },
+  { cardId: 'hz51-p4-clementines', region: [375, 500, 566, 580], priceRegion: [485, 515, 545, 545], previousPriceRegion: [525, 555, 555, 575], nameAnchor: [405, 545], expectedProductParts: ['Clementinen'], expectedProduct: 'Clementinen', productDescription: 'Italien/Spanien, Kl. I' },
+  { cardId: 'hz51-p4-tomatoes', region: [0, 680, 375, 755], priceRegion: [300, 695, 370, 725], previousPriceRegion: [345, 733, 375, 755], unitPriceRegion: [15, 735, 90, 752], nameAnchor: [70, 700], expectedProductParts: ['Minipflaumento', 'maten'], expectedProduct: 'Minipflaumentomaten', productDescription: 'Marokko/Spanien, Kl. I' },
+  { cardId: 'hz51-p4-lemons', region: [375, 680, 566, 755], priceRegion: [485, 695, 545, 725], previousPriceRegion: [525, 733, 555, 755], unitPriceRegion: [375, 733, 450, 752], nameAnchor: [410, 715], expectedProductParts: ['Bio Zitronen'], expectedProduct: 'Bio Zitronen', productDescription: 'Italien/Spanien, Kl. II' }
+]);
+
+const VERIFIED_NETTO_HZ51_PAGE_5_REGIONS = Object.freeze([
+  { cardId: 'hz51-p5-cucumbers', region: [0, 140, 195, 220], priceRegion: [120, 160, 190, 185], previousPriceRegion: [165, 195, 195, 215], nameAnchor: [40, 180], expectedProductParts: ['Bio Gurken'], expectedProduct: 'Bio Gurken', productDescription: 'Bulgarien/Spanien, Kl. II', includeUnitOnlyPiece: true },
+  { cardId: 'hz51-p5-mushrooms', region: [195, 140, 375, 215], priceRegion: [310, 160, 370, 185], previousPriceRegion: [350, 197, 375, 215], unitPriceRegion: [195, 198, 280, 215], nameAnchor: [230, 180], expectedProductParts: ['Champignons weiß'], expectedProduct: 'Champignons weiß', productDescription: 'Niederlande/Polen, Kl. I' },
+  { cardId: 'hz51-p5-broccoli', region: [375, 140, 566, 215], priceRegion: [485, 160, 545, 185], unitPriceRegion: [375, 198, 460, 215], nameAnchor: [410, 180], expectedProductParts: ['Brokkoli'], expectedProduct: 'Brokkoli', productDescription: 'Italien/Spanien, Kl. I' },
+  { cardId: 'hz51-p5-apples', region: [285, 410, 566, 480], priceRegion: [480, 425, 545, 455], previousPriceRegion: [520, 463, 555, 480], unitPriceRegion: [285, 463, 365, 480], nameAnchor: [320, 445], expectedProductParts: ['Äpfel rot'], expectedProduct: 'Äpfel rot', productDescription: 'Deutschland, Kl. II' },
+  { cardId: 'hz51-p5-carrots', region: [15, 650, 285, 755], priceRegion: [225, 685, 280, 720], previousPriceRegion: [260, 725, 285, 755], unitPriceRegion: [15, 728, 85, 748], nameAnchor: [60, 700], expectedProductParts: ['Möhren'], expectedProduct: 'Möhren', productDescription: 'Deutschland, Kl. I' },
+  { cardId: 'hz51-p5-onions', region: [285, 650, 566, 755], priceRegion: [480, 685, 540, 720], previousPriceRegion: [520, 725, 555, 755], unitPriceRegion: [285, 728, 365, 750], nameAnchor: [330, 710], expectedProductParts: ['Zwiebeln'], expectedProduct: 'Zwiebeln', productDescription: 'Deutschland, Kl. II' }
+]);
+
+const VERIFIED_NETTO_HZ51_DAILY_REGIONS = Object.freeze({
+  6: Object.freeze([
+    {
+      cardId: 'hz51-p6-hokkaido-pumpkin', region: [0, 620, 566, 755],
+      priceRegion: [405, 620, 540, 705], previousPriceRegion: [505, 715, 545, 750],
+      nameAnchor: [30, 710], expectedProductParts: ['Speisekürbis Hokkaido'],
+      expectedProduct: 'Speisekürbis Hokkaido', productDescription: 'Deutschland, Kl. I',
+      expectedPack: '1 kg lose', requiredPageText: 'Dienstag, 15.12.2026',
+      validityText: 'Dienstag, 15.12.2026', validFrom: '2026-12-15', validUntil: '2026-12-15'
+    }
+  ]),
+  7: Object.freeze([
+    {
+      cardId: 'hz51-p7-avocado', region: [0, 620, 566, 755],
+      priceRegion: [405, 620, 540, 705], previousPriceRegion: [495, 715, 540, 750],
+      nameAnchor: [30, 700], expectedProductParts: ['Avocado'],
+      expectedProduct: 'Avocado', productDescription: 'Kolumbien/Marokko, Kl. I, Sorte: Siehe Verpackung',
+      expectedPack: '1 kg Netz', requiredPageText: 'Mittwoch, 16.12.2026',
+      validityText: 'Mittwoch, 16.12.2026', validFrom: '2026-12-16', validUntil: '2026-12-16'
+    }
+  ])
+});
 
 const VERIFIED_NETTO_PAGE_10_REGIONS = Object.freeze([
   { cardId: 'netto-p10-haehnchen-minutensteaks', region: [365, 30, 566, 320], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'in Tomate-Paprika-Pfeffer-Marinade' },
@@ -636,6 +714,16 @@ function nettoPage3AuditTuple(card) {
   ];
 }
 
+function nettoHz51PageAuditTuple(card) {
+  return [card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.unitPriceText ?? null];
+}
+
+function nettoHz51DailyPageAuditTuple(card) {
+  return [card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.validFrom ?? null, card.validUntil ?? null];
+}
+
 /**
  * Extracts conservative, page-bound card candidates from PDF.js text items.
  * The page number is trustworthy; spatial product/price association remains
@@ -688,7 +776,9 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const isVerifiedHz49 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256 && viewer.pathname === '/hz49_kisa/page/3';
   const isVerifiedHz50Page4 = pdfSha256 === VERIFIED_NETTO_PAGE_4_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath;
-  if (!isVerifiedHz49 && !isVerifiedHz50Page4) return cards;
+  const isVerifiedHz51Pages4And5 = pdfSha256 === VERIFIED_NETTO_HZ51_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath;
+  if (!isVerifiedHz49 && !isVerifiedHz50Page4 && !isVerifiedHz51Pages4And5) return cards;
   const page1 = cards.filter((card) => card.sourcePageNumber === 1);
   const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
@@ -705,10 +795,19 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page4 = cards.filter((card) => card.sourcePageNumber === 4 && card.cardId === 'netto-hz50-p4-lemons');
   const observedPage4 = page4.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText, card.priceDetails?.previousPrice]);
   const verifiedPage4 = isVerifiedHz50Page4 && JSON.stringify(observedPage4) === JSON.stringify(VERIFIED_NETTO_PAGE_4_AUDIT.cards);
+  const verifiedHz51PageNumbers = new Set(isVerifiedHz51Pages4And5
+    ? [4, 5].filter((pageNumber) => JSON.stringify(cards.filter((card) => card.sourcePageNumber === pageNumber)
+      .map(nettoHz51PageAuditTuple)) === JSON.stringify(VERIFIED_NETTO_HZ51_AUDIT.cardsByPage[pageNumber]))
+    : []);
+  const verifiedHz51DailyPageNumbers = new Set(isVerifiedHz51Pages4And5
+    ? [6, 7].filter((pageNumber) => JSON.stringify(cards.filter((card) => card.sourcePageNumber === pageNumber)
+      .map(nettoHz51DailyPageAuditTuple)) === JSON.stringify(VERIFIED_NETTO_HZ51_AUDIT.dailyCardsByPage[pageNumber]))
+    : []);
+  const verifiedHz51Page = verifiedHz51PageNumbers.size > 0 || verifiedHz51DailyPageNumbers.size > 0;
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verifiedPage4 && !verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
+  if (!verifiedPage4 && !verifiedHz51Page && !verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
     const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
@@ -716,7 +815,9 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
     const isVerifiedPage4 = verifiedPage4 && card.cardId === 'netto-hz50-p4-lemons';
-    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage4 || isVerifiedPage79To81 || isVerifiedPage10
+    const isVerifiedHz51Card = verifiedHz51PageNumbers.has(card.sourcePageNumber)
+      || verifiedHz51DailyPageNumbers.has(card.sourcePageNumber);
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage4 || isVerifiedHz51Card || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -736,12 +837,26 @@ export function extractNettoOfficialIssuePageCards(page, {
     && viewer?.hostname === NETTO_VIEWER_HOST
     && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
-  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50;
+  const isVerifiedHz51 = pdfSha256 === VERIFIED_NETTO_HZ51_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50 || isVerifiedHz51;
   const issueValidityText = isVerifiedHz49 ? 'Montag 30.11. – Samstag 05.12.26' : null;
   const issueValidFrom = isVerifiedHz49 ? '2026-11-30' : validFrom;
   const issueValidUntil = isVerifiedHz49 ? '2026-12-05' : validUntil;
+  const dailyRegion = VERIFIED_NETTO_HZ51_DAILY_REGIONS[page?.pageNumber];
+  const pageHeaderMatchesDailyOffer = Array.isArray(dailyRegion)
+    && dailyRegion.every((region) => (page?.items ?? []).some((item) => itemText(item) === region.requiredPageText));
   const cardRegions = isVerifiedHz50 && page?.pageNumber === 4
     ? VERIFIED_NETTO_PAGE_4_REGIONS
+    : isVerifiedHz51 && page?.pageNumber === 4
+      ? VERIFIED_NETTO_HZ51_PAGE_4_REGIONS
+      : isVerifiedHz51 && page?.pageNumber === 5
+        ? VERIFIED_NETTO_HZ51_PAGE_5_REGIONS
+      : isVerifiedHz51 && pageHeaderMatchesDailyOffer
+        ? dailyRegion
     : isVerifiedHz49 && page?.pageNumber === 1
       ? VERIFIED_NETTO_PAGE_1_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 2

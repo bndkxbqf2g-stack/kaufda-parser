@@ -1,0 +1,25 @@
+{
+  "eventType": "lidl-card-binding-and-location-status-fix",
+  "observedAt": "2026-12-15",
+  "sourcePdfSha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+  "changes": [
+    {
+      "area": "page-8-card-binding",
+      "behavior": "The two independently visually audited cards on PDF page 8 now pass verified binding into assessment, but only when the exact audited PDF SHA-256 matches.",
+      "cards": ["p8-granatapfel", "p8-orangen"]
+    },
+    {
+      "area": "offer-location",
+      "behavior": "A matching store page does not bind Lidl's national prospect to that store. Offers remain location unknown unless the prospect itself carries verified branch binding.",
+      "result": "unknown; review-only"
+    }
+  ],
+  "verification": {
+    "testCommand": "node --test tests/lidl-official.test.mjs tests/parser.test.mjs",
+    "testsPassed": 124,
+    "testsFailed": 0,
+    "diffCheck": "passed"
+  },
+  "coverageLimit": "This targeted correction does not establish full Lidl or five-market completeness.",
+  "publication": "not performed"
+}

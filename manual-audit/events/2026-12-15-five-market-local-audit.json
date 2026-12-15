@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "parser-source-evidence/v1",
+  "capturedAt": "2026-12-15",
+  "targetDate": "2026-12-15",
+  "scope": "All five configured markets; local CLI only; no workflow dispatch or publish.",
+  "command": "node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-12-15 --review-limit 10000 --output /tmp/kaufda-five-market-final-2026-12-15.json",
+  "result": {
+    "status": "stopped-before-output-write",
+    "message": "Angebotsdatei wird wegen fehlgeschlagener Markt-/Feed-Prüfung nicht geschrieben: Lidl-Zellingen: Der sichtbare Marktstandort ist nicht bestätigt.",
+    "outputFileWritten": false,
+    "workflowStarted": false,
+    "feedPublished": false
+  },
+  "interpretation": "The failure is an intentional location guard: the configured Lidl store page does not itself bind the current national Lidl prospect to the Zellingen branch. A branch-unbound prospect must not be reported or published as a confirmed store offer set.",
+  "otherEvidence": "Existing per-market report from the scheduled 2026-12-15 run and prior manual source audits are recorded separately. This local aggregate run provides no fresh per-market results beyond the first final validation failure."
+}

@@ -1,0 +1,928 @@
+{
+  "sourceIssueUrl": "https://www.lidl.de/l/prospekte/aktionsprospekt-14-12-2026-19-12-2026-c6980b/ar/0",
+  "sourcePdfSha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+  "targetDate": "2026-12-15",
+  "validFrom": "2026-12-14",
+  "validUntil": "2026-12-19",
+  "page": {
+    "pageNumber": 17,
+    "width": 467.717,
+    "height": 793.701,
+    "items": [
+      {
+        "text": "METZGERFRISCH",
+        "x": 14.223100000000002,
+        "y": 108.4967,
+        "width": 69.32999999999998,
+        "height": 10
+      },
+      {
+        "text": "Frische grobe",
+        "x": 14.173100000000005,
+        "y": 96.9967,
+        "width": 52.82900000000001,
+        "height": 10
+      },
+      {
+        "text": "Bratwurst",
+        "x": 14.173100000000005,
+        "y": 85.4967,
+        "width": 38.580000000000005,
+        "height": 10
+      },
+      {
+        "text": "Vom Schwein, roh, gewürzt.",
+        "x": 14.173200000000001,
+        "y": 74.7959,
+        "width": 76.66880000000002,
+        "height": 8
+      },
+      {
+        "text": "Je 1,2 kg; 1 kg = 4.16",
+        "x": 14.173200000000001,
+        "y": 65.7959,
+        "width": 58.70320000000001,
+        "height": 8
+      },
+      {
+        "text": "Standard",
+        "x": 14.173200000000001,
+        "y": 56.7959,
+        "width": 26.903200000000002,
+        "height": 8
+      },
+      {
+        "text": "packung: 400 g",
+        "x": 41.077200000000005,
+        "y": 56.7959,
+        "width": 46.952000000000005,
+        "height": 8
+      },
+      {
+        "text": "-33%",
+        "x": 249.26670000000001,
+        "y": 93.0765,
+        "width": 41.78000000000001,
+        "height": 20
+      },
+      {
+        "text": "e)",
+        "x": 291.0465,
+        "y": 100.5725,
+        "width": 5.785692000000017,
+        "height": 6.996
+      },
+      {
+        "text": "4.99*",
+        "x": 245.62650000000002,
+        "y": 56.7959,
+        "width": 54.630399999999995,
+        "height": 40
+      },
+      {
+        "text": "8.99*",
+        "x": 14.173200000000001,
+        "y": 523.4655,
+        "width": 87.9,
+        "height": 60
+      },
+      {
+        "text": "1 kg",
+        "x": 19.8425,
+        "y": 578.4917,
+        "width": 42.6,
+        "height": 24
+      },
+      {
+        "text": "METZGER-",
+        "x": 19.8925,
+        "y": 670.043,
+        "width": 41.66,
+        "height": 10
+      },
+      {
+        "text": "FRISCH",
+        "x": 19.892500000000005,
+        "y": 658.543,
+        "width": 30.860000000000003,
+        "height": 10
+      },
+      {
+        "text": "Frisches",
+        "x": 19.84250000000001,
+        "y": 647.043,
+        "width": 32.08,
+        "height": 10
+      },
+      {
+        "text": "Rinder-",
+        "x": 19.84250000000001,
+        "y": 635.543,
+        "width": 30.13,
+        "height": 10
+      },
+      {
+        "text": "Hack",
+        "x": 19.84250000000001,
+        "y": 624.043,
+        "width": 19.819999999999997,
+        "height": 10
+      },
+      {
+        "text": "-",
+        "x": 39.36250000000001,
+        "y": 624.043,
+        "width": 3.43,
+        "height": 10
+      },
+      {
+        "text": "fleisch",
+        "x": 19.842500000000015,
+        "y": 612.543,
+        "width": 26.559999999999995,
+        "height": 10
+      },
+      {
+        "text": "Je 1 kg",
+        "x": 19.84219999999999,
+        "y": 601.839,
+        "width": 19.512000000000008,
+        "height": 8
+      },
+      {
+        "text": "METZGERFRISCH",
+        "x": 14.221600000000002,
+        "y": 234.5147,
+        "width": 65.50506999999996,
+        "height": 10
+      },
+      {
+        "text": "Frische Hähnchen Brustfilets",
+        "x": 14.17240000000001,
+        "y": 223.0147,
+        "width": 113.27800000000002,
+        "height": 10
+      },
+      {
+        "text": "Teilstücke. Je 2 kg; 1 kg = 8.25",
+        "x": 14.173200000000001,
+        "y": 212.3139,
+        "width": 88.6552,
+        "height": 8
+      },
+      {
+        "text": "2 kg",
+        "x": 160.8682,
+        "y": 249.97449999999998,
+        "width": 30.406400000000023,
+        "height": 16
+      },
+      {
+        "text": "16.49*",
+        "x": 157.4667,
+        "y": 212.314,
+        "width": 66.11520000000002,
+        "height": 40
+      },
+      {
+        "text": "5.99",
+        "x": 208.3391,
+        "y": 389.0954,
+        "width": 15.716160000000016,
+        "height": 9
+      },
+      {
+        "text": "4.99*",
+        "x": 141.4522,
+        "y": 367.8747,
+        "width": 54.63040000000003,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 195.5001,
+        "y": 388.9527,
+        "width": 4.7774496,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 200.1418,
+        "y": 389.8747,
+        "width": 2.0442750000000003,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 144.8538,
+        "y": 420.1723,
+        "width": 37.71299999999999,
+        "height": 6.5
+      },
+      {
+        "text": "-16%",
+        "x": 144.8538,
+        "y": 404.1723,
+        "width": 40.80000000000002,
+        "height": 20
+      },
+      {
+        "text": "5.49",
+        "x": 436.3066,
+        "y": 389.0954,
+        "width": 16.848000000000003,
+        "height": 9
+      },
+      {
+        "text": "4.49*",
+        "x": 365.9302,
+        "y": 367.8747,
+        "width": 57.000000000000014,
+        "height": 40
+      },
+      {
+        "text": "d",
+        "x": 422.9291,
+        "y": 388.9527,
+        "width": 4.925184,
+        "height": 9.328
+      },
+      {
+        "text": ")",
+        "x": 427.8543,
+        "y": 389.8747,
+        "width": 2.1075000000000004,
+        "height": 7.5
+      },
+      {
+        "text": "Mit Lidl Plus",
+        "x": 369.3318,
+        "y": 420.1723,
+        "width": 37.71299999999996,
+        "height": 6.5
+      },
+      {
+        "text": "-18%",
+        "x": 369.3318,
+        "y": 404.1723,
+        "width": 40.27999999999999,
+        "height": 20
+      },
+      {
+        "text": "Frischluftstall",
+        "x": 19.176299999999998,
+        "y": 424.0275,
+        "width": 41.3800915,
+        "height": 6.215
+      },
+      {
+        "text": "Norwegische Lachsseite",
+        "x": 243.82850000000002,
+        "y": 543.1663,
+        "width": 93.508,
+        "height": 10
+      },
+      {
+        "text": "Mit Haut. Aufgetaut.",
+        "x": 243.82850000000002,
+        "y": 532.4655,
+        "width": 60.559999999999995,
+        "height": 8
+      },
+      {
+        "text": "Ca. 1 kg",
+        "x": 243.82850000000002,
+        "y": 523.4655,
+        "width": 22.303999999999988,
+        "height": 8
+      },
+      {
+        "text": "Frischer Schweinebauch",
+        "x": 243.8254,
+        "y": 231.9846,
+        "width": 94.79899999999999,
+        "height": 10
+      },
+      {
+        "text": "Mit Schwarte.",
+        "x": 243.8254,
+        "y": 221.2838,
+        "width": 40.62319999999998,
+        "height": 8
+      },
+      {
+        "text": "Ca. 2,05 kg",
+        "x": 243.8254,
+        "y": 212.2838,
+        "width": 32.512,
+        "height": 8
+      },
+      {
+        "text": "METZGERFRISCH",
+        "x": 243.829,
+        "y": 399.0754,
+        "width": 69.33000000000027,
+        "height": 10
+      },
+      {
+        "text": "Frische Hähnchen",
+        "x": 243.779,
+        "y": 387.5754,
+        "width": 70.03900000000003,
+        "height": 10
+      },
+      {
+        "text": "flügel",
+        "x": 313.789,
+        "y": 387.5754,
+        "width": 23.59,
+        "height": 10
+      },
+      {
+        "text": "Je 1,1 kg; 1 kg = 4.08",
+        "x": 243.7776,
+        "y": 376.8714,
+        "width": 59.05519999999996,
+        "height": 8
+      },
+      {
+        "text": "Normalpreis: 5.49; 1 kg = 4.99",
+        "x": 243.7776,
+        "y": 367.8714,
+        "width": 87.97519999999996,
+        "height": 8
+      },
+      {
+        "text": "METZGERFRISCH",
+        "x": 14.427900000000001,
+        "y": 399.0754,
+        "width": 69.32999999999998,
+        "height": 10
+      },
+      {
+        "text": "Rinder-Minutensteaks",
+        "x": 14.377899999999997,
+        "y": 387.5754,
+        "width": 88.579,
+        "height": 10
+      },
+      {
+        "text": "Vom Jungbullen. Küchenfertig. Je 320 g",
+        "x": 14.378,
+        "y": 376.8747,
+        "width": 118.77439999999997,
+        "height": 8
+      },
+      {
+        "text": "1 kg = 15.59; Normalpreis: 5.99; 1 kg = 18.72",
+        "x": 14.378,
+        "y": 367.8747,
+        "width": 121.10448000000001,
+        "height": 8
+      },
+      {
+        "text": "1,1 kg",
+        "x": 247.32240000000002,
+        "y": 493.07140000000004,
+        "width": 21.789000000000026,
+        "height": 9
+      },
+      {
+        "text": "1,2 kg",
+        "x": 17.716500000000003,
+        "y": 182.0229,
+        "width": 23.319000000000003,
+        "height": 9
+      },
+      {
+        "text": "Aktion",
+        "x": 400.9111,
+        "y": 249.9443,
+        "width": 49.0624000000001,
+        "height": 16
+      },
+      {
+        "text": "kg-Preis",
+        "x": 393.2049,
+        "y": 212.2838,
+        "width": 23.979300000000023,
+        "height": 6.7
+      },
+      {
+        "text": "3.99*",
+        "x": 396.9902,
+        "y": 212.2838,
+        "width": 56.823999999999984,
+        "height": 40
+      },
+      {
+        "text": "Aktion",
+        "x": 387.1523,
+        "y": 561.1261,
+        "width": 49.0624000000001,
+        "height": 16
+      },
+      {
+        "text": "kg-Preis",
+        "x": 379.4461,
+        "y": 523.4655,
+        "width": 23.979300000000027,
+        "height": 6.7
+      },
+      {
+        "text": "13.29*",
+        "x": 383.2558,
+        "y": 523.4655,
+        "width": 70.46799999999995,
+        "height": 40
+      },
+      {
+        "text": "Gilt für alle Fleisch-",
+        "x": 377.0079,
+        "y": 99.9594,
+        "width": 58.6072,
+        "height": 8
+      },
+      {
+        "text": "und Geflügel-Artikel auf",
+        "x": 377.0079,
+        "y": 90.9594,
+        "width": 72.17519999999996,
+        "height": 8
+      },
+      {
+        "text": "dieser Seite außer für",
+        "x": 377.0079,
+        "y": 81.9594,
+        "width": 63.654400000000024,
+        "height": 8
+      },
+      {
+        "text": "Rinder-Hackfleisch und",
+        "x": 377.0079,
+        "y": 72.9594,
+        "width": 70.15919999999998,
+        "height": 8
+      },
+      {
+        "text": "Rinder-Minutensteaks",
+        "x": 377.0079,
+        "y": 63.9594,
+        "width": 65.8384,
+        "height": 8
+      },
+      {
+        "text": "Gilt für alle Fleisch- und",
+        "x": 377.0079,
+        "y": 164.8874,
+        "width": 72.00719999999998,
+        "height": 8
+      },
+      {
+        "text": "Geflügel-Artikel auf",
+        "x": 377.0079,
+        "y": 155.8874,
+        "width": 58.77520000000002,
+        "height": 8
+      },
+      {
+        "text": "dieser Seite außer für",
+        "x": 377.0079,
+        "y": 146.8874,
+        "width": 63.654400000000024,
+        "height": 8
+      },
+      {
+        "text": "Schweinebauch",
+        "x": 377.0079,
+        "y": 137.8874,
+        "width": 46.64,
+        "height": 8
+      },
+      {
+        "text": "Stall + Platz",
+        "x": 324.9851,
+        "y": 68.8343,
+        "width": 41.497524000000084,
+        "height": 7.3512
+      },
+      {
+        "text": "G",
+        "x": 328.6869,
+        "y": 159.0031,
+        "width": 3.8488887522678232,
+        "height": 6.922461784654358
+      },
+      {
+        "text": "U",
+        "x": 328.5475,
+        "y": 162.4886,
+        "width": 3.7242885595852373,
+        "height": 6.922469441608247
+      },
+      {
+        "text": "T",
+        "x": 329.0089,
+        "y": 165.56,
+        "width": 3.3227876867377484,
+        "height": 6.92247434737031
+      },
+      {
+        "text": "E",
+        "x": 329.8262,
+        "y": 168.1032,
+        "width": 3.329709966182982,
+        "height": 6.922473942168362
+      },
+      {
+        "text": "S",
+        "x": 331.3228,
+        "y": 170.9902,
+        "width": 3.592725408441432,
+        "height": 6.922399630908346
+      },
+      {
+        "text": "A",
+        "x": 334.5997,
+        "y": 174.7452,
+        "width": 3.8488721813728866,
+        "height": 6.922431980886486
+      },
+      {
+        "text": "U",
+        "x": 337.5496,
+        "y": 176.7754,
+        "width": 3.7243041011959916,
+        "height": 6.922498329360579
+      },
+      {
+        "text": "S",
+        "x": 340.9019,
+        "y": 178.1643,
+        "width": 3.592716166759256,
+        "height": 6.922381824198951
+      },
+      {
+        "text": "D",
+        "x": 345.6968,
+        "y": 178.9045,
+        "width": 3.9734239035595946,
+        "height": 6.92234129539999
+      },
+      {
+        "text": "E",
+        "x": 349.2689,
+        "y": 178.5379,
+        "width": 3.3297209772672574,
+        "height": 6.922496834235463
+      },
+      {
+        "text": "U",
+        "x": 352.2361,
+        "y": 177.6808,
+        "width": 3.7242633373112057,
+        "height": 6.922422560058003
+      },
+      {
+        "text": "T",
+        "x": 354.9856,
+        "y": 176.2718,
+        "width": 3.32278322821336,
+        "height": 6.922465058777834
+      },
+      {
+        "text": "S",
+        "x": 357.1658,
+        "y": 174.6884,
+        "width": 3.5927513624726384,
+        "height": 6.922449638675603
+      },
+      {
+        "text": "C",
+        "x": 359.4865,
+        "y": 172.2765,
+        "width": 3.7174138266133996,
+        "height": 6.922558336337802
+      },
+      {
+        "text": "H",
+        "x": 361.355,
+        "y": 169.3602,
+        "width": 3.8488447078983485,
+        "height": 6.922382568162496
+      },
+      {
+        "text": "E",
+        "x": 362.6375,
+        "y": 165.8584,
+        "width": 3.329684586422648,
+        "height": 6.922421177593863
+      },
+      {
+        "text": "R",
+        "x": 363.1674,
+        "y": 162.6693,
+        "width": 3.8488659855916003,
+        "height": 6.922420837394964
+      },
+      {
+        "text": "L",
+        "x": 362.7185,
+        "y": 157.5967,
+        "width": 3.2050684540631655,
+        "height": 6.922394069250897
+      },
+      {
+        "text": "A",
+        "x": 361.6602,
+        "y": 154.3913,
+        "width": 3.848841938090885,
+        "height": 6.922377586494397
+      },
+      {
+        "text": "N",
+        "x": 359.6864,
+        "y": 151.0712,
+        "width": 3.973461336338241,
+        "height": 6.922406509300071
+      },
+      {
+        "text": "D",
+        "x": 357.1545,
+        "y": 148.3812,
+        "width": 3.9734943305565706,
+        "height": 6.922463990516673
+      },
+      {
+        "text": "W",
+        "x": 354.6294,
+        "y": 146.4775,
+        "width": 5.2610597843461155,
+        "height": 6.922447084665942
+      },
+      {
+        "text": "I",
+        "x": 350.037,
+        "y": 144.8031,
+        "width": 1.7859840900444437,
+        "height": 6.922418953660634
+      },
+      {
+        "text": "R",
+        "x": 348.3563,
+        "y": 144.3769,
+        "width": 3.848893203904126,
+        "height": 6.92246979119447
+      },
+      {
+        "text": "T",
+        "x": 345.133,
+        "y": 144.251,
+        "width": 3.322782704353686,
+        "height": 6.922463967403513
+      },
+      {
+        "text": "S",
+        "x": 342.4756,
+        "y": 144.5519,
+        "width": 3.592712535382319,
+        "height": 6.922374827326241
+      },
+      {
+        "text": "C",
+        "x": 339.2635,
+        "y": 145.5159,
+        "width": 3.717354498709275,
+        "height": 6.922447856069413
+      },
+      {
+        "text": "H",
+        "x": 336.2208,
+        "y": 147.1344,
+        "width": 3.848883922728562,
+        "height": 6.922453098432665
+      },
+      {
+        "text": "A",
+        "x": 333.2639,
+        "y": 149.633,
+        "width": 3.8488408678370694,
+        "height": 6.922375661577462
+      },
+      {
+        "text": "F",
+        "x": 331.0217,
+        "y": 152.6324,
+        "width": 3.2050865301833475,
+        "height": 6.922433110547186
+      },
+      {
+        "text": "T",
+        "x": 329.8091,
+        "y": 155.0433,
+        "width": 3.322735982741933,
+        "height": 6.922366630712361
+      },
+      {
+        "text": "www.herkunft-",
+        "x": 324.6685,
+        "y": 129.486,
+        "width": 42.31663119999992,
+        "height": 6.9224
+      },
+      {
+        "text": "deutschland.de",
+        "x": 324.8866,
+        "y": 121.98670000000001,
+        "width": 41.880519999999805,
+        "height": 6.9224
+      },
+      {
+        "text": "Tiefpreis",
+        "x": 156.5551,
+        "y": 587.9764,
+        "width": 51.41594743199043,
+        "height": 13.89995875425535
+      },
+      {
+        "text": "Garantie",
+        "x": 152.1416,
+        "y": 572.6311,
+        "width": 62.330053055208786,
+        "height": 16.249981243373792
+      },
+      {
+        "text": "Ab Mo. 14.12. bis Sa. 19.12.",
+        "x": 100.8167,
+        "y": 763.6576,
+        "width": 266.6367,
+        "height": 23
+      },
+      {
+        "text": "auf dem Kauf sämtlicher rabattierter Filialartikel in allen Sorten. Höhere Ersparnis durch den Mehrfachkauf von Filialartikeln sowie den Kauf von Parkside-Artikeln auf lidl.de möglich. Es gelten die jeweiligen Couponbedingungen und Mindestein",
+        "x": 15.874000000000002,
+        "y": 38.8386,
+        "width": 422.7454,
+        "height": 4.75
+      },
+      {
+        "text": "-",
+        "x": 438.5375,
+        "y": 38.8386,
+        "width": 1.5714,
+        "height": 4.75
+      },
+      {
+        "text": "kaufswerte. Sämtliche Aktionsartikel können aufgrund begrenzter Vorratsmengen bereits im Laufe des ersten Angebotstages ausverkauft sein. Ausführliche Teilnahmebedingungen und Datenschutzhinweise zu Lidl Plus auf lidlplus.de.",
+        "x": 15.874000000000002,
+        "y": 33.3386,
+        "width": 404.76160000000027,
+        "height": 4.75
+      },
+      {
+        "text": "J",
+        "x": 14.173200000000001,
+        "y": 29.420299999999997,
+        "width": 1.0829325,
+        "height": 2.7692
+      },
+      {
+        "text": "Die Einlösebedingungen, einschließlich der Gültigkeitsdauer und der für die Einlösung erforderlichen Mindesteinkaufswerte können dem jeweiligen Coupon in der Lidl Plus App entnommen werden. Coupons nur einmalig einlösbar. Sämtliche",
+        "x": 15.767899999999997,
+        "y": 27.8386,
+        "width": 418.9721000000004,
+        "height": 4.75
+      },
+      {
+        "text": "Aktionsartikel können aufgrund begrenzter Vorratsmenge bereits im Laufe des ersten Angebotstages ausverkauft sein. Ausführliche Teilnahmebedingungen und Datenschutzhinweise zu Lidl Plus auf lidlplus.de. Abb. ähnlich. Für Druckfehler",
+        "x": 15.767899999999997,
+        "y": 22.338099999999997,
+        "width": 414.77151500000036,
+        "height": 4.75
+      },
+      {
+        "text": "keine Haftung.",
+        "x": 15.767899999999997,
+        "y": 16.8386,
+        "width": 25.118400000000037,
+        "height": 4.75
+      },
+      {
+        "text": "*",
+        "x": 41.4719,
+        "y": 16.8386,
+        "width": 2.0448,
+        "height": 4.75
+      },
+      {
+        "text": "Dieser Artikel kann aufgrund begrenzter Vorratsmenge bereits im Laufe des ersten Angebotstages ausverkauft sein",
+        "x": 43.795100000000005,
+        "y": 16.8386,
+        "width": 194.04047999999983,
+        "height": 4.75
+      },
+      {
+        "text": "d)",
+        "x": 239.1556,
+        "y": 18.420299999999997,
+        "width": 2.048428799999993,
+        "height": 2.7692
+      },
+      {
+        "text": "Angebot ausschließlich für Nutzer der Lidl Plus App.",
+        "x": 241.63780000000003,
+        "y": 16.8386,
+        "width": 88.32479999999998,
+        "height": 4.75
+      },
+      {
+        "text": "Es gelten die Angebots-/Couponbedingungen in der Lidl Plus App. Mehr Infos unter lidlplus.de",
+        "x": 15.767899999999997,
+        "y": 11.3386,
+        "width": 161.33807999999988,
+        "height": 4.75
+      },
+      {
+        "text": "e)",
+        "x": 178.4277,
+        "y": 12.920299999999997,
+        "width": 1.8441456000000094,
+        "height": 2.7692
+      },
+      {
+        "text": "Preisvorteil gegenüber dem Grundpreis einer Standardpackung",
+        "x": 180.7198,
+        "y": 11.3386,
+        "width": 107.78399999999992,
+        "height": 4.75
+      },
+      {
+        "text": "9",
+        "x": 448.3324,
+        "y": 18.3386,
+        "width": 5.210999999999999,
+        "height": 9
+      },
+      {
+        "text": "LHZ – 51/2026 – ECD",
+        "x": 406.474,
+        "y": 11.3386,
+        "width": 47.069400000000044,
+        "height": 6
+      }
+    ]
+  },
+  "visualAudit": {
+    "cards": [
+      {
+        "cardId": "p17-rinderhack",
+        "product": "Frisches Rinder-Hackfleisch",
+        "price": 8.99,
+        "packSizeText": "Je 1 kg"
+      },
+      {
+        "cardId": "p17-lachsseite",
+        "product": "Norwegische Lachsseite",
+        "price": 13.29,
+        "packSizeText": "Ca. 1 kg"
+      },
+      {
+        "cardId": "p17-minutensteaks",
+        "product": "Rinder-Minutensteaks",
+        "price": 5.99,
+        "loyaltyPrice": 4.99,
+        "packSizeText": "Je 320 g",
+        "unitPriceText": "1 kg = 15.59"
+      },
+      {
+        "cardId": "p17-haehnchenfluegel",
+        "product": "Frische Hähnchenflügel",
+        "price": 5.49,
+        "loyaltyPrice": 4.49,
+        "packSizeText": "Je 1,1 kg",
+        "unitPriceText": "1 kg = 4.99"
+      },
+      {
+        "cardId": "p17-brustfilets",
+        "product": "Frische Hähnchen Brustfilets",
+        "price": 16.49,
+        "packSizeText": "Je 2 kg",
+        "unitPriceText": "1 kg = 8.25"
+      },
+      {
+        "cardId": "p17-schweinebauch",
+        "product": "Frischer Schweinebauch",
+        "price": 3.99,
+        "packSizeText": "Ca. 2,05 kg"
+      },
+      {
+        "cardId": "p17-bratwurst",
+        "product": "Frische grobe Bratwurst",
+        "price": 4.99,
+        "packSizeText": "Je 1,2 kg",
+        "reviewNote": "Die Karte nennt zusätzlich Standardpackung 400 g."
+      }
+    ],
+    "notes": "Die sieben Karten wurden auf der Original-PDF-Seite visuell abgeglichen. Der Schweinebauchpreis ist als kg-Preis beschriftet. Bei Minutensteaks und Hähnchenflügeln stehen Normal- und Lidl-Plus-Preis nebeneinander; die Bratwurst-Mengenangabe bleibt wegen der zusätzlich genannten 400-g-Standardpackung prüfpflichtig."
+  }
+}

@@ -142,6 +142,44 @@ test('Kaufland trennt einen tieferen Kartenpreis trotz schmalem oberen Produktli
   assert.equal(enriched[0].pdfPriceEvidence.currentPrice, 2.29);
 });
 
+test('Kaufland keeps text from an almost aligned neighboring column out of the product region', () => {
+  const [dallmayr, oranges] = parseKauflandFlyerPayload(payload({ pages: [
+    page(1),
+    page(2),
+    page(3, { links: [
+      productLink('dallmayr', {
+        title: 'DALLMAYR Prodomo', left: 53.9419, top: 25.5668, width: 12.6556, height: 9.9496
+      }),
+      productLink('oranges', {
+        title: 'Span. Orangen', left: 67.4274, top: 35.7683, width: 11.6183, height: 9.9496
+      })
+    ] })
+  ] }), { viewerUrl, targetDate: '2026-11-30' }).cards;
+  const [dallmayrCard] = enrichKauflandCardsFromPdf([dallmayr, oranges], [{
+    pageNumber: 3, width: 481.89, height: 793.701,
+    items: [
+      { text: 'DALLMAYR', x: 261.6378, y: 569.4059, width: 43.976, height: 8 },
+      { text: '2-KG-NETZ', x: 332.3131, y: 562.0123, width: 51.343, height: 10 },
+      { text: 'je 500-g-Packg.', x: 261.6378, y: 531.006, width: 44.4654, height: 6 },
+      { text: 'XTRA:', x: 261.6378, y: 516.606, width: 18.174, height: 6 },
+      { text: '-45%', x: 299, y: 516, width: 20, height: 6 },
+      { text: '-42%', x: 299, y: 478, width: 20, height: 6 },
+      { text: '5.49', x: 264.812, y: 488.2677, width: 20.77, height: 10 },
+      { text: '9.99', x: 294.1982, y: 505.3275, width: 12.18, height: 6 },
+      { text: '4.99', x: 254.7373, y: 441.496, width: 40.92, height: 20 }
+    ]
+  }]);
+
+  assert.doesNotMatch(dallmayrCard.pdfText, /2-KG-NETZ/);
+  assert.match(dallmayrCard.pdfText, /je 500-g-Packg/);
+  assert.match(dallmayrCard.pdfText, /5\.49/);
+  assert.match(dallmayrCard.pdfText, /4\.99/);
+  assert.equal(dallmayrCard.pdfPriceEvidence.currentPrice, 5.49);
+  assert.equal(dallmayrCard.pdfPriceEvidence.previousPrice, 9.99);
+  assert.equal(dallmayrCard.pdfPriceEvidence.loyaltyPrice, 4.99);
+  assert.match(dallmayrCard.pdfPriceText, /5,49 € statt 9,99 € Kaufland Card XTRA 4,99 €/);
+});
+
 test('Kaufland ignoriert einen räumlich nicht zugeordneten Rabattaufdruck der Nachbarkarte', () => {
   const [card] = parseKauflandFlyerPayload(payload({ pages: [
     page(1),
@@ -187,6 +225,31 @@ test('Kaufland official metadata fails closed for wrong store, page gaps and inv
   const unsafeLink = parseKauflandFlyerPayload(payload({ pages: [page(1, { links: [productLink('unsafe', { url: 'http://filiale.kaufland.de/offer', left: 95 })] })] }), { viewerUrl, targetDate: '2026-11-30' });
   assert.equal(unsafeLink.cards.length, 0);
   assert.equal(unsafeLink.invalidCardCount, 1);
+});
+
+test('Kaufland accepts only the current official PDP detail route on its viewer host', () => {
+  const officialDetailUrl = 'https://leaflets.kaufland.com/pdp/detail.storeName=DE4873.articleId=01364646.advertisingWeek=51.html';
+  const result = parseKauflandFlyerPayload(payload({ pages: [page(1, { links: [productLink('pdp-route', { url: officialDetailUrl })] })] }), {
+    viewerUrl,
+    targetDate: '2026-11-30'
+  });
+  assert.equal(result.cards.length, 1);
+  assert.equal(result.invalidCardCount, 0);
+  assert.equal(result.cards[0].detailUrl, officialDetailUrl);
+
+  const invalidRoutes = [
+    'https://leaflets.kaufland.com/pdp/detail.storeName=DE5103.articleId=01364646.advertisingWeek=51.html',
+    `${officialDetailUrl}?redirect=https://attacker.example`,
+    'https://attacker.example/pdp/detail.storeName=DE4873.articleId=01364646.advertisingWeek=51.html'
+  ];
+  for (const url of invalidRoutes) {
+    const rejected = parseKauflandFlyerPayload(payload({ pages: [page(1, { links: [productLink('invalid-pdp-route', { url })] })] }), {
+      viewerUrl,
+      targetDate: '2026-11-30'
+    });
+    assert.equal(rejected.cards.length, 0, url);
+    assert.equal(rejected.invalidCardCount, 1, url);
+  }
 });
 
 test('Kaufland reports an unavailable issue separately from a technical fetch error', async () => {
@@ -243,6 +306,41 @@ test('Kaufland selects the dated DE5103 issue from the current official store pa
 
   assert.equal(result.status, 'available');
   assert.equal(result.flyer.flyerIdentifier, 'DE_de_KDZ1_5103_D50');
+  assert.equal(result.flyer.viewerUrl, dynamicViewerUrl);
+  assert.equal(result.locationStatus, 'matched');
+  assert.ok(requested.includes(storeUrl));
+  assert.equal(requested.filter((url) => url.includes('/v4/flyer?')).length, 1);
+});
+
+test('Kaufland accepts the official DE5103 prospect identifier suffix used by the current weekly link', async () => {
+  const storeUrl = 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html';
+  const dynamicViewerUrl = 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D51-P/ar/5103';
+  const html = `<div itemprop="streetAddress" content="Nürnberger Straße 12"></div><div class="m-store-info__city">97076 Würzburg</div><a href="${dynamicViewerUrl}">Prospekt</a>`;
+  const currentPayload = payload({ regions: ['5103'] });
+  currentPayload.flyer.startDate = '2026-12-14';
+  currentPayload.flyer.endDate = '2026-12-19';
+  currentPayload.flyer.title = '14.12.2026 - 19.12.2026';
+  const requested = [];
+
+  const result = await collectKauflandOfficialProspect({
+    targetDate: '2026-12-15',
+    storeUrl,
+    expectedAddress: 'Nürnberger Straße 12, 97076 Würzburg-Grombühl',
+    fetchImpl: async (url) => {
+      const requestedUrl = String(url);
+      requested.push(requestedUrl);
+      if (requestedUrl === storeUrl) return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
+      if (requestedUrl.includes('/v4/flyer?')) {
+        assert.match(requestedUrl, /flyer_identifier=DE_de_KDZ1_5103_D51-P/);
+        return new Response(JSON.stringify(currentPayload), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return new Response('PDF unavailable in fixture', { status: 503 });
+    }
+  });
+
+  assert.equal(isKauflandOfficialViewerUrl(dynamicViewerUrl), true);
+  assert.equal(result.status, 'available');
+  assert.equal(result.flyer.flyerIdentifier, 'DE_de_KDZ1_5103_D51-P');
   assert.equal(result.flyer.viewerUrl, dynamicViewerUrl);
   assert.equal(result.locationStatus, 'matched');
   assert.ok(requested.includes(storeUrl));

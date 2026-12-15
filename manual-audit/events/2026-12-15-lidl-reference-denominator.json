@@ -1,0 +1,25 @@
+{
+  "eventType": "lidl-current-prospect-reference-denominator",
+  "observedAt": "2026-12-15",
+  "targetDate": "2026-12-15",
+  "sourcePdfSha256": "0b30eccfc95f0ddd122c24bf9e7302e68f125ab607a355708ccaf7685a8af5c2",
+  "addedManualReferencePage": {
+    "pageNumber": 8,
+    "expectedFoodCardCount": 2,
+    "independentlyRecognizedFoodCardCount": 2,
+    "sourceEvent": "manual-audit/events/2026-12-15-lidl-page8-fruit-cards.json"
+  },
+  "singleMarketVerification": {
+    "command": "node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-12-15 --market Lidl-Zellingen --review-limit 5000 --output /tmp/kaufda-lidl-reference-check-2026-12-15.json",
+    "loadedPages": 75,
+    "loadedCards": 264,
+    "manualReferenceExpectedFoodCardCount": 51,
+    "manualReferenceRecognizedFoodCardCount": 14,
+    "unknownLayoutPageCount": 31,
+    "locationStatus": "unknown",
+    "planningReadyOfferCount": 0,
+    "completenessStatus": "incomplete"
+  },
+  "coverageLimit": "31 pages remain unknown-layout and 37 of 51 manually referenced food cards were not recognized in the run.",
+  "publication": "not performed"
+}
