@@ -79,6 +79,7 @@ function sourceCardId(cardHtml, promotionId) {
 
 function readPriceBlocks(cardHtml) {
   const text = plainText(cardHtml);
+  const appPurchaseLimit = text.match(/\bhöchstabgabemenge\b[^,\n]{0,80}?\b\d+\s*(?:kartons?|packungen?|netze?|flaschen?|stück|stk\.?|gläser?|dosen?)\b/i)?.[0] ?? null;
   const blocks = [];
   const patterns = [
     { label: 'App Preis von', normalizedLabel: 'Angebotspreis', conditions: 'EDEKA App' },
@@ -88,7 +89,11 @@ function readPriceBlocks(cardHtml) {
   ];
   for (const rule of patterns) {
     const match = text.match(new RegExp(`${rule.label}\\s*((?:\\d{1,3}(?:\\.\\d{3})+|\\d+)(?:[,.]\\d{1,2})?)\\s*€`, 'i'));
-    if (match) blocks.push({ label: rule.normalizedLabel, amountText: match[1], conditions: rule.conditions });
+    if (match) blocks.push({
+      label: rule.normalizedLabel,
+      amountText: match[1],
+      conditions: [rule.conditions, rule.conditions && appPurchaseLimit ? appPurchaseLimit : null].filter(Boolean).join(' ')
+    });
   }
   return blocks;
 }
