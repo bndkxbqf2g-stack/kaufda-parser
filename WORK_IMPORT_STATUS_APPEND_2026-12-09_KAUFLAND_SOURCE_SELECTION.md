@@ -1,0 +1,5 @@
+### Kaufland – dynamische Filialquelle hat Vorrang vor alten Wochenkennungen – 2026-12-09
+
+Die produktive Konfiguration enthält für Kaufland nur den stabilen offiziellen Filialstartpunkt für Filiale 5103, keine wöchentliche Viewer-URL und keine D49-Kennung. Der Resolver konnte optionale feste Kennungen dennoch verwenden und damit die aktuelle Filialseite umgehen. Er liest jetzt bei konfigurierter offizieller Filialseite immer deren verifizierten Prospektlink, prüft die Viewer-Metadaten gegen den Prüftag und lehnt fehlende oder mehrdeutige Treffer ab. Die Konfigurationsprüfung weist fest eingetragene Kaufland-Ausgabekennungen zurück.
+
+Die Regression simuliert einen alten D49-Konfigurationswert und einen von der offiziellen Filialseite gefundenen D50-Link für den 09.12.2026; ausgewählt wird D50. Die vollständige Testsuite besteht mit 224/224 Tests unter Node 24.22.2; die Fünf-Markt-Konfiguration ist gültig und `git diff --check` sauber. Dies belegt die Auswahlregel, nicht die Vollständigkeit des Prospektabgleichs. Es wurde kein Parserlauf gestartet und nichts veröffentlicht.
