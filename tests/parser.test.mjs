@@ -2332,6 +2332,34 @@ test('Teilfeed mit komplett ausgefallenem Markt wird nicht veröffentlicht', () 
   assert.match(validation.errors.join(' '), /Einkaufshelfer Redirect/);
 });
 
+test('unvollständiger Gesamtfeed bleibt unveröffentlichbar, auch wenn ein Markt Angebote liefert', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured] });
+  const offer = { ...assessOffer(fixture.cards[0], configured, config, fixture.capturedAt).offer, marketLocationStatus: 'matched' };
+  const result = {
+    market: configured.label,
+    marketKey: configured.key,
+    store: configured.store,
+    visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach',
+    locationStatus: 'matched',
+    completenessStatus: 'incomplete',
+    expectedCountKind: 'cards',
+    expectedCardCount: 1,
+    loadedCardCount: 1,
+    recognizedOfferCount: 1,
+    targetReached: true,
+    errors: [],
+    offers: [offer],
+    reviewItems: []
+  };
+  const document = buildOffersDocument({ config, results: [result], offers: [offer], fetchedAt: fixture.capturedAt });
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true }).valid, true);
+  const verification = validateFullOutputDocument(document, config, fixture.capturedAt);
+  assert.equal(verification.valid, false);
+  assert.match(verification.errors.join(' '), /Gesamtfeed ist nicht vollständig/);
+  assert.match(verification.errors.join(' '), /Markt ist nicht vollständig abgedeckt/);
+});
+
 test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück', () => {
   const config = mergeConfig({
     location: { city: 'Zellingen', zip: '97225', lat: 49.9016992, lng: 9.812895 },
@@ -2364,15 +2392,10 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
   assert.equal(validateOutputDocument(kauflandDocument).valid, false);
   assert.equal(validateOutputDocument(kauflandDocument, { allowEmptyOffers: true }).valid, true);
   assert.throws(() => mergeMarketDocuments(config, [kauflandDocument, lidlDocument]), /Kaufland-Wuerzburg: Keine sichtbare Karte mit Produkt und Preis erkannt/);
-  // Gültiger Sonderfall: Sichtbare Karten wurden erkannt und fachlich
-  // verworfen, daher gibt es für diesen Markt keine Lebensmittelangebote.
+  // Erkannte, fachlich verworfene Karten machen einen unvollständigen
+  // Gesamtfeed nicht veröffentlichbar.
   kauflandDocument.markets[0].recognizedOfferCount = 2;
-  const merged = mergeMarketDocuments(config, [kauflandDocument, lidlDocument]);
-  assert.equal(validateOutputDocument(merged).valid, true);
-  assert.equal(merged.summary.marketCount, 2);
-  assert.equal(merged.summary.foodOfferCount, 1);
-  assert.equal(merged.summary.targetPageCount, 82);
-  assert.deepEqual(merged.markets.map((item) => item.marketKey), ['Lidl-Zellingen', 'Kaufland-Wuerzburg']);
+  assert.throws(() => mergeMarketDocuments(config, [kauflandDocument, lidlDocument]), /Gesamtfeed ist nicht vollständig/);
   assert.throws(() => mergeMarketDocuments(config, [lidlDocument]), /Erwartet wurden 2 Marktdateien/);
 });
 
