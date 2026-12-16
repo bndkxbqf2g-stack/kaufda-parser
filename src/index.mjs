@@ -60,7 +60,7 @@ export const DEFAULT_EXCLUDE_TERMS = [
 ];
 
 export const DEFAULT_FOOD_TERMS = [
-  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten', 'cevapcici', 'cordon-bleu', 'geschnetzeltes',
+  'salami', 'wurst', 'schinken', 'fleisch', 'hackfleisch', 'hähnchen', 'pute', 'puten', 'schnitzel', 'steak', 'steaks', 'roastbeef', 'minifilets', 'minutensteaks', 'spare ribs', 'rippchen', 'hirschbraten', 'cevapcici', 'cordon-bleu', 'geschnetzeltes',
   'fisch', 'lachs', 'thunfisch', 'tofu', 'käse', 'milch', 'joghurt', 'quark',
   'butter', 'margarine', 'ei', 'eier', 'brot', 'brötchen', 'toast', 'mehl',
   'zucker', 'reis', 'nudel', 'pasta', 'müsli', 'hafer', 'haferdrink', 'cornflakes',
@@ -77,7 +77,7 @@ export const DEFAULT_FOOD_TERMS = [
   'babybel', 'gnocchi', 'spezi',
   'grünkohl', 'rosenkohl', 'eintopf', 'forelle', 'matjes', 'leberpastete', 'pfannengericht', 'pfannengerichte',
   'würstchen', 'leberknödel', 'bierbeißer', 'chicken', 'ketchup', 'baguette',
-  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè'
+  'noodles', 'dessert', 'champignon', 'sahne', 'toffifee', 'caffè', 'bohne', 'gyros'
 ];
 
 const FOOD_TERM_INFLECTIONS = {
@@ -93,7 +93,8 @@ const FOOD_TERM_INFLECTIONS = {
   kartoffel: ['n'],
   kiwi: ['s'],
   champignon: ['s'],
-  leberpastete: ['n']
+  leberpastete: ['n'],
+  bohne: ['n']
 };
 
 const EDEKA_FOOD_CATEGORIES = new Set([
@@ -1576,7 +1577,12 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     ...productNonFoodMatches,
     ...(alcoholStrengthEvidence ? ['Alkoholangabe mit Volumenmaß und Verkaufsgebinde'] : [])
   ];
-  const textClassification = classifyFood(name ?? '', text, {
+  // Kaufland prospect page text may include the legal footer "Alle Artikel ohne Deko".
+  // It describes the leaflet photography, not the current product card.
+  const classificationContext = raw.source === 'kaufland-official-prospect-index'
+    ? text.replace(/\bAlle Artikel ohne Deko\b/gi, ' ')
+    : text;
+  const textClassification = classifyFood(name ?? '', classificationContext, {
     ...config,
     excludeTerms: uniqueStrings([
       ...(config.excludeTerms ?? []).filter((term) => !(market.excludeTermsToIgnore ?? [])

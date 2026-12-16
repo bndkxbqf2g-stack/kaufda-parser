@@ -1,3 +1,8 @@
+test('ALDI-SÜD-Gyros wird als Lebensmittel erkannt', () => {
+  const result = classifyFood('MEINE METZGEREI Schweine-Gyros', '500-g-Packung, nach Gyros-Art gewürzt');
+  assert.equal(result.label, 'food');
+});
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -1004,6 +1009,43 @@ test('Kaufland-Kachelangebote mit mehrdeutiger Packung oder unsicherer Warengrup
   assert.equal(pork.offer.planningStatus, 'needs-review');
 });
 
+test('Kaufland-Fußtext „Alle Artikel ohne Deko“ beeinflusst die Produktklassifikation nicht', () => {
+  const kaufland = {
+    key: 'Kaufland-Wuerzburg',
+    store: 'Kaufland',
+    collectionMode: 'prospect',
+    interpretationProfile: 'kaufland-v1'
+  };
+  const config = mergeConfig();
+  const chips = assessOffer({
+    cardId: 'kaufland-lays-chips-page-footer',
+    source: 'kaufland-official-prospect-index',
+    name: "LAY'S Chips",
+    productDescription: 'Kartoffelchips Classic',
+    text: "LAY'S Chips\nKartoffelchips Classic\n0,89 €\nje 110 - 150-g-Packg.\nAlle Artikel ohne Deko. Abbildungen ähnlich. Irrtum vorbehalten.",
+    priceText: '0,89 €',
+    packSizeText: 'je 110 - 150-g-Packg.',
+    sourcePage: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/64',
+    sourcePageNumber: 64
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(chips.classification.label, 'food');
+  assert.equal(chips.classification.confidence, 'high');
+
+  const decoration = assessOffer({
+    cardId: 'kaufland-deko-kerze-page-footer',
+    source: 'kaufland-official-prospect-index',
+    name: 'Deko-Kerze',
+    productDescription: 'Deko-Kerze',
+    text: 'Deko-Kerze\n5,99 €\nAlle Artikel ohne Deko.',
+    priceText: '5,99 €',
+    sourcePage: 'https://leaflets.kaufland.com/de-DE/DE_de_KDZ1_5103_D50/ar/5103/view/flyer/page/64',
+    sourcePageNumber: 64
+  }, kaufland, config, fixture.capturedAt);
+
+  assert.equal(decoration.classification.label, 'nonfood');
+});
+
 test('Kaufland-Prospekt übernimmt keinen Preis aus einem Seitenkopf ohne Kachelpreis', () => {
   const result = assessOffer({
     cardId: 'kaufland-empty-price-tile',
@@ -1532,9 +1574,31 @@ test('Packung und Angebotspreis reichen für die Rezeptplanung ohne Grundpreis o
 test('Lebensmittelklassifikation unterscheidet sicher, unsicher und Nichtlebensmittel', () => {
   assert.equal(classifyFood('Salami').label, 'food');
   assert.equal(classifyFood('BBQ Spare Ribs vom Schwein').label, 'food');
-  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks']) {
+  for (const item of ['Bio-Wintersteaks', 'Schnitzel vom Schwein', 'Puten-Minifilets', 'Hüftsteak', 'Minutensteaks', 'K-PURLAND Roastbeef vom Jungbullen']) {
     assert.equal(classifyFood(item).label, 'food', `${item} muss als Lebensmittel erkannt werden`);
   }
+  const roastbeef = assessOffer({
+    name: 'K-PURLAND Roastbeef vom Jungbullen',
+    text: 'AKTION K-PURLAND Roastbeef nur vom Jungbullen, am Stück, zart und gereift, gekühlt je kg 19,99 €',
+    price: 19.99,
+    sourceUrl: 'https://filiale.kaufland.de/service/filiale/wuerzburg-grombuehl-5103.html',
+    sourcePageNumber: 3,
+    validFrom: '2026-12-07',
+    validUntil: '2026-12-12'
+  }, {
+    key: 'Kaufland-Wuerzburg',
+    label: 'Kaufland Würzburg-Grombühl',
+    store: 'Kaufland',
+    collectionMode: 'prospect',
+    requirePackForPlanning: true,
+    requireFoodConfidenceForPlanning: true
+  }, mergeConfig(), '2026-12-10T07:00:00Z').offer;
+  assert.equal(roastbeef.classification.label, 'food');
+  assert.equal(roastbeef.classification.confidence, 'high');
+  assert.equal(roastbeef.fieldStatus.packSize, 'missing');
+  assert.equal(roastbeef.packSize, null);
+  assert.equal(roastbeef.unitPrice, null);
+  assert.equal(roastbeef.planningStatus, 'needs-review');
   assert.equal(isLikelyFood('BBQ Spare Ribs vom Schwein', mergeConfig()), true);
   assert.equal(classifyFood('Schwein').label, 'uncertain');
   assert.equal(classifyFood('Rotwein').label, 'nonfood');
@@ -2622,6 +2686,11 @@ test('Kaufland-Zieladresse bindet ausschließlich Nürnberger Straße 12 und leh
   assert.equal(matchVisibleLocation('97076 Würzburg', kaufland.location), 'mismatch');
 });
 
+
+test('EDEKA-Kaffeebohnen werden anhand der belegten Produktbezeichnung als Lebensmittel erkannt', () => {
+  const result = classifyFood('Krönung Aroma-Bohnen', 'versch. Sorten, ganze Bohnen, 500g');
+  assert.equal(result.label, 'food');
+});
 
 test('Klassifikation ignoriert Preis- und Nonfood-Eigenschaftswörter', () => {
   assert.notEqual(classifyFood('CRIVIT Ski-Handschuhe', 'wasserdicht und warm gefüttert').label, 'food');
