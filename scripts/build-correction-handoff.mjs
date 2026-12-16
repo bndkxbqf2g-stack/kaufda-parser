@@ -42,6 +42,22 @@ function itemId(item) {
   ])).digest('hex');
 }
 
+function describeCandidate(candidate) {
+  if (!candidate || typeof candidate !== 'object') return null;
+  const product = candidate.product ?? candidate.name ?? candidate.productDescription ?? 'Unbenannter Review-Kandidat';
+  const status = candidate.state ?? candidate.status ?? candidate.reviewStatus;
+  const reasons = Array.isArray(candidate.reasons) ? candidate.reasons.join('; ') : candidate.reasons;
+  const uncertainFields = Object.entries(candidate.fieldStatus ?? {})
+    .filter(([, fieldStatus]) => !['visible', 'verified', 'not-required'].includes(fieldStatus))
+    .map(([field, fieldStatus]) => `${field}=${fieldStatus}`);
+  return [
+    product,
+    status,
+    reasons,
+    uncertainFields.length ? `Feldstatus: ${uncertainFields.join(', ')}` : null
+  ].filter(Boolean).join(' — ');
+}
+
 export function buildCorrectionHandoff(report = {}) {
   if (report.reportSchemaVersion !== 'kaufda-parser-review/v1' || !Array.isArray(report.markets)) {
     throw new Error('Parser-Review-Bericht fehlt oder hat ein unbekanntes Schema.');
@@ -73,12 +89,17 @@ export function buildCorrectionHandoff(report = {}) {
       add({ marketKey: market.marketKey, kind: 'source-or-market-blocker', detail });
     }
     for (const blocker of Array.isArray(market.reviewBlockers) ? market.reviewBlockers : []) {
+      const candidate = (Array.isArray(market.candidates) ? market.candidates : [])
+        .find((entry) => (entry?.fingerprint ?? entry?.candidateFingerprint) === blocker.candidateFingerprint);
       add({
         marketKey: market.marketKey,
         kind: blocker.type ?? 'review-blocker',
-        detail: blocker.detail,
+        detail: [blocker.detail, describeCandidate(candidate)].filter(Boolean).join(' — '),
         candidateFingerprint: blocker.candidateFingerprint,
-        sourceReference: blocker.sourceReference
+        sourceReference: blocker.sourceReference ?? candidate?.sourceReference ?? {
+          url: candidate?.sourcePage ?? candidate?.sourceUrl,
+          pageNumber: candidate?.sourcePageNumber
+        }
       });
     }
 
@@ -89,21 +110,10 @@ export function buildCorrectionHandoff(report = {}) {
       if (!candidate || typeof candidate !== 'object') continue;
       const fingerprint = candidate.fingerprint ?? candidate.candidateFingerprint;
       if (typeof fingerprint === 'string' && alreadyRepresented.has(fingerprint)) continue;
-      const product = candidate.product ?? candidate.name ?? candidate.productDescription ?? 'Unbenannter Review-Kandidat';
-      const reasons = Array.isArray(candidate.reasons) ? candidate.reasons.join('; ') : candidate.reasons;
-      const uncertainFields = Object.entries(candidate.fieldStatus ?? {})
-        .filter(([, status]) => !['visible', 'verified', 'not-required'].includes(status))
-        .map(([field, status]) => `${field}=${status}`);
-      const detail = [
-        product,
-        candidate.state ?? candidate.status ?? candidate.reviewStatus,
-        reasons,
-        uncertainFields.length ? `Feldstatus: ${uncertainFields.join(', ')}` : null
-      ].filter(Boolean).join(' — ');
       add({
         marketKey: market.marketKey,
         kind: 'review-candidate',
-        detail,
+        detail: describeCandidate(candidate),
         candidateFingerprint: fingerprint,
         sourceReference: candidate.sourceReference ?? {
           url: candidate.sourcePage ?? candidate.sourceUrl,
