@@ -54,7 +54,9 @@ test('correction handoff includes every unresolved candidate and avoids blocker 
         {
           name: 'Kandidatin mit vorhandenem Blocker',
           fingerprint: blockerFingerprint,
-          state: 'needs-review'
+          state: 'needs-review',
+          fieldStatus: { product: 'image-unverified', price: 'visible', packSize: 'visible' },
+          sourceReference: { url: 'https://offers.example/prospect?token=private-value', pageNumber: 8 }
         },
         {
           name: 'Lavazza Caffè Crema',
@@ -70,6 +72,11 @@ test('correction handoff includes every unresolved candidate and avoids blocker 
 
   assert.equal(handoff.reviewCandidateCount, 2);
   assert.equal(handoff.items.filter((item) => item.candidateFingerprint === blockerFingerprint).length, 1);
+  const blockedCandidate = handoff.items.find((item) => item.candidateFingerprint === blockerFingerprint);
+  assert.match(blockedCandidate.detail, /Kandidatin mit vorhandenem Blocker/);
+  assert.match(blockedCandidate.detail, /product=image-unverified/);
+  assert.match(blockedCandidate.sourceReference.url, /redacted/);
+  assert.equal(blockedCandidate.sourceReference.pageNumber, 8);
   const candidate = handoff.items.find((item) => item.candidateFingerprint === candidateFingerprint);
   assert.equal(candidate.kind, 'review-candidate');
   assert.match(candidate.detail, /Lavazza Caffè Crema/);
