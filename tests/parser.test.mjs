@@ -2377,7 +2377,7 @@ test('Teilfeed mit komplett ausgefallenem Markt wird nicht veröffentlicht', () 
   assert.match(validation.errors.join(' '), /Einkaufshelfer Redirect/);
 });
 
-test('unvollständiger Gesamtfeed bleibt unveröffentlichbar, auch wenn ein Markt Angebote liefert', () => {
+test('belegte Angebote aus einem unvollständigen Markt dürfen als Teilfeed erscheinen', () => {
   const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
   const config = mergeConfig({ markets: [configured] });
   const offer = { ...assessOffer(fixture.cards[0], configured, config, fixture.capturedAt).offer, marketLocationStatus: 'matched' };
@@ -2400,9 +2400,9 @@ test('unvollständiger Gesamtfeed bleibt unveröffentlichbar, auch wenn ein Mark
   const document = buildOffersDocument({ config, results: [result], offers: [offer], fetchedAt: fixture.capturedAt });
   assert.equal(validateOutputDocument(document, { allowEmptyOffers: true }).valid, true);
   const verification = validateFullOutputDocument(document, config, fixture.capturedAt);
-  assert.equal(verification.valid, false);
-  assert.match(verification.errors.join(' '), /Gesamtfeed ist nicht vollständig/);
-  assert.match(verification.errors.join(' '), /Markt ist nicht vollständig abgedeckt/);
+  assert.equal(verification.valid, true);
+  assert.match(verification.warnings.join(' '), /teilweise abgedeckt/);
+  assert.match(verification.warnings.join(' '), /Marktabdeckung ist incomplete/);
 });
 
 test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück', () => {
@@ -2436,12 +2436,19 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
 
   assert.equal(validateOutputDocument(kauflandDocument).valid, false);
   assert.equal(validateOutputDocument(kauflandDocument, { allowEmptyOffers: true }).valid, true);
-  assert.throws(() => mergeMarketDocuments(config, [kauflandDocument, lidlDocument]), /Kaufland-Wuerzburg: Keine sichtbare Karte mit Produkt und Preis erkannt/);
-  // Erkannte, fachlich verworfene Karten machen einen unvollständigen
-  // Gesamtfeed nicht veröffentlichbar.
-  kauflandDocument.markets[0].recognizedOfferCount = 2;
-  assert.throws(() => mergeMarketDocuments(config, [kauflandDocument, lidlDocument]), /Gesamtfeed ist nicht vollständig/);
-  assert.throws(() => mergeMarketDocuments(config, [lidlDocument]), /Erwartet wurden 2 Marktdateien/);
+  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument]);
+  assert.equal(withEmptyMarket.summary.completenessStatus, 'incomplete');
+  assert.deepEqual(withEmptyMarket.summary.missingMarketKeys, []);
+  assert.equal(withEmptyMarket.markets.length, 2);
+  assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt).valid, true);
+  const missingMarket = mergeMarketDocuments(config, [lidlDocument]);
+  assert.equal(missingMarket.summary.marketCount, 1);
+  assert.equal(missingMarket.summary.expectedMarketCount, 2);
+  assert.equal(missingMarket.summary.missingMarketCount, 1);
+  assert.deepEqual(missingMarket.summary.missingMarketKeys, ['Kaufland-Wuerzburg']);
+  assert.equal(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).valid, true);
+  assert.match(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).warnings.join(' '), /Kaufland-Wuerzburg/);
+  assert.throws(() => mergeMarketDocuments(config, []), /Keine erfolgreich geprüfte Marktdatei/);
 });
 
 test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsangebote', () => {
@@ -2462,11 +2469,24 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   const expiredAssessment = assessOffer(fixture.cards[0], configured, config, nextDay.toISOString());
   assert.equal(expiredAssessment.offer.planningStatus, 'needs-review');
   assert.match(validateFullOutputDocument(document, config, nextDay).errors.join(' '), /außerhalb seiner Gültigkeit/);
-  const errorsFor = (markets, offers = document.offers) => validateFullOutputDocument({ ...document, markets, offers }, config, at).errors.join(' ');
-  assert.match(errorsFor([]), /Konfigurierter Markt fehlt/);
+  const errorsFor = (markets, offers = document.offers) => {
+    const planningReadyOfferCount = offers.filter((candidate) => candidate.planningStatus === 'ready').length;
+    const summary = offers === document.offers ? document.summary : {
+      ...document.summary,
+      foodOfferCount: offers.length,
+      categoryOfferCount: offers.length,
+      planningReadyOfferCount,
+      planningReviewOfferCount: offers.length - planningReadyOfferCount,
+      planningCompletenessStatus: planningReadyOfferCount === offers.length ? 'complete' : 'partial'
+    };
+    return validateFullOutputDocument({ ...document, summary, markets, offers }, config, at).errors.join(' ');
+  };
+  assert.doesNotMatch(errorsFor([]), /Konfigurierter Markt fehlt/);
   assert.match(errorsFor([result, result]), /Doppelter Markt/);
-  assert.match(errorsFor([{ ...result, visibleLocation: 'Würzburg' }]), /Marktstandort ist nicht bestätigt/);
-  assert.match(errorsFor([{ ...result, loadedCardCount: 0 }]), /Kartenziel/);
+  const unknownLocationOffer = { ...offer, marketLocationStatus: 'unknown', status: 'needs-review', planningStatus: 'needs-review' };
+  assert.equal(errorsFor([{ ...result, locationStatus: 'unknown', visibleLocation: null }], [unknownLocationOffer]), '');
+  assert.match(errorsFor([{ ...result, locationStatus: 'mismatch', visibleLocation: 'Würzburg' }]), /Marktstandort widerspricht/);
+  assert.equal(errorsFor([{ ...result, expectedCardCount: undefined, loadedCardCount: 0, targetReached: false }]), '');
   assert.match(errorsFor([{ ...result, expectedCountKind: 'prospect-pages' }]), /targetReached benötigt eine sichtbare Kartenzahl/);
   assert.match(errorsFor([result], [{ ...offer, store: 'Netto' }]), /passt nicht zum zugeordneten Markt/);
   const failedResult = {
