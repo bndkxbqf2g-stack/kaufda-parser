@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - 'scripts/**'
       - 'tests/**'
       - 'kaufda-parser.config.json'
       - 'package.json'
@@ -35,13 +36,15 @@ on:
         default: false
         required: true
   schedule:
-    # Bestehender Feed-Lauf täglich 05:15 UTC; separater Review-Lauf 07:15 UTC.
-    - cron: '15 5 * * *'
+    # GitHub-Cron ist UTC. Beide Trigger decken 08:15 Europe/Berlin im Winter/Sommer ab;
+    # select-workflow-scope.mjs lässt pro Datum genau den passenden Trigger laufen.
+    - cron: '15 6 * * *'
     - cron: '15 7 * * *'
 
 concurrency:
-  group: kaufda-offers
+  group: kaufda-offers-${{ github.ref }}
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: read
@@ -56,6 +59,7 @@ jobs:
       planning_date: ${{ steps.selection.outputs.planning_date }}
       run_scope: ${{ steps.selection.outputs.run_scope }}
       run_purpose: ${{ steps.selection.outputs.run_purpose }}
+      run_enabled: ${{ steps.selection.outputs.run_enabled }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -71,6 +75,8 @@ jobs:
         run: node scripts/select-workflow-scope.mjs
 
   test-and-validate:
+    needs: [select-markets]
+    if: needs.select-markets.outputs.run_enabled == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -84,6 +90,7 @@ jobs:
 
   parse-market:
     needs: [test-and-validate, select-markets]
+    if: needs.select-markets.outputs.run_enabled == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -140,6 +147,7 @@ jobs:
           NODE
           cat "generated/diagnostics/$MARKET_KEY.log" || true
       - name: Marktergebnis prüfen
+        id: verify
         if: steps.parse.outcome == 'success'
         env:
           MARKET_KEY: ${{ matrix.market }}
@@ -199,9 +207,12 @@ jobs:
           MARKET_KEY: ${{ matrix.market }}
         run: |
           rm -rf generated/upload
-          mkdir -p generated/upload/parts generated/upload/diagnostics
+          mkdir -p generated/upload/parts generated/upload/verified-parts generated/upload/diagnostics
           if [ -f "generated/parts/$MARKET_KEY.json" ]; then
             cp "generated/parts/$MARKET_KEY.json" "generated/upload/parts/$MARKET_KEY.json"
+          fi
+          if [ "${{ steps.verify.outcome }}" = "success" ] && [ -f "generated/parts/$MARKET_KEY.json" ]; then
+            cp "generated/parts/$MARKET_KEY.json" "generated/upload/verified-parts/$MARKET_KEY.json"
           fi
           for file in generated/diagnostics/$MARKET_KEY.*; do
             [ -f "$file" ] || continue
@@ -227,7 +238,7 @@ jobs:
 
   parser-review-report:
     needs: [parse-market, select-markets]
-    if: always() && needs.select-markets.outputs.assemble_feed == 'true'
+    if: always() && needs.select-markets.outputs.run_enabled == 'true' && needs.select-markets.outputs.assemble_feed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -258,6 +269,10 @@ jobs:
           RUN_PURPOSE: ${{ needs.select-markets.outputs.run_purpose }}
           PUBLISH_ENABLED: ${{ needs.select-markets.outputs.publish }}
         run: node scripts/build-review-report.mjs
+      - name: Korrektur-Übergabe für den Parser vorbereiten
+        id: correction_handoff
+        if: always()
+        run: node scripts/build-correction-handoff.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -265,10 +280,17 @@ jobs:
           path: generated/diagnostics/parser-review.json
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.correction_handoff.outcome == 'success'
+        with:
+          name: parser-correction-handoff-${{ github.run_id }}
+          path: generated/diagnostics/parser-correction-handoff.json
+          if-no-files-found: error
+          retention-days: 7
 
   verify-feed:
     needs: [parse-market, select-markets]
-    if: needs.select-markets.outputs.assemble_feed == 'true'
+    if: always() && needs.select-markets.outputs.run_enabled == 'true' && needs.select-markets.outputs.assemble_feed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -288,7 +310,7 @@ jobs:
         run: |
           date_args=()
           if [ -n "$TARGET_DATE" ]; then date_args=(--date "$TARGET_DATE"); fi
-          node src/cli.mjs merge --config kaufda-parser.config.json "${date_args[@]}" --input-dir generated/parts --output generated/offers.next.json
+          node src/cli.mjs merge --config kaufda-parser.config.json "${date_args[@]}" --input-dir generated/verified-parts --output generated/offers.next.json
       - name: Gesamtfeed prüfen
         env:
           TARGET_DATE: ${{ needs.select-markets.outputs.planning_date }}
@@ -306,8 +328,8 @@ jobs:
           retention-days: 1
 
   publish:
-    needs: [verify-feed, select-markets]
-    if: needs.select-markets.outputs.publish == 'true'
+    needs: [verify-feed, parser-review-report, select-markets]
+    if: needs.select-markets.outputs.run_enabled == 'true' && needs.select-markets.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -324,18 +346,26 @@ jobs:
           import fs from 'node:fs';
           const document = JSON.parse(fs.readFileSync('generated/offers.next.json', 'utf8'));
           const markets = Array.isArray(document.markets) ? document.markets : [];
-          const incompleteMarkets = markets.filter((market) => market?.completenessStatus !== 'complete');
-          const summaryComplete = document.summary?.completenessStatus === 'complete'
-            && document.summary?.incompleteMarketCount === 0;
-          if (!summaryComplete || incompleteMarkets.length > 0) {
+          const invalidFeed = document.summary?.completenessStatus === 'failed'
+            || markets.length === 0
+            || !Number.isInteger(document.summary?.foodOfferCount)
+            || document.summary.foodOfferCount < 1;
+          if (invalidFeed) {
             console.error(JSON.stringify({
-              message: 'Veröffentlichung gesperrt: der Gesamtfeed ist fachlich unvollständig.',
+              message: 'Veröffentlichung gesperrt: es gibt keinen erfolgreich validierten Feed mit mindestens einem Lebensmittelangebot.',
               completenessStatus: document.summary?.completenessStatus ?? null,
-              incompleteMarketCount: document.summary?.incompleteMarketCount ?? null,
-              incompleteMarkets: incompleteMarkets.map((market) => market?.marketKey ?? market?.market ?? 'unbekannt')
+              marketCount: markets.length,
+              foodOfferCount: document.summary?.foodOfferCount ?? null
             }, null, 2));
             process.exit(1);
           }
+          console.log(JSON.stringify({
+            message: 'Teilfeed wird nach Einzelangebots- und Schema-Prüfung veröffentlicht.',
+            completenessStatus: document.summary.completenessStatus,
+            incompleteMarketCount: document.summary.incompleteMarketCount ?? null,
+            missingMarketKeys: document.summary.missingMarketKeys ?? [],
+            foodOfferCount: document.summary.foodOfferCount
+          }, null, 2));
           NODE
       - run: mv generated/offers.next.json generated/offers.json
       - run: git diff --check

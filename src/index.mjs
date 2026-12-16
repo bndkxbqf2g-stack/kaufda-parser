@@ -3660,11 +3660,19 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
   const config = mergeConfig(configInput);
   const normalizedOffers = dedupeOffers(offers).map(selectPublishedOffer);
   const marketCount = results.length;
+  const presentMarketKeys = new Set(results.map((result) => result.marketKey).filter(Boolean));
+  const missingMarketKeys = config.markets.map((market) => market.key).filter((key) => !presentMarketKeys.has(key));
+  const expectedMarketCount = Math.max(config.markets.length, presentMarketKeys.size);
+  const incompleteResultCount = results.filter((result) => result.completenessStatus !== 'complete').length;
   const errorCount = results.filter((result) => (result.errors?.length ?? (result.error ? 1 : 0)) > 0).length;
-  const incompleteMarketCount = results.filter((result) => result.completenessStatus !== 'complete').length;
+  const incompleteMarketCount = incompleteResultCount + missingMarketKeys.length;
+  const successfulResultCount = results.filter((result) => !(result.errors?.length ?? (result.error ? 1 : 0)) && result.completenessStatus !== 'failed').length;
   const summary = {
     marketCount,
-    marketSuccessCount: results.filter((result) => !(result.errors?.length ?? (result.error ? 1 : 0)) && result.completenessStatus !== 'failed').length,
+    expectedMarketCount,
+    missingMarketCount: missingMarketKeys.length,
+    missingMarketKeys,
+    marketSuccessCount: successfulResultCount,
     recognizedOfferCount: results.reduce((sum, result) => sum + (result.recognizedOfferCount ?? result.recognizedCount ?? 0), 0),
     foodOfferCount: normalizedOffers.length,
     categoryOfferCount: normalizedOffers.length,
@@ -3678,7 +3686,7 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
     targetReachedCount: results.filter((result) => result.targetReached === true).length,
     incompleteMarketCount,
     errorCount,
-    completenessStatus: errorCount === marketCount || !marketCount ? 'failed' : incompleteMarketCount ? 'incomplete' : 'complete',
+    completenessStatus: successfulResultCount === 0 ? 'failed' : incompleteMarketCount ? 'incomplete' : 'complete',
     planningReadyOfferCount: normalizedOffers.filter((offer) => offer.planningStatus === 'ready').length,
     planningReviewOfferCount: normalizedOffers.filter((offer) => offer.planningStatus !== 'ready').length,
     reviewItemCount: results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0),
@@ -3707,9 +3715,8 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   const config = mergeConfig({ ...configInput, targetDate: planningDate });
-  if (documents.length !== config.markets.length) {
-    throw new Error(`Erwartet wurden ${config.markets.length} Marktdateien, erhalten wurden ${documents.length}.`);
-  }
+  if (!documents.length) throw new Error('Keine erfolgreich geprüfte Marktdatei vorhanden; der letzte veröffentlichte Feed bleibt erhalten.');
+  if (documents.length > config.markets.length) throw new Error(`Erwartet wurden höchstens ${config.markets.length} Marktdateien, erhalten wurden ${documents.length}.`);
   const configuredKeys = new Set(config.markets.map((market) => market.key));
   const documentsByMarket = new Map();
   documents.forEach((document, index) => {
@@ -3726,10 +3733,7 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
     documentsByMarket.set(marketKey, document);
   });
 
-  const missing = config.markets.map((market) => market.key).filter((key) => !documentsByMarket.has(key));
-  if (missing.length) throw new Error(`Marktdateien fehlen für: ${missing.join(', ')}.`);
-
-  const results = config.markets.map((configuredMarket) => {
+  const results = config.markets.filter((configuredMarket) => documentsByMarket.has(configuredMarket.key)).map((configuredMarket) => {
     const document = documentsByMarket.get(configuredMarket.key);
     return {
       ...document.markets[0],
@@ -3817,6 +3821,11 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (document?.contractVersion !== PWA_CONTRACT_VERSION) errors.push(`contractVersion muss ${PWA_CONTRACT_VERSION} sein.`);
   if (!isValidTimestamp(document?.fetchedAt)) errors.push('fetchedAt muss ein gültiger ISO-Zeitstempel sein.');
   if (!Number.isInteger(summary.marketCount) || summary.marketCount !== markets.length) errors.push('summary.marketCount stimmt nicht mit markets überein.');
+  if (summary.expectedMarketCount != null && (!Number.isInteger(summary.expectedMarketCount) || summary.expectedMarketCount < summary.marketCount)) errors.push('summary.expectedMarketCount ist ungültig.');
+  if (summary.missingMarketCount != null && (!Number.isInteger(summary.missingMarketCount) || summary.missingMarketCount < 0)) errors.push('summary.missingMarketCount ist ungültig.');
+  if (summary.missingMarketKeys != null && (!Array.isArray(summary.missingMarketKeys) || summary.missingMarketKeys.some((key) => typeof key !== 'string'))) errors.push('summary.missingMarketKeys ist ungültig.');
+  if (summary.missingMarketCount != null && Array.isArray(summary.missingMarketKeys) && summary.missingMarketCount !== summary.missingMarketKeys.length) errors.push('summary.missingMarketCount stimmt nicht mit missingMarketKeys überein.');
+  if (summary.expectedMarketCount != null && summary.missingMarketCount != null && summary.expectedMarketCount - summary.marketCount !== summary.missingMarketCount) errors.push('summary.expectedMarketCount stimmt nicht mit marketCount und missingMarketCount überein.');
   if (!Number.isInteger(summary.foodOfferCount) || summary.foodOfferCount !== offers.length) errors.push('summary.foodOfferCount stimmt nicht mit offers überein.');
   if (summary.categoryOfferCount != null && (!Number.isInteger(summary.categoryOfferCount) || summary.categoryOfferCount !== offers.length)) errors.push('summary.categoryOfferCount stimmt nicht mit offers überein.');
   if (!allowEmptyOffers && summary.foodOfferCount < 1) errors.push('Keine Lebensmittelangebote erkannt.');
@@ -3830,6 +3839,7 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
     : !offers.length ? 'empty' : readyCount === offers.length ? 'complete' : 'partial';
   if (summary.planningCompletenessStatus !== expectedPlanningStatus) errors.push('summary.planningCompletenessStatus stimmt nicht mit offers überein.');
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
+  if (summary.completenessStatus === 'complete' && ((summary.missingMarketCount ?? 0) > 0 || (summary.incompleteMarketCount ?? 0) > 0)) errors.push('Vollständiger Feed weist fehlende oder unvollständige Märkte aus.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
     const sourceErrors = ['primary', 'fallback'].flatMap((key) => {
@@ -3903,9 +3913,12 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
   const date = resolvePlanningDate(referenceTime);
   const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date });
   if (document?.summary?.completenessStatus !== 'complete') {
-    errors.push('Gesamtfeed ist nicht vollständig; der letzte geprüfte Feed muss beibehalten werden.');
+    warnings.push('Gesamtfeed ist teilweise abgedeckt; die enthaltenen Angebote bleiben einzeln nach Evidenzstatus gekennzeichnet. Fehlende Märkte oder Karten sind kein negatives Angebotsergebnis.');
   }
   const config = mergeConfig(configInput);
+  if (document?.summary?.expectedMarketCount != null && document.summary.expectedMarketCount !== config.markets.length) {
+    errors.push('summary.expectedMarketCount stimmt nicht mit der Parserkonfiguration überein.');
+  }
   const configuredMarkets = new Map(config.markets.map((market) => [market.key, market]));
   const marketByKey = new Map();
   for (const market of Array.isArray(document?.markets) ? document.markets : []) {
@@ -3917,31 +3930,43 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
     }
     if (marketByKey.has(key)) errors.push(`Doppelter Markt im Gesamtfeed: ${key}.`);
     marketByKey.set(key, market);
-    if (market.completenessStatus !== 'complete') {
-      errors.push(`${key}: Markt ist nicht vollständig abgedeckt; ein Teilfeed darf nicht veröffentlicht werden.`);
-    }
+    if (market.completenessStatus !== 'complete') warnings.push(`${key}: Marktabdeckung ist ${market.completenessStatus ?? 'unbekannt'}; positive Einzelangebote werden separat validiert.`);
     if (market.market !== marketLabel(expected) || market.store !== (expected.store ?? marketLabel(expected))) {
       errors.push(`${key}: Händler bzw. Marktname weicht von der Konfiguration ab.`);
     }
-    if (market.locationStatus !== 'matched' || matchVisibleLocation(market.visibleLocation, expected.location ?? config.location) !== 'matched') {
-      errors.push(`${key}: Der sichtbare Marktstandort ist nicht bestätigt.`);
+    if (market.locationStatus === 'mismatch' || (market.visibleLocation && matchVisibleLocation(market.visibleLocation, expected.location ?? config.location) === 'mismatch')) {
+      errors.push(`${key}: Der sichtbare Marktstandort widerspricht der Konfiguration.`);
+    } else if (market.locationStatus !== 'matched' || matchVisibleLocation(market.visibleLocation, expected.location ?? config.location) !== 'matched') {
+      warnings.push(`${key}: Der sichtbare Marktstandort ist nicht bestätigt; betroffene Angebote müssen prüfpflichtig bleiben.`);
     }
     if (!Number.isInteger(market.recognizedOfferCount) || market.recognizedOfferCount < 1) {
-      errors.push(`${key}: Keine sichtbare Karte mit Produkt und Preis erkannt.`);
+      warnings.push(`${key}: Keine sichtbare Karte mit Produkt und Preis erkannt; dies belegt kein negatives Angebotsergebnis.`);
     }
     if (market.expectedCountKind === 'cards') {
       if (!Number.isInteger(market.expectedCardCount) || market.expectedCardCount < 1
           || !Number.isInteger(market.loadedCardCount) || market.loadedCardCount < market.expectedCardCount
           || market.targetReached !== true) {
-        errors.push(`${key}: Das sichtbare Kartenziel ist nicht belegt oder wurde nicht erreicht.`);
+        warnings.push(`${key}: Das sichtbare Kartenziel ist nicht belegt oder wurde nicht erreicht.`);
       }
     } else if (market.targetReached === true) {
       errors.push(`${key}: targetReached benötigt eine sichtbare Kartenzahl als Ziel.`);
     }
   }
-  for (const key of configuredMarkets.keys()) {
-    if (!marketByKey.has(key)) errors.push(`Konfigurierter Markt fehlt im Gesamtfeed: ${key}.`);
+  const missingConfiguredMarkets = [...configuredMarkets.keys()].filter((key) => !marketByKey.has(key));
+  const actualIncompleteMarketCount = missingConfiguredMarkets.length
+    + [...marketByKey.values()].filter((market) => market.completenessStatus !== 'complete').length;
+  if (document?.summary?.missingMarketKeys != null) {
+    const declaredMissing = [...document.summary.missingMarketKeys].sort();
+    const actualMissing = [...missingConfiguredMarkets].sort();
+    if (JSON.stringify(declaredMissing) !== JSON.stringify(actualMissing)) errors.push('summary.missingMarketKeys stimmt nicht mit den fehlenden konfigurierten Märkten überein.');
   }
+  if (document?.summary?.missingMarketCount != null && document.summary.missingMarketCount !== missingConfiguredMarkets.length) {
+    errors.push('summary.missingMarketCount stimmt nicht mit den fehlenden konfigurierten Märkten überein.');
+  }
+  if (document?.summary?.incompleteMarketCount != null && document.summary.incompleteMarketCount !== actualIncompleteMarketCount) {
+    errors.push('summary.incompleteMarketCount stimmt nicht mit fehlenden und unvollständigen Märkten überein.');
+  }
+  if (missingConfiguredMarkets.length) warnings.push(`Konfigurierte Märkte fehlen im aktuellen Feed: ${missingConfiguredMarkets.join(', ')}.`);
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   for (const [index, offer] of offers.entries()) {
     if (!offer) continue;

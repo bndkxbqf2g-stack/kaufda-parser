@@ -2,8 +2,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const DAILY_FEED_SCHEDULE = '15 5 * * *';
-export const DAILY_REVIEW_SCHEDULE = '15 7 * * *';
+export const DAILY_LOCAL_RUN_SCHEDULES = ['15 6 * * *', '15 7 * * *'];
 
 const ALL_MARKETS = [
   'Lidl-Zellingen',
@@ -32,6 +31,15 @@ function planningDateForBerlin(now = new Date()) {
   return `${fields.year}-${fields.month}-${fields.day}`;
 }
 
+function berlinUtcOffsetHours(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).formatToParts(now);
+  const fields = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  const berlinAsUtc = Date.UTC(Number(fields.year), Number(fields.month) - 1, Number(fields.day), Number(fields.hour), Number(fields.minute));
+  return Math.round((berlinAsUtc - now.getTime()) / 3_600_000);
+}
+
 function validateTargetDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new Error('target_date muss das Format YYYY-MM-DD haben.');
@@ -53,14 +61,20 @@ export function resolveWorkflowScope({
 } = {}) {
   let scope = inputScope || 'netto';
   let purpose = eventName === 'push' ? 'push' : 'manual-single-market';
+  let runEnabled = true;
 
   if (eventName === 'schedule') {
-    if (eventSchedule === DAILY_FEED_SCHEDULE) {
+    if (DAILY_LOCAL_RUN_SCHEDULES.includes(eventSchedule)) {
+      const scheduledHourUtc = Number(eventSchedule.split(' ')[1]);
+      if (scheduledHourUtc + berlinUtcOffsetHours(now) !== 8) {
+        return {
+          marketKeys: [], assembleFeed: false, publish: false,
+          planningDate: targetDate ? validateTargetDate(targetDate) : planningDateForBerlin(now),
+          runScope: 'skip', runPurpose: 'outside-daily-0815-berlin-window', runEnabled: false
+        };
+      }
       scope = 'all';
-      purpose = 'daily-feed';
-    } else if (eventSchedule === DAILY_REVIEW_SCHEDULE) {
-      scope = 'all-check';
-      purpose = 'daily-nonpublishing-review';
+      purpose = 'daily-review-and-publish';
     } else {
       throw new Error(`Unbekannter Zeitplan für den Parserlauf: ${eventSchedule || '(leer)'}`);
     }
@@ -84,7 +98,8 @@ export function resolveWorkflowScope({
     publish: scope === 'all',
     planningDate,
     runScope: scope,
-    runPurpose: purpose
+    runPurpose: purpose,
+    runEnabled
   };
 }
 
@@ -104,7 +119,8 @@ function main() {
     `publish=${result.publish}`,
     `planning_date=${result.planningDate}`,
     `run_scope=${result.runScope}`,
-    `run_purpose=${result.runPurpose}`
+    `run_purpose=${result.runPurpose}`,
+    `run_enabled=${result.runEnabled}`
   ].join('\n') + '\n');
   console.log(JSON.stringify(result, null, 2));
 }

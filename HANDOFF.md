@@ -6,6 +6,10 @@ GitHub: `https://github.com/bndkxbqf2g-stack/kaufda-parser`
 Branch: `main`  
 Status: Remote-`main` enthält PR #2 und PR #3; lokale Workspace-Kopie kann noch auf `f606788` stehen und Änderungen als uncommitted anzeigen. Vor weiteren Änderungen zuerst den Stand abgleichen und lokale Diffs bewahren.
 
+## Aktuelle Betriebsregel (ersetzt ältere Veröffentlichungsangaben)
+
+Der auf `main` bestätigte Produktentscheid erlaubt validierte Teilfeeds: mindestens ein erfolgreich validierter Markt und mindestens ein gültiges Lebensmittelangebot reichen zur Veröffentlichung. Fehlende, fehlgeschlagene oder unvollständige Märkte werden mit Abdeckungsstatus ausgewiesen und gelten nicht als negative Angebotsauskunft. Einzelangebote müssen weiterhin ihre eigene Quellen-, Produkt-, Preis-, Packungs-, Standort- und Gültigkeitsprüfung bestehen; zweifelhafte Karten bleiben `needs-review`. Bei vollständig fehlgeschlagenem Lauf, ungültigem Dokument oder null validierten Angeboten bleibt der letzte Feed bestehen. Der kombinierte tägliche Review-/Veröffentlichungslauf ist auf 08:15 Europe/Berlin ausgelegt; Details und aktuelle Grenzen stehen im README und in den Repository-Regeln.
+
 ## Ziel
 
 Der Parser liest sichtbare öffentliche KaufDA-Angebote für fünf Märkte und veröffentlicht täglich `generated/offers.json` als maschinenlesbaren Vorschlagsfeed für Vorratskompass.
