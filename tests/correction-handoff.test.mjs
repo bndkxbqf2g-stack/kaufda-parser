@@ -36,3 +36,45 @@ test('correction handoff preserves source-bound parser findings without guessing
 test('correction handoff rejects an unknown review schema', () => {
   assert.throws(() => buildCorrectionHandoff({ markets: [] }), /unbekanntes Schema/);
 });
+
+test('correction handoff includes every unresolved candidate and avoids blocker duplicates', () => {
+  const blockerFingerprint = 'a'.repeat(64);
+  const candidateFingerprint = 'b'.repeat(64);
+  const handoff = buildCorrectionHandoff({
+    reportSchemaVersion: 'kaufda-parser-review/v1',
+    candidateCount: 2,
+    markets: [{
+      marketKey: 'Edeka-Zellingen',
+      reviewBlockers: [{
+        type: 'ambiguous-product-price-binding',
+        detail: 'Preisanker ist nicht eindeutig gebunden.',
+        candidateFingerprint: blockerFingerprint
+      }],
+      candidates: [
+        {
+          name: 'Kandidatin mit vorhandenem Blocker',
+          fingerprint: blockerFingerprint,
+          state: 'needs-review'
+        },
+        {
+          name: 'Lavazza Caffè Crema',
+          fingerprint: candidateFingerprint,
+          state: 'needs-review',
+          reasons: ['Packungsgröße fehlt.'],
+          fieldStatus: { product: 'visible', packSize: 'missing', imageProduct: 'not-required' },
+          sourceReference: { url: 'https://offers.example/card?token=private-value', pageNumber: 4 }
+        }
+      ]
+    }]
+  });
+
+  assert.equal(handoff.reviewCandidateCount, 2);
+  assert.equal(handoff.items.filter((item) => item.candidateFingerprint === blockerFingerprint).length, 1);
+  const candidate = handoff.items.find((item) => item.candidateFingerprint === candidateFingerprint);
+  assert.equal(candidate.kind, 'review-candidate');
+  assert.match(candidate.detail, /Lavazza Caffè Crema/);
+  assert.match(candidate.detail, /packSize=missing/);
+  assert.match(candidate.sourceReference.url, /redacted/);
+  assert.doesNotMatch(JSON.stringify(handoff), /private-value/);
+  assert.equal(handoff.automaticCorrectionCount, 0);
+});
