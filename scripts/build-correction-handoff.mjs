@@ -81,7 +81,40 @@ export function buildCorrectionHandoff(report = {}) {
         sourceReference: blocker.sourceReference
       });
     }
+
+    const alreadyRepresented = new Set(items
+      .filter((item) => item.marketKey === market.marketKey && item.candidateFingerprint)
+      .map((item) => item.candidateFingerprint));
+    for (const candidate of Array.isArray(market.candidates) ? market.candidates : []) {
+      if (!candidate || typeof candidate !== 'object') continue;
+      const fingerprint = candidate.fingerprint ?? candidate.candidateFingerprint;
+      if (typeof fingerprint === 'string' && alreadyRepresented.has(fingerprint)) continue;
+      const product = candidate.product ?? candidate.name ?? candidate.productDescription ?? 'Unbenannter Review-Kandidat';
+      const reasons = Array.isArray(candidate.reasons) ? candidate.reasons.join('; ') : candidate.reasons;
+      const uncertainFields = Object.entries(candidate.fieldStatus ?? {})
+        .filter(([, status]) => !['visible', 'verified', 'not-required'].includes(status))
+        .map(([field, status]) => `${field}=${status}`);
+      const detail = [
+        product,
+        candidate.state ?? candidate.status ?? candidate.reviewStatus,
+        reasons,
+        uncertainFields.length ? `Feldstatus: ${uncertainFields.join(', ')}` : null
+      ].filter(Boolean).join(' — ');
+      add({
+        marketKey: market.marketKey,
+        kind: 'review-candidate',
+        detail,
+        candidateFingerprint: fingerprint,
+        sourceReference: candidate.sourceReference ?? {
+          url: candidate.sourcePage ?? candidate.sourceUrl,
+          pageNumber: candidate.sourcePageNumber
+        }
+      });
+      if (typeof fingerprint === 'string') alreadyRepresented.add(fingerprint);
+    }
   }
+
+  const reviewCandidateCount = report.markets.reduce((total, market) => total + (Array.isArray(market?.candidates) ? market.candidates.length : 0), 0);
 
   return {
     handoffSchemaVersion: 'kaufda-parser-correction-handoff/v1',
@@ -102,6 +135,7 @@ export function buildCorrectionHandoff(report = {}) {
     automaticCorrections: [],
     automaticCorrectionCount: 0,
     manualReviewCount: items.length,
+    reviewCandidateCount,
     reviewReportContainsAllCandidates: true,
     items
   };
