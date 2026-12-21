@@ -3772,11 +3772,13 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
 export function validatePublishableFeed(document) {
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   const markets = Array.isArray(document?.markets) ? document.markets : [];
+  const planningDate = berlinDateOnly(document?.fetchedAt);
   const readyOffers = offers.filter((offer) =>
     offer?.planningStatus === 'ready'
     && offer?.status === 'verified'
     && offer?.marketLocationStatus === 'matched'
     && isPlanningReadyClassification(offer?.classification)
+    && (!planningDate || !isOutsideOfferPeriod(offer, planningDate))
   );
   const errors = [];
   if (!document || document.schemaVersion !== SCHEMA_VERSION) errors.push('schemaVersion ist ungültig.');

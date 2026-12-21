@@ -109,6 +109,17 @@ test('Veröffentlichungsfreigabe verlangt mindestens ein planungsbereites Lebens
     }]
   };
   assert.equal(validatePublishableFeed(ready).valid, true);
+
+  const staleReady = {
+    ...ready,
+    fetchedAt: '2026-12-21T12:00:00.000Z',
+    offers: [{
+      ...ready.offers[0],
+      validFrom: '2026-12-20',
+      validUntil: '2026-12-20'
+    }]
+  };
+  assert.equal(validatePublishableFeed(staleReady).valid, false);
 });
 
 test('historische Frischeausnahme verlangt einen expliziten Planungstag', () => {
