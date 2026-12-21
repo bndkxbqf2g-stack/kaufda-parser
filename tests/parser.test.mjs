@@ -2568,6 +2568,49 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   assert.match(failureDetails, /kaufda-fallback: Kein sichtbarer Angebotsreiter/);
 });
 
+test('Verify sperrt einen Feed mit veraltetem fetchedAt für den Planungstag', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured] });
+  const fetchedAt = '2026-12-18T13:49:39.898Z';
+  const assessment = assessOffer({
+    ...fixture.cards[0],
+    validFrom: '2026-12-18',
+    validUntil: '2026-12-21'
+  }, configured, config, fetchedAt);
+  const planningOffer = { ...assessment.offer, marketLocationStatus: 'matched' };
+  const result = {
+    market: configured.label,
+    marketKey: configured.key,
+    store: configured.store,
+    visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach',
+    locationStatus: 'matched',
+    completenessStatus: 'complete',
+    loadedCardCount: 1,
+    recognizedOfferCount: 1,
+    expectedCountKind: 'cards',
+    expectedCardCount: 1,
+    targetReached: true,
+    errors: []
+  };
+  const document = buildOffersDocument({ config, results: [result], offers: [planningOffer], fetchedAt });
+  assert.match(
+    validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-12-21', requireFreshFetchedAt: true }).errors.join(' '),
+    /nicht frisch genug/
+  );
+  assert.equal(
+    validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-12-19' }).valid,
+    true
+  );
+  assert.throws(
+    () => mergeMarketDocuments(config, [document], '2026-12-21', { requireFreshFetchedAt: true }),
+    /nicht frisch genug/
+  );
+  assert.equal(
+    mergeMarketDocuments(config, [document], '2026-12-21', { requireFreshFetchedAt: false }).offers.length,
+    1
+  );
+});
+
 test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify erhalten', () => {
   const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
   const config = mergeConfig({ markets: [configured], targetDate: '2026-11-30' });

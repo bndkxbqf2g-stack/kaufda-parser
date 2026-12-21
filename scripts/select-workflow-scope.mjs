@@ -59,8 +59,11 @@ export function resolveWorkflowScope({
   targetDate = '',
   now = new Date()
 } = {}) {
+  if (eventName === 'push') {
+    throw new Error('Push-Trigger sind für KaufDA-Angebotsläufe deaktiviert; nur schedule oder workflow_dispatch sind zulässig.');
+  }
   let scope = inputScope || 'netto';
-  let purpose = eventName === 'push' ? 'push' : 'manual-single-market';
+  let purpose = 'manual-single-market';
   let runEnabled = true;
 
   if (eventName === 'schedule') {

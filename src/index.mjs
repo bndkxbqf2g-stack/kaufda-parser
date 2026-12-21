@@ -270,6 +270,11 @@ export function resolvePlanningDate(referenceTime = new Date()) {
 
 const kaufdaCalendarDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin', dateStyle: 'short' });
 
+export function berlinDateOnly(value) {
+  if (!isValidTimestamp(value)) return null;
+  return kaufdaCalendarDate.format(new Date(value));
+}
+
 function isOutsideOfferPeriod(offer, date) {
   const end = offer.validUntil ?? offer.validTo;
   return (end != null && end < date) || (offer.validFrom != null && offer.validFrom > date);
@@ -3717,7 +3722,7 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
   };
 }
 
-export function mergeMarketDocuments(configInput, documents = [], targetDate = null) {
+export function mergeMarketDocuments(configInput, documents = [], targetDate = null, { requireFreshFetchedAt = false } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   const config = mergeConfig({ ...configInput, targetDate: planningDate });
@@ -3726,7 +3731,7 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
   const configuredKeys = new Set(config.markets.map((market) => market.key));
   const documentsByMarket = new Map();
   documents.forEach((document, index) => {
-    const validation = validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate });
+    const validation = validateOutputDocument(document, { allowEmptyOffers: true, targetDate: planningDate, requireFreshFetchedAt });
     if (!validation.valid) {
       throw new Error(`Marktdatei ${index + 1} ist ungültig: ${validation.errors.join('; ')}`);
     }
@@ -3753,7 +3758,7 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
     offers: results.flatMap((result) => result.offers),
     fetchedAt: new Date().toISOString()
   });
-  const validation = validateFullOutputDocument(merged, config, planningDate);
+  const validation = validateFullOutputDocument(merged, config, planningDate, { requireFreshFetchedAt });
   if (!validation.valid) throw new Error(`Zusammengeführter Gesamtfeed ist ungültig: ${validation.errors.join('; ')}`);
   return merged;
 }
@@ -3817,7 +3822,7 @@ export function validateConfig(configInput) {
   return { valid: errors.length === 0, errors, config };
 }
 
-export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null } = {}) {
+export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null, requireFreshFetchedAt = false } = {}) {
   const summary = document?.summary ?? {};
   const errors = [];
   const offers = Array.isArray(document?.offers) ? document.offers : [];
@@ -3826,6 +3831,21 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (document?.schemaVersion !== SCHEMA_VERSION) errors.push(`schemaVersion muss ${SCHEMA_VERSION} sein.`);
   if (document?.contractVersion !== PWA_CONTRACT_VERSION) errors.push(`contractVersion muss ${PWA_CONTRACT_VERSION} sein.`);
   if (!isValidTimestamp(document?.fetchedAt)) errors.push('fetchedAt muss ein gültiger ISO-Zeitstempel sein.');
+  const planningDate = targetDate == null ? null : parseTargetDate(targetDate);
+  if (targetDate != null && !planningDate) errors.push('targetDate muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+  if (requireFreshFetchedAt && planningDate && isValidTimestamp(document?.fetchedAt)) {
+    const fetchedDate = berlinDateOnly(document.fetchedAt);
+    if (!fetchedDate) {
+      errors.push('fetchedAt kann nicht in die Europe/Berlin-Zeitzone aufgelöst werden.');
+    } else {
+      const fetchedDay = new Date(`${fetchedDate}T00:00:00.000Z`);
+      const planningDay = new Date(`${planningDate}T00:00:00.000Z`);
+      const ageDays = (planningDay.getTime() - fetchedDay.getTime()) / 86_400_000;
+      if (!Number.isFinite(ageDays) || ageDays < 0 || ageDays > 1) {
+        errors.push(`fetchedAt ${document.fetchedAt} ist für den Planungstag ${planningDate} nicht frisch genug.`);
+      }
+    }
+  }
   if (!Number.isInteger(summary.marketCount) || summary.marketCount !== markets.length) errors.push('summary.marketCount stimmt nicht mit markets überein.');
   if (summary.expectedMarketCount != null && (!Number.isInteger(summary.expectedMarketCount) || summary.expectedMarketCount < summary.marketCount)) errors.push('summary.expectedMarketCount ist ungültig.');
   if (summary.missingMarketCount != null && (!Number.isInteger(summary.missingMarketCount) || summary.missingMarketCount < 0)) errors.push('summary.missingMarketCount ist ungültig.');
@@ -3868,8 +3888,6 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
     }
   });
   const marketByKey = new Map(markets.map((market) => [market?.marketKey, market]));
-  const planningDate = targetDate == null ? null : parseTargetDate(targetDate);
-  if (targetDate != null && !planningDate) errors.push('targetDate muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   offers.forEach((offer, index) => {
     const prefix = `offers[${index}]`;
     if (!offer || typeof offer !== 'object') {
@@ -3915,9 +3933,9 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export function validateFullOutputDocument(document, configInput, referenceTime = new Date()) {
+export function validateFullOutputDocument(document, configInput, referenceTime = new Date(), { requireFreshFetchedAt = false } = {}) {
   const date = resolvePlanningDate(referenceTime);
-  const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date });
+  const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date, requireFreshFetchedAt });
   if (document?.summary?.completenessStatus !== 'complete') {
     warnings.push('Gesamtfeed ist teilweise abgedeckt; die enthaltenen Angebote bleiben einzeln nach Evidenzstatus gekennzeichnet. Fehlende Märkte oder Karten sind kein negatives Angebotsergebnis.');
   }

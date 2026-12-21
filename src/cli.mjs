@@ -35,6 +35,7 @@ Beispiele:
   node src/cli.mjs parse --config kaufda-parser.config.json --date 2026-11-30 --output generated/offers.json
   node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --input-dir generated/parts --output generated/offers.next.json
   node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
+  node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --allow-stale-historical --input generated/offers.next.json
   node src/cli.mjs merge --config kaufda-parser.config.json --input-dir generated/parts --output generated/offers.next.json
   node src/cli.mjs verify --input generated/offers.json
   node src/cli.mjs parse --market Aldi-Sued --headed
@@ -152,9 +153,10 @@ async function main() {
     }
     const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
     if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
+    const requireFreshFetchedAt = !options['allow-stale-historical'];
     const result = options['allow-empty']
-      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate })
-      : validateFullOutputDocument(document, config, targetDate);
+      ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate, requireFreshFetchedAt })
+      : validateFullOutputDocument(document, config, targetDate, { requireFreshFetchedAt });
     result.warnings.forEach((warning) => console.warn(`Warnung: ${warning}`));
     if (!result.valid) {
       console.error(result.errors.join('\n'));
@@ -173,7 +175,8 @@ async function main() {
     const inputDirectory = path.resolve(options['input-dir'] ?? path.join(config.output.directory, 'parts'));
     const inputFiles = (await fs.readdir(inputDirectory)).filter((name) => name.endsWith('.json')).sort();
     const documents = await Promise.all(inputFiles.map(async (name) => JSON.parse(await fs.readFile(path.join(inputDirectory, name), 'utf8'))));
-    const document = mergeMarketDocuments(config, documents, targetDate);
+    const requireFreshFetchedAt = !options['allow-stale-historical'];
+    const document = mergeMarketDocuments(config, documents, targetDate, { requireFreshFetchedAt });
     const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     await fs.writeFile(outputPath, `${JSON.stringify(document, null, 2)}\n`, 'utf8');

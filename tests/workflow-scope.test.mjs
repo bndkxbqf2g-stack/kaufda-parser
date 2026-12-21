@@ -59,6 +59,13 @@ test('unknown scheduled cron fails closed', () => {
   assert.throws(() => resolveWorkflowScope({ eventName: 'schedule', eventSchedule: '15 5 * * *' }), /Unbekannter Zeitplan/);
 });
 
+test('push-trigger is rejected instead of starting a feed run', () => {
+  assert.throws(
+    () => resolveWorkflowScope({ eventName: 'push', refName: 'main', now: new Date('2026-12-16T07:15:30Z') }),
+    /Push-Trigger sind/
+  );
+});
+
 test('planning date rejects invalid calendar days and defaults in Berlin time', () => {
   assert.throws(() => resolveWorkflowScope({ eventName: 'workflow_dispatch', inputScope: 'all-check', targetDate: '2026-02-30', refName: 'main' }), /gültiger Kalendertag/);
   assert.equal(resolveWorkflowScope({ eventName: 'schedule', eventSchedule: '15 7 * * *', now: new Date('2026-12-09T23:30:00Z') }).planningDate, '2026-12-10');
