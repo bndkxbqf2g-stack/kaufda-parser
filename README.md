@@ -151,7 +151,10 @@ Ein weiterer Kachellauf vom `2026-11-26` für dieselbe sichtbare Kaufland-Filial
 
 Der Workflow:
 
+Der Workflow startet ausschließlich über Zeitplan oder `workflow_dispatch`; Push-Events lösen keinen Angebotslauf aus.
+
 1. installiert die Abhängigkeiten und führt die Unit-Tests aus;
+   Live-Verifikation prüft zusätzlich, dass `fetchedAt` höchstens einen Kalendertag hinter dem Berliner Planungstag liegt;
 2. installiert Chromium für Playwright;
 3. liest die sichtbaren Angebotskacheln im reproduzierbaren Browserlayout und bestätigt den Produktnamen zusätzlich per OCR aus dem Originalbild;
 4. öffnet für erkannte Kategorie-Karten die verlinkte öffentliche KaufDA-Detailansicht;

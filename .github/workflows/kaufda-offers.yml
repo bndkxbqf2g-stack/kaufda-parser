@@ -1,16 +1,6 @@
 name: KaufDA-Angebote aktualisieren
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'kaufda-parser.config.json'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/kaufda-offers.yml'
   workflow_dispatch:
     inputs:
       scope:
@@ -87,6 +77,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: node src/cli.mjs validate --config kaufda-parser.config.json
+      - run: npm audit --omit=dev --audit-level=high --no-fund
 
   parse-market:
     needs: [test-and-validate, select-markets]
