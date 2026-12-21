@@ -17,3 +17,10 @@ export function parseCliArgs(argv = []) {
   }
   return result;
 }
+
+export function requireExplicitHistoricalDate(options = {}) {
+  if (options['allow-stale-historical'] && options.date == null) {
+    throw new Error('--allow-stale-historical darf nur zusammen mit --date für einen historischen Lauf verwendet werden.');
+  }
+  return !options['allow-stale-historical'];
+}

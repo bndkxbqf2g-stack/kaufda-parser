@@ -46,7 +46,7 @@ import {
   validateOutputDocument
 } from '../src/index.mjs';
 import { extractTesseractLines, fetchTrustedImage, matchImageProductName, originalImageUrl } from '../src/image-ocr.mjs';
-import { parseCliArgs } from '../src/cli-args.mjs';
+import { parseCliArgs, requireExplicitHistoricalDate } from '../src/cli-args.mjs';
 
 const schema = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas', 'vorratskompass-offers-v1.schema.json'), 'utf8'));
 const schemaValidator = new Ajv2020({ allErrors: true, strict: false });
@@ -79,6 +79,16 @@ test('CLI erkennt ein alleinstehendes Flag am Argumentende', () => {
     _: ['parse'],
     'debug-spread': '41'
   });
+});
+
+test('historische Frischeausnahme verlangt einen expliziten Planungstag', () => {
+  assert.throws(
+    () => requireExplicitHistoricalDate({ 'allow-stale-historical': true }),
+    /nur zusammen mit --date/
+  );
+  assert.equal(requireExplicitHistoricalDate({ date: '2026-11-30', 'allow-stale-historical': true }), false);
+  assert.equal(requireExplicitHistoricalDate({ date: '2026-11-30' }), true);
+  assert.equal(requireExplicitHistoricalDate({}), true);
 });
 
 test('Expliziter Planungstag ist ein gültiger Kalendertag ohne Zeitzonenverschiebung', () => {
