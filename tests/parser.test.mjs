@@ -43,7 +43,8 @@ import {
   runParser,
   validateConfig,
   validateFullOutputDocument,
-  validateOutputDocument
+  validateOutputDocument,
+  validatePublishableFeed
 } from '../src/index.mjs';
 import { extractTesseractLines, fetchTrustedImage, matchImageProductName, originalImageUrl } from '../src/image-ocr.mjs';
 import { parseCliArgs, requireExplicitHistoricalDate } from '../src/cli-args.mjs';
@@ -79,6 +80,35 @@ test('CLI erkennt ein alleinstehendes Flag am Argumentende', () => {
     _: ['parse'],
     'debug-spread': '41'
   });
+});
+
+test('Veröffentlichungsfreigabe verlangt mindestens ein planungsbereites Lebensmittelangebot', () => {
+  const base = {
+    schemaVersion: 'kaufda-offers/v2',
+    contractVersion: 'vorratskompass-offers/v1',
+    summary: { completenessStatus: 'incomplete', foodOfferCount: 1, planningReadyOfferCount: 0 },
+    markets: [{ marketKey: 'Lidl-Zellingen' }],
+    offers: [{
+      planningStatus: 'needs-review',
+      status: 'needs-review',
+      marketLocationStatus: 'matched',
+      classification: { label: 'food', confidence: 'low' }
+    }]
+  };
+  assert.equal(validatePublishableFeed(base).valid, false);
+  assert.match(validatePublishableFeed(base).errors.join(' '), /planningStatus=ready/);
+
+  const ready = {
+    ...base,
+    summary: { ...base.summary, planningReadyOfferCount: 1 },
+    offers: [{
+      planningStatus: 'ready',
+      status: 'verified',
+      marketLocationStatus: 'matched',
+      classification: { label: 'food', confidence: 'high' }
+    }]
+  };
+  assert.equal(validatePublishableFeed(ready).valid, true);
 });
 
 test('historische Frischeausnahme verlangt einen expliziten Planungstag', () => {

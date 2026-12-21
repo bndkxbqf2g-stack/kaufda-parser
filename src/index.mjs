@@ -3769,6 +3769,25 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
   return merged;
 }
 
+export function validatePublishableFeed(document) {
+  const offers = Array.isArray(document?.offers) ? document.offers : [];
+  const markets = Array.isArray(document?.markets) ? document.markets : [];
+  const readyOffers = offers.filter((offer) =>
+    offer?.planningStatus === 'ready'
+    && offer?.status === 'verified'
+    && offer?.marketLocationStatus === 'matched'
+    && isPlanningReadyClassification(offer?.classification)
+  );
+  const errors = [];
+  if (!document || document.schemaVersion !== SCHEMA_VERSION) errors.push('schemaVersion ist ungültig.');
+  if (!document || document.contractVersion !== PWA_CONTRACT_VERSION) errors.push('contractVersion ist ungültig.');
+  if (document?.summary?.completenessStatus === 'failed') errors.push('Der Gesamtfeed ist vollständig fehlgeschlagen.');
+  if (markets.length < 1) errors.push('Es gibt keinen erfolgreich validierten Markt.');
+  if (offers.length < 1) errors.push('Es gibt kein validiertes Lebensmittelangebot.');
+  if (readyOffers.length < 1) errors.push('Es gibt kein Lebensmittelangebot mit planningStatus=ready.');
+  return { valid: errors.length === 0, readyOfferCount: readyOffers.length, errors };
+}
+
 export function validateConfig(configInput) {
   const config = mergeConfig(configInput);
   const errors = [];

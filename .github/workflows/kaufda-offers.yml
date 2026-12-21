@@ -335,15 +335,14 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+          const { validatePublishableFeed } = await import('./src/index.mjs');
           const document = JSON.parse(fs.readFileSync('generated/offers.next.json', 'utf8'));
           const markets = Array.isArray(document.markets) ? document.markets : [];
-          const invalidFeed = document.summary?.completenessStatus === 'failed'
-            || markets.length === 0
-            || !Number.isInteger(document.summary?.foodOfferCount)
-            || document.summary.foodOfferCount < 1;
-          if (invalidFeed) {
+          const publication = validatePublishableFeed(document);
+          if (!publication.valid) {
             console.error(JSON.stringify({
-              message: 'Veröffentlichung gesperrt: es gibt keinen erfolgreich validierten Feed mit mindestens einem Lebensmittelangebot.',
+              message: 'Veröffentlichung gesperrt.',
+              errors: publication.errors,
               completenessStatus: document.summary?.completenessStatus ?? null,
               marketCount: markets.length,
               foodOfferCount: document.summary?.foodOfferCount ?? null
@@ -355,7 +354,8 @@ jobs:
             completenessStatus: document.summary.completenessStatus,
             incompleteMarketCount: document.summary.incompleteMarketCount ?? null,
             missingMarketKeys: document.summary.missingMarketKeys ?? [],
-            foodOfferCount: document.summary.foodOfferCount
+            foodOfferCount: document.summary.foodOfferCount,
+            readyOfferCount: publication.readyOfferCount
           }, null, 2));
           NODE
       - run: mv generated/offers.next.json generated/offers.json
