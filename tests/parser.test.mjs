@@ -534,7 +534,7 @@ test('prüfpflichtige Prospektkarten behalten ihre Seitenbelege und Gesamtzahl',
   });
   assert.equal(document.summary.reviewItemCount, 33);
   assert.equal(document.summary.reviewItemsTruncated, true);
-  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30', requireFreshFetchedAt: false }).valid, true);
 });
 
 test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsbereit frei', () => {
@@ -2510,18 +2510,18 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
 
   assert.equal(validateOutputDocument(kauflandDocument).valid, false);
   assert.equal(validateOutputDocument(kauflandDocument, { allowEmptyOffers: true }).valid, true);
-  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument]);
+  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument], '2026-11-19', { requireFreshFetchedAt: false });
   assert.equal(withEmptyMarket.summary.completenessStatus, 'incomplete');
   assert.deepEqual(withEmptyMarket.summary.missingMarketKeys, []);
   assert.equal(withEmptyMarket.markets.length, 2);
-  assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt).valid, true);
-  const missingMarket = mergeMarketDocuments(config, [lidlDocument]);
+  assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).valid, true);
+  const missingMarket = mergeMarketDocuments(config, [lidlDocument], '2026-11-19', { requireFreshFetchedAt: false });
   assert.equal(missingMarket.summary.marketCount, 1);
   assert.equal(missingMarket.summary.expectedMarketCount, 2);
   assert.equal(missingMarket.summary.missingMarketCount, 1);
   assert.deepEqual(missingMarket.summary.missingMarketKeys, ['Kaufland-Wuerzburg']);
-  assert.equal(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).valid, true);
-  assert.match(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).warnings.join(' '), /Kaufland-Wuerzburg/);
+  assert.equal(validateFullOutputDocument(missingMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).valid, true);
+  assert.match(validateFullOutputDocument(missingMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).warnings.join(' '), /Kaufland-Wuerzburg/);
   assert.throws(() => mergeMarketDocuments(config, []), /Keine erfolgreich geprüfte Marktdatei/);
 });
 
@@ -2648,7 +2648,7 @@ test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify er
 
   const merged = mergeMarketDocuments(config, [document], '2026-11-30');
   assert.equal(merged.offers[0].planningStatus, 'ready');
-  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29'), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
+  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29', { requireFreshFetchedAt: false }), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
 });
 
 test('Einzelmarktlauf darf den konfigurierten Gesamtfeed nicht überschreiben', () => {
