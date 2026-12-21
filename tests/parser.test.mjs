@@ -43,10 +43,11 @@ import {
   runParser,
   validateConfig,
   validateFullOutputDocument,
-  validateOutputDocument
+  validateOutputDocument,
+  validatePublishableFeed
 } from '../src/index.mjs';
 import { extractTesseractLines, fetchTrustedImage, matchImageProductName, originalImageUrl } from '../src/image-ocr.mjs';
-import { parseCliArgs } from '../src/cli-args.mjs';
+import { parseCliArgs, requireExplicitHistoricalDate } from '../src/cli-args.mjs';
 
 const schema = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'schemas', 'vorratskompass-offers-v1.schema.json'), 'utf8'));
 const schemaValidator = new Ajv2020({ allErrors: true, strict: false });
@@ -79,6 +80,56 @@ test('CLI erkennt ein alleinstehendes Flag am Argumentende', () => {
     _: ['parse'],
     'debug-spread': '41'
   });
+});
+
+test('Veröffentlichungsfreigabe verlangt mindestens ein planungsbereites Lebensmittelangebot', () => {
+  const base = {
+    schemaVersion: 'kaufda-offers/v2',
+    contractVersion: 'vorratskompass-offers/v1',
+    summary: { completenessStatus: 'incomplete', foodOfferCount: 1, planningReadyOfferCount: 0 },
+    markets: [{ marketKey: 'Lidl-Zellingen' }],
+    offers: [{
+      planningStatus: 'needs-review',
+      status: 'needs-review',
+      marketLocationStatus: 'matched',
+      classification: { label: 'food', confidence: 'low' }
+    }]
+  };
+  assert.equal(validatePublishableFeed(base).valid, false);
+  assert.match(validatePublishableFeed(base).errors.join(' '), /planningStatus=ready/);
+
+  const ready = {
+    ...base,
+    summary: { ...base.summary, planningReadyOfferCount: 1 },
+    offers: [{
+      planningStatus: 'ready',
+      status: 'verified',
+      marketLocationStatus: 'matched',
+      classification: { label: 'food', confidence: 'high' }
+    }]
+  };
+  assert.equal(validatePublishableFeed(ready).valid, true);
+
+  const staleReady = {
+    ...ready,
+    fetchedAt: '2026-12-21T12:00:00.000Z',
+    offers: [{
+      ...ready.offers[0],
+      validFrom: '2026-12-20',
+      validUntil: '2026-12-20'
+    }]
+  };
+  assert.equal(validatePublishableFeed(staleReady).valid, false);
+});
+
+test('historische Frischeausnahme verlangt einen expliziten Planungstag', () => {
+  assert.throws(
+    () => requireExplicitHistoricalDate({ 'allow-stale-historical': true }),
+    /nur zusammen mit --date/
+  );
+  assert.equal(requireExplicitHistoricalDate({ date: '2026-11-30', 'allow-stale-historical': true }), false);
+  assert.equal(requireExplicitHistoricalDate({ date: '2026-11-30' }), true);
+  assert.equal(requireExplicitHistoricalDate({}), true);
 });
 
 test('Expliziter Planungstag ist ein gültiger Kalendertag ohne Zeitzonenverschiebung', () => {
@@ -524,7 +575,7 @@ test('prüfpflichtige Prospektkarten behalten ihre Seitenbelege und Gesamtzahl',
   });
   assert.equal(document.summary.reviewItemCount, 33);
   assert.equal(document.summary.reviewItemsTruncated, true);
-  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30' }).valid, true);
+  assert.equal(validateOutputDocument(document, { allowEmptyOffers: true, targetDate: '2026-11-30', requireFreshFetchedAt: false }).valid, true);
 });
 
 test('ALDI SÜD gibt variable oder fehlende Packungsgrößen nicht planungsbereit frei', () => {
@@ -2500,18 +2551,18 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
 
   assert.equal(validateOutputDocument(kauflandDocument).valid, false);
   assert.equal(validateOutputDocument(kauflandDocument, { allowEmptyOffers: true }).valid, true);
-  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument]);
+  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument], '2026-11-19', { requireFreshFetchedAt: false });
   assert.equal(withEmptyMarket.summary.completenessStatus, 'incomplete');
   assert.deepEqual(withEmptyMarket.summary.missingMarketKeys, []);
   assert.equal(withEmptyMarket.markets.length, 2);
-  assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt).valid, true);
-  const missingMarket = mergeMarketDocuments(config, [lidlDocument]);
+  assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).valid, true);
+  const missingMarket = mergeMarketDocuments(config, [lidlDocument], '2026-11-19', { requireFreshFetchedAt: false });
   assert.equal(missingMarket.summary.marketCount, 1);
   assert.equal(missingMarket.summary.expectedMarketCount, 2);
   assert.equal(missingMarket.summary.missingMarketCount, 1);
   assert.deepEqual(missingMarket.summary.missingMarketKeys, ['Kaufland-Wuerzburg']);
-  assert.equal(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).valid, true);
-  assert.match(validateFullOutputDocument(missingMarket, config, fixture.capturedAt).warnings.join(' '), /Kaufland-Wuerzburg/);
+  assert.equal(validateFullOutputDocument(missingMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).valid, true);
+  assert.match(validateFullOutputDocument(missingMarket, config, fixture.capturedAt, { requireFreshFetchedAt: false }).warnings.join(' '), /Kaufland-Wuerzburg/);
   assert.throws(() => mergeMarketDocuments(config, []), /Keine erfolgreich geprüfte Marktdatei/);
 });
 
@@ -2638,7 +2689,7 @@ test('Expliziter Planungstag bleibt durch Angebotserzeugung, Merge und Verify er
 
   const merged = mergeMarketDocuments(config, [document], '2026-11-30');
   assert.equal(merged.offers[0].planningStatus, 'ready');
-  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29'), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
+  assert.throws(() => mergeMarketDocuments(config, [document], '2026-11-29', { requireFreshFetchedAt: false }), /Marktdatei 1 ist ungültig.*außerhalb seiner Gültigkeit/);
 });
 
 test('Einzelmarktlauf darf den konfigurierten Gesamtfeed nicht überschreiben', () => {

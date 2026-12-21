@@ -29,6 +29,10 @@ node src/cli.mjs merge --config kaufda-parser.config.json --date 2026-11-30 --in
 node src/cli.mjs verify --config kaufda-parser.config.json --date 2026-11-30 --input generated/offers.next.json
 ```
 
+Live-Verifikation verlangt frische `fetchedAt`-Werte. Für bewusste Archivprüfungen kann
+`--allow-stale-historical` zusammen mit einem expliziten `--date` verwendet werden; ohne Datum
+wird die Ausnahmeregel abgewiesen.
+
 ## Konfigurierte Bezugsquellen
 
 Die Konfiguration enthält die gewünschten öffentlichen Suchseiten für:

@@ -3722,7 +3722,7 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
   };
 }
 
-export function mergeMarketDocuments(configInput, documents = [], targetDate = null, { requireFreshFetchedAt = false } = {}) {
+export function mergeMarketDocuments(configInput, documents = [], targetDate = null, { requireFreshFetchedAt = true } = {}) {
   const planningDate = targetDate == null ? resolvePlanningDate() : parseTargetDate(targetDate);
   if (!planningDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
   const config = mergeConfig({ ...configInput, targetDate: planningDate });
@@ -3752,15 +3752,42 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
       reviewItems: document.reviewItems ?? []
     };
   });
+  const mergedFetchedAt = documents
+    .map((document) => document?.fetchedAt)
+    .filter(isValidTimestamp)
+    .reduce((latest, value) => {
+      return new Date(value).getTime() > new Date(latest).getTime() ? value : latest;
+    }, documents.find((document) => isValidTimestamp(document?.fetchedAt))?.fetchedAt);
   const merged = buildOffersDocument({
     config,
     results,
     offers: results.flatMap((result) => result.offers),
-    fetchedAt: new Date().toISOString()
+    fetchedAt: mergedFetchedAt
   });
   const validation = validateFullOutputDocument(merged, config, planningDate, { requireFreshFetchedAt });
   if (!validation.valid) throw new Error(`Zusammengeführter Gesamtfeed ist ungültig: ${validation.errors.join('; ')}`);
   return merged;
+}
+
+export function validatePublishableFeed(document) {
+  const offers = Array.isArray(document?.offers) ? document.offers : [];
+  const markets = Array.isArray(document?.markets) ? document.markets : [];
+  const planningDate = berlinDateOnly(document?.fetchedAt);
+  const readyOffers = offers.filter((offer) =>
+    offer?.planningStatus === 'ready'
+    && offer?.status === 'verified'
+    && offer?.marketLocationStatus === 'matched'
+    && isPlanningReadyClassification(offer?.classification)
+    && (!planningDate || !isOutsideOfferPeriod(offer, planningDate))
+  );
+  const errors = [];
+  if (!document || document.schemaVersion !== SCHEMA_VERSION) errors.push('schemaVersion ist ungültig.');
+  if (!document || document.contractVersion !== PWA_CONTRACT_VERSION) errors.push('contractVersion ist ungültig.');
+  if (document?.summary?.completenessStatus === 'failed') errors.push('Der Gesamtfeed ist vollständig fehlgeschlagen.');
+  if (markets.length < 1) errors.push('Es gibt keinen erfolgreich validierten Markt.');
+  if (offers.length < 1) errors.push('Es gibt kein validiertes Lebensmittelangebot.');
+  if (readyOffers.length < 1) errors.push('Es gibt kein Lebensmittelangebot mit planningStatus=ready.');
+  return { valid: errors.length === 0, readyOfferCount: readyOffers.length, errors };
 }
 
 export function validateConfig(configInput) {
@@ -3822,7 +3849,7 @@ export function validateConfig(configInput) {
   return { valid: errors.length === 0, errors, config };
 }
 
-export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null, requireFreshFetchedAt = false } = {}) {
+export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null, requireFreshFetchedAt = true } = {}) {
   const summary = document?.summary ?? {};
   const errors = [];
   const offers = Array.isArray(document?.offers) ? document.offers : [];
@@ -3933,7 +3960,7 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   return { valid: errors.length === 0, errors, warnings };
 }
 
-export function validateFullOutputDocument(document, configInput, referenceTime = new Date(), { requireFreshFetchedAt = false } = {}) {
+export function validateFullOutputDocument(document, configInput, referenceTime = new Date(), { requireFreshFetchedAt = true } = {}) {
   const date = resolvePlanningDate(referenceTime);
   const { valid: _valid, errors, warnings } = validateOutputDocument(document, { targetDate: date, requireFreshFetchedAt });
   if (document?.summary?.completenessStatus !== 'complete') {

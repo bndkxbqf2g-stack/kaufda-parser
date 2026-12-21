@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { parseCliArgs } from './cli-args.mjs';
+import { parseCliArgs, requireExplicitHistoricalDate } from './cli-args.mjs';
 import { runWorkflowCommand } from './workflow-cli.mjs';
 import { loadConfig, mergeConfig, mergeMarketDocuments, parseTargetDate, resolvePlanningDate, runParser, validateConfig, validateFullOutputDocument, validateOutputDocument } from './index.mjs';
 
@@ -153,7 +153,7 @@ async function main() {
     }
     const targetDate = options.date == null ? resolvePlanningDate() : parseTargetDate(String(options.date));
     if (!targetDate) throw new Error('--date muss ein gültiges Datum im Format YYYY-MM-DD sein.');
-    const requireFreshFetchedAt = !options['allow-stale-historical'];
+    const requireFreshFetchedAt = requireExplicitHistoricalDate(options);
     const result = options['allow-empty']
       ? validateOutputDocument(document, { allowEmptyOffers: true, targetDate, requireFreshFetchedAt })
       : validateFullOutputDocument(document, config, targetDate, { requireFreshFetchedAt });
@@ -175,7 +175,7 @@ async function main() {
     const inputDirectory = path.resolve(options['input-dir'] ?? path.join(config.output.directory, 'parts'));
     const inputFiles = (await fs.readdir(inputDirectory)).filter((name) => name.endsWith('.json')).sort();
     const documents = await Promise.all(inputFiles.map(async (name) => JSON.parse(await fs.readFile(path.join(inputDirectory, name), 'utf8'))));
-    const requireFreshFetchedAt = !options['allow-stale-historical'];
+    const requireFreshFetchedAt = requireExplicitHistoricalDate(options);
     const document = mergeMarketDocuments(config, documents, targetDate, { requireFreshFetchedAt });
     const outputPath = path.resolve(options.output ?? path.join(config.output.directory, config.output.file));
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
