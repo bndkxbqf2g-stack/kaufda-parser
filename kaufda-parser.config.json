@@ -250,7 +250,7 @@
         "Sekt",
         "Bier"
       ],
-      "sourceNote": "Offizieller regionaler Prospekt HZ50 für storeid=4371; Tageslauf muss die sichtbare Filial- und Gültigkeitsangabe erneut prüfen."
+      "sourceNote": "Aktuellen Prospektpfad täglich anhand des offiziellen Publitas-Routingindex und, wenn verfügbar, der offiziellen Filialseite für storeid=4371 auflösen; Viewer-PDF, Seitenzahl und Zieltag-Gültigkeit prüfen. Ein Standard-Wochenpfad ohne explizite Filialroute bestätigt den Standort nicht."
     },
     {
       "key": "Kaufland-Wuerzburg",
