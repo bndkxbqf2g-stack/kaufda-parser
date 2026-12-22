@@ -43,6 +43,8 @@ Nach der Netto-Standortkorrektur lief der nicht veröffentlichende PR-Head-All-C
 
 Im kalten Lauf #50981842299 und warmen Lauf #50982204566 bestanden `test-and-validate`, `verify-feed` und `parser-review-report`. Beide Gesamtfeed-Prüfungen meldeten `marketCount=5`, `expectedMarketCount=5`, `missingMarketCount=0`, 1.079 erkannte Angebote und 570 Lebensmittelangebote. Sie meldeten zugleich `incompleteMarketCount=5`, `completenessStatus=incomplete`, 305 planungsbereite Angebote und 265 Angebote in Prüfung. Der Review-Bericht erstellte 1.965 manuelle Revieweinträge. `publish` blieb übersprungen.
 
+Nach dem HZ52-Seitenaudit lief auf Commit `cb7b23508a360305baee4447af0d6677b5124910` der nicht veröffentlichende warme All-Check [#50999070161](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50999070161). Der Batch lief von 07:20:48.859Z bis 07:20:56.933Z (**8,073 s**); 5/5 Marktparses und 5/5 Einzelverifikationen bestanden. npm-, Chromium- und PDF-Caches trafen. Der Gesamtvertrag meldete 1.085 erkannte Angebote, 575 Lebensmittelangebote und 5/5 Märkte, zugleich aber weiterhin `incompleteMarketCount=5`, `completenessStatus=incomplete` und 1.436 Reviewfälle. Netto erfasste 455 Karten und 79 Angebote. `publish` blieb übersprungen. Dieser neue Lauf bestätigt die Laufzeitgrenze für den aktuellen Code, aber nicht die Vollständigkeit oder Fehlerfreiheit der fünf Prospekte.
+
 | Markt | Laufbeleg | Offener Vollständigkeitsnachweis |
 | --- | --- | --- |
 | Lidl Zellingen | 60/60 Seiten gelesen; 189 Karten geladen | `pages-read-offers-not-verified` |
