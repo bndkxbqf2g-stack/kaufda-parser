@@ -154,3 +154,12 @@ Die vom Nutzer genannte offizielle Filialseite ist als Netto-Quelle für `storei
 ## VPS-Ausführungsweg – erneute Bestandsaufnahme
 
 Am `2026-12-22` wurde die sichtbare VPS-SSH-Sitzung als `codexadmin` auf `vmd214573` lesend geprüft. In `/home/codexadmin/.codex/worktrees` und `/opt/central-hub` wurde bis Tiefe 4 kein KaufDA-Parser-Checkout gefunden; passende GitHub-Runner-/Parser-Services oder -Timer wurden weder im Benutzer- noch im Systembereich gefunden. Der separate VPS-Health-Endpunkt meldete `status=unavailable` und `outbound_https=failed`. Damit ist derzeit kein vorhandener Always-on-VPS-Runner als produktive Alternative belegt; dort wurde nichts aktiviert oder geändert. Die messbare Ausführungsbasis bleibt GitHub Actions.
+
+
+## Tatsächlich beobachtete Schedule-Latenz – 2026-12-22
+
+Die Actions-API wurde am 22.12.2026 um 10:20:14 UTC erneut geprüft. Der Workflow auf `main` SHA `30d4840d55a85bf6b5ff106ff4cd99a5bd6e1b58` hatte zwei UTC-Trigger (`15 6 * * *` und `15 7 * * *`) für die 08:15-Berliner Ausführung. Am 21.12. wurde der 06:15-Trigger erst um 15:20:48 UTC gelistet (9 h 5 min 48 s später); der Scope-Selektor erkannte ihn als außerhalb des Tagesfensters und übersprang die Märkte. Der 07:15-Trigger wurde erst um 16:49:08 UTC gelistet (9 h 34 min 8 s später) und startete den Tageslauf.
+
+Die Selektor-Runnerlogs des aktiven Laufs begannen um 16:49:17 UTC, neun Sekunden nach Run-Erstellung. Die fünf Matrix-Runner starteten ab 16:49:56 UTC; ihre Parse-Kommandos begannen zwischen 16:50:14.208 und 16:50:18.849 UTC, also 66,2–70,8 Sekunden nach Run-Erstellung. Diese Intervalle sind Runnerzuteilung, Setup und Jobanlauf. Sie gehören nicht zur Markt-Verarbeitungszeit `MARKET_BATCH_START` bis `MARKET_BATCH_END`.
+
+Bis zum API-Abfragezeitpunkt 10:20:14 UTC am 22.12. war kein Schedule-Run dieses Tages in den 46 gelisteten Schedule-Runs enthalten; der aktive Wintertrigger war für 07:15 UTC vorgesehen. Das ist eine Momentaufnahme, kein Beweis, dass GitHub den Lauf endgültig ausgelassen hat. Die beobachteten Läufe liefen auf `main` mit dem damaligen Matrix-Workflow. Sie belegen die Scheduler- und Runnerlatenz dieses Bestands, nicht die Verarbeitungszeit des neuen PR-Batchcodes. Vollständige IDs, Zeitpunkte und Zuordnung: [Schedule-Latenzereignis](../manual-audit/events/2026-12-22-github-schedule-latency.json).
