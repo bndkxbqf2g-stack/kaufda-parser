@@ -56,6 +56,7 @@ const currentLidlPage23 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pa
 const currentLidlPages72And73 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages72-73-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage5 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page5-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlPage8 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page8-2026-12-15.json', import.meta.url), 'utf8'));
+const currentLidlPage4 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page4-2026-12-22.json', import.meta.url), 'utf8'));
 const currentLidlPage17 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-page17-2026-12-15.json', import.meta.url), 'utf8'));
 const currentLidlPages17To22 = JSON.parse(fs.readFileSync(new URL('./fixtures/lidl-pages17-22-current-2026-12-05.json', import.meta.url), 'utf8'));
 const currentLidlCouponPages = [
@@ -650,6 +651,27 @@ test('segments the single Lidl page 22 chocolate card and leaves headline/refere
   assert.ok(card.discountTexts.includes(expected.discountText));
   for (const evidence of expected.evidence) assert.ok(card.text.includes(evidence), `missing card evidence: ${evidence}`);
   assert.equal(card.referencePrice, null, '0.79 has no explicit price label in the PDF text layer');
+});
+
+test('reads an unambiguous visible Lidl product title without turning page footers into product names', async () => {
+  const { page, sourcePdfSha256 } = currentLidlPage4;
+  assert.equal(page.pageNumber, 4);
+  assert.equal(sourcePdfSha256, '6886c4b432e89488a82052193d759afa115d7fadf4f8ba1400d635368312242e');
+  const result = extractLidlProspectPageCards(page, { validFrom: '2026-12-21', validUntil: '2026-12-26' });
+  const cards = new Map(result.cards.map((card) => [card.cardId, card]));
+  assert.equal(cards.get('p4-row-3-c2').product, 'Bauerngurken');
+  assert.equal(cards.get('p4-row-3-c2').price, 2.49);
+  assert.equal(cards.get('p4-row-3-c2').packSizeText, '750 g');
+  assert.equal(cards.get('p4-row-3-c1').product, null, 'the DHZ issue footer is not a product title');
+  const { config } = validateConfig(await loadConfig('kaufda-parser.config.json'));
+  const market = config.markets.find((entry) => entry.key === 'Lidl-Zellingen');
+  const card = cards.get('p4-row-3-c2');
+  const assessment = assessOffer({ ...card, name: card.product, source: 'lidl-official-prospect',
+    sourceUrl: 'https://www.lidl.de/l/prospekte/aktionsprospekt-21-12-2026-26-12-2026/ar/0#page=4',
+    sourcePageNumber: 4, validity: { status: 'complete', validFrom: card.validFrom, validUntil: card.validUntil } },
+  market, { ...config, targetDate: '2026-12-22', categoryScopeActive: false }, '2026-12-22T00:00:00Z');
+  assert.equal(assessment.offer?.fieldStatus.imageProduct, 'missing');
+  assert.equal(assessment.offer?.planningStatus, 'ready', 'an exact official card binding can verify the card without image OCR');
 });
 
 test('segments the two fruit offers on the exact current Lidl page 8 and excludes award footnotes', async () => {

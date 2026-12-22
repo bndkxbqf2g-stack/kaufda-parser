@@ -101,6 +101,17 @@ const EDEKA_FOOD_CATEGORIES = new Set([
   'molkerei & käse', 'grundnahrung', 'tiefkühl', 'fisch & meeresfrüchte',
   'fleisch & wurst', 'knabbern & naschen'
 ]);
+const ALDI_FOOD_CATEGORY_FAMILIES = new Set([
+  'gemüse', 'obst', 'fruchtsäfte/sirupe', 'käse/käseersatzprodukte', 'kaffee/kakao',
+  'joghurts/quark', 'cerealien/snacks', 'gekühlte feinkost', 'gekühlte wurstwaren',
+  'gekühlter verzehrfertiger fisch', 'h-milchprodukte/milchersatzprodukte', 'konserven',
+  'bake-off', 'dauerwurst/speck', 'geflügel frisch', 'nüsse/trockenfrüchte',
+  'tk fertiggerichte/pizzas', 'milch/sahne/butter', 'nährmittel', 'fisch frisch',
+  'tk fleisch/fisch', 'tk obst/gemüse', 'backartikel', 'tk desserts/backwaren/eis',
+  'schokolade/pralinen', 'salzgebäck', 'chips/snacks', 'saisonartikel süßwaren',
+  'co2 erfrischungsgetränke'
+]);
+const ALDI_NONFOOD_CATEGORY_FAMILIES = new Set(['wein', 'sekt/schaumwein']);
 // Retail groups with mixed products (e.g. flowers in produce, alcohol in drinks,
 // baby food in drugstore) stay on text evidence and are intentionally not mapped.
 
@@ -1453,6 +1464,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     purchaseLimitText: null,
     discountPercent: null
   };
+  const discountPercent = Number.isFinite(raw.discountPercent)
+    ? raw.discountPercent
+    : kauflandConditions.discountPercent;
   if (appPriceBlocks) {
     const appConditions = parseKauflandConditions(appPriceBlocks.app.conditions);
     const standardConditions = parseKauflandConditions(appPriceBlocks.standard.conditions);
@@ -1610,6 +1624,25 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const edekaCategory = raw.source === 'edeka-official-weekly-offers'
     ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
     : '';
+  const aldiCategory = raw.source === 'aldi-official-prospect-viewer'
+    ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
+    : '';
+  const aldiCategoryFamily = aldiCategory.split(/\s+-\s+/, 1)[0].trim();
+  const aldiCategoryClassification = ALDI_FOOD_CATEGORY_FAMILIES.has(aldiCategoryFamily)
+    ? {
+      label: 'food',
+      confidence: 'high',
+      reasons: [`Offizielle ALDI-Produktkategorie: ${raw.sourceCategory}`],
+      matches: [raw.sourceCategory]
+    }
+    : ALDI_NONFOOD_CATEGORY_FAMILIES.has(aldiCategoryFamily)
+      ? {
+        label: 'nonfood',
+        confidence: 'high',
+        reasons: [`Offizielle ALDI-Produktkategorie: ${raw.sourceCategory}`],
+        matches: [raw.sourceCategory]
+      }
+      : null;
   const categoryConflict = textClassification.reasons?.some((reason) => /widersprechen sich|nichtlebensmittelmerkmal/i.test(reason));
   const edekaCategoryClassification = edekaCategory === 'tiernahrung'
     ? {
@@ -1643,7 +1676,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
         matches: ['independently-verified-netto-card']
       }
-    : edekaCategoryClassification ?? textClassification;
+    : aldiCategoryClassification ?? edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
     product: name ? (imageOcrRequired && imageProductStatus !== 'verified' && !acceptedOfficialCardBinding ? 'image-unverified' : 'visible') : 'missing',
@@ -1665,7 +1698,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         reconciliationStatus: 'needs-review',
         reviewReason: priceReviewReason
       } : {}),
-      discountPercent: kauflandConditions.discountPercent,
+      discountPercent,
       loyaltyPrice,
       loyaltyProgram,
       loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
@@ -1754,7 +1787,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       basePrice,
       previousPrice: priceDetails.previousPrice,
       discountAmount: priceDetails.discountAmount,
-      discountPercent: kauflandConditions.discountPercent,
+      discountPercent,
       priceType: priceDetails.type,
       priceEvidence: priceDetails,
       packSize: pack.text,
@@ -1827,7 +1860,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     basePrice,
     previousPrice: priceDetails.previousPrice,
     discountAmount: priceDetails.discountAmount,
-    discountPercent: kauflandConditions.discountPercent,
+    discountPercent,
     priceType: priceDetails.type,
     priceBasis,
     activationRequired: Boolean(activationRequired),
@@ -2953,6 +2986,7 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
     loadedCardCount: collected.loadedCardCount ?? 0,
     targetReached: collected.targetReached === true,
     collectionMode: 'official-offers',
+    invalidCardDiagnostics: collected.invalidCardDiagnostics ?? [],
     offerCategory: null,
     offerCategoryStatus: 'not-attempted',
     categoryScoped: false,
@@ -3017,9 +3051,23 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
-async function scanNettoOfficialProspect(market, config, planningDate) {
+async function scanNettoOfficialProspect(market, config, planningDate, getBrowser) {
   const startedAt = Date.now();
-  const collected = await collectNettoOfficialProspect({ storeId: market.officialStoreId, expectedAddress: market.officialAddress, targetDate: planningDate });
+  const collected = await collectNettoOfficialProspect({
+    storeId: market.officialStoreId,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate,
+    loadStorePage: async (storeUrl) => {
+      const browser = await getBrowser();
+      const context = await browser.newContext(buildBrowserContextOptions(config, market));
+      try {
+        const page = await context.newPage();
+        const response = await page.goto(storeUrl, { waitUntil: 'domcontentloaded', timeout: 8000 });
+        return { ok: response?.ok() ?? false, status: response?.status() ?? 0, url: page.url(), html: await page.content() };
+      } finally { await context.close(); }
+    }
+  });
   const assessedCards = collected.cards.map((raw) => {
     const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
     return { raw, assessment };
@@ -3054,6 +3102,7 @@ async function scanNettoOfficialProspect(market, config, planningDate) {
     issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
     officialIssueIndexUrl: collected.issueIndexUrl, officialValidityText: collected.validityText,
     officialValidFrom: collected.validFrom, officialValidUntil: collected.validUntil,
+    routeResolutionMode: collected.routeSourceMode,
     sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
     expectedPageCount: collected.pagesExpected, loadedPageCount: collected.pagesRead, expectedCountKind: 'prospect-pages',
     expectedCount: collected.pagesExpected, loadedCardCount: collected.cards.length, targetReached: false,
@@ -3494,7 +3543,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'netto-official-prospect') {
         const primarySourceUrl = nettoRoutingIndexUrl(planningDate) ?? market.officialStoreUrl ?? null;
         try {
-          const scan = await scanNettoOfficialProspect(market, config, planningDate);
+          const scan = await scanNettoOfficialProspect(market, config, planningDate, getBrowser);
           Object.assign(result, await fallbackUnavailableOfficialScan({ getBrowser, market, config, planningDate, scan, primaryUrl: primarySourceUrl }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);

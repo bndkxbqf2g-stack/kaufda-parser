@@ -1,0 +1,63 @@
+{
+  "evidenceType": "pr-head-all-check-benchmark",
+  "observedAt": "2026-12-22",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "prNumber": 55,
+  "headSha": "93f455a9a463a1cb04af48d6008c70e769489282",
+  "workflowPath": ".github/workflows/kaufda-offers.yml",
+  "scope": "workflow_dispatch scope=all-check; publish skipped",
+  "targetDate": "2026-12-22",
+  "measuredInterval": "MARKET_BATCH_START through MARKET_BATCH_END; includes five parallel parses and each market's individual verification; excludes selector/runner setup, feed assembly and whole-workflow time.",
+  "run": {
+    "runId": 51042492208,
+    "cacheMode": "warm",
+    "runCreatedAt": "2026-12-22T11:10:52Z",
+    "batchStartAt": "2026-12-22T11:11:30.319Z",
+    "batchEndAt": "2026-12-22T11:11:40.500Z",
+    "durationMs": 10181,
+    "dispatchToBatchStartMs": 38319,
+    "parseOk": "5/5",
+    "individualVerifyOk": "5/5",
+    "workflowConclusion": "success",
+    "feedSummary": {
+      "completenessStatus": "incomplete",
+      "marketCount": 5,
+      "recognizedOfferCount": 1092,
+      "foodOfferCount": 577,
+      "loadedCardCount": 1618,
+      "uncertainCount": 793,
+      "unrecognizedCount": 502,
+      "incompleteMarketCount": 5,
+      "errorCount": 0,
+      "reviewItemCount": 1427
+    },
+    "netto": {
+      "routeResolutionMode": "netto-official-default-week",
+      "storeId": "4371",
+      "locationStatus": "unknown",
+      "loadedPages": "72/72",
+      "loadedCards": 448,
+      "recognizedOffers": 86,
+      "uncertain": 411,
+      "unrecognized": 362
+    },
+    "edeka": {
+      "loadedCards": "268/268",
+      "explicitDiscountPercentReviewItems": [
+        {"sourceId": "edeka-promotion-16228768", "percent": 25},
+        {"sourceId": "edeka-promotion-16227985", "percent": 30, "qualifier": "mindestens"},
+        {"sourceId": "edeka-promotion-16228032", "percent": 30, "qualifier": "mindestens"},
+        {"sourceId": "edeka-promotion-16228078", "percent": 25},
+        {"sourceId": "edeka-promotion-16228437", "percent": 20},
+        {"sourceId": "edeka-promotion-16227756", "percent": 25, "activationRequired": true},
+        {"sourceId": "edeka-promotion-16228112", "percent": 15}
+      ],
+      "pricesInferred": 0
+    },
+    "publish": "skipped"
+  },
+  "interpretation": "The observed market batch is below 30 seconds. This single warm run does not establish a hard future bound or complete/correct source coverage. All five markets remain incomplete; no feed publication occurred. The Netto resolver selected the current default week path but could not prove the configured store-specific route. EDEKA now preserves seven explicit percentage discounts in review evidence while leaving all their offer prices null.",
+  "evidenceUrls": [
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51042492208"
+  ]
+}

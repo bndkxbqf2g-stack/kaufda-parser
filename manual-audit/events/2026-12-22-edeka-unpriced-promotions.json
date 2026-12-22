@@ -1,0 +1,42 @@
+{
+  "eventId": "2026-12-22-edeka-unpriced-promotions",
+  "type": "official-edeka-offer-field-coverage-audit",
+  "marketKey": "Edeka-Zellingen",
+  "sourceUrl": "https://www.edeka.de/maerkte/023738/angebote/",
+  "targetDate": "2026-12-22",
+  "httpStatus": 200,
+  "sourceSnapshotSha256": "3f8aa3f73f3ca959097562532ba9fa7d762f9442b42a7e1163f6c7ef27bd1eb0",
+  "validity": {
+    "validFrom": "2026-12-21",
+    "validUntil": "2026-12-26"
+  },
+  "coverage": {
+    "expectedCardCount": 268,
+    "loadedCardCount": 268,
+    "invalidCardCount": 0,
+    "unpricedCount": 31,
+    "status": "incomplete"
+  },
+  "samples": [
+    {
+      "promotionId": "16228228",
+      "name": "Bären Marke Kaffee-Milch",
+      "visibleText": "Mit PAYBACK 25 Extra Punkte sammeln. 25 Extra °P Genussvolle oder Leichte, 4/8 % Fett, 170 g Flasche",
+      "priceBlocks": []
+    },
+    {
+      "promotionId": "16228390",
+      "name": "EDEKA Herzstücke Allgäuer Bergbauernkäse",
+      "visibleText": "Aktion Aktion 45 % Fett i. Tr., 6 Monate gereift, nussig würzig, 200 g Stück",
+      "priceBlocks": []
+    },
+    {
+      "promotionId": "16228386",
+      "name": "EDEKA Herzstücke Französischer Camembert",
+      "visibleText": "Aktion Aktion 42 % Fett i. Tr., 250 g Packung",
+      "priceBlocks": []
+    }
+  ],
+  "result": "All 268 official promotion cards were loaded. Thirty-one have no numeric structured item price or parsed visible-text price block; those cards remain unresolved and no price is inferred.",
+  "scopeLimit": "This snapshot proves source-card counts and missing structured/text price values for the target-day output, not whether a separate image contains a price. Such an image price would need a card-bound verified extractor before use."
+}

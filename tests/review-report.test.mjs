@@ -183,6 +183,40 @@ test('fehlende Märkte und abgeschnittene Review-Liste markieren den Bericht unv
   assert.ok(report.blockerCount > 0);
 });
 
+test('Reviewbericht leitet konkrete Gründe aus strukturierten Feldstatus ab', () => {
+  const report = buildParserReviewReport({
+    expectedMarketKeys: ['Aldi-Sued-Zellingen'],
+    marketDocuments: {
+      'Aldi-Sued-Zellingen': {
+        markets: [{ marketKey: 'Aldi-Sued-Zellingen', sourceStatus: 'available', reviewItemCount: 1 }],
+        reviewItems: [],
+        offers: [{
+          id: 'aldi-incomplete-fields',
+          marketKey: 'Aldi-Sued-Zellingen',
+          planningStatus: 'needs-review',
+          sourcePage: 'https://prospekt.aldi-sued.de/current/product/1',
+          fieldStatus: {
+            product: 'missing',
+            price: 'missing',
+            packSize: 'missing',
+            validity: 'partial',
+            imageProduct: 'unverified'
+          }
+        }]
+      }
+    }
+  });
+
+  assert.deepEqual(report.markets[0].reviewBlockers.map((item) => item.type), [
+    'missing-or-ambiguous-product-name',
+    'missing-or-invalid-offer-price',
+    'missing-pack-size',
+    'incomplete-offer-validity',
+    'unverified-product-image'
+  ]);
+  assert.equal(report.reviewBlockerCount, 5);
+});
+
 test('preserves distinct anonymous same-page price anchors and deduplicates only exact evidence', () => {
   const anchor = (visibleText) => ({
     market: 'Lidl Zellingen',

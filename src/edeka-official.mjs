@@ -93,17 +93,25 @@ function readPriceBlocks(cardHtml) {
   return blocks;
 }
 
+function readEdekaDiscountPercent(value = '') {
+  const match = String(value).match(/\b(?:mind\.\s*)?(\d{1,2})\s*(?:%|prozent)\s*rabatt\b/i);
+  return match ? Number(match[1]) : null;
+}
+
 function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
   const cards = [];
   const byPromotion = new Map();
-  let unidentifiedPromotionCount = 0;
+  const unidentifiedPromotions = [];
   const opener = /<article\b[^>]*\bdata-tracking-event=["']([^"']+)["'][^>]*>/gi;
   let match;
   while ((match = opener.exec(html))) {
     const event = readOfferEvent(match[1]);
     if (!event) continue;
     if (event.promotion_id == null || !String(event.promotion_id).trim()) {
-      unidentifiedPromotionCount += 1;
+      unidentifiedPromotions.push({
+        reason: 'missing-promotion-id',
+        name: String(event.promotion_item_name ?? '').trim() || null
+      });
       continue;
     }
     const close = html.indexOf('</article>', opener.lastIndex);
@@ -123,12 +131,12 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       ? parsePromotionExpirationDate(event.promotion_item_expiration_date)
       : validUntil;
     if (!eventValidUntil || eventValidUntil < validFrom) {
-      byPromotion.set(id, { invalid: true, name: name || null });
+      byPromotion.set(id, { invalid: true, reason: 'invalid-expiration', name: name || null });
       continue;
     }
     const promotionValidUntil = eventValidUntil < validUntil ? eventValidUntil : validUntil;
     if (!name) {
-      byPromotion.set(id, { invalid: true, name: name || null });
+      byPromotion.set(id, { invalid: true, reason: 'missing-product-name', name: null });
       continue;
     }
     const cardId = sourceCardId(cardHtml, id);
@@ -146,6 +154,7 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       cardPriceText: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? `${evidencedAmount.toFixed(2)} €` : null,
       priceBlocks,
       price: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? evidencedAmount : null,
+      discountPercent: readEdekaDiscountPercent(name),
       productDescription: text.split('\n').filter((line) => line && !line.includes(name)).slice(-1)[0] ?? null,
       validity: { status: 'complete', validFrom, validUntil: promotionValidUntil, text: `${validFrom}–${promotionValidUntil}` },
       promotionId: id,
@@ -160,11 +169,18 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
   for (const value of byPromotion.values()) {
     if (!value.invalid) cards.push(value);
   }
-  const invalidCardCount = [...byPromotion.values()].filter((value) => value.invalid).length + unidentifiedPromotionCount;
+  const invalidCardDiagnostics = [
+    ...unidentifiedPromotions,
+    ...[...byPromotion.entries()]
+      .filter(([, value]) => value.invalid)
+      .map(([promotionId, value]) => ({ promotionId, reason: value.reason, name: value.name }))
+  ];
+  const invalidCardCount = invalidCardDiagnostics.length;
   return {
     cards,
-    expectedCardCount: byPromotion.size + unidentifiedPromotionCount,
-    invalidCardCount
+    expectedCardCount: byPromotion.size + unidentifiedPromotions.length,
+    invalidCardCount,
+    invalidCardDiagnostics
   };
 }
 
@@ -212,6 +228,7 @@ export function parseEdekaOfficialOfferPage(html, {
     expectedCardCount: extracted.expectedCardCount,
     targetReached: extracted.cards.length === extracted.expectedCardCount && extracted.invalidCardCount === 0,
     loadedCardCount: extracted.cards.length,
+    invalidCardDiagnostics: extracted.invalidCardDiagnostics,
     completenessNote: 'Angebotskarten wurden aus der offiziellen Marktseite gelesen; vollständige Prospektabdeckung ist noch nicht manuell bestätigt.'
   };
 }

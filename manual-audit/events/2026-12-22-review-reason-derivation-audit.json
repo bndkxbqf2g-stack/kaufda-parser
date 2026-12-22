@@ -1,0 +1,53 @@
+{
+  "eventId": "2026-12-22-review-reason-derivation-audit",
+  "type": "review-report-reason-derivation-replay",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "sourceWorkflowRunId": 51043400088,
+  "sourceWorkflowUrl": "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51043400088",
+  "sourceArtifacts": "market-batch files from the completed cold all-check; replayed locally by build-review-report.mjs without refetching source data",
+  "candidateCount": 1413,
+  "reviewDataComplete": true,
+  "comparison": {
+    "reviewCandidateWithoutReason": {
+      "before": 247,
+      "after": 67,
+      "reduction": 180,
+      "reductionPercent": 72.9,
+      "byMarketBefore": {
+        "Lidl-Zellingen": 59,
+        "Aldi-Sued-Zellingen": 86,
+        "Edeka-Zellingen": 33,
+        "Netto-Thuengersheim": 6,
+        "Kaufland-Wuerzburg": 63
+      },
+      "byMarketAfter": {
+        "Lidl-Zellingen": 0,
+        "Aldi-Sued-Zellingen": 10,
+        "Edeka-Zellingen": 3,
+        "Netto-Thuengersheim": 6,
+        "Kaufland-Wuerzburg": 48
+      }
+    },
+    "allReviewBlockers": {
+      "before": 1797,
+      "after": 1804,
+      "explanation": "Some offers now report multiple concrete blockers derived from structured fieldStatus/evidence, so total individual blocker count can increase while generic missing-reason findings decrease."
+    }
+  },
+  "implementation": {
+    "source": "scripts/build-review-report.mjs",
+    "inferenceUsesOnly": [
+      "candidate product/name and price values",
+      "candidate fieldStatus",
+      "candidate classification reasons",
+      "candidate evidence.price.reviewReason and activationRequired"
+    ],
+    "opaqueCandidatesStillReported": true
+  },
+  "verification": {
+    "focusedTest": "node --test tests/review-report.test.mjs passed",
+    "fullTestSuite": "npm test passed 18/18",
+    "publication": "not run"
+  },
+  "scopeLimit": "This improves diagnostics for incomplete candidates; it does not resolve source ambiguity, change offer data, prove full prospect coverage, or make the feed complete."
+}

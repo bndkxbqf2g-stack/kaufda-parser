@@ -1,0 +1,69 @@
+{
+  "eventId": "2026-12-22-kaufda-fallback-probe",
+  "type": "non-publishing-kaufda-netto-fallback-probe",
+  "marketKey": "Netto-Thuengersheim",
+  "targetDate": "2026-12-22",
+  "source": "configured public KaufDA search URL for Netto Marken-Discount in Thüngersheim",
+  "officialStorePage": {
+    "url": "https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371",
+    "configuredStoreId": "4371",
+    "parserPathSelection": [
+      "derive the current ISO week from the target date",
+      "read the matching public Publitas routing index for storeid 4371",
+      "if no store route is present and the official store page returns a unique current-week viewer link with storeid 4371, use that route",
+      "if the valid index explicitly lacks storeid 4371, try the default weekly issue",
+      "accept the candidate only after the viewer proves PDF URL, page count, storeid, and target-date validity"
+    ],
+    "probeForTargetDate": "2026-12-23",
+    "runtimeResult": "In the local Codex parser environment used for the targetDate=2026-12-23 probe, native fetches to the routing index and store page failed before returning HTTP responses. This result is local to that outbound-HTTPS environment and does not show that the official HZ52 viewer path is unavailable.",
+    "alternateWebObservation": "A web crawl marked four months old showed the correct Thüngersheim address and a digital weekly prospect link carrying storeid=4371. Its HZ33 issue is stale for the target date and is not evidence of the current route.",
+    "latestPublicSearchObservation": {
+      "crawlLabel": "last week",
+      "targetDate": "2026-12-23",
+      "listedStoreOfferValidity": {
+        "validFrom": "2026-12-14",
+        "validUntil": "2026-12-19"
+      },
+      "listedWeeklyProspectStart": "2026-12-14",
+      "conclusion": "This alternate public search result is stale for the 2026-12-23 target date. It does not expose a current store-page HZ52 link and cannot prove store-specific routing. Separate 2026-12-22 viewer and PDF evidence does prove the valid HZ52 default-week issue, with locationStatus=unknown."
+    },
+    "priorVerifiedDefaultWeekEvidence": {
+      "observedAt": "2026-12-22",
+      "viewerUrl": "https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1",
+      "issuePath": "hz52_kisa",
+      "routeSourceMode": "netto-official-default-week",
+      "storeId": "4371",
+      "pdfSha256": "e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469",
+      "pageCount": 72,
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24",
+      "locationStatus": "unknown",
+      "evidence": "Non-publishing all-market E2E and independent page 3/page 4 PDF audits recorded this viewer/PDF for targetDate 2026-12-22. It proves the current weekly viewer and issue date, but not a store-specific route for storeid 4371."
+    }
+  },
+  "browser": "repository-installed Playwright Chromium; read-only navigation",
+  "searchResult": {
+    "httpStatus": 200,
+    "nettoResultCount": 2,
+    "selectedResult": "unique highest current-validity score (three-day offer)",
+    "competingResult": "one-week result"
+  },
+  "selectedResultPage": {
+    "visibleMessage": "Es gab ein Problem mit der Verbindung. Bitte versuchen Sie es später erneut.",
+    "visibleOfferTabs": 0,
+    "visibleOfferCards": 0,
+    "visibleButtons": [
+      "Aktualisieren"
+    ]
+  },
+  "fallbackOnlyProbe": {
+    "officialSourceBehavior": "controlled in-process fetch rejection for Netto/Publitas hosts to exercise the existing KaufDA fallback; no server or repository configuration was changed",
+    "sourceStatus": "failed",
+    "loadedCardCount": 0,
+    "recognizedOfferCount": 0,
+    "error": "KaufDA-Fallback-Angebotsansicht ist nicht sichtbar.",
+    "outputFileWritten": false
+  },
+  "result": "The current KaufDA fallback did not provide a usable alternative offer feed in this single browser probe. No offer data were emitted or published.",
+  "scopeLimit": "One live UI probe cannot establish long-term KaufDA availability or rule out a temporary connection fault. A usable future fallback must expose the exact market, current validity, offer cards, prices and conditions before it can count toward completeness."
+}

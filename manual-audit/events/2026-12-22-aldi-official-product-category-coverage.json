@@ -1,0 +1,43 @@
+{
+  "eventId": "2026-12-22-aldi-official-product-category-coverage",
+  "type": "official-aldi-hotspot-category-coverage-audit",
+  "marketKey": "Aldi-Sued-Zellingen",
+  "sourceUrl": "https://prospekt.aldi-sued.de/kw52-26-op-mp",
+  "targetDate": "2026-12-22",
+  "observedAt": "2026-12-22",
+  "request": {
+    "endpoint": "official Publitas viewer page/<spread>/hotspots_data.json",
+    "spreadEndpointsRead": 22,
+    "httpFailures": 0,
+    "productRecords": 207
+  },
+  "categoryEvidence": {
+    "field": "productType",
+    "examples": [
+      "Konserven - Sauerkonserven",
+      "Nüsse/Trockenfrüchte - Nüsse",
+      "Gekühlte Feinkost - Desserts",
+      "Wein - Weißwein",
+      "Sekt/Schaumwein - Sekt/Schaumwein"
+    ],
+    "dateEvidence": {
+      "field": "customLabel1",
+      "example": "21.12.",
+      "interpretation": "only a printed start date; no end date was supplied"
+    }
+  },
+  "comparisonToParserRun": {
+    "workflowRunId": 51043400088,
+    "previouslyUncertainCandidates": 78,
+    "matchedToExplicitOfficialFoodCategory": 7,
+    "matchedToExplicitOfficialNonFoodCategory": 2,
+    "noMappedCategoryOrNoProductIdMatch": 69
+  },
+  "implementation": {
+    "preservesProductTypeAsSourceCategory": true,
+    "mapsOnlyObservedFoodCategoryFamilies": true,
+    "mapsWineAndSparklingWineAsNonFood": true,
+    "infersValidityEndDateFromStartDate": false
+  },
+  "scopeLimit": "Seven uncertain product cards gain official food-category evidence and two gain official nonfood-category evidence. The other uncertain cards and ALDI market completeness remain unresolved; the feed remains fail-closed."
+}

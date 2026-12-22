@@ -30,6 +30,34 @@ export function nettoRoutingIndexUrl(targetDate) {
   return week ? `${NETTO_ROUTING_BASE}/hz${week}.json` : null;
 }
 
+function isNettoOfficialStorePageUrl(value, storeId) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'www.netto-online.de'
+      && new RegExp(`^/filialen/thuengersheim/am-strassacker-1/${storeId}/?$`).test(url.pathname);
+  } catch { return false; }
+}
+
+/** Extract only current-week viewer links tied to this store from its official store page. */
+export function discoverNettoStorePageRoute(html, { storeId, targetDate, storeUrl } = {}) {
+  if (!/^\d+$/.test(String(storeId ?? '')) || !nettoIsoWeek(targetDate)) return null;
+  let base;
+  try { base = new URL(storeUrl); } catch { return null; }
+  if (!isNettoOfficialStorePageUrl(base.href, storeId)) return null;
+  const week = nettoIsoWeek(targetDate);
+  const routes = new Set();
+  for (const match of String(html ?? '').matchAll(/\bhref\s*=\s*(["'])(.*?)\1/giu)) {
+    try {
+      const link = new URL(htmlDecode(match[2]), base);
+      if (link.protocol !== 'https:' || link.hostname !== NETTO_VIEWER_HOST
+          || link.searchParams.get('storeid') !== String(storeId)) continue;
+      const route = link.pathname.match(new RegExp(`^/(hz${week}_[a-z0-9_]+)(?:/page/1)?/?$`, 'i'))?.[1] ?? null;
+      if (route) routes.add(route);
+    } catch { /* ignore malformed and unrelated links */ }
+  }
+  return routes.size === 1 ? [...routes][0] : null;
+}
+
 function htmlDecode(value) {
   return String(value ?? '')
     .replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'")
@@ -111,23 +139,58 @@ export function readNettoViewerMetadata(html, viewerUrl, targetDate) {
 }
 
 /** Resolve the store-specific issue through the public routing JSON used by Netto's viewer. */
-export async function discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl = globalThis.fetch } = {}) {
+export async function discoverNettoOfficialProspect({ storeId, targetDate, storeUrl = null, loadStorePage = null, fetchImpl = globalThis.fetch } = {}) {
   if (!/^\d+$/.test(String(storeId ?? ''))) throw new Error('Netto storeid fehlt oder ist ungültig.');
   const issueIndexUrl = nettoRoutingIndexUrl(targetDate);
   if (!issueIndexUrl) throw new Error('Netto-Zieldatum ist ungültig.');
   const week = nettoIsoWeek(targetDate);
-  const indexResponse = await fetchImpl(issueIndexUrl, { signal: AbortSignal.timeout(30000), headers: NETTO_FETCH_HEADERS });
+  const [indexResponse, storePageResponse] = await Promise.all([
+    fetchImpl(issueIndexUrl, { signal: AbortSignal.timeout(8000), headers: NETTO_FETCH_HEADERS }).catch(() => null),
+    storeUrl ? fetchImpl(storeUrl, { signal: AbortSignal.timeout(8000), headers: NETTO_FETCH_HEADERS }).catch(() => null) : Promise.resolve(null)
+  ]);
   let finalIndexUrl;
-  try { finalIndexUrl = new URL(indexResponse.url || issueIndexUrl); } catch { finalIndexUrl = null; }
-  if (!indexResponse.ok || finalIndexUrl?.protocol !== 'https:' || finalIndexUrl?.hostname !== 'scripts.publitas.com'
-      || finalIndexUrl?.pathname !== `/netto-online/custom-routing/hz${week}.json`) {
-    throw new Error(`Netto-Routingindex HZ${week} antwortete mit HTTP ${indexResponse.status}.`);
-  }
+  try { finalIndexUrl = new URL(indexResponse?.url || issueIndexUrl); } catch { finalIndexUrl = null; }
   let routes;
-  try { routes = await indexResponse.json(); } catch { throw new Error(`Netto-Routingindex HZ${week} enthält kein gültiges JSON.`); }
-  const routePath = routes?.[String(storeId)];
+  const indexValid = indexResponse?.ok && finalIndexUrl?.protocol === 'https:'
+    && finalIndexUrl?.hostname === 'scripts.publitas.com'
+    && finalIndexUrl?.pathname === `/netto-online/custom-routing/hz${week}.json`;
+  if (indexValid) { try { routes = await indexResponse.json(); } catch { routes = null; } }
+  let routePath = indexValid ? routes?.[String(storeId)] : null;
+  let browserStorePageStatus = null;
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
-    throw new Error(`Netto-Routingindex HZ${week} enthält keinen eindeutigen Prospekt für storeid ${storeId}.`);
+    const finalStorePageUrl = storePageResponse?.url || storeUrl;
+    if (storeUrl && storePageResponse?.ok && isNettoOfficialStorePageUrl(finalStorePageUrl, storeId)) {
+      routePath = discoverNettoStorePageRoute(await storePageResponse.text(), { storeId, targetDate, storeUrl });
+    }
+  }
+  if ((typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath))
+      && storeUrl && typeof loadStorePage === 'function') {
+    try {
+      const browserStorePage = await loadStorePage(storeUrl);
+      browserStorePageStatus = browserStorePage?.status ?? 'Abruffehler';
+      if (browserStorePage?.ok && isNettoOfficialStorePageUrl(browserStorePage.url || storeUrl, storeId)) {
+        routePath = discoverNettoStorePageRoute(browserStorePage.html, { storeId, targetDate, storeUrl });
+      }
+    } catch { browserStorePageStatus = 'Abruffehler'; }
+  }
+  let usedDefaultWeekRoute = false;
+  if ((typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath))
+      && indexValid && routes && typeof routes === 'object' && !Array.isArray(routes)
+      && !Object.hasOwn(routes, String(storeId))) {
+    // Publitas uses the plain weekly issue as its default when a store has no
+    // custom route. The viewer must still prove the store id, PDF metadata,
+    // page count, and target-date coverage below before this path is accepted.
+    routePath = `hz${week}_kisa`;
+    usedDefaultWeekRoute = true;
+  }
+  if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
+    const storePageStatus = !storeUrl ? 'nicht konfiguriert'
+      : !storePageResponse ? 'Abruffehler/Timeout'
+        : !storePageResponse.ok ? `HTTP ${storePageResponse.status}`
+          : !isNettoOfficialStorePageUrl(storePageResponse.url || storeUrl, storeId) ? 'ungültige Weiterleitung'
+            : `HTTP ${storePageResponse.status}, kein eindeutiger aktueller HZ${week}-Link mit storeid ${storeId}`;
+    const browserStatus = browserStorePageStatus == null ? '' : `; Browser-Filialseite HTTP ${browserStorePageStatus}`;
+    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}; Filialseite ${storePageStatus}${browserStatus}).`);
   }
   const viewerUrl = new URL(`/${routePath}/page/1`, `https://${NETTO_VIEWER_HOST}`);
   viewerUrl.searchParams.set('storeid', String(storeId));
@@ -146,7 +209,9 @@ export async function discoverNettoOfficialProspect({ storeId, targetDate, fetch
     issueIndexUrl,
     issuePath: routePath,
     targetDate,
-    sourceMode: 'netto-official-routing'
+    sourceMode: routes?.[String(storeId)] === routePath ? 'netto-official-routing'
+      : usedDefaultWeekRoute ? 'netto-official-default-week'
+        : 'netto-official-store-page'
   };
 }
 
@@ -254,7 +319,7 @@ function genericNettoLine(text) {
     || /^gekühlt[,\s]+versch\.?\s*sorten$/i.test(text)
     || /^(?:xxl|sparen|einzelkisten-?)$/i.test(text)
     || /^(?:–|-)?\s*\d+%/.test(text)
-    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben|\*?erhältlich\s+bei\s+netto|\(nicht\s+in\s+allen\s+sorten\)|(?:app:\s*)?\d+(?:[,.]\d+)?\s*\/\s*(?:kg|g|l|ml|cl)|einzelkisten\s*preis:|preis:|pro\s+kiste$)/i.test(text)
+    || /^(?:artikel\s+mit\s+diesem\s+hinweis|preise?\s*\(|zzgl\.|konkrete\s+angaben|\*?erhältlich\s+bei\s+netto|\(nicht\s+in\s+allen\s+sorten\)|(?:app:\s*)?\d+(?:(?:[,.]\d+)|\.-)?\s*\/\s*(?:kg|g|l|ml|cl)|einzelkisten\s*preis:|preis:|pro\s+kiste$)/i.test(text)
     || /^\d+(?:[,.]\d+)?\s*(?:kg|g|ml|l|cl|liter)\b/i.test(text);
 }
 
@@ -313,7 +378,7 @@ function productAndPack(page, anchor, {
 }
 
 function isUnitPriceLine(text) {
-  return /^\(?\s*(?:app:\s*)?\d+(?:[,.]\d+)?(?:\s*[–-]\s*\d+(?:[,.]\d+)?)?\s*\/\s*(?:kg|g|l|ml|cl)\s*\)?$/i.test(text);
+  return /^\(?\s*(?:app:\s*)?\d+(?:(?:[,.]\d+)|\.-)?(?:\s*[–-]\s*\d+(?:(?:[,.]\d+)|\.-)?)?\s*\/\s*(?:kg|g|l|ml|cl)\s*\)?$/i.test(text);
 }
 
 function normalizeNettoText(text) {
@@ -431,6 +496,10 @@ function extractNettoCardRegion(page, regionSpec, options) {
     && regionalPage.items.some((item) => itemText(item) === regionSpec.expectedPack)
     ? regionSpec.expectedPack
     : detectedPack;
+  const expectedPackVisible = typeof regionSpec.expectedPack === 'string'
+    && Array.isArray(regionSpec.expectedPackTextParts)
+    && regionSpec.expectedPackTextParts.every((part) => regionalPage.items.some((item) => normalizeNettoText(itemText(item)).includes(normalizeNettoText(part))));
+  const verifiedPack = expectedPackVisible ? regionSpec.expectedPack : pack;
   const expectedProductVisible = Array.isArray(regionSpec.expectedProductParts)
     && regionSpec.expectedProductParts.every((part) => regionalPage.items.some((item) => normalizeNettoText(itemText(item)).includes(normalizeNettoText(part))));
   const product = expectedProductVisible || regionSpec.expectedProductFromVisual === true
@@ -465,8 +534,8 @@ function extractNettoCardRegion(page, regionSpec, options) {
     name: product,
     product,
     productDescription: regionSpec.productDescription ?? null,
-    packSizeText: pack,
-    packSize: pack,
+    packSizeText: verifiedPack,
+    packSize: verifiedPack,
     price: anchor?.value ?? null,
     ...(priceDetails ? { priceDetails } : {}),
     ...(Number.isFinite(previousPrice) ? { basePrice: previousPrice } : {}),
@@ -486,7 +555,7 @@ function extractNettoCardRegion(page, regionSpec, options) {
     validFrom: regionSpec.validFrom ?? options.validFrom ?? null,
     validUntil: regionSpec.validUntil ?? options.validUntil ?? null,
     bindingStatus: 'needs-review',
-    bindingReason: anchors.length !== 1 && !regionSpec.priceRegion ? 'Kartenregion enthält keinen eindeutig einzelnen Aktionspreis.' : (!name || !pack ? 'Produkt- oder Packungsbeleg fehlt innerhalb derselben Kartenregion.' : 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.')
+    bindingReason: anchors.length !== 1 && !regionSpec.priceRegion ? 'Kartenregion enthält keinen eindeutig einzelnen Aktionspreis.' : (!name || !verifiedPack ? 'Produkt- oder Packungsbeleg fehlt innerhalb derselben Kartenregion.' : 'Kartenbindung ist belegt, bleibt bis zur Workflowintegration prüfpflichtig.')
   };
 }
 
@@ -597,6 +666,114 @@ const VERIFIED_NETTO_HZ51_DAILY_REGIONS = Object.freeze({
     }
   ])
 });
+
+const VERIFIED_NETTO_HZ52_PAGE_3_AUDIT = Object.freeze({
+  pdfSha256: 'e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469',
+  viewerPath: '/hz52_kisa/page/1',
+  cards: Object.freeze([
+    ['netto-hz52-p3-jack-daniels', 'Jack Daniels Tennessee Whiskey', '40 % Vol.', '1 Liter', 21.99, null, null, 20.99, null, null],
+    ['netto-hz52-p3-eiernudeln', 'Bernbacher Die Guten Eiernudeln', 'versch. Sorten', '250 g', 0.79, 1.49, null, null, '(3.16 / kg)', null],
+    ['netto-hz52-p3-crunchips', 'Lorenz Crunchips oder NicNac’s', 'versch. Sorten', '110 g – 150 g', 0.99, 1.99, null, null, '(6.60 – 9.- / kg)', null],
+    ['netto-hz52-p3-merci-lovelies', 'Merci Lovelies', 'versch. Sorten', '185 g', 2.49, 3.49, null, null, '(13.46 / kg)', null],
+    ['netto-hz52-p3-bertolli-olivenoel', 'Bertolli Olivenöl', 'versch. Sorten', '0,5 Liter', 5.99, 7.99, null, 4.99, '(11.98 / l)', '(App: 9.98 / l)'],
+    ['netto-hz52-p3-deit-limonaden', 'Deit Limonaden', 'teilweise koffeinhaltig, versch. Sorten; zzgl. Pfand 3,30 €', '12 x 1 Liter', 7.99, 12.49, 4.5, null, '(0.67 / l)', null]
+  ])
+});
+
+const VERIFIED_NETTO_HZ52_PAGE_3_REGIONS = Object.freeze([
+  {
+    cardId: 'netto-hz52-p3-jack-daniels', region: [0, 315, 200, 405],
+    priceRegion: [75, 350, 125, 390], loyaltyPriceRegion: [130, 345, 190, 390],
+    expectedProductParts: ['Jack Daniels', 'Tennessee', 'Whiskey', '1 Liter'],
+    expectedProduct: 'Jack Daniels Tennessee Whiskey', productDescription: '40 % Vol.', expectedPack: '1 Liter'
+  },
+  {
+    cardId: 'netto-hz52-p3-eiernudeln', region: [0, 500, 190, 570],
+    priceRegion: [140, 515, 195, 550], previousPriceRegion: [170, 550, 190, 565],
+    expectedProductParts: ['Bernbacher Die', 'Guten Eiernudeln', '250 g'],
+    expectedProduct: 'Bernbacher Die Guten Eiernudeln', productDescription: 'versch. Sorten', expectedPack: '250 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-crunchips', region: [190, 420, 380, 580],
+    priceRegion: [300, 515, 350, 555], previousPriceRegion: [350, 550, 375, 565],
+    expectedProductParts: ['Lorenz Crun', 'chips oder', 'NicNac', '110 g – 150 g'],
+    expectedProduct: 'Lorenz Crunchips oder NicNac’s', productDescription: 'versch. Sorten', expectedPack: '110 g – 150 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-merci-lovelies', region: [380, 420, 566, 580],
+    priceRegion: [500, 515, 540, 545], previousPriceRegion: [525, 550, 560, 565],
+    expectedProductParts: ['Merci', 'Lovelies', '185 g'],
+    expectedProduct: 'Merci Lovelies', productDescription: 'versch. Sorten', expectedPack: '185 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-bertolli-olivenoel', region: [0, 590, 190, 760],
+    priceRegion: [90, 710, 115, 740], previousPriceRegion: [115, 735, 125, 745],
+    loyaltyPriceRegion: [135, 690, 180, 725], unitPriceRegion: [120, 628, 160, 638],
+    loyaltyUnitPriceRegion: [120, 638, 170, 650],
+    expectedProductParts: ['Bertolli Olivenöl', '0,5 Liter'],
+    expectedProduct: 'Bertolli Olivenöl', productDescription: 'versch. Sorten', expectedPack: '0,5 Liter'
+  },
+  {
+    cardId: 'netto-hz52-p3-deit-limonaden', region: [190, 665, 566, 770],
+    priceRegion: [490, 675, 530, 710], previousPriceRegion: [520, 715, 552, 735],
+    discountAmountRegion: [500, 660, 540, 680], unitPriceRegion: [200, 735, 245, 750],
+    expectedProductParts: ['Deit Limonaden', '12 x 1 Liter'],
+    expectedProduct: 'Deit Limonaden',
+    productDescription: 'teilweise koffeinhaltig, versch. Sorten; zzgl. Pfand 3,30 €', expectedPack: '12 x 1 Liter'
+  }
+]);
+
+const VERIFIED_NETTO_HZ52_PAGE_4_AUDIT = Object.freeze({
+  pdfSha256: 'e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469',
+  viewerPath: '/hz52_kisa/page/1',
+  cards: Object.freeze([
+    ['netto-hz52-p4-le-filou-weine', 'Le Filou Weine', 'versch. Sorten', '3 x 1 Liter', 8.99, 14.37, 5.38, null, null, null, null, '(3.- / l)', null],
+    ['netto-hz52-p4-red-bull', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '6 x 250 ml', 4.99, 8.94, 3.95, null, 6, 'Dosen', '6 für', '(3.33 / l)', null],
+    ['netto-hz52-p4-albi-saft', 'Albi Saft oder Nektar', 'versch. Sorten', '6 x 1 Liter', 6.99, 14.94, 7.95, 6.66, 6, 'Packungen', '6 für', '(1.17 / l)', '(1.11 / l)'],
+    ['netto-hz52-p4-warsteiner', 'Warsteiner Premium Pilsener', 'zzgl. Pfand; 2 für', '2 x 20 x 0,5 Liter', 19.98, 35.98, 16, 17.98, 2, 'Kisten', '2 für', '(1.- / l)', '(0.90 / l)']
+  ])
+});
+
+const VERIFIED_NETTO_HZ52_PAGE_4_REGIONS = Object.freeze([
+  {
+    cardId: 'netto-hz52-p4-le-filou-weine', region: [0, 360, 120, 440],
+    priceRegion: [210, 370, 270, 400], previousPriceRegion: [250, 405, 272, 420],
+    unitPriceRegion: [0, 415, 65, 435], expectedProductParts: ['Le Filou', 'Weine', '3 x 1 Liter'],
+    expectedProduct: 'Le Filou Weine', productDescription: 'versch. Sorten', expectedPack: '3 x 1 Liter',
+    expectedPackTextParts: ['3 x 1 Liter'], priceDetails: { currentPrice: 8.99, previousPrice: 14.37, discountAmount: 5.38, type: 'discount-with-previous' }
+  },
+  {
+    cardId: 'netto-hz52-p4-red-bull', region: [285, 395, 470, 440],
+    priceRegion: [480, 370, 545, 400], previousPriceRegion: [515, 405, 545, 420],
+    unitPriceRegion: [380, 420, 415, 432], expectedProductParts: ['Red Bull Energy Drink', '6 x 250 ml'],
+    expectedProduct: 'Red Bull Energy Drink',
+    productDescription: 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose',
+    expectedPack: '6 x 250 ml', expectedPackTextParts: ['6 x 250 ml'],
+    minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Dosen', minimumPurchaseText: '6 für',
+    priceDetails: { currentPrice: 4.99, previousPrice: 8.94, discountAmount: 3.95, type: 'discount-with-previous' }
+  },
+  {
+    cardId: 'netto-hz52-p4-albi-saft', region: [0, 700, 145, 740],
+    priceRegion: [165, 700, 210, 725], previousPriceRegion: [185, 725, 212, 740],
+    loyaltyPriceRegion: [215, 685, 265, 715], unitPriceRegion: [110, 715, 145, 730],
+    loyaltyUnitPriceRegion: [100, 729, 135, 742], expectedProductParts: ['Albi Saft oder Nektar', '6 x 1 Liter'],
+    expectedProduct: 'Albi Saft oder Nektar', productDescription: 'versch. Sorten',
+    expectedPack: '6 x 1 Liter', expectedPackTextParts: ['6 x 1 Liter'],
+    minimumPurchaseQuantity: 6, minimumPurchaseUnit: 'Packungen', minimumPurchaseText: '6 für',
+    priceDetails: { currentPrice: 6.99, previousPrice: 14.94, discountAmount: 7.95, type: 'discount-with-previous' }
+  },
+  {
+    cardId: 'netto-hz52-p4-warsteiner', region: [285, 700, 435, 742],
+    priceRegion: [430, 700, 480, 725], previousPriceRegion: [450, 729, 480, 742],
+    loyaltyPriceRegion: [485, 685, 535, 715], unitPriceRegion: [345, 715, 385, 730],
+    loyaltyUnitPriceRegion: [395, 728, 435, 742],
+    expectedProductParts: ['Warsteiner Premium Pilsener', '2 x 20 x 0,5 Liter'],
+    expectedProduct: 'Warsteiner Premium Pilsener', productDescription: 'zzgl. Pfand; 2 für',
+    expectedPack: '2 x 20 x 0,5 Liter', minimumPurchaseQuantity: 2,
+    minimumPurchaseUnit: 'Kisten', minimumPurchaseText: '2 für',
+    priceDetails: { currentPrice: 19.98, previousPrice: 35.98, discountAmount: 16, type: 'discount-with-previous' }
+  }
+]);
 
 const VERIFIED_NETTO_PAGE_10_REGIONS = Object.freeze([
   { cardId: 'netto-p10-haehnchen-minutensteaks', region: [365, 30, 566, 320], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'in Tomate-Paprika-Pfeffer-Marinade' },
@@ -724,6 +901,22 @@ function nettoHz51DailyPageAuditTuple(card) {
     card.priceDetails?.previousPrice ?? null, card.validFrom ?? null, card.validUntil ?? null];
 }
 
+function nettoHz52Page3AuditTuple(card) {
+  return [card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.unitPriceText ?? null, card.loyaltyUnitPriceText ?? null];
+}
+
+function nettoHz52Page4AuditTuple(card) {
+  return [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.unitPriceText ?? null, card.loyaltyUnitPriceText ?? null
+  ];
+}
+
 /**
  * Extracts conservative, page-bound card candidates from PDF.js text items.
  * The page number is trustworthy; spatial product/price association remains
@@ -778,7 +971,11 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
     && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath;
   const isVerifiedHz51Pages4And5 = pdfSha256 === VERIFIED_NETTO_HZ51_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath;
-  if (!isVerifiedHz49 && !isVerifiedHz50Page4 && !isVerifiedHz51Pages4And5) return cards;
+  const isVerifiedHz52Page3 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.viewerPath;
+  const isVerifiedHz52Page4 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_4_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_4_AUDIT.viewerPath;
+  if (!isVerifiedHz49 && !isVerifiedHz50Page4 && !isVerifiedHz51Pages4And5 && !isVerifiedHz52Page3 && !isVerifiedHz52Page4) return cards;
   const page1 = cards.filter((card) => card.sourcePageNumber === 1);
   const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
@@ -789,6 +986,11 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page3 = cards.filter((card) => card.sourcePageNumber === 3);
   const verifiedPage3 = pdfSha256 === VERIFIED_NETTO_PAGE_3_AUDIT.pdfSha256
     && JSON.stringify(page3.map(nettoPage3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_3_AUDIT.cards);
+  const verifiedHz52Page3 = isVerifiedHz52Page3
+    && JSON.stringify(page3.map(nettoHz52Page3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.cards);
+  const hz52Page4 = cards.filter((card) => card.sourcePageNumber === 4);
+  const verifiedHz52Page4 = isVerifiedHz52Page4
+    && JSON.stringify(hz52Page4.map(nettoHz52Page4AuditTuple)) === JSON.stringify(VERIFIED_NETTO_HZ52_PAGE_4_AUDIT.cards);
   const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
@@ -807,17 +1009,20 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verifiedPage4 && !verifiedHz51Page && !verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
+  if (!verifiedPage4 && !verifiedHz51Page && !verified79To81 && !verifiedPage10 && !verifiedHz52Page3 && !verifiedHz52Page4
+    && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
     const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
     const isVerifiedPage3 = verifiedPage3 && card.sourcePageNumber === 3;
+    const isVerifiedHz52Card = verifiedHz52Page3 && card.sourcePageNumber === 3;
+    const isVerifiedHz52Page4Card = verifiedHz52Page4 && card.sourcePageNumber === 4;
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
     const isVerifiedPage4 = verifiedPage4 && card.cardId === 'netto-hz50-p4-lemons';
     const isVerifiedHz51Card = verifiedHz51PageNumbers.has(card.sourcePageNumber)
       || verifiedHz51DailyPageNumbers.has(card.sourcePageNumber);
-    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage4 || isVerifiedHz51Card || isVerifiedPage79To81 || isVerifiedPage10
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedHz52Card || isVerifiedHz52Page4Card || isVerifiedPage4 || isVerifiedHz51Card || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -842,7 +1047,17 @@ export function extractNettoOfficialIssuePageCards(page, {
     && viewer?.hostname === NETTO_VIEWER_HOST
     && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
-  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50 || isVerifiedHz51;
+  const isVerifiedHz52 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const isVerifiedHz52Page4 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_4_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_4_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50 || isVerifiedHz51 || isVerifiedHz52 || isVerifiedHz52Page4;
   const issueValidityText = isVerifiedHz49 ? 'Montag 30.11. – Samstag 05.12.26' : null;
   const issueValidFrom = isVerifiedHz49 ? '2026-11-30' : validFrom;
   const issueValidUntil = isVerifiedHz49 ? '2026-12-05' : validUntil;
@@ -857,6 +1072,10 @@ export function extractNettoOfficialIssuePageCards(page, {
         ? VERIFIED_NETTO_HZ51_PAGE_5_REGIONS
       : isVerifiedHz51 && pageHeaderMatchesDailyOffer
         ? dailyRegion
+      : isVerifiedHz52 && page?.pageNumber === 3
+        ? VERIFIED_NETTO_HZ52_PAGE_3_REGIONS
+      : isVerifiedHz52Page4 && page?.pageNumber === 4
+        ? VERIFIED_NETTO_HZ52_PAGE_4_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 1
       ? VERIFIED_NETTO_PAGE_1_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 2
@@ -872,17 +1091,18 @@ export function extractNettoOfficialIssuePageCards(page, {
 
 /** Read the verified official PDF; unsegmented anchors stay review-only. */
 export async function collectNettoOfficialProspect({
-  pdfUrl = null, viewerUrl = null, storeId, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
+  pdfUrl = null, viewerUrl = null, storeId, storeUrl = null, loadStorePage = null, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
   fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
   cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
 } = {}) {
   let issueIndexUrl = null;
   let issuePath = null;
+  let routeSourceMode = null;
   let validityText = null;
   let viewerPageCount = null;
   if (targetDate) {
-    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl });
-    ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, validityText, pageCount: viewerPageCount } = discovered);
+    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, storeUrl, loadStorePage, fetchImpl });
+    ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, sourceMode: routeSourceMode, validityText, pageCount: viewerPageCount } = discovered);
   }
   if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
   if (!isNettoOfficialViewerUrl(viewerUrl, storeId)) throw new Error('Netto-Viewer-URL oder storeid ist nicht freigegeben.');
@@ -893,13 +1113,16 @@ export async function collectNettoOfficialProspect({
   if (viewerPageCount != null && pages.length !== viewerPageCount) {
     throw new Error(`Netto-Prospektviewer meldet ${viewerPageCount} Seiten, die PDF enthält ${pages.length}.`);
   }
+  const storeRouteVerified = routeSourceMode === 'netto-official-routing' || routeSourceMode === 'netto-official-store-page';
   const cards = pages.flatMap((page) => extractNettoOfficialIssuePageCards(page, {
     sourceUrl: viewerUrl, validFrom, validUntil, pdfSha256: download.sha256, storeId
   }));
   return {
     status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, issueIndexUrl, issuePath, storeId: String(storeId), expectedAddress,
+    routeSourceMode,
     validFrom, validUntil, validityText, viewerPageCount,
-    visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,
+    visibleAddress: storeRouteVerified ? expectedAddress : null,
+    locationStatus: storeRouteVerified ? 'matched' : 'unknown', pages, pagesExpected: pages.length,
     pagesRead: pages.length, cards, cardCoverageStatus: 'unverified', sourceCoverageStatus: 'pages-read-cards-not-verified',
     pdfSha256: download.sha256, pdfCacheHit: download.cacheHit, pdfExtractionMs: Date.now() - extractionStartedAt,
     retrievalMs: download.elapsedMs, totalMs: Date.now() - startedAt

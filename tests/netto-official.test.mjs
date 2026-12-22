@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, discoverNettoOfficialProspect, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl, nettoRoutingIndexUrl, readNettoViewerMetadata } from '../src/netto-official.mjs';
+import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, discoverNettoOfficialProspect, discoverNettoStorePageRoute, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl, nettoRoutingIndexUrl, readNettoViewerMetadata } from '../src/netto-official.mjs';
 import { assessOffer, mergeConfig } from '../src/index.mjs';
 
 function fixturePage(pageNumber, cards) {
@@ -91,8 +91,10 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
   const index = 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json';
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
-    fetchImpl: async (url) => ({ ok: true, status: 200, url, json: async () => ({}) })
-  }), /keinen eindeutigen Prospekt/);
+    fetchImpl: async (url) => new URL(url).hostname === 'scripts.publitas.com'
+      ? { ok: true, status: 200, url, json: async () => ({}) }
+      : { ok: false, status: 404, url, text: async () => '' }
+  }), /Prospektviewer HZ50 antwortete mit HTTP 404/);
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: index.replace('hz50', 'hz49'), json: async () => ({ '4371': 'hz50_issue' }) })
@@ -101,6 +103,82 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: 'https://example.invalid/redirect', json: async () => ({ '4371': 'hz50_issue' }) })
   }), /Routingindex HZ50/);
+});
+
+test('Netto uses the verified default weekly issue when no custom route exists', async () => {
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1';
+  const pdfUrl = 'https://view.publitas.com/100989/3621226/pdfs/920e94cc-d468-435a-b4f6-2a5074a9a646.pdf';
+  const viewerHtml = `<meta name="description" content="Montag 21.12. – Donnerstag 24.12.26"><script>{"downloadPdfUrl":"${pdfUrl}","numPages":72}</script>`;
+  const found = await discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22',
+    storeUrl: 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371',
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      if (parsed.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: parsed.href, text: async () => '' };
+      assert.equal(parsed.href, viewerUrl);
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    }
+  });
+  assert.equal(found.status, 'available');
+  assert.equal(found.issuePath, 'hz52_kisa');
+  assert.equal(found.sourceMode, 'netto-official-default-week');
+  assert.equal(found.pdfUrl, pdfUrl);
+  assert.equal(found.pageCount, 72);
+  assert.equal(found.validFrom, '2026-12-21');
+  assert.equal(found.validUntil, '2026-12-24');
+});
+
+test('Netto default weekly issue still fails closed when viewer dates do not cover the target', async () => {
+  const viewerHtml = '<meta name="description" content="Montag 14.12. – Samstag 19.12.26"><script>{"downloadPdfUrl":"https://view.publitas.com/100989/3621226/pdfs/issue.pdf","numPages":72}</script>';
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22',
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    }
+  }), /nicht eindeutig bestätigt \(target-date-not-listed\)/);
+});
+
+test('Netto discovers the current week route from the official store page when routing omits its store', async () => {
+  const storeUrl = 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371';
+  const routePath = 'hz52_kisa_grp_current';
+  const viewerUrl = `https://wochenprospekt.netto-online.de/${routePath}/page/1?storeid=4371&_crRouted=1`;
+  const viewerHtml = '<meta name="description" content="Montag 21.12. – Samstag 26.12.26"><script>{"downloadPdfUrl":"https://view.publitas.com/100989/3592518/pdfs/current.pdf","numPages":76}</script>';
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+    if (parsed.hostname === 'www.netto-online.de') return { ok: true, status: 200, url: parsed.href, text: async () => `<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>` };
+    assert.equal(parsed.href, viewerUrl);
+    return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+  };
+  assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), routePath);
+  assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/hz51_kisa/?storeid=4371">old</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), null);
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22', storeUrl,
+    fetchImpl: async (url) => new URL(url).hostname === 'scripts.publitas.com'
+      ? { ok: false, status: 503, url, json: async () => ({}) }
+      : { ok: false, status: 403, url, text: async () => '' }
+  }), /Filialseite HTTP 403/);
+  const browserFallback = await discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22', storeUrl,
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      if (parsed.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: parsed.href, text: async () => '' };
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    },
+    loadStorePage: async () => ({ ok: true, status: 200, url: storeUrl, html: `<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>` })
+  });
+  assert.equal(browserFallback.issuePath, routePath);
+  assert.equal(browserFallback.sourceMode, 'netto-official-store-page');
+  const found = await discoverNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-22', storeUrl, fetchImpl });
+  assert.equal(found.status, 'available');
+  assert.equal(found.issuePath, routePath);
+  assert.equal(found.sourceMode, 'netto-official-store-page');
+  assert.equal(found.validFrom, '2026-12-21');
+  assert.equal(found.validUntil, '2026-12-26');
 });
 
 test('Netto viewer metadata rejects invalid sources and dates outside the target week', () => {
@@ -128,9 +206,35 @@ test('Netto collector resolves the viewer dynamically before downloading the cur
   assert.equal(collected.viewerUrl, viewerUrl);
   assert.equal(collected.pdfUrl, pdfUrl);
   assert.equal(collected.issueIndexUrl, 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json');
+  assert.equal(collected.routeSourceMode, 'netto-official-routing');
+  assert.equal(collected.locationStatus, 'matched');
+  assert.equal(collected.visibleAddress, 'Am Straßacker 1, 97291 Thüngersheim');
   assert.equal(collected.validFrom, '2026-12-07');
   assert.equal(collected.validUntil, '2026-12-12');
   await assert.rejects(collectNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-09', fetchImpl, pdfReader: async () => [] }), /viewer meldet 76 Seiten, die PDF enthält 0/i);
+});
+
+test('Netto default weekly path does not claim branch location without an explicit store route', async () => {
+  const pdfUrl = 'https://view.publitas.com/100989/3621226/pdfs/current.pdf';
+  const storeUrl = 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371';
+  const viewerHtml = `<meta name="description" content="Montag 21.12. – Donnerstag 24.12.26"><script>{"downloadPdfUrl":"${pdfUrl}","numPages":1}</script>`;
+  const fetchImpl = async (value) => {
+    const url = new URL(value);
+    if (url.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: url.href, json: async () => ({}) };
+    if (url.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: url.href, text: async () => '' };
+    if (url.hostname === 'wochenprospekt.netto-online.de') return { ok: true, status: 200, url: url.href, text: async () => viewerHtml };
+    assert.equal(url.href, pdfUrl);
+    return { ok: true, status: 200, url: url.href, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer };
+  };
+  const result = await collectNettoOfficialProspect({
+    storeId: '4371', storeUrl, targetDate: '2026-12-22',
+    expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', fetchImpl,
+    pdfReader: async () => [{ pageNumber: 1, width: 100, height: 100, items: [] }]
+  });
+  assert.equal(result.issuePath, 'hz52_kisa');
+  assert.equal(result.routeSourceMode, 'netto-official-default-week');
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.visibleAddress, null);
 });
 
 test('Netto official page candidates preserve physical page and review-only binding', () => {
@@ -186,7 +290,9 @@ test('Netto official collector preserves store, PDF hash and physical page bindi
   assert.equal(isNettoOfficialViewerUrl(viewerUrl, '4371'), true);
   const page = fixturePage(79, [{ name: 'Milch', pack: '1 l', price: 0.66 }]);
   const result = await collectNettoOfficialProspect({ pdfUrl, viewerUrl, storeId: '4371', expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', validFrom: '2026-11-30', validUntil: '2026-12-05', fetchImpl: async (url) => ({ ok: true, status: 200, url, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer }), pdfReader: async () => [page] });
-  assert.equal(result.locationStatus, 'matched');
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.visibleAddress, null);
+  assert.equal(result.routeSourceMode, null);
   assert.equal(result.storeId, '4371');
   assert.equal(result.pagesRead, 1);
   assert.equal(result.cards[0].sourcePageNumber, 79);
@@ -329,13 +435,12 @@ test('Netto current page 2 maps only exact visible cards and keeps incomplete pr
     .find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
   const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
-  assert.deepEqual(assessments.slice(1).map((assessment) => assessment.offer?.price ?? null), [1.69, 0.99, 1.99, 0.44, null, 0.99]);
-  assert.deepEqual(assessments.slice(1).filter((assessment) => assessment.offer).map((assessment) => assessment.offer.planningStatus), ['ready', 'ready', 'needs-review', 'needs-review', 'ready']);
+  assert.deepEqual(assessments.slice(1).map((assessment) => assessment.offer?.price ?? null), [1.69, 0.99, 1.99, 0.44, null, null]);
+  assert.deepEqual(assessments.slice(1).filter((assessment) => assessment.offer).map((assessment) => assessment.offer.planningStatus), ['ready', 'ready', 'needs-review', 'needs-review']);
   assert.equal(assessments[1].offer.loyaltyPrice, 1.29);
   assert.equal(assessments[2].offer.basePrice, 2.59);
-  assert.equal(assessments[6].offer.packSizeValue, 0.2);
-  assert.equal(assessments[6].offer.packSizeUnit, 'l');
-  assert.equal(assessments[6].offer.planningStatus, 'ready');
+  assert.equal(assessments[6].state, 'rejected');
+  assert.equal(assessments[6].reviewItem.classification.label, 'nonfood');
   assert.equal(assessments[0].reviewItem.price, null);
   assert.equal(assessments[5].reviewItem.price, null);
 });
@@ -374,18 +479,18 @@ test('Netto current page 3 maps all nine visible quantity-tier prices to their o
     .find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-05' });
   const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-05T05:30:00.000Z'));
-  assert.ok(assessments.every((assessment) => assessment.offer));
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.planningStatus), [
-    'ready', 'needs-review', 'needs-review', 'needs-review', 'needs-review',
-    'needs-review', 'needs-review', 'needs-review', 'needs-review'
+  assert.ok(assessments.slice(3).every((assessment) => assessment.offer));
+  assert.ok(assessments.slice(0, 3).every((assessment) => assessment.state === 'rejected'
+    && assessment.reviewItem.classification.label === 'nonfood'));
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.planningStatus), [
+    'needs-review', 'needs-review', 'needs-review', 'needs-review', 'needs-review', 'needs-review'
   ]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [null, 2, 3, 2, 4, 6, 2, 4, 6]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSize), [
-    '6 x 0,5 Liter', '6 x 0,5 Liter', '6 x 0,5 Liter',
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [2, 4, 6, 2, 4, 6]);
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.packSize), [
     '1 Liter', '1 Liter', '1 Liter',
     '0,355 Liter', '0,355 Liter', '0,355 Liter'
   ]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSizeValue), [3, 3, 3, 1, 1, 1, 0.355, 0.355, 0.355]);
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.packSizeValue), [1, 1, 1, 0.355, 0.355, 0.355]);
 });
 
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {
@@ -536,6 +641,78 @@ test('Netto HZ51 pages 4–5 bind all 13 current produce cards to exact PDF regi
   assert.equal(assessments.filter(({ assessment }) => assessment.offer?.planningStatus === 'needs-review').length, 1);
   assert.equal(assessments.find(({ card }) => card.product === 'Jingold Kiwi rot')?.assessment.offer?.planningStatus, 'needs-review');
   assert.ok(assessments.filter(({ card }) => card.product !== 'Jingold Kiwi rot').every(({ assessment }) => assessment.offer?.planningStatus === 'ready'));
+});
+
+test('Netto HZ52 page 3 verifies six exact cards and rejects the audited whiskey as nonfood', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz52-page3-2026-12-22.json', import.meta.url), 'utf8'));
+  const options = {
+    sourceUrl: fixture.sourceUrl, validFrom: '2026-12-21', validUntil: '2026-12-24',
+    pdfSha256: fixture.pdfSha256, storeId: '4371'
+  };
+  const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+  assert.deepEqual(cards.map((card) => [card.cardId, card.product, card.packSize, card.price]), [
+    ['netto-hz52-p3-jack-daniels', 'Jack Daniels Tennessee Whiskey', '1 Liter', 21.99],
+    ['netto-hz52-p3-eiernudeln', 'Bernbacher Die Guten Eiernudeln', '250 g', 0.79],
+    ['netto-hz52-p3-crunchips', 'Lorenz Crunchips oder NicNac’s', '110 g – 150 g', 0.99],
+    ['netto-hz52-p3-merci-lovelies', 'Merci Lovelies', '185 g', 2.49],
+    ['netto-hz52-p3-bertolli-olivenoel', 'Bertolli Olivenöl', '0,5 Liter', 5.99],
+    ['netto-hz52-p3-deit-limonaden', 'Deit Limonaden', '12 x 1 Liter', 7.99]
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'wrong-hash' })
+    .every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(extractNettoOfficialIssuePageCards(fixture.page, { ...options, storeId: 'wrong-store' })
+    .every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-22' });
+  const jack = assessOffer({ ...cards[0], sourceUrl: cards[0].sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-22T10:00:00Z');
+  assert.equal(jack.state, 'rejected');
+  assert.equal(jack.reviewItem.classification.label, 'nonfood');
+  assert.equal(jack.offer, undefined);
+});
+
+test('Netto HZ52 page 4 verifies the four exact multi-quantity beverage cards', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz52-page4-2026-12-22.json', import.meta.url), 'utf8'));
+  const options = {
+    sourceUrl: fixture.sourceUrl, validFrom: '2026-12-21', validUntil: '2026-12-24',
+    pdfSha256: fixture.pdfSha256, storeId: '4371'
+  };
+  const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+  assert.deepEqual(cards.map((card) => [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.unitPriceText ?? null, card.loyaltyUnitPriceText ?? null
+  ]), [
+    ['netto-hz52-p4-le-filou-weine', 'Le Filou Weine', 'versch. Sorten', '3 x 1 Liter', 8.99, 14.37, 5.38, null, null, null, null, '(3.- / l)', null],
+    ['netto-hz52-p4-red-bull', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '6 x 250 ml', 4.99, 8.94, 3.95, null, 6, 'Dosen', '6 für', '(3.33 / l)', null],
+    ['netto-hz52-p4-albi-saft', 'Albi Saft oder Nektar', 'versch. Sorten', '6 x 1 Liter', 6.99, 14.94, 7.95, 6.66, 6, 'Packungen', '6 für', '(1.17 / l)', '(1.11 / l)'],
+    ['netto-hz52-p4-warsteiner', 'Warsteiner Premium Pilsener', 'zzgl. Pfand; 2 für', '2 x 20 x 0,5 Liter', 19.98, 35.98, 16, 17.98, 2, 'Kisten', '2 für', '(1.- / l)', '(0.90 / l)']
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(cards.every((card) => card.validFrom === '2026-12-21' && card.validUntil === '2026-12-24'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-22' });
+  for (const card of [cards[0], cards[3]]) {
+    const assessment = assessOffer({ ...card, sourceUrl: card.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-22T10:00:00Z');
+    assert.equal(assessment.state, 'rejected');
+    assert.equal(assessment.reviewItem.classification.label, 'nonfood');
+    assert.equal(assessment.offer, undefined);
+  }
+
+  for (const invalid of [
+    { ...options, pdfSha256: 'wrong-hash' },
+    { ...options, storeId: 'wrong-store' },
+    { ...options, sourceUrl: options.sourceUrl.replace('/hz52_kisa/', '/hz51_kisa/') }
+  ]) {
+    assert.ok(extractNettoOfficialIssuePageCards(fixture.page, invalid)
+      .every((card) => card.bindingStatus === 'needs-review'));
+  }
 });
 
 test('Netto HZ51 daily offers on pages 6–7 require the printed weekday and carry one-day validity', () => {

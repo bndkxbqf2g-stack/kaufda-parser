@@ -51,7 +51,7 @@ Für Lidl Zellingen ist ein offizieller Prospekt-Pilot über die öffentliche Sc
 
 ### Netto-Prospektauflösung
 
-Für Netto Thüngersheim wird die Prospektkennung nicht fest in der Konfiguration gespeichert. Der Parser verwendet die offizielle Filial-ID `4371`, bestimmt die ISO-Kalenderwoche des Prüftags und liest den dazugehörigen öffentlichen Publitas-Routingindex, den auch der Netto-Prospektviewer verwendet. Er öffnet nur den eindeutigen Eintrag dieser Filiale, prüft den Viewer auf dieselbe Filial-ID und liest PDF-Adresse, Seitenzahl und sichtbaren Gültigkeitszeitraum aus dem Viewer. Fehlt der Routing-Eintrag, ist er für eine andere Woche, scheitert der Abruf oder bestätigt der Viewer nicht eindeutig die Gültigkeit am Prüftag, wird die offizielle Quelle als Blocker behandelt; eine alte Ausgabe wird nicht wiederverwendet. Der PDF-Host und die Viewer-Domain bleiben auf die bestehenden Netto-/Publitas-Quellen begrenzt.
+Für Netto Thüngersheim wird die Prospektkennung nicht fest in der Konfiguration gespeichert. Der Parser verwendet die offizielle Filial-ID `4371`, bestimmt die ISO-Kalenderwoche des Prüftags und liest den dazugehörigen öffentlichen Publitas-Routingindex, den auch der Netto-Prospektviewer verwendet. Er bevorzugt einen eindeutigen Indexeintrag oder einen aktuellen Prospektlink von der offiziellen Filialseite mit derselben Filial-ID. Wenn der gültige Index die Filial-ID nicht enthält und die Filialseite nicht abrufbar ist, prüft er zusätzlich den offiziellen Standardpfad `hz<week>_kisa`; der Viewer muss dabei dieselbe Filial-ID, PDF-Adresse, Seitenzahl und sichtbare Gültigkeit für den Prüftag bestätigen. Dieser Standardpfad weist die Ausgabe, aber nicht eigenständig die konkrete Filiale nach: bis ein expliziter Filialroutennachweis vorliegt, bleibt der Standort `unknown`. Eine alte Ausgabe wird nicht wiederverwendet. Der PDF-Host und die Viewer-Domain bleiben auf die bestehenden Netto-/Publitas-Quellen begrenzt.
 
 ### Einheitlicher Kartenlauf
 
@@ -153,9 +153,8 @@ Der Workflow:
 
 Der Workflow startet ausschließlich über Zeitplan oder `workflow_dispatch`; Push-Events lösen keinen Angebotslauf aus.
 
-1. installiert die Abhängigkeiten und führt die Unit-Tests aus;
-   Live-Verifikation prüft zusätzlich, dass `fetchedAt` höchstens einen Kalendertag hinter dem Berliner Planungstag liegt;
-2. installiert Chromium für Playwright;
+1. startet die fünf Marktjobs unmittelbar nach der Scope-Auswahl parallel zum separaten Test-, Konfigurations- und Abhängigkeitsauditjob; der Prüfjob bleibt Freigabebedingung für eine Veröffentlichung;
+2. stellt npm- und Playwright-Browser-Caches wieder her und installiert nur fehlende Chromium-Dateien; Live-Verifikation prüft zusätzlich, dass `fetchedAt` höchstens einen Kalendertag hinter dem Berliner Planungstag liegt;
 3. liest die sichtbaren Angebotskacheln im reproduzierbaren Browserlayout und bestätigt den Produktnamen zusätzlich per OCR aus dem Originalbild;
 4. öffnet für erkannte Kategorie-Karten die verlinkte öffentliche KaufDA-Detailansicht;
 5. übernimmt daraus ausschließlich die vereinbarten Produkt-, Beschreibungs-, Preis-, Mengen-, Grundpreis-, Gültigkeits-, Markt- und Quellenfelder;
@@ -166,7 +165,7 @@ Der Workflow startet ausschließlich über Zeitplan oder `workflow_dispatch`; Pu
 10. verwirft ungültige Einzelangebote und belässt mehrdeutige Daten auf `needs-review`; die Teilfeed-Freigabe lockert keine Einzelangebotsprüfung;
 11. überschreibt die bestehende Datei bei einem vollständig fehlgeschlagenen Lauf, einem ungültigen Gesamtfeed oder ohne validierte Angebote nicht.
 
-Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `edeka`, `netto` oder `kaufland`) auswählen. Ein Einzellauf erstellt nur ein Marktartefakt. `all-check` erfasst alle fünf Märkte parallel und legt den geprüften Gesamtfeed als Aktionsartefakt `verified-market-feed` ab, veröffentlicht ihn aber nicht. Die tägliche Veröffentlichung läuft auf dem vorgesehenen Default-Branch nach erfolgreichem Test, Angebotsprüfung und Review-Bericht.
+Manuell lässt sich unter `scope` ein einzelner Markt (`lidl`, `aldi-sued`, `edeka`, `netto` oder `kaufland`) auswählen. Ein Einzellauf erstellt nur ein Marktartefakt. `all-check` erfasst alle fünf Märkte parallel und legt den geprüften Gesamtfeed als Aktionsartefakt `verified-market-feed` ab, veröffentlicht ihn aber nicht. Die tägliche Veröffentlichung läuft auf dem vorgesehenen Default-Branch nach erfolgreichem Test, Angebotsprüfung und Review-Bericht. npm- und Playwright-Caches verkürzen nur die Laufzeit; gespeicherte Angebotsdaten werden damit nicht als aktuell behandelt. Messungen und Betriebsgrenzen stehen in [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
 
 Die Gesamtfeedprüfung verlangt mindestens einen erfolgreich validierten Markt und mindestens ein Lebensmittelangebot. Nicht gelieferte Märkte werden mit `expectedMarketCount`, `missingMarketCount`, `missingMarketKeys` und `incompleteMarketCount` ausgewiesen; unvollständige Karten-/Seitenabdeckung bleibt pro Markt sichtbar. Ein Markt ohne erkannte Karte ist kein Beleg für ein Angebot mit Preis oder für ein marktweites Null-Ergebnis. Ein bestätigter Standort bleibt Voraussetzung für `planningStatus=ready`; ein unbekannter Standort kann nur als prüfpflichtiger Hinweis erscheinen, ein widersprechender Standort wird abgewiesen. Jede veröffentlichte Karte muss weiterhin ihre eigene Schema-, Quellen-, Preis-, Produkt-, Klassifikations-, Mengen- und Gültigkeitsprüfung bestehen. Eine ausgewiesene Kartenzielzahl, die nicht erreicht wird, erzeugt eine Coverage-Warnung, nicht pauschal einen Feed-Blocker. Eine reine Prospektseitenzahl wird getrennt dokumentiert.
 

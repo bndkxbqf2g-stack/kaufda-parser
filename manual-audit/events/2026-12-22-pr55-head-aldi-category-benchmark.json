@@ -1,0 +1,88 @@
+{
+  "evidenceType": "pr-head-all-check-benchmark",
+  "observedAt": "2026-12-22",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "prNumber": 55,
+  "headSha": "d8adfb6c2e2945622fb6138e4e655c7a232a7d72",
+  "workflowPath": ".github/workflows/kaufda-offers.yml",
+  "scope": "workflow_dispatch scope=all-check; publish skipped",
+  "targetDate": "2026-12-22",
+  "measuredInterval": "MARKET_BATCH_START through MARKET_BATCH_END; includes five parallel parses and each market's individual verification; excludes selector/runner setup, feed assembly and whole-workflow time.",
+  "runs": [
+    {
+      "runId": 51047782019,
+      "cacheMode": "cold",
+      "runCreatedAt": "2026-12-22T11:38:08Z",
+      "batchStartAt": "2026-12-22T11:38:50.347Z",
+      "batchEndAt": "2026-12-22T11:39:02.284Z",
+      "durationMs": 11936,
+      "dispatchToBatchStartMs": 42347,
+      "parseOk": "5/5",
+      "individualVerifyOk": "5/5",
+      "workflowConclusion": "success",
+      "feedSummary": {
+        "completenessStatus": "incomplete",
+        "marketCount": 5,
+        "recognizedOfferCount": 1092,
+        "foodOfferCount": 584,
+        "uncertainCount": 784,
+        "unrecognizedCount": 502,
+        "incompleteMarketCount": 5,
+        "errorCount": 0,
+        "reviewItemCount": 1425
+      },
+      "aldi": {
+        "loadedPages": "41/41",
+        "loadedCards": 250,
+        "foodOffers": 118,
+        "uncertain": 69,
+        "rejected": 63,
+        "reviewItems": 162,
+        "incompleteValidityReviewBlockers": 144,
+        "foodOffersWithIncompleteValidity": 81,
+        "distinctSourceIdsAmongThoseOffers": 80
+      },
+      "publish": "skipped"
+    },
+    {
+      "runId": 51047366298,
+      "cacheMode": "warm",
+      "runCreatedAt": "2026-12-22T11:35:55Z",
+      "batchStartAt": "2026-12-22T11:36:46.126Z",
+      "batchEndAt": "2026-12-22T11:36:55.456Z",
+      "durationMs": 9329,
+      "dispatchToBatchStartMs": 51126,
+      "parseOk": "5/5",
+      "individualVerifyOk": "5/5",
+      "workflowConclusion": "success",
+      "feedSummary": {
+        "completenessStatus": "incomplete",
+        "marketCount": 5,
+        "recognizedOfferCount": 1092,
+        "foodOfferCount": 584,
+        "uncertainCount": 784,
+        "unrecognizedCount": 502,
+        "incompleteMarketCount": 5,
+        "errorCount": 0,
+        "reviewItemCount": 1425
+      },
+      "aldi": {
+        "loadedPages": "41/41",
+        "loadedCards": 250,
+        "foodOffers": 118,
+        "uncertain": 69,
+        "rejected": 63,
+        "reviewItems": 162,
+        "incompleteValidityReviewBlockers": 144,
+        "foodOffersWithIncompleteValidity": 81,
+        "distinctSourceIdsAmongThoseOffers": 80
+      },
+      "publish": "skipped"
+    }
+  ],
+  "interpretation": "Both cold and warm five-market batches on the same head are under 30 seconds. They show improved ALDI classification from official productType fields but all five markets remain incomplete. The feed is not published.",
+  "evidenceUrls": [
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51047782019",
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51047366298"
+  ]
+}

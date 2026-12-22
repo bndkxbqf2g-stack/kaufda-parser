@@ -237,7 +237,22 @@
       "productGroups": [
         "food"
       ],
-      "sourceNote": "Offizieller regionaler Prospekt HZ50 für storeid=4371; Tageslauf muss die sichtbare Filial- und Gültigkeitsangabe erneut prüfen."
+      "nonFoodProductTerms": [
+        "Whisky",
+        "Whiskey",
+        "Vodka",
+        "Wodka",
+        "Gin",
+        "Likör",
+        "Spirituose",
+        "Schnaps",
+        "Wein",
+        "Weine",
+        "Sekt",
+        "Bier",
+        "Pilsener"
+      ],
+      "sourceNote": "Offizielle Netto-Prospekte werden je Planungstag über Routingindex und Filialseite dynamisch aufgelöst; Ausgabe, storeid=4371 und Gültigkeit müssen im Tageslauf erneut geprüft werden."
     },
     {
       "key": "Kaufland-Wuerzburg",

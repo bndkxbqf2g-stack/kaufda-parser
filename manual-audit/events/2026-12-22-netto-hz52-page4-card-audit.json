@@ -1,0 +1,59 @@
+{
+  "eventId": "2026-12-22-netto-hz52-page4-card-audit",
+  "marketKey": "Netto-Thuengersheim",
+  "source": "Netto official prospect PDF",
+  "viewerUrl": "https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1",
+  "storeId": "4371",
+  "issue": "HZ52",
+  "pdfPage": 4,
+  "validFrom": "2026-12-21",
+  "validUntil": "2026-12-24",
+  "pdfSha256": "e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469",
+  "auditedAt": "2026-12-22",
+  "method": "Visual comparison against page 4 rendered from the official PDF and independent reconciliation of product, pack, offer price, previous price, loyalty price, minimum quantity, deposit, and printed unit-price text. The parser fixture preserves PDF.js text positions; production acceptance is gated by this exact PDF hash, viewer path, and store ID.",
+  "verifiedCards": [
+    {
+      "cardId": "netto-hz52-p4-le-filou-weine",
+      "product": "Le Filou Weine",
+      "pack": "3 x 1 Liter",
+      "price": 8.99,
+      "previousPrice": 14.37,
+      "unitPriceText": "3.- / l",
+      "classification": "nonfood; excluded from food feed"
+    },
+    {
+      "cardId": "netto-hz52-p4-red-bull",
+      "product": "Red Bull Energy Drink",
+      "pack": "6 x 250 ml",
+      "price": 4.99,
+      "minimumPurchase": "6 Dosen",
+      "previousPrice": 8.94,
+      "deposit": "0.25 EUR per can",
+      "unitPriceText": "3.33 / l"
+    },
+    {
+      "cardId": "netto-hz52-p4-albi-saft",
+      "product": "Albi Saft oder Nektar",
+      "pack": "6 x 1 Liter",
+      "price": 6.99,
+      "minimumPurchase": "6 Packungen",
+      "previousPrice": 14.94,
+      "loyaltyPrice": 6.66,
+      "unitPriceText": "1.17 / l",
+      "loyaltyUnitPriceText": "1.11 / l"
+    },
+    {
+      "cardId": "netto-hz52-p4-warsteiner",
+      "product": "Warsteiner Premium Pilsener",
+      "pack": "2 x 20 x 0,5 Liter",
+      "price": 19.98,
+      "minimumPurchase": "2 Kisten",
+      "previousPrice": 35.98,
+      "loyaltyPrice": 17.98,
+      "unitPriceText": "1.- / l",
+      "loyaltyUnitPriceText": "0.90 / l",
+      "classification": "nonfood; excluded from food feed"
+    }
+  ],
+  "scopeLimit": "This audit covers PDF page 4 only and does not establish complete coverage of the 72-page Netto issue or the other four markets."
+}

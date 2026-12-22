@@ -1,0 +1,23 @@
+{
+  "eventId": "2026-12-22-kaufland-cold-stage-timing",
+  "type": "isolated-official-market-cold-fetch-timing",
+  "marketKey": "Kaufland-Wuerzburg",
+  "targetDate": "2026-12-22",
+  "source": "current official Kaufland prospect for DE5103",
+  "pdfSha256": "15d4d4a4dc45465f592848e9ee0d613c11fb2a73a1ee0e924e5669418b6cab3a",
+  "pdfBytes": 76767588,
+  "cacheMode": "cold; new empty PDF-cache directory",
+  "result": {
+    "status": "available",
+    "locationStatus": "matched",
+    "viewerPages": 122,
+    "cardCandidates": 463
+  },
+  "timingsMs": {
+    "pdfDownload": 14152,
+    "pdfTextExtraction": 7147,
+    "completeOfficialRetrieval": 21654
+  },
+  "result": "The 76,767,588-byte PDF transfer was the largest single measured stage. Reusing the verified cache removes that transfer from the warm batch, but a cold or stale cache cannot be assumed to meet 30 seconds.",
+  "scopeLimit": "This is an isolated market fetch and PDF extraction measurement, not a five-market batch or GitHub-hosted-runner benchmark."
+}
