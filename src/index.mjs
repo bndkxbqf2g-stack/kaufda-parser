@@ -2986,6 +2986,7 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
     loadedCardCount: collected.loadedCardCount ?? 0,
     targetReached: collected.targetReached === true,
     collectionMode: 'official-offers',
+    invalidCardDiagnostics: collected.invalidCardDiagnostics ?? [],
     offerCategory: null,
     offerCategoryStatus: 'not-attempted',
     categoryScoped: false,
