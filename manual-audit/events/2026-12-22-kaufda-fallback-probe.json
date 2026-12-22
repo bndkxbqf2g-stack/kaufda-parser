@@ -15,7 +15,7 @@
       "accept the candidate only after the viewer proves PDF URL, page count, storeid, and target-date validity"
     ],
     "probeForTargetDate": "2026-12-23",
-    "runtimeResult": "The parser environment could not fetch either the routing index or official store page; route discovery stopped safely before selecting a viewer.",
+    "runtimeResult": "In the local Codex parser environment used for the targetDate=2026-12-23 probe, native fetches to the routing index and store page failed before returning HTTP responses. This result is local to that outbound-HTTPS environment and does not show that the official HZ52 viewer path is unavailable.",
     "alternateWebObservation": "A web crawl marked four months old showed the correct Thüngersheim address and a digital weekly prospect link carrying storeid=4371. Its HZ33 issue is stale for the target date and is not evidence of the current route.",
     "latestPublicSearchObservation": {
       "crawlLabel": "last week",
@@ -25,7 +25,20 @@
         "validUntil": "2026-12-19"
       },
       "listedWeeklyProspectStart": "2026-12-14",
-      "conclusion": "This alternate public search result is newer than the four-month-old page crawl but still describes an issue that expired before the target date. It does not expose a current HZ52 viewer URL or prove current store routing."
+      "conclusion": "This alternate public search result is stale for the 2026-12-23 target date. It does not expose a current store-page HZ52 link and cannot prove store-specific routing. Separate 2026-12-22 viewer and PDF evidence does prove the valid HZ52 default-week issue, with locationStatus=unknown."
+    },
+    "priorVerifiedDefaultWeekEvidence": {
+      "observedAt": "2026-12-22",
+      "viewerUrl": "https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1",
+      "issuePath": "hz52_kisa",
+      "routeSourceMode": "netto-official-default-week",
+      "storeId": "4371",
+      "pdfSha256": "e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469",
+      "pageCount": 72,
+      "validFrom": "2026-12-21",
+      "validUntil": "2026-12-24",
+      "locationStatus": "unknown",
+      "evidence": "Non-publishing all-market E2E and independent page 3/page 4 PDF audits recorded this viewer/PDF for targetDate 2026-12-22. It proves the current weekly viewer and issue date, but not a store-specific route for storeid 4371."
     }
   },
   "browser": "repository-installed Playwright Chromium; read-only navigation",
