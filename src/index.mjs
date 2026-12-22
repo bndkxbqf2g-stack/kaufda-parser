@@ -3068,6 +3068,7 @@ async function scanNettoOfficialProspect(market, config, planningDate, getBrowse
     issueValidityDates: collected.validFrom && collected.validUntil ? [collected.validFrom, collected.validUntil] : null,
     officialIssueIndexUrl: collected.issueIndexUrl, officialValidityText: collected.validityText,
     officialValidFrom: collected.validFrom, officialValidUntil: collected.validUntil,
+    routeResolutionMode: collected.routeSourceMode,
     sourceStatus: collected.status, sourceCoverageStatus: collected.sourceCoverageStatus,
     expectedPageCount: collected.pagesExpected, loadedPageCount: collected.pagesRead, expectedCountKind: 'prospect-pages',
     expectedCount: collected.pagesExpected, loadedCardCount: collected.cards.length, targetReached: false,
