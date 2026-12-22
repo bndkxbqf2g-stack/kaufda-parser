@@ -47,6 +47,7 @@ test('liest EDEKA-Angebotskarten mit offizieller Markt-ID, Ausgabezeitraum und P
   assert.equal(result.loadedCardCount, 1);
   assert.equal(result.expectedCardCount, 1);
   assert.equal(result.targetReached, true);
+  assert.deepEqual(result.invalidCardDiagnostics, []);
   assert.equal(result.cards[0].name, 'Müllermilch');
   assert.equal(result.cards[0].price, 0.59);
   assert.equal(result.cards[0].sourceId, '16197900');
@@ -125,6 +126,9 @@ test('übernimmt frühe Kartenenden, begrenzt sie auf die Ausgabe und prüft abg
     assert.equal(invalid.invalidCardCount, 1);
     assert.equal(invalid.expectedCardCount, 1);
     assert.equal(invalid.targetReached, false);
+    assert.deepEqual(invalid.invalidCardDiagnostics, [{
+      promotionId: '16197900', reason: 'invalid-expiration', name: 'Müllermilch'
+    }]);
   }
   const laterThanIssue = parseEdekaOfficialOfferPage(page({ itemExpiration: '2026-12-06T00:00:00Z' }), {
     storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
@@ -164,6 +168,24 @@ test('meldet eine offizielle EDEKA-Promotion ohne ID als fehlenden Kartenanker',
   assert.equal(result.loadedCardCount, 0);
   assert.equal(result.invalidCardCount, 1);
   assert.equal(result.targetReached, false);
+  assert.deepEqual(result.invalidCardDiagnostics, [{ reason: 'missing-promotion-id', name: 'Unbekannte Karte' }]);
+});
+
+test('meldet eine offizielle EDEKA-Promotion ohne Produktnamen getrennt', () => {
+  const encoded = JSON.stringify(['show_promotion', {
+    promotion_id: 'missing-name-1',
+    promotion_item_price: 1.99,
+    promotion_item_expiration_date: '2026-12-05T00:00:00Z'
+  }]).replaceAll('"', '&quot;');
+  const html = page().replace(/<article\b[\s\S]*?<\/article>/i,
+    `<article data-tracking-event="${encoded}"><a href="#angebot-missing-name-1">Unbenannte Karte</a></article>`);
+  const missingName = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(missingName.invalidCardCount, 1);
+  assert.deepEqual(missingName.invalidCardDiagnostics, [{
+    promotionId: 'missing-name-1', reason: 'missing-product-name', name: null
+  }]);
 });
 
 test('verwirft abweichende Filialen und meldet nicht passende Angebotszeiträume getrennt', () => {
