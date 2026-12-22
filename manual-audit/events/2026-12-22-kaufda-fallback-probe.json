@@ -16,7 +16,17 @@
     ],
     "probeForTargetDate": "2026-12-23",
     "runtimeResult": "The parser environment could not fetch either the routing index or official store page; route discovery stopped safely before selecting a viewer.",
-    "alternateWebObservation": "A web crawl marked four months old showed the correct Thüngersheim address and a digital weekly prospect link carrying storeid=4371. Its HZ33 issue is stale for the target date and is not evidence of the current route."
+    "alternateWebObservation": "A web crawl marked four months old showed the correct Thüngersheim address and a digital weekly prospect link carrying storeid=4371. Its HZ33 issue is stale for the target date and is not evidence of the current route.",
+    "latestPublicSearchObservation": {
+      "crawlLabel": "last week",
+      "targetDate": "2026-12-23",
+      "listedStoreOfferValidity": {
+        "validFrom": "2026-12-14",
+        "validUntil": "2026-12-19"
+      },
+      "listedWeeklyProspectStart": "2026-12-14",
+      "conclusion": "This alternate public search result is newer than the four-month-old page crawl but still describes an issue that expired before the target date. It does not expose a current HZ52 viewer URL or prove current store routing."
+    }
   },
   "browser": "repository-installed Playwright Chromium; read-only navigation",
   "searchResult": {
@@ -29,7 +39,9 @@
     "visibleMessage": "Es gab ein Problem mit der Verbindung. Bitte versuchen Sie es später erneut.",
     "visibleOfferTabs": 0,
     "visibleOfferCards": 0,
-    "visibleButtons": ["Aktualisieren"]
+    "visibleButtons": [
+      "Aktualisieren"
+    ]
   },
   "fallbackOnlyProbe": {
     "officialSourceBehavior": "controlled in-process fetch rejection for Netto/Publitas hosts to exercise the existing KaufDA fallback; no server or repository configuration was changed",
