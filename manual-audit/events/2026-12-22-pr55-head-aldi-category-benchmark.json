@@ -37,7 +37,10 @@
         "foodOffers": 118,
         "uncertain": 69,
         "rejected": 63,
-        "reviewItems": 162
+        "reviewItems": 162,
+        "incompleteValidityReviewBlockers": 144,
+        "foodOffersWithIncompleteValidity": 81,
+        "distinctSourceIdsAmongThoseOffers": 80
       },
       "publish": "skipped"
     },
@@ -69,7 +72,10 @@
         "foodOffers": 118,
         "uncertain": 69,
         "rejected": 63,
-        "reviewItems": 162
+        "reviewItems": 162,
+        "incompleteValidityReviewBlockers": 144,
+        "foodOffersWithIncompleteValidity": 81,
+        "distinctSourceIdsAmongThoseOffers": 80
       },
       "publish": "skipped"
     }
