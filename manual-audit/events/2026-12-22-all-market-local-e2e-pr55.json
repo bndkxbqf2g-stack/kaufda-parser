@@ -4,6 +4,7 @@
   "repository": "bndkxbqf2g-stack/kaufda-parser",
   "pr": 55,
   "prHeadBeforeBatchOverlapChange": "de939a35de1fe5d1ef9225bc36372c7cef8b85c1",
+  "codeCommitContainingBenchmarkedBatchChange": "188928081c64a4c3c2169cc4b8dcf4841dfed0dd",
   "targetDate": "2026-12-22",
   "environment": "local Linux execution environment; Chromium and Node dependencies already installed; official public sources fetched live",
   "measurement": "MARKET_BATCH_START to MARKET_BATCH_END, including five parallel parse processes and each per-market verify. A merged feed was then created and checked with the full feed verifier. Scheduler and runner provisioning are outside this timing.",
@@ -25,6 +26,28 @@
       "startedAt": "2026-12-22T08:09:36.427Z",
       "endedAt": "2026-12-22T08:09:47.885Z",
       "durationMs": 11452,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    },
+    {
+      "cacheMode": "cold",
+      "pdfCache": "second new empty directory",
+      "startedAt": "2026-12-22T08:15:47.101Z",
+      "endedAt": "2026-12-22T08:16:22.124Z",
+      "durationMs": 35008,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    },
+    {
+      "cacheMode": "warm",
+      "pdfCache": "same directory populated by the preceding cold run",
+      "startedAt": "2026-12-22T08:16:40.642Z",
+      "endedAt": "2026-12-22T08:16:54.259Z",
+      "durationMs": 13615,
       "parseSuccessCount": 5,
       "marketVerifySuccessCount": 5,
       "fullFeedVerifierExitCode": 0,
@@ -54,6 +77,6 @@
     { "marketKey": "Netto-Thuengersheim", "expectedPages": 72, "loadedPages": 72, "priceAnchors": 448, "independentlyAuditedCards": 10, "completenessStatus": "incomplete", "locationStatus": "unknown" },
     { "marketKey": "Kaufland-Wuerzburg", "loadedViewerPages": 122, "spatiallyMappedCards": 197, "promotionPagesWithoutCardIndex": 4, "completenessStatus": "incomplete" }
   ],
-  "result": "Both feed files passed schema and field validation but remained incomplete. No feed was published. The cold run exceeded the 30-second target by 3.951 seconds; the warm run completed in 11.452 seconds.",
+  "result": "All four feed files passed schema and field validation but remained incomplete. No feed was published. Cold runs took 33.951 and 35.008 seconds; warm runs took 11.452 and 13.615 seconds.",
   "scopeLimit": "This local runner measurement is not a GitHub-hosted-runner benchmark and is not a hard real-time guarantee."
 }
