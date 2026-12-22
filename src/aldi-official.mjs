@@ -446,6 +446,21 @@ function buildAldiHotspotsDataUrl(viewerUrl, pageNumber, pageCount, cacheToken) 
   return url.href;
 }
 
+export async function mapAldiHotspotsWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(items.length, Math.max(1, Math.floor(concurrency) || 1));
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (true) {
+      const index = nextIndex;
+      nextIndex += 1;
+      if (index >= items.length) return;
+      results[index] = await mapper(items[index], index);
+    }
+  }));
+  return results;
+}
+
 /**
  * Read the complete public ALDI viewer issue. The hotspot JSON is consumed only
  * after the official viewer requests it while opening each visible spread.
@@ -493,9 +508,9 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
   let unpricedProductCount = 0;
   const hotspotFetchStartedAt = Date.now();
   const spreadErrors = [];
-  for (const spreadStartPage of spreadStarts) {
+  const spreadResults = await mapAldiHotspotsWithConcurrency(spreadStarts, 4, async (spreadStartPage) => {
     const spreadUrl = buildAldiViewerPageUrl(metadata.viewerUrl, spreadStartPage, metadata.pageCount);
-    if (!spreadUrl) { spreadErrors.push(`Ungültiger Viewer-Seitenpfad ab Seite ${spreadStartPage}.`); continue; }
+    if (!spreadUrl) return { spreadStartPage, error: 'Ungültiger Viewer-Seitenpfad.' };
     try {
       const dataUrl = buildAldiHotspotsDataUrl(metadata.viewerUrl, spreadStartPage, metadata.pageCount, metadata.cacheToken);
       if (!dataUrl) throw new Error('ALDI-Hotspot-URL konnte nicht aus Viewer-Metadaten gebildet werden.');
@@ -503,25 +518,33 @@ export async function collectAldiOfficialProspect({ indexUrl, targetDate, fetchI
       if (!response.ok || !isAldiOfficialUrl(response.url || dataUrl)) throw new Error(`Hotspot-Abruf antwortete mit HTTP ${response.status}.`);
       const hotspots = readAldiHotspotsPayload(await response.json());
       if (hotspots == null) throw new Error('Unbekanntes Hotspot-Datenformat.');
-      hotspotCount += hotspots.length;
-      productHotspotCount += hotspots.filter((hotspot) => hotspot?.type === 'product').length;
-      unpricedProductCount += hotspots.filter((hotspot) => hotspot?.type === 'product'
-        && Array.isArray(hotspot.products)
-        && hotspot.products.some((product) => !Number.isFinite(Number(product?.discountedPrice ?? product?.price)))).length;
-      const coveredPages = spreadStartPage === 1 || spreadStartPage === metadata.pageCount
-        ? [spreadStartPage]
-        : [spreadStartPage, Math.min(metadata.pageCount, spreadStartPage + 1)];
-      coveredPages.forEach((number) => pagesRead.add(number));
-      cards.push(...extractAldiProductRecords(hotspots, {
-        viewerUrl: metadata.viewerUrl,
-        spreadStartPage,
-        pageCount: metadata.pageCount,
-        targetDate,
-        pageValidity: new Map(pdfValidity.pages.map((item) => [item.pageNumber, item.validity]))
-      }));
+      return { spreadStartPage, hotspots };
     } catch (error) {
-      spreadErrors.push(`Seite ${spreadStartPage}: ${error instanceof Error ? error.message : String(error)}`);
+      return { spreadStartPage, error: error instanceof Error ? error.message : String(error) };
     }
+  });
+  for (const result of spreadResults) {
+    const { spreadStartPage, hotspots, error } = result;
+    if (error) {
+      spreadErrors.push(`Seite ${spreadStartPage}: ${error}`);
+      continue;
+    }
+    hotspotCount += hotspots.length;
+    productHotspotCount += hotspots.filter((hotspot) => hotspot?.type === 'product').length;
+    unpricedProductCount += hotspots.filter((hotspot) => hotspot?.type === 'product'
+      && Array.isArray(hotspot.products)
+      && hotspot.products.some((product) => !Number.isFinite(Number(product?.discountedPrice ?? product?.price)))).length;
+    const coveredPages = spreadStartPage === 1 || spreadStartPage === metadata.pageCount
+      ? [spreadStartPage]
+      : [spreadStartPage, Math.min(metadata.pageCount, spreadStartPage + 1)];
+    coveredPages.forEach((number) => pagesRead.add(number));
+    cards.push(...extractAldiProductRecords(hotspots, {
+      viewerUrl: metadata.viewerUrl,
+      spreadStartPage,
+      pageCount: metadata.pageCount,
+      targetDate,
+      pageValidity: new Map(pdfValidity.pages.map((item) => [item.pageNumber, item.validity]))
+    }));
   }
   const textFallbackCards = (pdfValidity.textPages ?? [])
     .map((page) => ({ ...page, pageCount: metadata.pageCount }))
