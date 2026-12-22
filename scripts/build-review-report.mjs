@@ -75,6 +75,8 @@ function reviewBlockerKind(reason) {
   if (/Produkt-, Preis- und Kartenbindung bleibt|Preisanker.*nicht eindeutig|Preis.*nicht eindeutig/i.test(text)) return 'ambiguous-product-price-binding';
   if (/Grundpreiseinheit und Packungseinheit widersprechen/i.test(text)) return 'conflicting-price-pack-evidence';
   if (/Unklare Produktbezeichnung|Produktname fehlt/i.test(text)) return 'missing-or-ambiguous-product-name';
+  if (/Packungsgröße fehlt/i.test(text)) return 'missing-pack-size';
+  if (/Produktabbildung ist nicht verifiziert/i.test(text)) return 'unverified-product-image';
   if (/Angebotspreis fehlt oder ist ungültig/i.test(text)) return 'missing-or-invalid-offer-price';
   if (/Mehrere Packungsgrößen sichtbar/i.test(text)) return 'ambiguous-pack-size';
   if (/Gültigkeit ist .*nicht vollständig belegt/i.test(text)) return 'incomplete-offer-validity';
@@ -84,6 +86,40 @@ function reviewBlockerKind(reason) {
   if (/Rabatt erfordert eine Aktivierung/i.test(text)) return 'conditional-offer-price';
   if (/App-Preis ist nicht niedriger als der Preis ohne App/i.test(text)) return 'inconsistent-loyalty-price';
   return 'unclassified-review-reason';
+}
+
+function inferCandidateReviewReasons(candidate = {}) {
+  const reasons = [];
+  const fieldStatus = candidate.fieldStatus ?? {};
+  const evidencePrice = candidate.evidence?.price ?? {};
+  const product = candidate.product ?? candidate.name;
+  const packSize = candidate.packSize ?? candidate.pack;
+
+  if (!String(product ?? '').trim() && fieldStatus.product === 'missing') reasons.push('Produktname fehlt.');
+  if (!Number.isFinite(candidate.price) && ['missing', 'needs-review'].includes(fieldStatus.price)) {
+    reasons.push(evidencePrice.reviewReason ?? 'Angebotspreis fehlt oder ist ungültig.');
+  }
+  if (!String(packSize ?? '').trim() && ['missing', 'ambiguous'].includes(fieldStatus.packSize)) {
+    reasons.push(fieldStatus.packSize === 'ambiguous'
+      ? 'Mehrere Packungsgrößen sichtbar; Mengenangabe muss geprüft werden.'
+      : 'Packungsgröße fehlt.');
+  }
+  if (fieldStatus.validity && !['complete', 'ready'].includes(fieldStatus.validity)) {
+    reasons.push('Gültigkeit ist für den Planungspreis nicht vollständig belegt.');
+  }
+  if (candidate.classification?.label === 'uncertain' && Array.isArray(candidate.classification.reasons)) {
+    reasons.push(...candidate.classification.reasons);
+  }
+  if (candidate.classification?.label === 'conflict' && Array.isArray(candidate.classification.reasons)) {
+    reasons.push(...candidate.classification.reasons);
+  }
+  if (fieldStatus.imageProduct && !['verified', 'not-required'].includes(fieldStatus.imageProduct)) {
+    reasons.push('Produktabbildung ist nicht verifiziert.');
+  }
+  if (candidate.evidence?.price?.activationRequired === true || candidate.activationRequired === true) {
+    reasons.push('Rabatt erfordert eine Aktivierung; der Preis ist nicht ohne Weiteres verfügbar.');
+  }
+  return [...new Set(reasons.filter((reason) => typeof reason === 'string' && reason.trim()))];
 }
 
 function stableBlockerId(blocker) {
@@ -99,10 +135,11 @@ function deriveReviewBlockers({ marketKey, candidates, warnings, sourceUrl, offi
   };
 
   for (const candidate of candidates) {
-    const reasons = [...new Set([
+    const explicitReasons = [...new Set([
       ...(Array.isArray(candidate.reasons) ? candidate.reasons : []),
       candidate.reason
     ].filter((reason) => typeof reason === 'string' && reason.trim()))];
+    const reasons = explicitReasons.length ? explicitReasons : inferCandidateReviewReasons(candidate);
     if (!reasons.length && [candidate.planningStatus, candidate.reviewStatus, candidate.status].includes('needs-review')) {
       add({
         type: 'review-candidate-without-reason',
