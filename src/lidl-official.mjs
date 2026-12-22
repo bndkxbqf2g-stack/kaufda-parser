@@ -199,9 +199,23 @@ function page19ProductTitle(items, cardId = null) {
   const brandIndex = words.findIndex((item) => {
     const text = String(item.text ?? '').trim();
     const letters = text.replace(/[^\p{L}]/gu, '');
-    return letters.length >= 3 && text === text.toLocaleUpperCase('de-DE') && !LIDL_PAGE_19_IGNORED_BRANDS.has(text);
+    return letters.length >= 3 && text === text.toLocaleUpperCase('de-DE')
+      && !LIDL_PAGE_19_IGNORED_BRANDS.has(text)
+      && !/^DHZ\s*[–-]\s*\d{1,2}\/\d{4}\b/i.test(text);
   });
-  if (brandIndex < 0) return null;
+  if (brandIndex < 0) {
+    const priceItems = words.filter((item) => page19PriceNumber(item) != null);
+    if (priceItems.length !== 1) return null;
+    const priceCenter = itemCenter(priceItems[0]);
+    const candidates = words.filter((item) => {
+      const text = String(item.text ?? '').trim();
+      const center = itemCenter(item);
+      return center.y > priceCenter.y && center.y - priceCenter.y <= 75
+        && /^[\p{Lu}\p{Ll}][\p{Lu}\p{Ll}'’.-]*(?:\s+[\p{Lu}\p{Ll}][\p{Lu}\p{Ll}'’.-]*){0,3}$/u.test(text)
+        && !/^(?:aktion|angebot|durchschnittswert|frische von hier|lidl plus|uvp|normalpreis|ursprung|klasse)$/iu.test(text);
+    });
+    return candidates.length === 1 ? String(candidates[0].text).trim() : null;
+  }
   const title = [String(words[brandIndex].text).trim()];
   for (const item of words.slice(brandIndex + 1)) {
     const text = String(item.text ?? '').trim();
@@ -230,11 +244,13 @@ function page19ProductTitle(items, cardId = null) {
 }
 
 function page19PackText(items) {
-  return [...items].sort((a, b) => b.y - a.y || a.x - b.x)
-    .map((item) => String(item.text ?? '').trim())
-    .map((text) => text.match(/\b(?:je\s+|ca\.?\s*)\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0]
-      ?? text.match(/\bje\s+(?:stück|stk\.?|paar)\b/i)?.[0]
-      ?? null)
+  const texts = [...items].sort((a, b) => b.y - a.y || a.x - b.x)
+    .map((item) => String(item.text ?? '').trim());
+  const explicit = texts.map((text) => text.match(/\b(?:je\s+|ca\.?\s*)\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0]
+    ?? text.match(/\bje\s+(?:stück|stk\.?|paar)\b/i)?.[0]
+    ?? null).find(Boolean);
+  if (explicit) return explicit;
+  return texts.map((text) => text.match(/\b(?!(?:\d+(?:[,.]\d+)?\s*)?(?:kg|l)\s*=)\d+(?:[,.]\d+)?(?:\s*\/\s*\d+(?:[,.]\d+)?)*\s*(?:x\s*\d+(?:[,.]\d+)?\s*)?(?:kg|g|l|ml|cl)\b/i)?.[0] ?? null)
     .find(Boolean) ?? null;
 }
 
