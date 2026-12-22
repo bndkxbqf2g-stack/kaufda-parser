@@ -673,6 +673,48 @@ test('Netto HZ52 page 3 verifies six exact cards and rejects the audited whiskey
   assert.equal(jack.offer, undefined);
 });
 
+test('Netto HZ52 page 4 verifies the four exact multi-quantity beverage cards', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz52-page4-2026-12-22.json', import.meta.url), 'utf8'));
+  const options = {
+    sourceUrl: fixture.sourceUrl, validFrom: '2026-12-21', validUntil: '2026-12-24',
+    pdfSha256: fixture.pdfSha256, storeId: '4371'
+  };
+  const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+  assert.deepEqual(cards.map((card) => [
+    card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.minimumPurchaseQuantity ?? null,
+    card.minimumPurchaseUnit ?? null, card.minimumPurchaseText ?? null,
+    card.unitPriceText ?? null, card.loyaltyUnitPriceText ?? null
+  ]), [
+    ['netto-hz52-p4-le-filou-weine', 'Le Filou Weine', 'versch. Sorten', '3 x 1 Liter', 8.99, 14.37, 5.38, null, null, null, null, '(3.- / l)', null],
+    ['netto-hz52-p4-red-bull', 'Red Bull Energy Drink', 'taurin- & koffeinhaltig, versch. Sorten; zzgl. Pfand 0,25 € je Dose', '6 x 250 ml', 4.99, 8.94, 3.95, null, 6, 'Dosen', '6 für', '(3.33 / l)', null],
+    ['netto-hz52-p4-albi-saft', 'Albi Saft oder Nektar', 'versch. Sorten', '6 x 1 Liter', 6.99, 14.94, 7.95, 6.66, 6, 'Packungen', '6 für', '(1.17 / l)', '(1.11 / l)'],
+    ['netto-hz52-p4-warsteiner', 'Warsteiner Premium Pilsener', 'zzgl. Pfand; 2 für', '2 x 20 x 0,5 Liter', 19.98, 35.98, 16, 17.98, 2, 'Kisten', '2 für', '(1.- / l)', '(0.90 / l)']
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(cards.every((card) => card.validFrom === '2026-12-21' && card.validUntil === '2026-12-24'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-22' });
+  for (const card of [cards[0], cards[3]]) {
+    const assessment = assessOffer({ ...card, sourceUrl: card.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-22T10:00:00Z');
+    assert.equal(assessment.state, 'rejected');
+    assert.equal(assessment.reviewItem.classification.label, 'nonfood');
+    assert.equal(assessment.offer, undefined);
+  }
+
+  for (const invalid of [
+    { ...options, pdfSha256: 'wrong-hash' },
+    { ...options, storeId: 'wrong-store' },
+    { ...options, sourceUrl: options.sourceUrl.replace('/hz52_kisa/', '/hz51_kisa/') }
+  ]) {
+    assert.ok(extractNettoOfficialIssuePageCards(fixture.page, invalid)
+      .every((card) => card.bindingStatus === 'needs-review'));
+  }
+});
+
 test('Netto HZ51 daily offers on pages 6–7 require the printed weekday and carry one-day validity', () => {
   const expected = {
     6: ['hz51-p6-hokkaido-pumpkin', 'Speisekürbis Hokkaido', 'Deutschland, Kl. I', '1 kg lose', 0.88, 1.29, '2026-12-15'],
