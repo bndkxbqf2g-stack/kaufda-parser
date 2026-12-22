@@ -19,18 +19,21 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const command = args[0];
 const value = (name) => args[args.indexOf(name) + 1];
-const key = value('--market');
+const key = command === 'verify' ? path.basename(value('--input'), '.json') : value('--market');
 const eventsPath = process.env.BATCH_EVENTS;
 const event = (type) => fs.appendFileSync(eventsPath, JSON.stringify({ type, key, time: Date.now() }) + '\\n');
 if (command === 'parse') {
   event('start');
-  await new Promise((resolve) => setTimeout(resolve, 100));
+  await new Promise((resolve) => setTimeout(resolve, key === 'Market-C' ? 1000 : 100));
   if (key === process.env.FAIL_PARSE_MARKET) { event('parse-failed'); process.exit(7); }
   fs.mkdirSync(path.dirname(value('--output')), { recursive: true });
   fs.writeFileSync(value('--output'), JSON.stringify({ marketKey: key, offers: [] }));
   event('end');
 } else if (command === 'verify') {
+  event('verify-start');
+  await new Promise((resolve) => setTimeout(resolve, 60));
   if (path.basename(value('--input'), '.json') === process.env.FAIL_VERIFY_MARKET) process.exit(9);
+  event('verify-end');
 } else process.exit(2);
 `;
   await fs.writeFile(path.join(root, 'src/cli.mjs'), cli);
@@ -65,6 +68,15 @@ test('Market-Batch startet alle Quellen parallel und schreibt die geprüften Art
   }
   const summary = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics/market-batch-summary.json'), 'utf8'));
   assert.equal(summary.results.length, 3);
+});
+
+test('Marktverträge starten direkt nach dem jeweiligen Parse parallel zu langsameren Märkten', async (t) => {
+  const { root, result } = await batchFixture(t);
+  assert.equal(result.status, 0, result.stderr);
+  const events = (await fs.readFile(path.join(root, 'events.jsonl'), 'utf8')).trim().split('\n').map((line) => JSON.parse(line));
+  const marketCEnd = events.find((event) => event.type === 'end' && event.key === 'Market-C').time;
+  const earlyVerify = events.find((event) => event.type === 'verify-start' && event.key === 'Market-A').time;
+  assert.ok(earlyVerify < marketCEnd, 'Market-A wird geprüft, während Market-C noch läuft');
 });
 
 test('fehlgeschlagene Parse- und Verify-Läufe bleiben aus dem verifizierten Feed ausgeschlossen', async (t) => {

@@ -1,0 +1,59 @@
+{
+  "eventId": "2026-12-22-all-market-local-e2e-pr55",
+  "type": "non-publishing-all-market-e2e-benchmark",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "pr": 55,
+  "prHeadBeforeBatchOverlapChange": "de939a35de1fe5d1ef9225bc36372c7cef8b85c1",
+  "targetDate": "2026-12-22",
+  "environment": "local Linux execution environment; Chromium and Node dependencies already installed; official public sources fetched live",
+  "measurement": "MARKET_BATCH_START to MARKET_BATCH_END, including five parallel parse processes and each per-market verify. A merged feed was then created and checked with the full feed verifier. Scheduler and runner provisioning are outside this timing.",
+  "runs": [
+    {
+      "cacheMode": "cold",
+      "pdfCache": "new empty directory",
+      "startedAt": "2026-12-22T08:08:45.412Z",
+      "endedAt": "2026-12-22T08:09:19.365Z",
+      "durationMs": 33951,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    },
+    {
+      "cacheMode": "warm",
+      "pdfCache": "same directory populated by the preceding cold run",
+      "startedAt": "2026-12-22T08:09:36.427Z",
+      "endedAt": "2026-12-22T08:09:47.885Z",
+      "durationMs": 11452,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    }
+  ],
+  "feedSummary": {
+    "marketCount": 5,
+    "expectedMarketCount": 5,
+    "missingMarketCount": 0,
+    "recognizedOfferCount": 1092,
+    "foodOfferCount": 577,
+    "loadedCardCount": 1618,
+    "uncertainCount": 793,
+    "unrecognizedCount": 502,
+    "incompleteMarketCount": 5,
+    "errorCount": 0,
+    "planningReadyOfferCount": 305,
+    "planningReviewOfferCount": 272,
+    "reviewItemCount": 1427,
+    "completenessStatus": "incomplete"
+  },
+  "marketCoverage": [
+    { "marketKey": "Lidl-Zellingen", "expectedPages": 60, "loadedPages": 60, "completenessStatus": "incomplete", "locationStatus": "unknown" },
+    { "marketKey": "Aldi-Sued-Zellingen", "expectedPages": 41, "loadedPages": 41, "completenessStatus": "incomplete", "reviewItemCount": 164 },
+    { "marketKey": "Edeka-Zellingen", "expectedOfferRecords": 268, "loadedOfferRecords": 268, "recognizedOfferCount": 237, "unrecognizedOfferCount": 31, "completenessStatus": "incomplete" },
+    { "marketKey": "Netto-Thuengersheim", "expectedPages": 72, "loadedPages": 72, "priceAnchors": 448, "independentlyAuditedCards": 10, "completenessStatus": "incomplete", "locationStatus": "unknown" },
+    { "marketKey": "Kaufland-Wuerzburg", "loadedViewerPages": 122, "spatiallyMappedCards": 197, "promotionPagesWithoutCardIndex": 4, "completenessStatus": "incomplete" }
+  ],
+  "result": "Both feed files passed schema and field validation but remained incomplete. No feed was published. The cold run exceeded the 30-second target by 3.951 seconds; the warm run completed in 11.452 seconds.",
+  "scopeLimit": "This local runner measurement is not a GitHub-hosted-runner benchmark and is not a hard real-time guarantee."
+}

@@ -88,3 +88,18 @@ Ein selbst gehosteter Runner müsste dauerhaft laufen, GitHub erreichen und gewa
 - E2E-Marktzeit: Batch-Startmarker bis Batch-Endmarker, nicht Schedulerlatenz, Runner-Provisionierung oder vollständige Workflowdauer.
 - Korrektheit: alle fünf Marktartefakte und Einzelverifikationen müssen erfolgreich sein; zusätzlich muss die Gesamtfeedprüfung `complete` melden, alle fünf Märkte als vollständig abgedeckt ausweisen und keine ungeklärten Reviewfälle enthalten. `incomplete`, fehlende Märkte oder Prüfangebote gelten nicht als vollständiger Erfolg.
 - Die zwei Läufe oben sind ein aktueller Benchmarkbeleg, keine Garantie über zukünftige Netz-, Quellen- oder Runnerbedingungen.
+
+## Lokale End-to-End-Wiederholung des aktuellen PR-Stands – 2026-12-22
+
+Der neueste Netto-/Batch-Code wurde am 22.12. mit Zieltag `2026-12-22` in einem lokalen Fünf-Prozess-Batch erneut ausgeführt. Gemessen wurde vom `MARKET_BATCH_START` bis `MARKET_BATCH_END`; anschließend wurden die fünf Einzeldateien zusammengeführt und mit dem Gesamtfeed-Vertrag geprüft. Der kalte Lauf nutzte einen neu angelegten, leeren PDF-Cache; Node-Module und Chromium waren bereits vorhanden. Der warme Lauf nutzte den vom kalten Lauf befüllten Cache. Beide Läufe hatten fünf erfolgreiche Parses und fünf erfolgreiche Einzelverifikationen:
+
+| Lauf | Batchzeit | Gesamtfeedprüfung | Ergebnis |
+| --- | ---: | --- | --- |
+| kalt, leerer PDF-Cache | **33,951 s** | Schema-/Feldvalidierung erfolgreich, `completenessStatus=incomplete` | 5/5 Parse, 5/5 Einzelverify |
+| warm, derselbe PDF-Cache | **11,452 s** | Schema-/Feldvalidierung erfolgreich, `completenessStatus=incomplete` | 5/5 Parse, 5/5 Einzelverify |
+
+Der kalte Lauf verfehlt die 30-Sekunden-Grenze in dieser Umgebung um 3,951 Sekunden. Ein vorheriger lokaler Kaltlauf auf dem noch seriell verifizierenden Batchcode dauerte 30,385 s; der warme Lauf desselben Stands 12,432 s. Die Batch-Orchestrierung startet Marktverifikationen nun sofort nach dem jeweiligen Parse und überlappt sie mit den noch laufenden Märkten. Der kalte Lauf zeigt zugleich, dass diese Optimierung keine harte Echtzeitgrenze gegen schwankende Quellen-/Netzwerklatenz garantiert. Der warme Einzelvergleich ist nur ein Lauf pro Codefassung und keine stabile Laufzeitverteilung.
+
+Beide aktuellen Läufe meldeten denselben Feedstatus: `marketCount=5`, `recognizedOfferCount=1092`, `foodOfferCount=577`, `loadedCardCount=1618`, `uncertainCount=793`, `unrecognizedCount=502`, `incompleteMarketCount=5`, `errorCount=0` und `reviewItemCount=1427`. Ein erfolgreicher Schema-/Feldvertrag belegt nicht vollständige Prospektabdeckung. Der Feed blieb `incomplete`; es wurde nichts veröffentlicht. Einzelmarktgrenzen: Lidl las 60/60 Seiten, kartenseitige Abdeckung und Filialzuordnung bleiben offen; ALDI las 41/41 Seiten, aber der Viewer lieferte nicht für jede Seite eine verifizierte Angebotskarte; EDEKA las 268 erwartete Angebotsdatensätze, 31 blieben unerkannt; Netto las 72/72 Seiten mit 448 Preisankern, aber nur zehn unabhängig geprüfte Karten; Kaufland las 122 Viewer-Seiten und ordnete 197 Karten räumlich zu, während vier Promotionsseiten keinen Produktkartenindex hatten. Details der Belege stehen im Ereignis `manual-audit/events/2026-12-22-all-market-local-e2e-pr55.json`.
+
+Diese lokale Messung ist kein GitHub-hosted-runner-Benchmark. Sie prüft aber den gleichen Batch-/Einzelverify-/Merge-/Gesamtverify-Pfad mit den aktuellen öffentlichen Quellen. Die bisherigen GitHub-Action-Kalt-/Warmmessungen bleiben als Runnerbelege gültig, stammen jedoch von früheren Parserständen. Ein aktueller GitHub-`all-check`-Lauf ist für diesen Code weiterhin zusätzlich erforderlich, bevor eine Runner-Laufzeitbehauptung aktualisiert werden kann.

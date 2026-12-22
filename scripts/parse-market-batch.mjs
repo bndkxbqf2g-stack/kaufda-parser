@@ -41,7 +41,7 @@ const runStartedAt = timestamp();
 const startedMs = performance.now();
 console.log(`MARKET_BATCH_START ${runStartedAt} markets=${marketKeys.length}`);
 
-const parseResults = await Promise.all(marketKeys.map(async (marketKey) => {
+const checks = await Promise.all(marketKeys.map(async (marketKey) => {
   const logPath = `generated/diagnostics/${marketKey}.log`;
   const marketStartedAt = timestamp();
   console.log(`MARKET_PARSE_START ${marketStartedAt} market=${marketKey}`);
@@ -55,12 +55,9 @@ const parseResults = await Promise.all(marketKeys.map(async (marketKey) => {
   const finishedAt = timestamp();
   fs.writeFileSync(`generated/diagnostics/${marketKey}.exit-code`, `${result.code}\n`);
   console.log(`MARKET_PARSE_END ${finishedAt} market=${marketKey} exit=${result.code}`);
-  return { marketKey, logPath, startedAt: marketStartedAt, finishedAt, ...result };
-}));
-
-const checks = await Promise.all(parseResults.map(async (parsed) => {
+  const parsed = { marketKey, logPath, startedAt: marketStartedAt, finishedAt, ...result };
   let verify = { code: 1, signal: null, error: 'Parser hat keine Ergebnisdatei erzeugt.' };
-  const outputPath = `generated/parts/${parsed.marketKey}.json`;
+  const outputPath = `generated/parts/${marketKey}.json`;
   if (parsed.code === 0 && fs.existsSync(outputPath)) {
     verify = await runNode([
       'src/cli.mjs', 'verify', '--config', 'kaufda-parser.config.json', ...dateArgs(),
@@ -79,10 +76,10 @@ const checks = await Promise.all(parseResults.map(async (parsed) => {
         verifyExitCode: verify.code, verifyError: verify.error, status: 'failed',
         errorLog: fs.existsSync(parsed.logPath) ? fs.readFileSync(parsed.logPath, 'utf8') : ''
       };
-  const diagnosticPath = `generated/diagnostics/${parsed.marketKey}.json`;
+  const diagnosticPath = `generated/diagnostics/${marketKey}.json`;
   fs.writeFileSync(diagnosticPath, `${JSON.stringify(diagnostic, null, 2)}\n`);
   if (parsed.code === 0 && verify.code === 0 && hasResult) {
-    fs.copyFileSync(outputPath, `generated/verified-parts/${parsed.marketKey}.json`);
+    fs.copyFileSync(outputPath, `generated/verified-parts/${marketKey}.json`);
   }
   return { ...parsed, verifyExitCode: verify.code, verifyError: verify.error, hasResult };
 }));
