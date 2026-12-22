@@ -3017,9 +3017,23 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
   };
 }
 
-async function scanNettoOfficialProspect(market, config, planningDate) {
+async function scanNettoOfficialProspect(market, config, planningDate, getBrowser) {
   const startedAt = Date.now();
-  const collected = await collectNettoOfficialProspect({ storeId: market.officialStoreId, storeUrl: market.officialStoreUrl, expectedAddress: market.officialAddress, targetDate: planningDate });
+  const collected = await collectNettoOfficialProspect({
+    storeId: market.officialStoreId,
+    storeUrl: market.officialStoreUrl,
+    expectedAddress: market.officialAddress,
+    targetDate: planningDate,
+    loadStorePage: async (storeUrl) => {
+      const browser = await getBrowser();
+      const context = await browser.newContext(buildBrowserContextOptions(config, market));
+      try {
+        const page = await context.newPage();
+        const response = await page.goto(storeUrl, { waitUntil: 'domcontentloaded', timeout: 8000 });
+        return { ok: response?.ok() ?? false, status: response?.status() ?? 0, url: page.url(), html: await page.content() };
+      } finally { await context.close(); }
+    }
+  });
   const assessedCards = collected.cards.map((raw) => {
     const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
     return { raw, assessment };
@@ -3494,7 +3508,7 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
       if (market.sourceMode === 'netto-official-prospect') {
         const primarySourceUrl = nettoRoutingIndexUrl(planningDate) ?? market.officialStoreUrl ?? null;
         try {
-          const scan = await scanNettoOfficialProspect(market, config, planningDate);
+          const scan = await scanNettoOfficialProspect(market, config, planningDate, getBrowser);
           Object.assign(result, await fallbackUnavailableOfficialScan({ getBrowser, market, config, planningDate, scan, primaryUrl: primarySourceUrl }));
         } catch (error) {
           const officialError = error instanceof Error ? error.message : String(error);

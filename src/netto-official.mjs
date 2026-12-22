@@ -139,7 +139,7 @@ export function readNettoViewerMetadata(html, viewerUrl, targetDate) {
 }
 
 /** Resolve the store-specific issue through the public routing JSON used by Netto's viewer. */
-export async function discoverNettoOfficialProspect({ storeId, targetDate, storeUrl = null, fetchImpl = globalThis.fetch } = {}) {
+export async function discoverNettoOfficialProspect({ storeId, targetDate, storeUrl = null, loadStorePage = null, fetchImpl = globalThis.fetch } = {}) {
   if (!/^\d+$/.test(String(storeId ?? ''))) throw new Error('Netto storeid fehlt oder ist ungültig.');
   const issueIndexUrl = nettoRoutingIndexUrl(targetDate);
   if (!issueIndexUrl) throw new Error('Netto-Zieldatum ist ungültig.');
@@ -156,11 +156,22 @@ export async function discoverNettoOfficialProspect({ storeId, targetDate, store
     && finalIndexUrl?.pathname === `/netto-online/custom-routing/hz${week}.json`;
   if (indexValid) { try { routes = await indexResponse.json(); } catch { routes = null; } }
   let routePath = indexValid ? routes?.[String(storeId)] : null;
+  let browserStorePageStatus = null;
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
     const finalStorePageUrl = storePageResponse?.url || storeUrl;
     if (storeUrl && storePageResponse?.ok && isNettoOfficialStorePageUrl(finalStorePageUrl, storeId)) {
       routePath = discoverNettoStorePageRoute(await storePageResponse.text(), { storeId, targetDate, storeUrl });
     }
+  }
+  if ((typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath))
+      && storeUrl && typeof loadStorePage === 'function') {
+    try {
+      const browserStorePage = await loadStorePage(storeUrl);
+      browserStorePageStatus = browserStorePage?.status ?? 'Abruffehler';
+      if (browserStorePage?.ok && isNettoOfficialStorePageUrl(browserStorePage.url || storeUrl, storeId)) {
+        routePath = discoverNettoStorePageRoute(browserStorePage.html, { storeId, targetDate, storeUrl });
+      }
+    } catch { browserStorePageStatus = 'Abruffehler'; }
   }
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
     const storePageStatus = !storeUrl ? 'nicht konfiguriert'
@@ -168,7 +179,8 @@ export async function discoverNettoOfficialProspect({ storeId, targetDate, store
         : !storePageResponse.ok ? `HTTP ${storePageResponse.status}`
           : !isNettoOfficialStorePageUrl(storePageResponse.url || storeUrl, storeId) ? 'ungültige Weiterleitung'
             : `HTTP ${storePageResponse.status}, kein eindeutiger aktueller HZ${week}-Link mit storeid ${storeId}`;
-    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}; Filialseite ${storePageStatus}).`);
+    const browserStatus = browserStorePageStatus == null ? '' : `; Browser-Filialseite HTTP ${browserStorePageStatus}`;
+    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}; Filialseite ${storePageStatus}${browserStatus}).`);
   }
   const viewerUrl = new URL(`/${routePath}/page/1`, `https://${NETTO_VIEWER_HOST}`);
   viewerUrl.searchParams.set('storeid', String(storeId));
@@ -913,7 +925,7 @@ export function extractNettoOfficialIssuePageCards(page, {
 
 /** Read the verified official PDF; unsegmented anchors stay review-only. */
 export async function collectNettoOfficialProspect({
-  pdfUrl = null, viewerUrl = null, storeId, storeUrl = null, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
+  pdfUrl = null, viewerUrl = null, storeId, storeUrl = null, loadStorePage = null, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
   fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
   cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
 } = {}) {
@@ -922,7 +934,7 @@ export async function collectNettoOfficialProspect({
   let validityText = null;
   let viewerPageCount = null;
   if (targetDate) {
-    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, storeUrl, fetchImpl });
+    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, storeUrl, loadStorePage, fetchImpl });
     ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, validityText, pageCount: viewerPageCount } = discovered);
   }
   if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');

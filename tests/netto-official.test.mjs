@@ -123,6 +123,18 @@ test('Netto discovers the current week route from the official store page when r
       ? { ok: true, status: 200, url, json: async () => ({}) }
       : { ok: false, status: 403, url, text: async () => '' }
   }), /Filialseite HTTP 403/);
+  const browserFallback = await discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22', storeUrl,
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      if (parsed.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: parsed.href, text: async () => '' };
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    },
+    loadStorePage: async () => ({ ok: true, status: 200, url: storeUrl, html: `<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>` })
+  });
+  assert.equal(browserFallback.issuePath, routePath);
+  assert.equal(browserFallback.sourceMode, 'netto-official-store-page');
   const found = await discoverNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-22', storeUrl, fetchImpl });
   assert.equal(found.status, 'available');
   assert.equal(found.issuePath, routePath);
