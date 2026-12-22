@@ -224,3 +224,14 @@ Der vollständige Reviewbericht des Kaltlaufs enthielt 247 als `review-candidate
 Eine lesende Prüfung der 22 offiziellen ALDI-Hotspot-Endpunkte für den aktuellen HZ52-Prospekt lieferte 207 strukturierte Produkte und keine HTTP-Fehler. Das `productType`-Feld enthält eindeutige Kategorien. Die Parserkarte bewahrt diesen Wert nun separat als `sourceCategory`; bekannte Lebensmittelkategorien wie Gemüse, Konserven, Käse, Fisch, Backwaren und Süßwaren liefern eine starke offizielle Klassifikationsgrundlage. Wein- und Sektkategorien bleiben Nichtlebensmittel. Im vorherigen Parserlauf konnten dadurch sieben von 78 unsicheren ALDI-Kandidaten einer offiziellen Lebensmittelkategorie und zwei einer offiziellen Nichtlebensmittelkategorie zugeordnet werden. 69 Kandidaten haben keine passende Kategorie oder keine Produkt-ID-Zuordnung.
 
 Die häufige ALDI-`customLabel1`-Angabe wie `21.12.` belegt nur den Angebotsstart. Der Parser leitet daraus kein Gültigkeitsende ab. Die weiterhin fehlenden 72 individuellen Gültigkeitsenden bleiben somit offen und halten den Markt im Review. Quellenbelege, Zuordnungszähler und Grenze: [ALDI-Kategorieaudit](../manual-audit/events/2026-12-22-aldi-official-product-category-coverage.json).
+
+## Aktueller PR-Head: Fünf-Markt-Benchmark nach ALDI-Kategoriefix
+
+Auf Head `d8adfb6c2e2945622fb6138e4e655c7a232a7d72` wurden erneut ein nicht veröffentlichender Kalt- und Warmlauf mit fünf parallelen Parses und Einzelverifikationen ausgeführt.
+
+| Modus | Lauf | Marktphase | Parses / Einzelverify | Dispatch bis Batchstart | Feedvertrag |
+| --- | --- | ---: | --- | ---: | --- |
+| kalt | [#51047782019](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51047782019) | **11,936 s** | 5/5, 5/5 | 42,347 s | `incomplete`, Veröffentlichung übersprungen |
+| warm | [#51047366298](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51047366298) | **9,329 s** | 5/5, 5/5 | 51,126 s | `incomplete`, Veröffentlichung übersprungen |
+
+Im Feed wurden 584 Lebensmittelangebote erkannt, sieben mehr als vor dem ALDI-Kategoriefix; die Zahl unsicherer Angebote sank von 793 auf 784. Die ALDI-Seitenabdeckung blieb 41/41 bei 250 Karten; sieben zusätzliche offizielle Food-Kategoriebelege und zwei explizite Wein-Kategorien veränderten die ALDI-Zähler auf 118 Food, 69 unsicher und 63 abgelehnt. Trotzdem blieben alle fünf Märkte unvollständig, mit 1.425 aggregierten Reviewfällen. Das belegt Laufzeit und konkrete Klassifikationswirkung unter diesen Läufen, nicht vollständige Prospektabdeckung oder fehlerfreie Marktdaten. Der [Kalt-/Warm-Audit](../manual-audit/events/2026-12-22-pr55-head-aldi-category-benchmark.json) enthält die Batchzeiten und Feedzähler.
