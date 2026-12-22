@@ -1,6 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aldiViewerPageRoute, collectAldiOfficialProspect, extractAldiPdfTextRecords, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
+import { aldiViewerPageRoute, collectAldiOfficialProspect, extractAldiPdfTextRecords, extractAldiProductRecords, extractAldiProspectLinks, isAldiOfficialUrl, mapAldiHotspotsWithConcurrency, parseAldiPageValidity, readAldiHotspotsPayload, readAldiViewerMetadata, selectAldiProspectForDate } from '../src/aldi-official.mjs';
+
+test('bounds concurrent ALDI hotspot reads while retaining spread order', async () => {
+  let active = 0;
+  let maximumActive = 0;
+  const results = await mapAldiHotspotsWithConcurrency([1, 2, 3, 4, 5, 6], 2, async (value) => {
+    active += 1;
+    maximumActive = Math.max(maximumActive, active);
+    await new Promise((resolve) => setTimeout(resolve, (7 - value) * 3));
+    active -= 1;
+    return value * 10;
+  });
+  assert.equal(maximumActive, 2);
+  assert.deepEqual(results, [10, 20, 30, 40, 50, 60]);
+});
 
 test('selects one ALDI Süd official prospect by target ISO week', () => {
   const html = '<a href="https://prospekt.aldi-sued.de/kw48-26-op">Vorwoche</a>'
