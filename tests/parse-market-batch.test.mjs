@@ -99,10 +99,10 @@ test('fehlgeschlagene Parse- und Verify-Läufe bleiben aus dem verifizierten Fee
 test('vorhandene Batch-Artefakte werden vor dem ersten Parserstart geschützt', async (t) => {
   const sentinel = '{"previous":"keep"}\\n';
   const { root, result } = await batchFixture(t, {
-    seedArtifact: { path: 'generated/parts/Market-A.json', content: sentinel }
+    seedArtifact: { path: 'generated/verified-parts/Market-Old.json', content: sentinel }
   });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Vorhandene Batch-Artefakte werden nicht überschrieben/);
-  assert.equal(await fs.readFile(path.join(root, 'generated/parts/Market-A.json'), 'utf8'), sentinel);
+  assert.equal(await fs.readFile(path.join(root, 'generated/verified-parts/Market-Old.json'), 'utf8'), sentinel);
   await assert.rejects(fs.access(path.join(root, 'events.jsonl')));
 });
