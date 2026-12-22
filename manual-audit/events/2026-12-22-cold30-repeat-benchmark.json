@@ -1,0 +1,83 @@
+{
+  "eventId": "2026-12-22-cold30-repeat-benchmark",
+  "type": "non-publishing-five-market-e2e-benchmark",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "pr": 55,
+  "commit": "cf18ec72be1a7408361bfa73de755ba86ca07ada",
+  "targetDate": "2026-12-22",
+  "measurement": "MARKET_BATCH_START to MARKET_BATCH_END; includes five parallel parses and their individual verification; excludes workflow scheduling, runner provisioning, setup, merge and full-feed verification",
+  "githubActions": [
+    {
+      "runId": 51018281456,
+      "cacheMode": "cold",
+      "durationMs": 12862,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "publish": "skipped"
+    },
+    {
+      "runId": 51018914451,
+      "cacheMode": "warm",
+      "durationMs": 10353,
+      "cacheHits": ["npm", "playwright-chromium", "prospect-pdf"],
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "publish": "skipped"
+    },
+    {
+      "runId": 51019324875,
+      "cacheMode": "cold",
+      "durationMs": 11101,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "publish": "skipped"
+    }
+  ],
+  "localIsolatedWorktree": [
+    {
+      "cacheMode": "cold",
+      "startedAt": "2026-12-22T09:04:41.197Z",
+      "endedAt": "2026-12-22T09:05:11.736Z",
+      "durationMs": 30536,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    },
+    {
+      "cacheMode": "warm",
+      "startedAt": "2026-12-22T09:09:03.086Z",
+      "endedAt": "2026-12-22T09:09:17.644Z",
+      "durationMs": 14509,
+      "parseSuccessCount": 5,
+      "marketVerifySuccessCount": 5,
+      "fullFeedVerifierExitCode": 0,
+      "completenessStatus": "incomplete"
+    }
+  ],
+  "feedSummary": {
+    "marketCount": 5,
+    "missingMarketCount": 0,
+    "recognizedOfferCount": 1092,
+    "uncertainCount": 793,
+    "unrecognizedCount": 502,
+    "incompleteMarketCount": 5,
+    "errorCount": 0,
+    "reviewItemCount": 1427,
+    "completenessStatus": "incomplete"
+  },
+  "kauflandRangeProbe": {
+    "pdfBytes": 76767588,
+    "requestedRange": "bytes=0-1023",
+    "httpStatus": 200,
+    "contentRange": null,
+    "acceptRanges": null,
+    "returnedBodyBytes": 76767588,
+    "result": "server ignored the range request; no partial-download optimization"
+  },
+  "result": "GitHub-hosted cold and warm runs met the 30-second batch-time target in these measurements. Full-feed completeness and offer-recognition correctness did not pass; publication remained skipped.",
+  "scopeLimit": "These measurements do not guarantee future network, public-source or runner latency. They do not prove all five prospectuses were completely or correctly interpreted."
+}

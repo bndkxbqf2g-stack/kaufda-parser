@@ -112,3 +112,21 @@ Ein weiterer isolierter Kaltabruf derselben Kaufland-Ausgabe maß mit leerem PDF
 
 
 Am 22.12. wurde auch der aktuelle offizielle Kaufland-Viewerindex als mögliche PDF-Alternative geprüft. Die HTTP-200-Antwort enthielt 122 Seiten und 485 Produktlinks; die Kartenobjekte liefern Position, Titel, Produkt-ID und Detail-URL, aber keine Preis-, Packungs- oder Grundpreisfelder. Vier Promotionsseiten enthalten keinen Produktlink; darunter sind „Unsere Preiskracher“ und zwei reduzierte Geschenkset-Seiten. Eine einzelne offizielle Produktdetailseite für Schweinefilet lieferte HTTP 200 und „je kg“, aber keinen sichtbaren Euro-Preis. Das strukturierte Viewer-API allein belegt daher keine vollständigen Angebotsfelder und ersetzt die PDF samt Kartengeometrie nicht. Beleg: `manual-audit/events/2026-12-22-kaufland-viewer-structured-data-audit.json`.
+
+## Wiederholte GitHub-Runner-Benchmarks des PR-Heads – 2026-12-22
+
+Auf dem exakten PR-Head `cf18ec72be1a7408361bfa73de755ba86ca07ada` wurden drei nicht veröffentlichende `workflow_dispatch`-Läufe mit `scope=all-check` und Zieltag `2026-12-22` ausgeführt. Die Marktphase beginnt mit `MARKET_BATCH_START` und endet mit `MARKET_BATCH_END`; sie umfasst alle fünf parallelen Parses und Einzelverifikationen, nicht Runner-Zuteilung, Setup oder Feed-Merge. Die beiden kalten Läufe stellten keinen npm-, Chromium- oder PDF-Cache wieder her. Beim warmen Lauf belegen die Joblogs Treffer für npm, Playwright und den gemeinsamen PDF-Cache.
+
+| Cachemodus | GitHub Actions-Lauf | Marktphase | Parse / Einzelverify | Vollständiger Feedvertrag |
+| --- | --- | ---: | --- | --- |
+| kalt | [#51018281456](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51018281456) | **12,862 s** | 5/5, 5/5 | erfolgreich geprüft, `incomplete` |
+| warm | [#51018914451](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51018914451) | **10,353 s** | 5/5, 5/5 | erfolgreich geprüft, `incomplete` |
+| kalt, Wiederholung | [#51019324875](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51019324875) | **11,101 s** | 5/5, 5/5 | erfolgreich geprüft, `incomplete` |
+
+Alle drei Läufe hatten `publish` übersprungen. Der Gesamtvertrag meldete jeweils fünf vorhandene Märkte, aber `incompleteMarketCount=5`, `recognizedOfferCount=1092`, `uncertainCount=793`, `unrecognizedCount=502`, `errorCount=0` und `reviewItemCount=1427`. Ein erfolgreicher Feld-/Schemavertrag ist damit kein Beleg für vollständige Prospektabdeckung oder fehlerfreie Produkterkennung. Es wurde kein Feed veröffentlicht.
+
+Die Startmarke folgte 47 bis 57 Sekunden nach dem `workflow_dispatch`-Zeitstempel. Das ist eine gemeinsame Dispatch-, Queue-, Runner- und Setup-Latenz und wird nicht zur 30-Sekunden-Marktphase gerechnet. Eine reine Schedulerlatenz lässt sich aus diesen manuellen Läufen nicht ableiten; der tägliche Schedule-Start ist weiterhin separat zu beobachten.
+
+Zur Abgrenzung wurde derselbe PR-Code lokal in einem frischen, isolierten Worktree mit leeren Ausgabeordnern ausgeführt: kalt **30,536 s**, warm **14,509 s**; jeweils 5/5 Parses und 5/5 Einzelverifikationen, Gesamtfeedvertrag erfolgreich geprüft und unvollständig. Die lokale Kaltmessung überschritt das Ziel um 0,536 s. Das zeigt, dass die Actions-Messung nicht auf beliebige Ausführungsumgebungen übertragbar ist.
+
+Ein gezielter HTTP-Range-Prototyp gegen die offizielle 76.767.588-Byte-Kaufland-PDF erhielt auf `Range: bytes=0-1023` HTTP 200 ohne `Content-Range` oder `Accept-Ranges`; der Server lieferte den vollständigen PDF-Body. Bereichsabruf kann diesen Kalttransfer daher nicht verkürzen und wurde nicht eingebaut. Die Cache-Wiederverwendung bleibt die gemessene Beschleunigung für warme Läufe; bei nicht verfügbarem Cache hängt der Kaltlauf weiterhin von externen Quellen und Runnerleistung ab. Rohmessungen stehen in `manual-audit/events/2026-12-22-cold30-repeat-benchmark.json`.
