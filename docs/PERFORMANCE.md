@@ -176,6 +176,23 @@ Auf dem aktuellen PR-Head `a0b6ae0c7aac87ce32450b3d66398a6957b82cbb` wurden zwei
 
 Die Laufzeit liegt in beiden beobachteten Läufen unter 30 Sekunden. Das ist ein belastbarer Nachweis für diese zwei GitHub-hosted-runner-Läufe, aber keine harte Garantie für spätere Quellenantworten oder Runnerbedingungen. Der Kaltlauf übersprang die npm-, Playwright- und PDF-Cachewiederherstellung und lud Chromium/FFmpeg neu. Der Warmlauf traf npm- und Playwright-Caches sowie einen bestehenden PDF-Cache (Restore-Key aus Lauf #51018914451); der Kaltlauf hatte diese Caches nicht befüllt.
 
-Die Zeit von Run-Erstellung bis Batchstart betrug zusätzlich 44,941 s im Kaltlauf und 67,957 s im Warmlauf. Das sind Dispatch-, Queue-, Runner- und Setupzeiten und gehören nicht zur 30-Sekunden-Marktphase. Beide Workflows endeten erfolgreich, aber der Gesamtfeed blieb bei `completenessStatus=incomplete`: 5 unvollständige Märkte, 1.427 Reviewfälle, 793 unsichere und 502 nicht erkannte Angebote. Veröffentlichung war in beiden Läufen übersprungen. Laufzeit erfüllt daher noch nicht das vollständige Ziel; die Fehlerfreiheit und vollständige Abdeckung sind weiterhin widerlegt.
+Die Zeit von Run-Erstellung bis Batchstart betrug zusätzlich 44,941 s im Kaltlauf und 67,957 s im Warmlauf. Das sind Dispatch-, Queue-, Runner- und Setupzeiten und gehören nicht zur 30-Sekunden-Marktphase. Beide Workflows endeten erfolgreich, aber der Gesamtfeed blieb bei `completenessStatus=incomplete`: 5 unvollständige Märkte, 1.427 aggregierte Reviewfälle, 793 unsichere und 502 nicht erkannte Angebote. Das vollständige Reviewartefakt desselben Laufs zählt zusätzlich 1.797 einzelne Reviewblocker; die Kennzahlen verwenden unterschiedliche Aggregationen. Veröffentlichung war in beiden Läufen übersprungen. Laufzeit erfüllt daher noch nicht das vollständige Ziel; die Fehlerfreiheit und vollständige Abdeckung sind weiterhin widerlegt.
 
 Rohdaten: [Benchmarkereignis](../manual-audit/events/2026-12-22-pr55-head-benchmark-a0b6ae0.json).
+
+
+## Reviewblocker nach Markt – Lauf #51034457646
+
+Das vollständige Reviewartefakt wurde ohne Kürzung ausgewertet (`reviewDataComplete=true`, `reviewItemsTruncated=false`). Es enthält 1.797 einzelne Reviewblocker bei 1.413 Kandidaten. Ein Kandidat kann mehrere Blocker tragen; deshalb sind Blockerzahlen nicht mit Angebots- oder Fallzahlen gleichzusetzen.
+
+| Markt | Karten | erkannte | unsicher | nicht erkannt | Reviewblocker | Häufigste Blocker |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Lidl Zellingen | 189 | 155 | 102 | 10 | 338 | Preisanker ohne Kartenbindung (135), unsichere Lebensmittelklassifikation (70), Reviewgrund fehlt (59) |
+| ALDI SÜD Zellingen | 250 | 250 | 78 | 0 | 274 | Reviewgrund fehlt (86), Gültigkeit unvollständig (72), unsichere Klassifikation (53) |
+| EDEKA Zellingen | 268 | 237 | 28 | 31 | 89 | Reviewgrund fehlt (33), Preis fehlt (30), unsichere Klassifikation (16) |
+| Netto Thüngersheim | 448 | 86 | 411 | 362 | 773 | Produkt/Preis nicht eindeutig gebunden (391), Produktname fehlt/mehrdeutig (319), unsichere Klassifikation (48) |
+| Kaufland Würzburg | 463 | 364 | 174 | 99 | 323 | Preis fehlt (91), unsichere Klassifikation (90), Reviewgrund fehlt (63) |
+
+Die Netto-URL und Filial-ID 4371 wurden beim Lauf verwendet; der Resolver wählte den Wochenpfad `hz52_kisa` und las 72/72 PDF-Seiten. Die Filialzuordnung blieb dennoch `unknown`, weil der aktuelle Routingbeleg die individuelle Filialverknüpfung nicht bestätigte. Von 448 erfassten Karten waren 86 erkannt und 411 weiterhin unsicher; damit ist die Prospektabdeckung trotz korrekter Pfadauswahl nicht vollständig belegt. Der PDF-Text lieferte für viele Karten keine eindeutige räumliche Produkt-Preis-Bindung. Diese Fälle bleiben gesperrt.
+
+Vollständige Zähler und Blockertypen: [Reviewzusammenfassung](../manual-audit/events/2026-12-22-pr55-head-review-summary-51034457646.json). Quellen-/Pfadmetadaten und Benchmarkzeiten stehen weiterhin im [Benchmarkereignis](../manual-audit/events/2026-12-22-pr55-head-benchmark-a0b6ae0.json).
