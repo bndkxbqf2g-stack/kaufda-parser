@@ -1,0 +1,26 @@
+{
+  "eventId": "2026-12-22-netto-hz52-page3-card-audit",
+  "marketKey": "Netto-Thuengersheim",
+  "source": "Netto official prospect PDF",
+  "viewerUrl": "https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1",
+  "storeId": "4371",
+  "issue": "HZ52",
+  "pdfPage": 3,
+  "validFrom": "2026-12-21",
+  "validUntil": "2026-12-24",
+  "pdfSha256": "e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469",
+  "auditedAt": "2026-12-22",
+  "method": "Visual comparison against the official PDF page and independent reconciliation of product, pack, offer price, previous price, loyalty price, and printed unit-price text. The parser fixture preserves PDF.js text positions; production acceptance is gated by this exact PDF hash, viewer path, and store ID.",
+  "verifiedCards": [
+    { "cardId": "netto-hz52-p3-jack-daniels", "product": "Jack Daniels Tennessee Whiskey", "pack": "1 Liter", "price": 21.99, "loyaltyPrice": 20.99, "classification": "nonfood; excluded from food feed" },
+    { "cardId": "netto-hz52-p3-eiernudeln", "product": "Bernbacher Die Guten Eiernudeln", "pack": "250 g", "price": 0.79, "previousPrice": 1.49 },
+    { "cardId": "netto-hz52-p3-crunchips", "product": "Lorenz Crunchips oder NicNac’s", "pack": "110 g – 150 g", "price": 0.99, "previousPrice": 1.99, "planningStatus": "needs-review because pack size is a visible range" },
+    { "cardId": "netto-hz52-p3-merci-lovelies", "product": "Merci Lovelies", "pack": "185 g", "price": 2.49, "previousPrice": 3.49, "unitPriceText": "13.46 / kg" },
+    { "cardId": "netto-hz52-p3-bertolli-olivenoel", "product": "Bertolli Olivenöl", "pack": "0,5 Liter", "price": 5.99, "previousPrice": 7.99, "loyaltyPrice": 4.99, "unitPriceText": "11.98 / l", "loyaltyUnitPriceText": "App: 9.98 / l" },
+    { "cardId": "netto-hz52-p3-deit-limonaden", "product": "Deit Limonaden", "pack": "12 x 1 Liter", "price": 7.99, "previousPrice": 12.49, "discountAmount": 4.5, "unitPriceText": "0.67 / l", "deposit": "3.30 EUR" }
+  ],
+  "reviewOnlyAreas": [
+    { "description": "40% sparen auf Saison-Süßware", "reason": "Category banner has no individual product, pack, or price; no offer was inferred." }
+  ],
+  "scopeLimit": "This audit covers PDF page 3 only and does not establish complete coverage of the 72-page Netto issue or the other four markets."
+}

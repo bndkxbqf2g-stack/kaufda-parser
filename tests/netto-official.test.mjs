@@ -435,13 +435,12 @@ test('Netto current page 2 maps only exact visible cards and keeps incomplete pr
     .find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-04' });
   const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-04T10:00:00.000Z'));
-  assert.deepEqual(assessments.slice(1).map((assessment) => assessment.offer?.price ?? null), [1.69, 0.99, 1.99, 0.44, null, 0.99]);
-  assert.deepEqual(assessments.slice(1).filter((assessment) => assessment.offer).map((assessment) => assessment.offer.planningStatus), ['ready', 'ready', 'needs-review', 'needs-review', 'ready']);
+  assert.deepEqual(assessments.slice(1).map((assessment) => assessment.offer?.price ?? null), [1.69, 0.99, 1.99, 0.44, null, null]);
+  assert.deepEqual(assessments.slice(1).filter((assessment) => assessment.offer).map((assessment) => assessment.offer.planningStatus), ['ready', 'ready', 'needs-review', 'needs-review']);
   assert.equal(assessments[1].offer.loyaltyPrice, 1.29);
   assert.equal(assessments[2].offer.basePrice, 2.59);
-  assert.equal(assessments[6].offer.packSizeValue, 0.2);
-  assert.equal(assessments[6].offer.packSizeUnit, 'l');
-  assert.equal(assessments[6].offer.planningStatus, 'ready');
+  assert.equal(assessments[6].state, 'rejected');
+  assert.equal(assessments[6].reviewItem.classification.label, 'nonfood');
   assert.equal(assessments[0].reviewItem.price, null);
   assert.equal(assessments[5].reviewItem.price, null);
 });
@@ -480,18 +479,18 @@ test('Netto current page 3 maps all nine visible quantity-tier prices to their o
     .find((candidate) => candidate.key === 'Netto-Thuengersheim');
   const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-05' });
   const assessments = cards.map((raw) => assessOffer({ ...raw, sourceUrl: raw.sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-05T05:30:00.000Z'));
-  assert.ok(assessments.every((assessment) => assessment.offer));
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.planningStatus), [
-    'ready', 'needs-review', 'needs-review', 'needs-review', 'needs-review',
-    'needs-review', 'needs-review', 'needs-review', 'needs-review'
+  assert.ok(assessments.slice(3).every((assessment) => assessment.offer));
+  assert.ok(assessments.slice(0, 3).every((assessment) => assessment.state === 'rejected'
+    && assessment.reviewItem.classification.label === 'nonfood'));
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.planningStatus), [
+    'needs-review', 'needs-review', 'needs-review', 'needs-review', 'needs-review', 'needs-review'
   ]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [null, 2, 3, 2, 4, 6, 2, 4, 6]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSize), [
-    '6 x 0,5 Liter', '6 x 0,5 Liter', '6 x 0,5 Liter',
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.minimumPurchaseQuantity ?? null), [2, 4, 6, 2, 4, 6]);
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.packSize), [
     '1 Liter', '1 Liter', '1 Liter',
     '0,355 Liter', '0,355 Liter', '0,355 Liter'
   ]);
-  assert.deepEqual(assessments.map((assessment) => assessment.offer.packSizeValue), [3, 3, 3, 1, 1, 1, 0.355, 0.355, 0.355]);
+  assert.deepEqual(assessments.slice(3).map((assessment) => assessment.offer.packSizeValue), [1, 1, 1, 0.355, 0.355, 0.355]);
 });
 
 test('Netto page 10 verifies only the five exact cards from the matching audited prospect', () => {
@@ -642,6 +641,36 @@ test('Netto HZ51 pages 4–5 bind all 13 current produce cards to exact PDF regi
   assert.equal(assessments.filter(({ assessment }) => assessment.offer?.planningStatus === 'needs-review').length, 1);
   assert.equal(assessments.find(({ card }) => card.product === 'Jingold Kiwi rot')?.assessment.offer?.planningStatus, 'needs-review');
   assert.ok(assessments.filter(({ card }) => card.product !== 'Jingold Kiwi rot').every(({ assessment }) => assessment.offer?.planningStatus === 'ready'));
+});
+
+test('Netto HZ52 page 3 verifies six exact cards and rejects the audited whiskey as nonfood', () => {
+  const fixture = JSON.parse(readFileSync(new URL('./fixtures/netto-hz52-page3-2026-12-22.json', import.meta.url), 'utf8'));
+  const options = {
+    sourceUrl: fixture.sourceUrl, validFrom: '2026-12-21', validUntil: '2026-12-24',
+    pdfSha256: fixture.pdfSha256, storeId: '4371'
+  };
+  const cards = extractNettoOfficialIssuePageCards(fixture.page, options);
+  assert.deepEqual(cards.map((card) => [card.cardId, card.product, card.packSize, card.price]), [
+    ['netto-hz52-p3-jack-daniels', 'Jack Daniels Tennessee Whiskey', '1 Liter', 21.99],
+    ['netto-hz52-p3-eiernudeln', 'Bernbacher Die Guten Eiernudeln', '250 g', 0.79],
+    ['netto-hz52-p3-crunchips', 'Lorenz Crunchips oder NicNac’s', '110 g – 150 g', 0.99],
+    ['netto-hz52-p3-merci-lovelies', 'Merci Lovelies', '185 g', 2.49],
+    ['netto-hz52-p3-bertolli-olivenoel', 'Bertolli Olivenöl', '0,5 Liter', 5.99],
+    ['netto-hz52-p3-deit-limonaden', 'Deit Limonaden', '12 x 1 Liter', 7.99]
+  ]);
+  assert.ok(cards.every((card) => card.bindingStatus === 'verified'));
+  assert.ok(extractNettoOfficialIssuePageCards(fixture.page, { ...options, pdfSha256: 'wrong-hash' })
+    .every((card) => card.bindingStatus === 'needs-review'));
+  assert.ok(extractNettoOfficialIssuePageCards(fixture.page, { ...options, storeId: 'wrong-store' })
+    .every((card) => card.bindingStatus === 'needs-review'));
+
+  const market = JSON.parse(readFileSync(new URL('../kaufda-parser.config.json', import.meta.url), 'utf8')).markets
+    .find((candidate) => candidate.key === 'Netto-Thuengersheim');
+  const config = mergeConfig({ categoryScopeActive: false, targetDate: '2026-12-22' });
+  const jack = assessOffer({ ...cards[0], sourceUrl: cards[0].sourcePage, imageProductStatus: 'not-required' }, market, config, '2026-12-22T10:00:00Z');
+  assert.equal(jack.state, 'rejected');
+  assert.equal(jack.reviewItem.classification.label, 'nonfood');
+  assert.equal(jack.offer, undefined);
 });
 
 test('Netto HZ51 daily offers on pages 6–7 require the printed weekday and carry one-day validity', () => {

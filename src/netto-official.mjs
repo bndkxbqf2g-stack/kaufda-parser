@@ -663,6 +663,62 @@ const VERIFIED_NETTO_HZ51_DAILY_REGIONS = Object.freeze({
   ])
 });
 
+const VERIFIED_NETTO_HZ52_PAGE_3_AUDIT = Object.freeze({
+  pdfSha256: 'e0a786af4256cadc631ec0ad8aeae84c8ffce99ae59cb4b6ddd70ce8e61da469',
+  viewerPath: '/hz52_kisa/page/1',
+  cards: Object.freeze([
+    ['netto-hz52-p3-jack-daniels', 'Jack Daniels Tennessee Whiskey', '40 % Vol.', '1 Liter', 21.99, null, null, 20.99, null, null],
+    ['netto-hz52-p3-eiernudeln', 'Bernbacher Die Guten Eiernudeln', 'versch. Sorten', '250 g', 0.79, 1.49, null, null, '(3.16 / kg)', null],
+    ['netto-hz52-p3-crunchips', 'Lorenz Crunchips oder NicNac’s', 'versch. Sorten', '110 g – 150 g', 0.99, 1.99, null, null, null, null],
+    ['netto-hz52-p3-merci-lovelies', 'Merci Lovelies', 'versch. Sorten', '185 g', 2.49, 3.49, null, null, '(13.46 / kg)', null],
+    ['netto-hz52-p3-bertolli-olivenoel', 'Bertolli Olivenöl', 'versch. Sorten', '0,5 Liter', 5.99, 7.99, null, 4.99, '(11.98 / l)', '(App: 9.98 / l)'],
+    ['netto-hz52-p3-deit-limonaden', 'Deit Limonaden', 'teilweise koffeinhaltig, versch. Sorten; zzgl. Pfand 3,30 €', '12 x 1 Liter', 7.99, 12.49, 4.5, null, '(0.67 / l)', null]
+  ])
+});
+
+const VERIFIED_NETTO_HZ52_PAGE_3_REGIONS = Object.freeze([
+  {
+    cardId: 'netto-hz52-p3-jack-daniels', region: [0, 315, 200, 405],
+    priceRegion: [75, 350, 125, 390], loyaltyPriceRegion: [130, 345, 190, 390],
+    expectedProductParts: ['Jack Daniels', 'Tennessee', 'Whiskey', '1 Liter'],
+    expectedProduct: 'Jack Daniels Tennessee Whiskey', productDescription: '40 % Vol.', expectedPack: '1 Liter'
+  },
+  {
+    cardId: 'netto-hz52-p3-eiernudeln', region: [0, 500, 190, 570],
+    priceRegion: [140, 515, 195, 550], previousPriceRegion: [170, 550, 190, 565],
+    expectedProductParts: ['Bernbacher Die', 'Guten Eiernudeln', '250 g'],
+    expectedProduct: 'Bernbacher Die Guten Eiernudeln', productDescription: 'versch. Sorten', expectedPack: '250 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-crunchips', region: [190, 420, 380, 580],
+    priceRegion: [300, 515, 350, 555], previousPriceRegion: [350, 550, 375, 565],
+    expectedProductParts: ['Lorenz Crun', 'chips oder', 'NicNac', '110 g – 150 g'],
+    expectedProduct: 'Lorenz Crunchips oder NicNac’s', productDescription: 'versch. Sorten', expectedPack: '110 g – 150 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-merci-lovelies', region: [380, 420, 566, 580],
+    priceRegion: [500, 515, 540, 545], previousPriceRegion: [525, 550, 560, 565],
+    expectedProductParts: ['Merci', 'Lovelies', '185 g'],
+    expectedProduct: 'Merci Lovelies', productDescription: 'versch. Sorten', expectedPack: '185 g'
+  },
+  {
+    cardId: 'netto-hz52-p3-bertolli-olivenoel', region: [0, 590, 190, 760],
+    priceRegion: [90, 710, 115, 740], previousPriceRegion: [115, 735, 125, 745],
+    loyaltyPriceRegion: [135, 690, 180, 725], unitPriceRegion: [120, 628, 160, 638],
+    loyaltyUnitPriceRegion: [120, 638, 170, 650],
+    expectedProductParts: ['Bertolli Olivenöl', '0,5 Liter'],
+    expectedProduct: 'Bertolli Olivenöl', productDescription: 'versch. Sorten', expectedPack: '0,5 Liter'
+  },
+  {
+    cardId: 'netto-hz52-p3-deit-limonaden', region: [190, 665, 566, 770],
+    priceRegion: [490, 675, 530, 710], previousPriceRegion: [520, 715, 552, 735],
+    discountAmountRegion: [500, 660, 540, 680], unitPriceRegion: [200, 735, 245, 750],
+    expectedProductParts: ['Deit Limonaden', '12 x 1 Liter'],
+    expectedProduct: 'Deit Limonaden',
+    productDescription: 'teilweise koffeinhaltig, versch. Sorten; zzgl. Pfand 3,30 €', expectedPack: '12 x 1 Liter'
+  }
+]);
+
 const VERIFIED_NETTO_PAGE_10_REGIONS = Object.freeze([
   { cardId: 'netto-p10-haehnchen-minutensteaks', region: [365, 30, 566, 320], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'in Tomate-Paprika-Pfeffer-Marinade' },
   { cardId: 'netto-p10-schweine-nackensteaks', region: [365, 315, 566, 565], ignoreRegionOverlayLabels: true, extractDauertiefpreisLabel: true, productDescription: 'versch. mariniert' },
@@ -789,6 +845,12 @@ function nettoHz51DailyPageAuditTuple(card) {
     card.priceDetails?.previousPrice ?? null, card.validFrom ?? null, card.validUntil ?? null];
 }
 
+function nettoHz52Page3AuditTuple(card) {
+  return [card.cardId, card.product, card.productDescription, card.packSize, card.price,
+    card.priceDetails?.previousPrice ?? null, card.priceDetails?.discountAmount ?? null,
+    card.loyaltyPrice ?? null, card.unitPriceText ?? null, card.loyaltyUnitPriceText ?? null];
+}
+
 /**
  * Extracts conservative, page-bound card candidates from PDF.js text items.
  * The page number is trustworthy; spatial product/price association remains
@@ -843,7 +905,9 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
     && viewer.pathname === VERIFIED_NETTO_PAGE_4_AUDIT.viewerPath;
   const isVerifiedHz51Pages4And5 = pdfSha256 === VERIFIED_NETTO_HZ51_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath;
-  if (!isVerifiedHz49 && !isVerifiedHz50Page4 && !isVerifiedHz51Pages4And5) return cards;
+  const isVerifiedHz52Page3 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.pdfSha256
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.viewerPath;
+  if (!isVerifiedHz49 && !isVerifiedHz50Page4 && !isVerifiedHz51Pages4And5 && !isVerifiedHz52Page3) return cards;
   const page1 = cards.filter((card) => card.sourcePageNumber === 1);
   const verifiedPage1 = pdfSha256 === VERIFIED_NETTO_PAGE_1_AUDIT.pdfSha256
     && viewer.pathname === VERIFIED_NETTO_PAGE_1_AUDIT.viewerPath
@@ -854,6 +918,8 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page3 = cards.filter((card) => card.sourcePageNumber === 3);
   const verifiedPage3 = pdfSha256 === VERIFIED_NETTO_PAGE_3_AUDIT.pdfSha256
     && JSON.stringify(page3.map(nettoPage3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_PAGE_3_AUDIT.cards);
+  const verifiedHz52Page3 = isVerifiedHz52Page3
+    && JSON.stringify(page3.map(nettoHz52Page3AuditTuple)) === JSON.stringify(VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.cards);
   const page79To81 = cards.filter((card) => card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81);
   const observed79To81 = page79To81.map((card) => [card.product, card.packSize, card.price]);
   const verified79To81 = JSON.stringify(observed79To81) === JSON.stringify(VERIFIED_NETTO_PAGE_AUDIT.cards);
@@ -872,17 +938,19 @@ export function applyNettoVerifiedPageAudit(cards, { pdfSha256, viewerUrl, store
   const page10 = cards.filter((card) => card.sourcePageNumber === 10);
   const observedPage10 = page10.map((card) => [card.cardId, card.product, card.productDescription, card.packSize, card.price, card.priceLabel, card.unitPriceText]);
   const verifiedPage10 = JSON.stringify(observedPage10) === JSON.stringify(VERIFIED_NETTO_PAGE_10_AUDIT.cards);
-  if (!verifiedPage4 && !verifiedHz51Page && !verified79To81 && !verifiedPage10 && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
+  if (!verifiedPage4 && !verifiedHz51Page && !verified79To81 && !verifiedPage10 && !verifiedHz52Page3
+    && !verifiedPage3 && !verifiedPage2 && !verifiedPage1) return cards;
   return cards.map((card) => {
     const isVerifiedPage1 = verifiedPage1 && card.sourcePageNumber === 1;
     const isVerifiedPage2 = verifiedPage2 && card.sourcePageNumber === 2 && VERIFIED_NETTO_PAGE_2_AUDIT.verifiedOfferIds.includes(card.cardId);
     const isVerifiedPage3 = verifiedPage3 && card.sourcePageNumber === 3;
+    const isVerifiedHz52Card = verifiedHz52Page3 && card.sourcePageNumber === 3;
     const isVerifiedPage79To81 = verified79To81 && card.sourcePageNumber >= 79 && card.sourcePageNumber <= 81;
     const isVerifiedPage10 = verifiedPage10 && card.sourcePageNumber === 10;
     const isVerifiedPage4 = verifiedPage4 && card.cardId === 'netto-hz50-p4-lemons';
     const isVerifiedHz51Card = verifiedHz51PageNumbers.has(card.sourcePageNumber)
       || verifiedHz51DailyPageNumbers.has(card.sourcePageNumber);
-    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedPage4 || isVerifiedHz51Card || isVerifiedPage79To81 || isVerifiedPage10
+    return isVerifiedPage1 || isVerifiedPage2 || isVerifiedPage3 || isVerifiedHz52Card || isVerifiedPage4 || isVerifiedHz51Card || isVerifiedPage79To81 || isVerifiedPage10
       ? { ...card, bindingStatus: 'verified', bindingReason: 'Exakte Karte mit der unabhängig abgeglichenen offiziellen PDF-Ausgabe.' }
       : card;
   });
@@ -907,7 +975,12 @@ export function extractNettoOfficialIssuePageCards(page, {
     && viewer?.hostname === NETTO_VIEWER_HOST
     && viewer.pathname === VERIFIED_NETTO_HZ51_AUDIT.viewerPath
     && viewer.searchParams.get('storeid') === '4371';
-  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50 || isVerifiedHz51;
+  const isVerifiedHz52 = pdfSha256 === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.pdfSha256
+    && String(storeId) === '4371'
+    && viewer?.hostname === NETTO_VIEWER_HOST
+    && viewer.pathname === VERIFIED_NETTO_HZ52_PAGE_3_AUDIT.viewerPath
+    && viewer.searchParams.get('storeid') === '4371';
+  const isVerifiedIssue = isVerifiedHz49 || isVerifiedHz50 || isVerifiedHz51 || isVerifiedHz52;
   const issueValidityText = isVerifiedHz49 ? 'Montag 30.11. – Samstag 05.12.26' : null;
   const issueValidFrom = isVerifiedHz49 ? '2026-11-30' : validFrom;
   const issueValidUntil = isVerifiedHz49 ? '2026-12-05' : validUntil;
@@ -922,6 +995,8 @@ export function extractNettoOfficialIssuePageCards(page, {
         ? VERIFIED_NETTO_HZ51_PAGE_5_REGIONS
       : isVerifiedHz51 && pageHeaderMatchesDailyOffer
         ? dailyRegion
+      : isVerifiedHz52 && page?.pageNumber === 3
+        ? VERIFIED_NETTO_HZ52_PAGE_3_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 1
       ? VERIFIED_NETTO_PAGE_1_REGIONS
     : isVerifiedHz49 && page?.pageNumber === 2
