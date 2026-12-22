@@ -12,10 +12,13 @@ function jobBlock(name, nextName = null) {
   return workflow.slice(start, end);
 }
 
-test('Marktjobs laufen parallel zur Prüfung und Publish bleibt durch Tests gesperrt', () => {
+test('Paralleler Markt-Batch läuft parallel zur Prüfung und Publish bleibt durch Tests gesperrt', () => {
   const market = jobBlock('parse-market', 'parser-review-report');
   const publish = jobBlock('publish');
   assert.match(market, /needs:\s*\[select-markets\]/);
+  assert.doesNotMatch(market, /matrix:/);
+  assert.match(market, /MARKET_KEYS:\s*\$\{\{ needs\.select-markets\.outputs\.market_keys \}\}/);
+  assert.match(market, /run: node scripts\/parse-market-batch\.mjs/);
   assert.match(publish, /needs:\s*\[verify-feed, parser-review-report, test-and-validate, select-markets\]/);
 });
 
