@@ -101,12 +101,11 @@ jobs:
         with:
           node-version: 20
           cache: ${{ inputs.cache_mode != 'cold' && 'npm' || '' }}
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         if: inputs.cache_mode != 'cold'
         with:
           path: ${{ runner.temp }}/prospect-pdf-cache
           key: prospect-pdf-batch-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          save-always: true
           restore-keys: |
             prospect-pdf-batch-v1-${{ runner.os }}-
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -160,6 +159,12 @@ jobs:
           path: generated/source-snapshot
           if-no-files-found: error
           retention-days: 1
+      - name: PDF-Cache nach dem Batch speichern
+        if: always() && inputs.cache_mode != 'cold'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/prospect-pdf-cache
+          key: prospect-pdf-batch-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Marktfehler erneut sichtbar machen
         if: steps.parse.outcome == 'failure'
         run: exit 1
