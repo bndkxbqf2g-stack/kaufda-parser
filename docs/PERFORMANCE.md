@@ -205,6 +205,13 @@ Als alternative strukturierte Datenquelle wurde der vom Publitas-Viewer selbst v
 
 Rohbeleg: [Netto-Routen- und Hotspot-Audit](../manual-audit/events/2026-12-22-netto-live-route-and-hotspots.json). Die Hotspotdaten verbessern die 391 unklaren Produkt-/Preisbindungen und 319 fehlenden oder mehrdeutigen Produktnamen nicht. Die 30-Sekunden-Benchmarks bleiben bestehen, aber die Netto-Vollständigkeit ist nicht belegt.
 
+### Publitas REST API v1 als alternative Produktquelle
+
+Die offizielle [Publitas REST API v1](https://developers.publitas.com/docs/rest-v1.html) ist laut Dokumentation unauthentifiziert und kann Veröffentlichungsdaten, Spreads, Hotspots sowie über einen Produkt-Endpunkt Produktname, Beschreibung und Preise bereitstellen. Das wäre grundsätzlich ein leichterer strukturierter Abruf als PDF-OCR. Für den aktuellen Netto-HZ52-Viewer wurde jedoch bereits der vom Viewer verwendete öffentliche `hotspots_data.json`-Pfad über alle 72 Seiten gelesen: Die sieben Produkt-Hotspots liegen ausschließlich auf den Seiten 64–65 und betreffen Fitnessgeräte; die übrigen 115 Hotspots sind Bilder, Videos oder Links. Es gibt damit keinen Beleg für strukturierte Lebensmittel-Angebotskarten in dieser Veröffentlichung.
+
+Die API-Dokumentation erwartet `group_slug` und `publication_slug`; die HZ52-URL auf dem Netto-Custom-Host belegt diese Kennungen nicht. Aktuelle Suchindex-Treffer aus einer Publitas-Netto-Gruppe zeigen zudem verschiedene „TEST“-Publikationen und regional abweichende Handzettel, etwa die Variante mit „Kulmbach, Bayern“ ([Beispiel](https://view.publitas.com/netto-marken-discount-wdqqbe3d64pa/handzettel-kw-52-cosb/)). Diese Treffer sind keine Quelle für Filiale 4371. Der konkrete REST-v1-Endpunkt und dessen Produktdaten wurden nicht live verifiziert; daraus folgt keine Produktionsquelle und keine Aufwertung des Netto-Status. Die API bleibt eine dokumentierte, aber für diesen aktuellen Prospekt nicht belegte Möglichkeit.
+
+
 ## Aktueller PR-Head: zusätzlicher warmer Fünf-Markt-Benchmark – 2026-12-22
 
 Auf PR-Head `93f455a9a463a1cb04af48d6008c70e769489282` lief der nicht veröffentlichende All-Check [#51042492208](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51042492208). Die fünf Marktprozesse starteten gemeinsam um `11:11:30.319Z` und waren einschließlich Einzelverifikation um `11:11:40.500Z` fertig: **10,181 s**. Alle fünf Parses und alle fünf Einzelverifikationen bestanden. Die Run-Erstellung war um `11:10:52Z`; die zusätzliche Dispatch-/Runner-/Setupzeit bis zum Batchstart betrug **38,319 s**. Sie ist nicht Teil der 30-Sekunden-Verarbeitungsgrenze.
