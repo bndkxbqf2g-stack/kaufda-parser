@@ -235,3 +235,19 @@ Auf Head `d8adfb6c2e2945622fb6138e4e655c7a232a7d72` wurden erneut ein nicht ver�
 | warm | [#51047366298](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51047366298) | **9,329 s** | 5/5, 5/5 | 51,126 s | `incomplete`, Veröffentlichung übersprungen |
 
 Im Feed wurden 584 Lebensmittelangebote erkannt, sieben mehr als vor dem ALDI-Kategoriefix; die Zahl unsicherer Angebote sank von 793 auf 784. Die ALDI-Seitenabdeckung blieb 41/41 bei 250 Karten; sieben zusätzliche offizielle Food-Kategoriebelege und zwei explizite Wein-Kategorien veränderten die ALDI-Zähler auf 118 Food, 69 unsicher und 63 abgelehnt. Trotzdem blieben alle fünf Märkte unvollständig, mit 1.425 aggregierten Reviewfällen. Das belegt Laufzeit und konkrete Klassifikationswirkung unter diesen Läufen, nicht vollständige Prospektabdeckung oder fehlerfreie Marktdaten. Der [Kalt-/Warm-Audit](../manual-audit/events/2026-12-22-pr55-head-aldi-category-benchmark.json) enthält die Batchzeiten und Feedzähler.
+
+
+## ALDI-Hotspotabrufe begrenzt parallelisiert – 2026-12-22
+
+Der offizielle ALDI-Viewer stellt je Doppelseite einen Hotspot-JSON-Abruf bereit. Bisher erfolgten die 22 Abrufe der HZ52-Ausgabe nacheinander. Der Parser startet sie jetzt mit höchstens vier gleichzeitigen Anfragen und verarbeitet die Antworten anschließend in stabiler Seitenreihenfolge. Einzelne Abruffehler bleiben explizite Fehler für die jeweilige Seite; sie werden nicht als leere, erfolgreich gelesene Seite gewertet. Regressionstest: Parallelitätslimit und geordnete Ergebnisliste.
+
+Auf PR-Head `5723dab122c525de431c1b66f00a60e2faddc745` liefen zwei nicht veröffentlichende All-Checks für den 22.12.2026:
+
+| Modus | Lauf | Marktphase | Parses / Einzelverify | Startlauf bis Batchstart | Cache |
+| --- | --- | ---: | --- | ---: | --- |
+| kalt | [#51055477421](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51055477421) | **11,439 s** | 5/5, 5/5 | ca. 43 s | npm-, Browser- und PDF-Cache nicht wiederhergestellt |
+| warm | [#51055484254](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51055484254) | **9,860 s** | 5/5, 5/5 | ca. 120 s | npm-, Playwright- und PDF-Cache erfolgreich wiederhergestellt |
+
+Die zweite Laufzeit ist die Verarbeitung ab `MARKET_BATCH_START`; die zusätzliche Zeit bis zum Batchstart umfasst GitHub-Dispatch, Warteschlange, Runnerzuteilung und Setup. Der warme Lauf wartete wegen der gleichen Branch-Concurrency-Gruppe, daher ist seine Startlatenz nicht mit der kalten gleichzusetzen. Der zuvor gemessene kalte Lauf auf Head `d8adfb6` dauerte 11,936 s. Die neuen Werte liegen darunter, beweisen wegen wechselnder Runner- und Quellenbedingungen aber keinen isolierten Geschwindigkeitsgewinn allein durch die ALDI-Änderung. Die ALDI-Parserprozesszeit sank zwischen den beiden kalten Läufen von ungefähr 11,25 s auf 10,41 s; für eine belastbare Ursachenmessung wären wiederholte Läufe auf unverändertem Runner nötig.
+
+Die Feedprüfung blieb auf beiden Läufen erfolgreich, aber der Feed blieb `incomplete`: 5/5 Märkte, 584 erkannte Lebensmittelangebote, 784 unsichere, 502 nicht erkannte und 1.425 aggregierte Reviewfälle. Alle fünf Märkte blieben unvollständig; Veröffentlichung war übersprungen. Die Parallelisierung verbessert die Laufzeitreserve, sie löst keine fehlenden Angebotsfelder oder Mehrdeutigkeiten. CI einschließlich Tests, Konfigurationsvalidierung und Produktionsabhängigkeits-Audit bestand auf diesem Head.
