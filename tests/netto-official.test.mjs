@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, discoverNettoOfficialProspect, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl, nettoRoutingIndexUrl, readNettoViewerMetadata } from '../src/netto-official.mjs';
+import { applyNettoVerifiedPageAudit, collectNettoOfficialProspect, discoverNettoOfficialProspect, discoverNettoStorePageRoute, extractNettoOfficialIssuePageCards, extractNettoOfficialPageCards, isNettoOfficialPdfUrl, isNettoOfficialViewerUrl, nettoOfficialPageUrl, nettoRoutingIndexUrl, readNettoViewerMetadata } from '../src/netto-official.mjs';
 import { assessOffer, mergeConfig } from '../src/index.mjs';
 
 function fixturePage(pageNumber, cards) {
@@ -92,7 +92,7 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url, json: async () => ({}) })
-  }), /keinen eindeutigen Prospekt/);
+  }), /eindeutigen aktuellen Prospekt/);
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: index.replace('hz50', 'hz49'), json: async () => ({ '4371': 'hz50_issue' }) })
@@ -101,6 +101,28 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: 'https://example.invalid/redirect', json: async () => ({ '4371': 'hz50_issue' }) })
   }), /Routingindex HZ50/);
+});
+
+test('Netto discovers the current week route from the official store page when routing omits its store', async () => {
+  const storeUrl = 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371';
+  const routePath = 'hz52_kisa_grp_current';
+  const viewerUrl = `https://wochenprospekt.netto-online.de/${routePath}/page/1?storeid=4371&_crRouted=1`;
+  const viewerHtml = '<meta name="description" content="Montag 21.12. – Samstag 26.12.26"><script>{"downloadPdfUrl":"https://view.publitas.com/100989/3592518/pdfs/current.pdf","numPages":76}</script>';
+  const fetchImpl = async (url) => {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+    if (parsed.hostname === 'www.netto-online.de') return { ok: true, status: 200, url: parsed.href, text: async () => `<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>` };
+    assert.equal(parsed.href, viewerUrl);
+    return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+  };
+  assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), routePath);
+  assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/hz51_kisa/?storeid=4371">old</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), null);
+  const found = await discoverNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-22', storeUrl, fetchImpl });
+  assert.equal(found.status, 'available');
+  assert.equal(found.issuePath, routePath);
+  assert.equal(found.sourceMode, 'netto-official-store-page');
+  assert.equal(found.validFrom, '2026-12-21');
+  assert.equal(found.validUntil, '2026-12-26');
 });
 
 test('Netto viewer metadata rejects invalid sources and dates outside the target week', () => {

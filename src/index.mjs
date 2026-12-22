@@ -3019,7 +3019,7 @@ async function scanEdekaOfficialOffers(market, config, planningDate) {
 
 async function scanNettoOfficialProspect(market, config, planningDate) {
   const startedAt = Date.now();
-  const collected = await collectNettoOfficialProspect({ storeId: market.officialStoreId, expectedAddress: market.officialAddress, targetDate: planningDate });
+  const collected = await collectNettoOfficialProspect({ storeId: market.officialStoreId, storeUrl: market.officialStoreUrl, expectedAddress: market.officialAddress, targetDate: planningDate });
   const assessedCards = collected.cards.map((raw) => {
     const assessment = assessOffer({ ...raw, sourceUrl: raw.sourcePage ?? collected.viewerUrl, imageProductStatus: 'not-required' }, market, { ...config, categoryScopeActive: false, targetDate: planningDate }, new Date().toISOString());
     return { raw, assessment };

@@ -30,6 +30,27 @@ export function nettoRoutingIndexUrl(targetDate) {
   return week ? `${NETTO_ROUTING_BASE}/hz${week}.json` : null;
 }
 
+/** Extract only current-week viewer links tied to this store from its official store page. */
+export function discoverNettoStorePageRoute(html, { storeId, targetDate, storeUrl } = {}) {
+  if (!/^\d+$/.test(String(storeId ?? '')) || !nettoIsoWeek(targetDate)) return null;
+  let base;
+  try { base = new URL(storeUrl); } catch { return null; }
+  if (base.protocol !== 'https:' || base.hostname !== 'www.netto-online.de'
+      || base.pathname !== `/filialen/thuengersheim/am-strassacker-1/${storeId}`) return null;
+  const week = nettoIsoWeek(targetDate);
+  const routes = new Set();
+  for (const match of String(html ?? '').matchAll(/\bhref\s*=\s*(["'])(.*?)\1/giu)) {
+    try {
+      const link = new URL(htmlDecode(match[2]), base);
+      if (link.protocol !== 'https:' || link.hostname !== NETTO_VIEWER_HOST
+          || link.searchParams.get('storeid') !== String(storeId)) continue;
+      const route = link.pathname.match(new RegExp(`^/(hz${week}_[a-z0-9_]+)(?:/page/1)?/?$`, 'i'))?.[1] ?? null;
+      if (route) routes.add(route);
+    } catch { /* ignore malformed and unrelated links */ }
+  }
+  return routes.size === 1 ? [...routes][0] : null;
+}
+
 function htmlDecode(value) {
   return String(value ?? '')
     .replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'")
@@ -111,23 +132,32 @@ export function readNettoViewerMetadata(html, viewerUrl, targetDate) {
 }
 
 /** Resolve the store-specific issue through the public routing JSON used by Netto's viewer. */
-export async function discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl = globalThis.fetch } = {}) {
+export async function discoverNettoOfficialProspect({ storeId, targetDate, storeUrl = null, fetchImpl = globalThis.fetch } = {}) {
   if (!/^\d+$/.test(String(storeId ?? ''))) throw new Error('Netto storeid fehlt oder ist ungültig.');
   const issueIndexUrl = nettoRoutingIndexUrl(targetDate);
   if (!issueIndexUrl) throw new Error('Netto-Zieldatum ist ungültig.');
   const week = nettoIsoWeek(targetDate);
-  const indexResponse = await fetchImpl(issueIndexUrl, { signal: AbortSignal.timeout(30000), headers: NETTO_FETCH_HEADERS });
+  const [indexResponse, storePageResponse] = await Promise.all([
+    fetchImpl(issueIndexUrl, { signal: AbortSignal.timeout(8000), headers: NETTO_FETCH_HEADERS }).catch(() => null),
+    storeUrl ? fetchImpl(storeUrl, { signal: AbortSignal.timeout(8000), headers: NETTO_FETCH_HEADERS }).catch(() => null) : Promise.resolve(null)
+  ]);
   let finalIndexUrl;
-  try { finalIndexUrl = new URL(indexResponse.url || issueIndexUrl); } catch { finalIndexUrl = null; }
-  if (!indexResponse.ok || finalIndexUrl?.protocol !== 'https:' || finalIndexUrl?.hostname !== 'scripts.publitas.com'
-      || finalIndexUrl?.pathname !== `/netto-online/custom-routing/hz${week}.json`) {
-    throw new Error(`Netto-Routingindex HZ${week} antwortete mit HTTP ${indexResponse.status}.`);
-  }
+  try { finalIndexUrl = new URL(indexResponse?.url || issueIndexUrl); } catch { finalIndexUrl = null; }
   let routes;
-  try { routes = await indexResponse.json(); } catch { throw new Error(`Netto-Routingindex HZ${week} enthält kein gültiges JSON.`); }
-  const routePath = routes?.[String(storeId)];
+  const indexValid = indexResponse?.ok && finalIndexUrl?.protocol === 'https:'
+    && finalIndexUrl?.hostname === 'scripts.publitas.com'
+    && finalIndexUrl?.pathname === `/netto-online/custom-routing/hz${week}.json`;
+  if (indexValid) {
+    try { routes = await indexResponse.json(); } catch { throw new Error(`Netto-Routingindex HZ${week} enthält kein gültiges JSON.`); }
+  }
+  let routePath = indexValid ? routes?.[String(storeId)] : null;
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
-    throw new Error(`Netto-Routingindex HZ${week} enthält keinen eindeutigen Prospekt für storeid ${storeId}.`);
+    if (storeUrl && storePageResponse?.ok) {
+      routePath = discoverNettoStorePageRoute(await storePageResponse.text(), { storeId, targetDate, storeUrl });
+    }
+  }
+  if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
+    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}).`);
   }
   const viewerUrl = new URL(`/${routePath}/page/1`, `https://${NETTO_VIEWER_HOST}`);
   viewerUrl.searchParams.set('storeid', String(storeId));
@@ -146,7 +176,7 @@ export async function discoverNettoOfficialProspect({ storeId, targetDate, fetch
     issueIndexUrl,
     issuePath: routePath,
     targetDate,
-    sourceMode: 'netto-official-routing'
+    sourceMode: routes?.[String(storeId)] === routePath ? 'netto-official-routing' : 'netto-official-store-page'
   };
 }
 
@@ -872,7 +902,7 @@ export function extractNettoOfficialIssuePageCards(page, {
 
 /** Read the verified official PDF; unsegmented anchors stay review-only. */
 export async function collectNettoOfficialProspect({
-  pdfUrl = null, viewerUrl = null, storeId, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
+  pdfUrl = null, viewerUrl = null, storeId, storeUrl = null, expectedAddress = null, validFrom = null, validUntil = null, targetDate = null,
   fetchImpl = globalThis.fetch, pdfReader = readProspectPdfTextPages,
   cacheDir = process.env.PROSPECT_PDF_CACHE_DIR || null
 } = {}) {
@@ -881,7 +911,7 @@ export async function collectNettoOfficialProspect({
   let validityText = null;
   let viewerPageCount = null;
   if (targetDate) {
-    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, fetchImpl });
+    const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, storeUrl, fetchImpl });
     ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, validityText, pageCount: viewerPageCount } = discovered);
   }
   if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
