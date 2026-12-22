@@ -1,0 +1,68 @@
+{
+  "eventId": "2026-12-22-kaufland-viewer-structured-data-audit",
+  "eventType": "structured-source-audit",
+  "observedAt": "2026-12-22T08:34:00Z",
+  "market": "Kaufland",
+  "source": {
+    "kind": "official-viewer-api",
+    "url": "https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=DE_de_KDZ1_5103_D52-P",
+    "httpStatus": 200,
+    "flyerId": "01a27e36-83a1-7062-9121-1b373ac2bc50",
+    "validFrom": "2026-12-19",
+    "validUntil": "2026-12-24",
+    "pageCount": 122,
+    "productLinkCount": 485,
+    "productLinkFields": [
+      "displayType",
+      "height",
+      "icon",
+      "id",
+      "left",
+      "productDetails",
+      "title",
+      "top",
+      "url",
+      "width"
+    ],
+    "nestedProductDetailsFields": [
+      "productId",
+      "title"
+    ],
+    "missingRequiredOfferFields": [
+      "offerPrice",
+      "regularPrice",
+      "packSize",
+      "unitPrice"
+    ]
+  },
+  "promotionPages": [
+    {
+      "page": 2,
+      "title": "Noch mehr sparen - 7 Euro Coupon",
+      "productLinks": 1,
+      "note": "single link appears to be a coupon, not a product card"
+    },
+    {
+      "page": 3,
+      "title": "Unsere Preiskracher",
+      "productLinks": 0
+    },
+    {
+      "page": 22,
+      "title": "Diese und viele weitere Geschenk-Sets im Preis gesenkt",
+      "productLinks": 0
+    },
+    {
+      "page": 23,
+      "title": "Weitere Geschenksets",
+      "productLinks": 0
+    }
+  ],
+  "productDetailSample": {
+    "httpStatus": 200,
+    "responseBytes": 13895,
+    "visibleTextIncluded": "je kg",
+    "visibleEuroOfferPrice": false
+  },
+  "conclusion": "The current official structured viewer API exposes product identity and geometry, but not enough price, pack-size, unit-price, or promotion-card coverage to replace the official PDF and spatial extraction. The PDF path remains necessary; no source or completeness claim is promoted by this audit."
+}
