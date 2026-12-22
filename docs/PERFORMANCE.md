@@ -36,12 +36,18 @@ Für jeden Lauf müssen Commit, Workflow-Run-ID, Event, Planungstag, alle fünf 
 
 ## Ergebnis nach Workflowänderung
 
-| Zustand | Run-ID / Commit | Parserzeit (Definition oben) | Cachezustand je Markt | Fünf Märkte verifiziert | Gesamtfeed verifiziert |
-| --- | --- | ---: | --- | --- | --- |
-| kalt | noch nicht gemessen | offen | offen | offen | offen |
-| warm | noch nicht gemessen | offen | offen | offen | offen |
+Zwei echte nicht veröffentlichende `all-check`-Läufe auf Commit `30597c1d796c957a83069aa0609dacb1159a8fdf` liefen am 22.12.2026. Als Markt-E2E-Zeit gilt der früheste Start von **Markt erfassen** bis zum spätesten Ende von **Marktergebnis prüfen** bzw. der abschließenden Marktfehlerdiagnose für Netto.
 
-Ein lokaler Fixture- oder Unit-Test kann diese Live-End-to-End-Aussage nicht ersetzen. Der 30-Sekunden-Zielwert ist erst nach zwei tatsächlichen `all-check`-Läufen auf der geänderten Workflowversion belegt. Externe Quellen, GitHub-Runnerzuteilung und Netzwerkantwortzeiten bleiben variable Voraussetzungen; ein harter Echtzeitvertrag ist mit GitHub-hosted Actions nicht zugesichert.
+| Cachezustand | Run-ID | Start Verarbeitung | Ende letzter Marktprüfung/-diagnose | Markt-E2E | Workflow-Start bis Ende Marktphase | Gesamtlauf | Ergebnis |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| Chromium kalt | [#50964114989](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50964114989) | 03:34:04Z | 03:34:20Z | **16 s** | 58 s | 88 s | 4/5 Marktprüfungen erfolgreich; Netto fehlgeschlagen |
+| Chromium warm | [#50964542117](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50964542117) | 03:36:45Z | 03:37:00Z | **15 s** | 51 s | 80 s | 4/5 Marktprüfungen erfolgreich; Netto fehlgeschlagen |
+
+Der erste Lauf hatte für alle fünf Jobs einen Playwright-Cache-Fehltreffer. Chromium-Download und Entpacken dauerten je Job 7–10 Sekunden; genau ein paralleler Job konnte den gemeinsamen Cache erstmals speichern. Im zweiten Lauf stellten alle fünf Jobs den Playwright-Cache wieder her; `playwright install chromium` dauerte je Job ungefähr eine Sekunde. Die PDF-Caches waren in beiden Durchläufen gemischt: vier Treffer und ein Fehltreffer (EDEKA). Die Messung ist daher ausdrücklich ein kalter/warm **Browsercache**-Vergleich, kein vollständig kalter beziehungsweise warmer Datenquellenzustand.
+
+Der Gesamtfeed wurde in beiden Läufen gegen den Vertrag geprüft und als `incomplete` ausgewiesen. Im warmen Lauf meldete er 546 Lebensmittelangebote, 305 planungsbereite Angebote und fünf unvollständige Märkte; Netto war als fehlender Markt markiert. `publish` wurde übersprungen. Die beiden Läufe belegen die 30-Sekunden-Laufzeit für den Marktverarbeitungsabschnitt, aber **nicht** das Ziel „fünf Märkte fehlerfrei“: Netto lieferte keinen Datensatz, weil der offizielle HZ52-Routingindex für Filial-ID 4371 keinen eindeutigen Prospekt enthielt und die KaufDA-Fallback-Angebotsansicht nicht sichtbar war. Der Lauf darf deshalb nicht als vollständiger Fünf-Markt-Erfolg gewertet werden.
+
+Externe Quellen, Runnerzuteilung und Netzwerkantwortzeiten bleiben variable Voraussetzungen; ein harter Echtzeitvertrag ist mit GitHub-hosted Actions nicht zugesichert. Die Schedule-Wartezeit ist nicht in der 15-/16-Sekunden-Marktzeit enthalten.
 
 ## Architekturvergleich
 
