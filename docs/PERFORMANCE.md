@@ -102,7 +102,7 @@ Beide kalten Läufe verfehlen die 30-Sekunden-Grenze in dieser Umgebung um 3,951
 
 Beide aktuellen Läufe meldeten denselben Feedstatus: `marketCount=5`, `recognizedOfferCount=1092`, `foodOfferCount=577`, `loadedCardCount=1618`, `uncertainCount=793`, `unrecognizedCount=502`, `incompleteMarketCount=5`, `errorCount=0` und `reviewItemCount=1427`. Ein erfolgreicher Schema-/Feldvertrag belegt nicht vollständige Prospektabdeckung. Der Feed blieb `incomplete`; es wurde nichts veröffentlicht. Einzelmarktgrenzen: Lidl las 60/60 Seiten, kartenseitige Abdeckung und Filialzuordnung bleiben offen; ALDI las 41/41 Seiten, aber der Viewer lieferte nicht für jede Seite eine verifizierte Angebotskarte; EDEKA las 268 erwartete Angebotsdatensätze, 31 blieben unerkannt; Netto las 72/72 Seiten mit 448 Preisankern, aber nur zehn unabhängig geprüfte Karten; Kaufland las 122 Viewer-Seiten und ordnete 197 Karten räumlich zu, während vier Promotionsseiten keinen Produktkartenindex hatten. Details der Belege stehen im Ereignis `manual-audit/events/2026-12-22-all-market-local-e2e-pr55.json`.
 
-Diese lokale Messung ist kein GitHub-hosted-runner-Benchmark. Sie prüft aber den gleichen Batch-/Einzelverify-/Merge-/Gesamtverify-Pfad mit den aktuellen öffentlichen Quellen. Die bisherigen GitHub-Action-Kalt-/Warmmessungen bleiben als Runnerbelege gültig, stammen jedoch von früheren Parserständen. Ein aktueller GitHub-`all-check`-Lauf ist für diesen Code weiterhin zusätzlich erforderlich, bevor eine Runner-Laufzeitbehauptung aktualisiert werden kann.
+Diese lokale Messung ist kein GitHub-hosted-runner-Benchmark. Sie prüft aber den gleichen Batch-/Einzelverify-/Merge-/Gesamtverify-Pfad mit den aktuellen öffentlichen Quellen. Die bisherigen GitHub-Action-Kalt-/Warmmessungen bleiben als Runnerbelege gültig, stammen jedoch von früheren Parserständen. Diese drei Läufe bezogen sich auf den damaligen Stand `cf18ec7`; der spätere aktuelle PR-Head `a0b6ae0` wurde danach separat erneut kalt und warm gemessen (siehe den untenstehenden Abschnitt).
 
 ## PDF-Textauswertung innerhalb eines Markts
 
@@ -163,3 +163,19 @@ Die Actions-API wurde am 22.12.2026 um 10:20:14 UTC erneut geprüft. Der Workflo
 Die Selektor-Runnerlogs des aktiven Laufs begannen um 16:49:17 UTC, neun Sekunden nach Run-Erstellung. Die fünf Matrix-Runner starteten ab 16:49:56 UTC; ihre Parse-Kommandos begannen zwischen 16:50:14.208 und 16:50:18.849 UTC, also 66,2–70,8 Sekunden nach Run-Erstellung. Diese Intervalle sind Runnerzuteilung, Setup und Jobanlauf. Sie gehören nicht zur Markt-Verarbeitungszeit `MARKET_BATCH_START` bis `MARKET_BATCH_END`.
 
 Bis zum API-Abfragezeitpunkt 10:20:14 UTC am 22.12. war kein Schedule-Run dieses Tages in den 46 gelisteten Schedule-Runs enthalten; der aktive Wintertrigger war für 07:15 UTC vorgesehen. Das ist eine Momentaufnahme, kein Beweis, dass GitHub den Lauf endgültig ausgelassen hat. Die beobachteten Läufe liefen auf `main` mit dem damaligen Matrix-Workflow. Sie belegen die Scheduler- und Runnerlatenz dieses Bestands, nicht die Verarbeitungszeit des neuen PR-Batchcodes. Vollständige IDs, Zeitpunkte und Zuordnung: [Schedule-Latenzereignis](../manual-audit/events/2026-12-22-github-schedule-latency.json).
+
+
+## Aktueller PR-Head: kalter und warmer Fünf-Markt-Benchmark – 2026-12-22
+
+Auf dem aktuellen PR-Head `a0b6ae0c7aac87ce32450b3d66398a6957b82cbb` wurden zwei nicht veröffentlichende `workflow_dispatch`-Läufe mit `scope=all-check` und Zieltag `2026-12-22` ausgeführt. Die Marktphase ist exakt `MARKET_BATCH_START` bis `MARKET_BATCH_END`, mit fünf parallelen Parses und Einzelverifikationen.
+
+| Modus | Lauf | Start Batch | Ende Batch | Marktphase | Parses / Einzelverify | Feedvertrag |
+| --- | --- | --- | --- | ---: | --- | --- |
+| kalt | [#51033979538](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51033979538) | 10:28:05.941Z | 10:28:22.780Z | **16,838 s** | 5/5, 5/5 | Prüfung erfolgreich, `incomplete` |
+| warm | [#51034457646](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51034457646) | 10:30:55.957Z | 10:31:04.794Z | **8,836 s** | 5/5, 5/5 | Prüfung erfolgreich, `incomplete` |
+
+Die Laufzeit liegt in beiden beobachteten Läufen unter 30 Sekunden. Das ist ein belastbarer Nachweis für diese zwei GitHub-hosted-runner-Läufe, aber keine harte Garantie für spätere Quellenantworten oder Runnerbedingungen. Der Kaltlauf übersprang die npm-, Playwright- und PDF-Cachewiederherstellung und lud Chromium/FFmpeg neu. Der Warmlauf traf npm- und Playwright-Caches sowie einen bestehenden PDF-Cache (Restore-Key aus Lauf #51018914451); der Kaltlauf hatte diese Caches nicht befüllt.
+
+Die Zeit von Run-Erstellung bis Batchstart betrug zusätzlich 44,941 s im Kaltlauf und 67,957 s im Warmlauf. Das sind Dispatch-, Queue-, Runner- und Setupzeiten und gehören nicht zur 30-Sekunden-Marktphase. Beide Workflows endeten erfolgreich, aber der Gesamtfeed blieb bei `completenessStatus=incomplete`: 5 unvollständige Märkte, 1.427 Reviewfälle, 793 unsichere und 502 nicht erkannte Angebote. Veröffentlichung war in beiden Läufen übersprungen. Laufzeit erfüllt daher noch nicht das vollständige Ziel; die Fehlerfreiheit und vollständige Abdeckung sind weiterhin widerlegt.
+
+Rohdaten: [Benchmarkereignis](../manual-audit/events/2026-12-22-pr55-head-benchmark-a0b6ae0.json).
