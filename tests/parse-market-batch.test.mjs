@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const batchScript = new URL('../scripts/parse-market-batch.mjs', import.meta.url);
 
-async function batchFixture(t, { failParseMarket = null, failVerifyMarket = null } = {}) {
+async function batchFixture(t, { failParseMarket = null, failVerifyMarket = null, seedArtifact = null } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'kaufda-market-batch-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   await fs.mkdir(path.join(root, 'scripts'), { recursive: true });
@@ -48,6 +48,11 @@ if (command === 'parse') {
     FAIL_PARSE_MARKET: failParseMarket ?? '',
     FAIL_VERIFY_MARKET: failVerifyMarket ?? ''
   };
+  if (seedArtifact) {
+    const seededPath = path.join(root, seedArtifact.path);
+    await fs.mkdir(path.dirname(seededPath), { recursive: true });
+    await fs.writeFile(seededPath, seedArtifact.content);
+  }
   const result = spawnSync(process.execPath, [path.join(root, 'scripts/parse-market-batch.mjs')], { cwd: root, env, encoding: 'utf8' });
   return { root, result };
 }
@@ -89,4 +94,15 @@ test('fehlgeschlagene Parse- und Verify-Läufe bleiben aus dem verifizierten Fee
   const b = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics/Market-B.json'), 'utf8'));
   assert.equal(a.exitCode, 7);
   assert.equal(b.verifyExitCode, 9);
+});
+
+test('vorhandene Batch-Artefakte werden vor dem ersten Parserstart geschützt', async (t) => {
+  const sentinel = '{"previous":"keep"}\\n';
+  const { root, result } = await batchFixture(t, {
+    seedArtifact: { path: 'generated/parts/Market-A.json', content: sentinel }
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Vorhandene Batch-Artefakte werden nicht überschrieben/);
+  assert.equal(await fs.readFile(path.join(root, 'generated/parts/Market-A.json'), 'utf8'), sentinel);
+  await assert.rejects(fs.access(path.join(root, 'events.jsonl')));
 });
