@@ -1,0 +1,44 @@
+{
+  "eventId": "2026-12-22-publication-guard",
+  "type": "fail-closed-feed-publication-gate",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "pr": 55,
+  "baseCommit": "c8514f3da17919fe95b19bd903f9dbc717e3aee8",
+  "previousBehavior": {
+    "workflow": ".github/workflows/kaufda-offers.yml",
+    "gate": "blocked only failed status, zero markets, or a missing/empty foodOfferCount; it allowed completenessStatus=incomplete",
+    "publishScope": "daily scope=all"
+  },
+  "implementedGuard": {
+    "module": "scripts/feed-publication-guard.mjs",
+    "checks": [
+      "exact configured market keys and counts",
+      "complete feed and every market",
+      "confirmed matching location for each market and offer",
+      "available source status and empty market error lists",
+      "zero missing or incomplete markets, errors, review cases, uncertain offers, and unrecognized offers",
+      "no truncated review list and no needs-review, incomplete, unverified, or uncertain offer statuses"
+    ],
+    "runsBefore": ["moving offers.next.json to offers.json", "git push"]
+  },
+  "currentFeedProbe": {
+    "source": "generated/offers.next.json from GitHub Actions run 51018914451",
+    "completenessStatus": "incomplete",
+    "marketCount": 5,
+    "incompleteMarketCount": 5,
+    "reviewItemCount": 1427,
+    "planningReviewOfferCount": 272,
+    "uncertainCount": 793,
+    "unrecognizedCount": 502,
+    "blockerCount": 39,
+    "assertFeedPublishable": "throws; feed is refused"
+  },
+  "verification": {
+    "tests": "npm test: 18 passed, 0 failed",
+    "currentIncompleteFeedProbe": "39 blockers returned by getFeedPublicationBlockers",
+    "workflowTest": "asserts publish job invokes assertFeedPublishable",
+    "diffCheck": "git diff --check passed",
+    "dailyPublishRun": "not started"
+  },
+  "result": "Incomplete or reviewable feeds fail before the daily workflow replaces or pushes generated/offers.json. No current feed was published."
+}
