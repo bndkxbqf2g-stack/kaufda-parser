@@ -21,6 +21,11 @@ test('Paralleler Markt-Batch läuft parallel zur Prüfung und Publish bleibt dur
   assert.match(market, /run: node scripts\/parse-market-batch\.mjs/);
   assert.match(publish, /needs:\s*\[verify-feed, parser-review-report, test-and-validate, select-markets\]/);
   assert.match(publish, /assertFeedPublishable/);
+  const gateIndex = publish.indexOf('assertFeedPublishable');
+  const replaceIndex = publish.indexOf('mv generated/offers.next.json generated/offers.json');
+  const pushIndex = publish.indexOf('git push');
+  assert.ok(gateIndex >= 0 && gateIndex < replaceIndex, 'publication guard runs before the feed file is replaced');
+  assert.ok(replaceIndex < pushIndex, 'the repository push follows the guarded file replacement');
 });
 
 test('Marktjobs unterstützen reproduzierbare Warm- und Kaltläufe ohne Cache-Löschung', () => {
