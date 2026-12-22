@@ -93,6 +93,11 @@ function readPriceBlocks(cardHtml) {
   return blocks;
 }
 
+function readEdekaDiscountPercent(value = '') {
+  const match = String(value).match(/\b(?:mind\.\s*)?(\d{1,2})\s*(?:%|prozent)\s*rabatt\b/i);
+  return match ? Number(match[1]) : null;
+}
+
 function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
   const cards = [];
   const byPromotion = new Map();
@@ -146,6 +151,7 @@ function readEdekaCards(html, { offersUrl, pageUrl, validFrom, validUntil }) {
       cardPriceText: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? `${evidencedAmount.toFixed(2)} €` : null,
       priceBlocks,
       price: Number.isFinite(evidencedAmount) && evidencedAmount >= 0 ? evidencedAmount : null,
+      discountPercent: readEdekaDiscountPercent(name),
       productDescription: text.split('\n').filter((line) => line && !line.includes(name)).slice(-1)[0] ?? null,
       validity: { status: 'complete', validFrom, validUntil: promotionValidUntil, text: `${validFrom}–${promotionValidUntil}` },
       promotionId: id,

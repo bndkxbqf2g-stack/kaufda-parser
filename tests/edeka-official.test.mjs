@@ -208,6 +208,28 @@ test('behält offizielle EDEKA-Karten ohne Preis als prüfpflichtige Anker', () 
   assert.match(assessment.reviewItem.evidence.visibleText, /Oryza Basis Reis/);
 });
 
+test('erfasst einen expliziten EDEKA-Prozentrabatt ohne einen fehlenden Angebotspreis zu ergänzen', () => {
+  const html = page({
+    promotionId: 'unpriced-discount-1',
+    itemName: '25 % Rabatt auf alle Artikel der Marke Giovanni Rana',
+    itemPrice: null
+  }).replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '');
+  const result = parseEdekaOfficialOfferPage(html, {
+    storeId: '023738', expectedAddress: address, targetDate: '2026-11-30', marketUrl, offersUrl
+  });
+  assert.equal(result.cards[0].price, null);
+  assert.equal(result.cards[0].discountPercent, 25);
+
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const sourceConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const market = sourceConfig.markets.find((item) => item.key === 'Edeka-Zellingen');
+  const config = mergeConfig({ ...sourceConfig, targetDate: '2026-11-30', categoryScopeActive: true, offerCategoryMode: 'include-all' });
+  const assessment = assessOffer(result.cards[0], market, config, '2026-11-29T12:00:00.000Z');
+  assert.equal(assessment.offer, undefined);
+  assert.equal(assessment.reviewItem.price, null);
+  assert.equal(assessment.reviewItem.evidence.price.discountPercent, 25);
+});
+
 test('wertet strukturierten Nullpreis ohne sichtbaren Euro-Preis nicht als kostenloses Produkt', () => {
   const pointsOnly = page({
     promotionId: 'points-only-1', itemName: 'Gut & Günstig Stapelchips', itemPrice: 0

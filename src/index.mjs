@@ -1453,6 +1453,9 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     purchaseLimitText: null,
     discountPercent: null
   };
+  const discountPercent = Number.isFinite(raw.discountPercent)
+    ? raw.discountPercent
+    : kauflandConditions.discountPercent;
   if (appPriceBlocks) {
     const appConditions = parseKauflandConditions(appPriceBlocks.app.conditions);
     const standardConditions = parseKauflandConditions(appPriceBlocks.standard.conditions);
@@ -1665,7 +1668,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         reconciliationStatus: 'needs-review',
         reviewReason: priceReviewReason
       } : {}),
-      discountPercent: kauflandConditions.discountPercent,
+      discountPercent,
       loyaltyPrice,
       loyaltyProgram,
       loyaltyActivationRequired: kauflandConditions.loyaltyActivationRequired,
@@ -1754,7 +1757,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
       basePrice,
       previousPrice: priceDetails.previousPrice,
       discountAmount: priceDetails.discountAmount,
-      discountPercent: kauflandConditions.discountPercent,
+      discountPercent,
       priceType: priceDetails.type,
       priceEvidence: priceDetails,
       packSize: pack.text,
@@ -1827,7 +1830,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     basePrice,
     previousPrice: priceDetails.previousPrice,
     discountAmount: priceDetails.discountAmount,
-    discountPercent: kauflandConditions.discountPercent,
+    discountPercent,
     priceType: priceDetails.type,
     priceBasis,
     activationRequired: Boolean(activationRequired),
