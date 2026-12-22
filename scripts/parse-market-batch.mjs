@@ -10,6 +10,21 @@ if (!Array.isArray(marketKeys) || marketKeys.length === 0 || marketKeys.some((ke
 }
 if (!cacheDir) throw new Error('PROSPECT_PDF_CACHE_DIR fehlt.');
 
+const batchArtifacts = [
+  ...marketKeys.flatMap((marketKey) => [
+    `generated/parts/${marketKey}.json`,
+    `generated/verified-parts/${marketKey}.json`,
+    `generated/diagnostics/${marketKey}.json`,
+    `generated/diagnostics/${marketKey}.log`,
+    `generated/diagnostics/${marketKey}.exit-code`
+  ]),
+  'generated/diagnostics/market-batch-summary.json'
+];
+const existingArtifacts = batchArtifacts.filter((filePath) => fs.existsSync(filePath));
+if (existingArtifacts.length > 0) {
+  throw new Error(`Vorhandene Batch-Artefakte werden nicht überschrieben; starte in einem leeren Ausgabeverzeichnis: ${existingArtifacts.join(', ')}`);
+}
+
 const directories = ['generated/parts', 'generated/verified-parts', 'generated/diagnostics'];
 for (const directory of directories) fs.mkdirSync(directory, { recursive: true });
 
