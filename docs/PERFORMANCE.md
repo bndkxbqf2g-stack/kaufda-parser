@@ -29,11 +29,19 @@ Der Standardviewer lieferte im VPS-Lesevergleich dieselbe PDF-ID auch mit einer 
 
 Im kalten Lauf #50981842299 und warmen Lauf #50982204566 bestanden `test-and-validate`, `verify-feed` und `parser-review-report`. Beide Gesamtfeed-Prüfungen meldeten `marketCount=5`, `expectedMarketCount=5`, `missingMarketCount=0`, 1.079 erkannte Angebote und 570 Lebensmittelangebote. Sie meldeten zugleich `incompleteMarketCount=5`, `completenessStatus=incomplete`, 305 planungsbereite Angebote und 265 Angebote in Prüfung. Der Review-Bericht erstellte 1.965 manuelle Revieweinträge. `publish` blieb übersprungen.
 
+| Markt | Laufbeleg | Offener Vollständigkeitsnachweis |
+| --- | --- | --- |
+| Lidl Zellingen | 60/60 Seiten gelesen; 189 Karten geladen | `pages-read-offers-not-verified` |
+| ALDI SÜD Zellingen | 41/41 Seiten; 250 Karten geladen | Quellenstatus und Abdeckung `incomplete` |
+| EDEKA Zellingen | 268 Karten geladen | `offers-read-not-verified` |
+| Netto Thüngersheim | 72/72 Seiten; 461 räumliche Preisanker | `pages-read-cards-not-verified`; Filialroute ohne expliziten Indexbeleg |
+| Kaufland Würzburg-Grombühl | 122 Seiten; 463 Karten geladen | Viewerindex belegt keine vollständige Produkt-/Preiszuordnung; Karten bleiben review-only |
+
 Damit ist belegt, dass alle fünf Marktprozesse innerhalb der 30-Sekunden-Grenze Daten erzeugen und ihre Einzelverifikation bestehen. Es ist **nicht** belegt, dass jedes Prospekt vollständig und jedes Angebot fehlerfrei gelesen wurde: der Feed-Vertrag weist bei allen fünf Märkten offene Abdeckungs-/Reviewzustände aus. Diese Zustände dürfen nicht zu `complete` umetikettiert werden.
 
 ## Scheduler und Architekturvergleich
 
-Ein früherer GitHub-Schedule-Lauf war für 08:15 Europe/Berlin vorgesehen, startete laut Actions-Zeitstempel aber erst um 16:49:08 UTC, rund 9 Stunden 34 Minuten später. Das ist Schedulerverzug, keine Parserlaufzeit. GitHub dokumentiert, dass `schedule` bei hoher Last verzögert oder ausgelassen werden kann ([Scheduled workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [Workflow troubleshooting](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)).
+Ein früherer GitHub-Schedule-Lauf war für 08:15 Europe/Berlin vorgesehen, startete laut Actions-Zeitstempel aber erst um 16:49:08 UTC, rund 9 Stunden 34 Minuten später. Das ist Schedulerverzug, keine Parserlaufzeit. GitHub dokumentiert, dass `schedule` bei hoher Last verzögert oder ausgelassen werden kann ([Scheduled workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events/that-trigger-workflows), [Workflow troubleshooting](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)).
 
 | Ansatz | Befund |
 | --- | --- |
