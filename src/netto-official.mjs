@@ -943,11 +943,12 @@ export async function collectNettoOfficialProspect({
 } = {}) {
   let issueIndexUrl = null;
   let issuePath = null;
+  let routeSourceMode = null;
   let validityText = null;
   let viewerPageCount = null;
   if (targetDate) {
     const discovered = await discoverNettoOfficialProspect({ storeId, targetDate, storeUrl, loadStorePage, fetchImpl });
-    ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, validityText, pageCount: viewerPageCount } = discovered);
+    ({ pdfUrl, viewerUrl, validFrom, validUntil, issueIndexUrl, issuePath, sourceMode: routeSourceMode, validityText, pageCount: viewerPageCount } = discovered);
   }
   if (!isNettoOfficialPdfUrl(pdfUrl)) throw new Error('Netto-PDF-Quelle ist nicht freigegeben.');
   if (!isNettoOfficialViewerUrl(viewerUrl, storeId)) throw new Error('Netto-Viewer-URL oder storeid ist nicht freigegeben.');
@@ -958,13 +959,16 @@ export async function collectNettoOfficialProspect({
   if (viewerPageCount != null && pages.length !== viewerPageCount) {
     throw new Error(`Netto-Prospektviewer meldet ${viewerPageCount} Seiten, die PDF enthält ${pages.length}.`);
   }
+  const storeRouteVerified = routeSourceMode === 'netto-official-routing' || routeSourceMode === 'netto-official-store-page';
   const cards = pages.flatMap((page) => extractNettoOfficialIssuePageCards(page, {
     sourceUrl: viewerUrl, validFrom, validUntil, pdfSha256: download.sha256, storeId
   }));
   return {
     status: 'available', sourceUrl: viewerUrl, viewerUrl, pdfUrl, issueIndexUrl, issuePath, storeId: String(storeId), expectedAddress,
+    routeSourceMode,
     validFrom, validUntil, validityText, viewerPageCount,
-    visibleAddress: expectedAddress, locationStatus: 'matched', pages, pagesExpected: pages.length,
+    visibleAddress: storeRouteVerified ? expectedAddress : null,
+    locationStatus: storeRouteVerified ? 'matched' : 'unknown', pages, pagesExpected: pages.length,
     pagesRead: pages.length, cards, cardCoverageStatus: 'unverified', sourceCoverageStatus: 'pages-read-cards-not-verified',
     pdfSha256: download.sha256, pdfCacheHit: download.cacheHit, pdfExtractionMs: Date.now() - extractionStartedAt,
     retrievalMs: download.elapsedMs, totalMs: Date.now() - startedAt
