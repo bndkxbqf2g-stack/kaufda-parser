@@ -27,6 +27,8 @@ Der Standardviewer lieferte im VPS-Lesevergleich dieselbe PDF-ID auch mit einer 
 
 ## Feed-Korrektheit
 
+Nach der Netto-Standortkorrektur lief der nicht veröffentlichende PR-Head-All-Check [#50986654687](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50986654687). Die fünf Märkte starteten gemeinsam um 06:04:51.251Z; die Batchphase endete nach **9,280 s**. Alle fünf Parse- und Einzelverifikationen bestanden. Netto wurde mit `routeResolutionMode=netto-official-default-week` und `locationStatus=unknown` erfasst. Der Feed blieb `incomplete`; `publish` wurde nicht ausgeführt.
+
 Im kalten Lauf #50981842299 und warmen Lauf #50982204566 bestanden `test-and-validate`, `verify-feed` und `parser-review-report`. Beide Gesamtfeed-Prüfungen meldeten `marketCount=5`, `expectedMarketCount=5`, `missingMarketCount=0`, 1.079 erkannte Angebote und 570 Lebensmittelangebote. Sie meldeten zugleich `incompleteMarketCount=5`, `completenessStatus=incomplete`, 305 planungsbereite Angebote und 265 Angebote in Prüfung. Der Review-Bericht erstellte 1.965 manuelle Revieweinträge. `publish` blieb übersprungen.
 
 | Markt | Laufbeleg | Offener Vollständigkeitsnachweis |
