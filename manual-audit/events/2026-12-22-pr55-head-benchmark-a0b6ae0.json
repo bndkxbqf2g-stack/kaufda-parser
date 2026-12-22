@@ -1,0 +1,75 @@
+{
+  "evidenceType": "pr-head-all-check-benchmark",
+  "observedAt": "2026-12-22",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "prNumber": 55,
+  "headSha": "a0b6ae0c7aac87ce32450b3d66398a6957b82cbb",
+  "workflowPath": ".github/workflows/kaufda-offers.yml",
+  "scope": "workflow_dispatch scope=all-check; publish skipped",
+  "targetDate": "2026-12-22",
+  "measuredInterval": "MARKET_BATCH_START through MARKET_BATCH_END; includes five parallel parses and each market's individual verification; excludes selector/runner setup, feed assembly and whole-workflow time.",
+  "runs": [
+    {
+      "runId": 51033979538,
+      "cacheMode": "cold",
+      "runCreatedAt": "2026-12-22T10:27:21Z",
+      "batchStartAt": "2026-12-22T10:28:05.941Z",
+      "batchEndAt": "2026-12-22T10:28:22.780Z",
+      "durationMs": 16838,
+      "dispatchToBatchStartMs": 44941,
+      "parseOk": "5/5",
+      "individualVerifyOk": "5/5",
+      "setupEvidence": "npm/Playwright/PDF cache restore skipped; Chromium and FFmpeg downloaded during this run.",
+      "workflowConclusion": "success",
+      "feedSummary": {
+        "completenessStatus": "incomplete",
+        "marketCount": 5,
+        "recognizedOfferCount": 1092,
+        "foodOfferCount": 577,
+        "loadedCardCount": 1618,
+        "uncertainCount": 793,
+        "unrecognizedCount": 502,
+        "incompleteMarketCount": 5,
+        "errorCount": 0,
+        "reviewItemCount": 1427
+      },
+      "publish": "skipped"
+    },
+    {
+      "runId": 51034457646,
+      "cacheMode": "warm",
+      "runCreatedAt": "2026-12-22T10:29:48Z",
+      "batchStartAt": "2026-12-22T10:30:55.957Z",
+      "batchEndAt": "2026-12-22T10:31:04.794Z",
+      "durationMs": 8836,
+      "dispatchToBatchStartMs": 67957,
+      "parseOk": "5/5",
+      "individualVerifyOk": "5/5",
+      "cacheEvidence": {
+        "npm": "primary cache hit",
+        "playwright": "primary cache hit",
+        "prospectPdf": "restore-key hit from prior cache prospect-pdf-batch-v1-Linux-51018914451-1"
+      },
+      "workflowConclusion": "success",
+      "feedSummary": {
+        "completenessStatus": "incomplete",
+        "marketCount": 5,
+        "recognizedOfferCount": 1092,
+        "foodOfferCount": 577,
+        "loadedCardCount": 1618,
+        "uncertainCount": 793,
+        "unrecognizedCount": 502,
+        "incompleteMarketCount": 5,
+        "errorCount": 0,
+        "reviewItemCount": 1427
+      },
+      "publish": "skipped"
+    }
+  ],
+  "interpretation": "Both batch phases are below 30 seconds in these two GitHub-hosted-runner observations on the same PR head. They do not prove a hard future bound or complete/correct coverage: all five markets remain incomplete and 1427 items require review. The cold run did not populate caches used by warm; the warm run hit existing caches, including a prior PDF cache.",
+  "evidenceUrls": [
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51033979538",
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51034457646",
+    "https://api.github.com/repos/bndkxbqf2g-stack/kaufda-parser/actions/runs?event=workflow_dispatch&per_page=5"
+  ]
+}
