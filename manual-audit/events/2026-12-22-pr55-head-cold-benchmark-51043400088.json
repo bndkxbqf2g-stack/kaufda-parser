@@ -1,0 +1,47 @@
+{
+  "evidenceType": "pr-head-all-check-benchmark",
+  "observedAt": "2026-12-22",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "prNumber": 55,
+  "headSha": "15f49cbe8d8523aa71c20525414f6fb8ac9c6196",
+  "workflowPath": ".github/workflows/kaufda-offers.yml",
+  "scope": "workflow_dispatch scope=all-check; publish skipped",
+  "targetDate": "2026-12-22",
+  "measuredInterval": "MARKET_BATCH_START through MARKET_BATCH_END; includes five parallel parses and each market's individual verification; excludes selector/runner setup, feed assembly and whole-workflow time.",
+  "run": {
+    "runId": 51043400088,
+    "cacheMode": "cold",
+    "runCreatedAt": "2026-12-22T11:15:29Z",
+    "batchStartAt": "2026-12-22T11:16:14.535Z",
+    "batchEndAt": "2026-12-22T11:16:33.057Z",
+    "durationMs": 18521,
+    "dispatchToBatchStartMs": 45535,
+    "parseOk": "5/5",
+    "individualVerifyOk": "5/5",
+    "workflowConclusion": "success",
+    "feedSummary": {
+      "completenessStatus": "incomplete",
+      "marketCount": 5,
+      "recognizedOfferCount": 1092,
+      "foodOfferCount": 577,
+      "loadedCardCount": 1618,
+      "uncertainCount": 793,
+      "unrecognizedCount": 502,
+      "incompleteMarketCount": 5,
+      "errorCount": 0,
+      "reviewItemCount": 1427
+    },
+    "netto": {
+      "routeResolutionMode": "netto-official-default-week",
+      "storeId": "4371",
+      "locationStatus": "unknown",
+      "loadedPages": "72/72"
+    },
+    "publish": "skipped"
+  },
+  "interpretation": "This cold batch on the current PR head is below 30 seconds. The warm batch on the same head (run 51042492208) was 10.181 seconds. Both verify five markets but leave all five incomplete; neither proves full offer coverage or a hard future runtime bound. No feed was published.",
+  "evidenceUrls": [
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51043400088",
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/51042492208"
+  ]
+}
