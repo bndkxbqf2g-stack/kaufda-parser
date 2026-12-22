@@ -30,13 +30,20 @@ export function nettoRoutingIndexUrl(targetDate) {
   return week ? `${NETTO_ROUTING_BASE}/hz${week}.json` : null;
 }
 
+function isNettoOfficialStorePageUrl(value, storeId) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && url.hostname === 'www.netto-online.de'
+      && new RegExp(`^/filialen/thuengersheim/am-strassacker-1/${storeId}/?$`).test(url.pathname);
+  } catch { return false; }
+}
+
 /** Extract only current-week viewer links tied to this store from its official store page. */
 export function discoverNettoStorePageRoute(html, { storeId, targetDate, storeUrl } = {}) {
   if (!/^\d+$/.test(String(storeId ?? '')) || !nettoIsoWeek(targetDate)) return null;
   let base;
   try { base = new URL(storeUrl); } catch { return null; }
-  if (base.protocol !== 'https:' || base.hostname !== 'www.netto-online.de'
-      || base.pathname !== `/filialen/thuengersheim/am-strassacker-1/${storeId}`) return null;
+  if (!isNettoOfficialStorePageUrl(base.href, storeId)) return null;
   const week = nettoIsoWeek(targetDate);
   const routes = new Set();
   for (const match of String(html ?? '').matchAll(/\bhref\s*=\s*(["'])(.*?)\1/giu)) {
@@ -147,17 +154,21 @@ export async function discoverNettoOfficialProspect({ storeId, targetDate, store
   const indexValid = indexResponse?.ok && finalIndexUrl?.protocol === 'https:'
     && finalIndexUrl?.hostname === 'scripts.publitas.com'
     && finalIndexUrl?.pathname === `/netto-online/custom-routing/hz${week}.json`;
-  if (indexValid) {
-    try { routes = await indexResponse.json(); } catch { throw new Error(`Netto-Routingindex HZ${week} enthält kein gültiges JSON.`); }
-  }
+  if (indexValid) { try { routes = await indexResponse.json(); } catch { routes = null; } }
   let routePath = indexValid ? routes?.[String(storeId)] : null;
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
-    if (storeUrl && storePageResponse?.ok) {
+    const finalStorePageUrl = storePageResponse?.url || storeUrl;
+    if (storeUrl && storePageResponse?.ok && isNettoOfficialStorePageUrl(finalStorePageUrl, storeId)) {
       routePath = discoverNettoStorePageRoute(await storePageResponse.text(), { storeId, targetDate, storeUrl });
     }
   }
   if (typeof routePath !== 'string' || !new RegExp(`^hz${week}_[a-z0-9_]+$`, 'i').test(routePath)) {
-    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}).`);
+    const storePageStatus = !storeUrl ? 'nicht konfiguriert'
+      : !storePageResponse ? 'Abruffehler/Timeout'
+        : !storePageResponse.ok ? `HTTP ${storePageResponse.status}`
+          : !isNettoOfficialStorePageUrl(storePageResponse.url || storeUrl, storeId) ? 'ungültige Weiterleitung'
+            : `HTTP ${storePageResponse.status}, kein eindeutiger aktueller HZ${week}-Link mit storeid ${storeId}`;
+    throw new Error(`Weder Netto-Routingindex HZ${week} noch offizielle Filialseite liefern einen eindeutigen aktuellen Prospekt für storeid ${storeId} (Index HTTP ${indexResponse?.status ?? 'Abruffehler'}; Filialseite ${storePageStatus}).`);
   }
   const viewerUrl = new URL(`/${routePath}/page/1`, `https://${NETTO_VIEWER_HOST}`);
   viewerUrl.searchParams.set('storeid', String(storeId));

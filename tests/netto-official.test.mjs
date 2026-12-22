@@ -117,6 +117,12 @@ test('Netto discovers the current week route from the official store page when r
   };
   assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/${routePath}/?storeid=4371">Digitaler Wochenprospekt</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), routePath);
   assert.equal(discoverNettoStorePageRoute(`<a href="https://wochenprospekt.netto-online.de/hz51_kisa/?storeid=4371">old</a>`, { storeId: '4371', targetDate: '2026-12-22', storeUrl }), null);
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22', storeUrl,
+    fetchImpl: async (url) => new URL(url).hostname === 'scripts.publitas.com'
+      ? { ok: true, status: 200, url, json: async () => ({}) }
+      : { ok: false, status: 403, url, text: async () => '' }
+  }), /Filialseite HTTP 403/);
   const found = await discoverNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-22', storeUrl, fetchImpl });
   assert.equal(found.status, 'available');
   assert.equal(found.issuePath, routePath);

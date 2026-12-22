@@ -19,9 +19,12 @@ test('Marktjobs laufen parallel zur Prüfung und Publish bleibt durch Tests gesp
   assert.match(publish, /needs:\s*\[verify-feed, parser-review-report, test-and-validate, select-markets\]/);
 });
 
-test('Marktjobs cachen npm und das an package-lock gebundene Playwright-Chromium', () => {
+test('Marktjobs unterstützen reproduzierbare Warm- und Kaltläufe ohne Cache-Löschung', () => {
   const market = jobBlock('parse-market', 'parser-review-report');
-  assert.match(market, /cache:\s*npm/);
+  assert.match(workflow, /cache_mode:\s*\n\s*description:.*Warm.*cold.*\n\s*type: choice/);
+  assert.match(workflow, /default: warm/);
+  assert.match(market, /cache:\s*\$\{\{ inputs\.cache_mode != 'cold' && 'npm' \|\| '' \}\}/);
   assert.match(market, /path:\s*~\/\.cache\/ms-playwright/);
+  assert.equal((market.match(/if: inputs\.cache_mode != 'cold'/g) ?? []).length, 2);
   assert.match(market, /hashFiles\('package-lock\.json'\)/);
 });
