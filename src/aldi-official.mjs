@@ -285,6 +285,7 @@ export function extractAldiProductRecords(hotspots = [], { viewerUrl, spreadStar
         sourceId: String(productId),
         name,
         productDescription: product.description ?? null,
+        sourceCategory: typeof product.productType === 'string' ? product.productType : null,
         text: [name, product.description, product.productType, product.customLabel9].filter(Boolean).join('\n'),
         price: Number.isFinite(current) ? current : null,
         priceDetails: {

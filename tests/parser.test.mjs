@@ -714,6 +714,42 @@ test('ALDI SÜD blockiert belegte Wein- und Spirituosenangebote lokal', () => {
   assert.notEqual(alcoholicDessert.offer.classification.label, 'nonfood');
 });
 
+test('offizielle ALDI-Produktkategorien lösen Mehrdeutigkeiten auf, bleiben aber produktbezogen', () => {
+  const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'kaufda-parser.config.json');
+  const repositoryConfig = JSON.parse(readFileSync(configPath, 'utf8'));
+  const aldi = repositoryConfig.markets.find((candidate) => candidate.key === 'Aldi-Sued-Zellingen');
+  const config = mergeConfig();
+  const sauerkraut = assessOffer({
+    cardId: 'aldi-weinsauerkraut',
+    source: 'aldi-official-prospect-viewer',
+    sourceCategory: 'Konserven - Sauerkonserven',
+    name: 'KING’S CROWN Weinsauerkraut',
+    text: 'KING’S CROWN Weinsauerkraut 520-g-Packung; Abtropfgewicht 500 g Konserven - Sauerkonserven',
+    productDescription: '520-g-Packung; Abtropfgewicht 500 g',
+    priceText: '0,69 €',
+    packSizeText: '520 g',
+    validFrom: '2026-12-21',
+    validUntil: '2026-12-24',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw52-26-op-mp/product/1'
+  }, aldi, config);
+  assert.equal(sauerkraut.classification.label, 'food');
+  assert.match(sauerkraut.classification.reasons[0], /Offizielle ALDI-Produktkategorie/);
+
+  const wine = assessOffer({
+    cardId: 'aldi-wine',
+    source: 'aldi-official-prospect-viewer',
+    sourceCategory: 'Wein - Weißwein',
+    name: 'Riesling QbA',
+    text: 'Riesling QbA Wein - Weißwein',
+    priceText: '2,79 €',
+    packSizeText: '0,75 l',
+    validFrom: '2026-12-21',
+    validUntil: '2026-12-24',
+    sourceUrl: 'https://prospekt.aldi-sued.de/kw52-26-op-mp/product/2'
+  }, aldi, config);
+  assert.equal(wine.classification.label, 'nonfood');
+});
+
 test('parsePrice liest deutsche Angebotspreise inklusive Tausenderpunkt', () => {
   assert.equal(parsePrice('ab 2,29 €'), 2.29);
   assert.equal(parsePrice('1,49 € UVP 1,99 €'), 1.49);

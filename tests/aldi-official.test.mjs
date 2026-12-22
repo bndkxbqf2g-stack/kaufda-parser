@@ -104,6 +104,7 @@ test('maps each official product hotspot to its own price, spread page and sourc
       description: 'Versch. Sorten, je 200-g-Becher',
       price: 1.47,
       discountedPrice: 1.11,
+      productType: 'Joghurts/Quark - Joghurt Natur',
       customLabel1: 'Mo. 30.11. – Sa. 5.12.',
       customLabel9: 'kg-Preis 2.45'
     }]
@@ -122,6 +123,7 @@ test('maps each official product hotspot to its own price, spread page and sourc
   assert.equal(records[0].priceDetails.previousPrice, 1.47);
   assert.equal(records[0].packSizeText, 'Versch. Sorten, je 200-g-Becher');
   assert.equal(records[0].unitPriceText, 'kg-Preis 2.45');
+  assert.equal(records[0].sourceCategory, 'Joghurts/Quark - Joghurt Natur');
   assert.equal(records[0].validFrom, '2026-11-30');
   assert.equal(records[0].validUntil, '2026-12-05');
   assert.equal(records[0].source, 'aldi-official-prospect-viewer');

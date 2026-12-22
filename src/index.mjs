@@ -101,6 +101,17 @@ const EDEKA_FOOD_CATEGORIES = new Set([
   'molkerei & käse', 'grundnahrung', 'tiefkühl', 'fisch & meeresfrüchte',
   'fleisch & wurst', 'knabbern & naschen'
 ]);
+const ALDI_FOOD_CATEGORY_FAMILIES = new Set([
+  'gemüse', 'obst', 'fruchtsäfte/sirupe', 'käse/käseersatzprodukte', 'kaffee/kakao',
+  'joghurts/quark', 'cerealien/snacks', 'gekühlte feinkost', 'gekühlte wurstwaren',
+  'gekühlter verzehrfertiger fisch', 'h-milchprodukte/milchersatzprodukte', 'konserven',
+  'bake-off', 'dauerwurst/speck', 'geflügel frisch', 'nüsse/trockenfrüchte',
+  'tk fertiggerichte/pizzas', 'milch/sahne/butter', 'nährmittel', 'fisch frisch',
+  'tk fleisch/fisch', 'tk obst/gemüse', 'backartikel', 'tk desserts/backwaren/eis',
+  'schokolade/pralinen', 'salzgebäck', 'chips/snacks', 'saisonartikel süßwaren',
+  'co2 erfrischungsgetränke'
+]);
+const ALDI_NONFOOD_CATEGORY_FAMILIES = new Set(['wein', 'sekt/schaumwein']);
 // Retail groups with mixed products (e.g. flowers in produce, alcohol in drinks,
 // baby food in drugstore) stay on text evidence and are intentionally not mapped.
 
@@ -1613,6 +1624,25 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   const edekaCategory = raw.source === 'edeka-official-weekly-offers'
     ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
     : '';
+  const aldiCategory = raw.source === 'aldi-official-prospect-viewer'
+    ? normalizeText(raw.sourceCategory).toLocaleLowerCase('de-DE')
+    : '';
+  const aldiCategoryFamily = aldiCategory.split(/\s+-\s+/, 1)[0].trim();
+  const aldiCategoryClassification = ALDI_FOOD_CATEGORY_FAMILIES.has(aldiCategoryFamily)
+    ? {
+      label: 'food',
+      confidence: 'high',
+      reasons: [`Offizielle ALDI-Produktkategorie: ${raw.sourceCategory}`],
+      matches: [raw.sourceCategory]
+    }
+    : ALDI_NONFOOD_CATEGORY_FAMILIES.has(aldiCategoryFamily)
+      ? {
+        label: 'nonfood',
+        confidence: 'high',
+        reasons: [`Offizielle ALDI-Produktkategorie: ${raw.sourceCategory}`],
+        matches: [raw.sourceCategory]
+      }
+      : null;
   const categoryConflict = textClassification.reasons?.some((reason) => /widersprechen sich|nichtlebensmittelmerkmal/i.test(reason));
   const edekaCategoryClassification = edekaCategory === 'tiernahrung'
     ? {
@@ -1646,7 +1676,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
         reasons: ['Produkt, Packung und Preis sind für diese offizielle Netto-Karte unabhängig abgeglichen.'],
         matches: ['independently-verified-netto-card']
       }
-    : edekaCategoryClassification ?? textClassification;
+    : aldiCategoryClassification ?? edekaCategoryClassification ?? textClassification;
   const recognized = Boolean(name && Number.isFinite(price));
   const fieldStatus = {
     product: name ? (imageOcrRequired && imageProductStatus !== 'verified' && !acceptedOfficialCardBinding ? 'image-unverified' : 'visible') : 'missing',
