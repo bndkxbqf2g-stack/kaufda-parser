@@ -1,0 +1,54 @@
+{
+  "evidenceType": "github-actions-schedule-latency",
+  "observedAt": "2026-12-22T10:20:14Z",
+  "repository": "bndkxbqf2g-stack/kaufda-parser",
+  "workflowPath": ".github/workflows/kaufda-offers.yml",
+  "scope": "Observed scheduled runs on main SHA 30d4840d55a85bf6b5ff106ff4cd99a5bd6e1b58 using the older matrix workflow; not a benchmark of PR #55 head.",
+  "configuredCronUtc": [
+    "15 6 * * *",
+    "15 7 * * *"
+  ],
+  "expectedLocalTime": "08:15 Europe/Berlin; the selector decides which of the two UTC triggers is active.",
+  "observedRuns": [
+    {
+      "runId": 50832716048,
+      "createdAt": "2026-12-21T15:20:48Z",
+      "eventSchedule": "15 6 * * *",
+      "intendedCronAt": "2026-12-21T06:15:00Z",
+      "delaySeconds": 32748,
+      "selectedScope": "skip",
+      "selectedPurpose": "outside-daily-0815-berlin-window",
+      "selectorRunnerLogAt": "2026-12-21T15:20:56Z",
+      "marketsStarted": false
+    },
+    {
+      "runId": 50850407825,
+      "createdAt": "2026-12-21T16:49:08Z",
+      "eventSchedule": "15 7 * * *",
+      "intendedCronAt": "2026-12-21T07:15:00Z",
+      "delaySeconds": 34448,
+      "selectedScope": "all",
+      "selectedPurpose": "daily-review-and-publish",
+      "selectorRunnerLogAt": "2026-12-21T16:49:17Z",
+      "firstParseCommandAt": "2026-12-21T16:50:14.2085141Z",
+      "lastParseCommandAt": "2026-12-21T16:50:18.8486999Z",
+      "parseCommandOffsetsFromRunCreateSeconds": [
+        66.2085,
+        70.2
+      ]
+    }
+  ],
+  "observationFor2026_12_22": {
+    "checkedAt": "2026-12-22T10:20:14Z",
+    "latestListedScheduledRunAt": "2026-12-21T16:49:08Z",
+    "expectedActiveCronAt": "2026-12-22T07:15:00Z",
+    "delayAtCheckSeconds": 11114,
+    "conclusion": "No scheduled run for 2026-12-22 was listed as of the check. This does not prove that GitHub permanently dropped it; a delayed event may still appear."
+  },
+  "interpretation": "Schedule event delay, runner startup/setup, and MARKET_BATCH_START-to-MARKET_BATCH_END processing are separate intervals. The observations above belong to main's older matrix workflow and cannot establish the PR head's processing time.",
+  "sourceUrls": [
+    "https://api.github.com/repos/bndkxbqf2g-stack/kaufda-parser/actions/runs?event=schedule&per_page=100",
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50832716048",
+    "https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50850407825"
+  ]
+}
