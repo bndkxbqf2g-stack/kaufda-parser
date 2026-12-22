@@ -31,5 +31,6 @@ test('Marktjobs unterstützen reproduzierbare Warm- und Kaltläufe ohne Cache-L�
   assert.equal((market.match(/if: inputs\.cache_mode != 'cold'/g) ?? []).length, 2);
   assert.match(market, /hashFiles\('package-lock\.json'\)/);
   assert.match(market, /key: prospect-pdf-batch-v1-/);
+  assert.match(market, /save-always:\s*true/);
   assert.doesNotMatch(market, /restore-keys:\s*\n\s*prospect-pdf-v1-/);
 });
