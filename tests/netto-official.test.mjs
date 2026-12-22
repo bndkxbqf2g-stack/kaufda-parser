@@ -206,9 +206,35 @@ test('Netto collector resolves the viewer dynamically before downloading the cur
   assert.equal(collected.viewerUrl, viewerUrl);
   assert.equal(collected.pdfUrl, pdfUrl);
   assert.equal(collected.issueIndexUrl, 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json');
+  assert.equal(collected.routeSourceMode, 'netto-official-routing');
+  assert.equal(collected.locationStatus, 'matched');
+  assert.equal(collected.visibleAddress, 'Am Straßacker 1, 97291 Thüngersheim');
   assert.equal(collected.validFrom, '2026-12-07');
   assert.equal(collected.validUntil, '2026-12-12');
   await assert.rejects(collectNettoOfficialProspect({ storeId: '4371', targetDate: '2026-12-09', fetchImpl, pdfReader: async () => [] }), /viewer meldet 76 Seiten, die PDF enthält 0/i);
+});
+
+test('Netto default weekly path does not claim branch location without an explicit store route', async () => {
+  const pdfUrl = 'https://view.publitas.com/100989/3621226/pdfs/current.pdf';
+  const storeUrl = 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371';
+  const viewerHtml = `<meta name="description" content="Montag 21.12. – Donnerstag 24.12.26"><script>{"downloadPdfUrl":"${pdfUrl}","numPages":1}</script>`;
+  const fetchImpl = async (value) => {
+    const url = new URL(value);
+    if (url.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: url.href, json: async () => ({}) };
+    if (url.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: url.href, text: async () => '' };
+    if (url.hostname === 'wochenprospekt.netto-online.de') return { ok: true, status: 200, url: url.href, text: async () => viewerHtml };
+    assert.equal(url.href, pdfUrl);
+    return { ok: true, status: 200, url: url.href, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer };
+  };
+  const result = await collectNettoOfficialProspect({
+    storeId: '4371', storeUrl, targetDate: '2026-12-22',
+    expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', fetchImpl,
+    pdfReader: async () => [{ pageNumber: 1, width: 100, height: 100, items: [] }]
+  });
+  assert.equal(result.issuePath, 'hz52_kisa');
+  assert.equal(result.routeSourceMode, 'netto-official-default-week');
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.visibleAddress, null);
 });
 
 test('Netto official page candidates preserve physical page and review-only binding', () => {
@@ -264,7 +290,9 @@ test('Netto official collector preserves store, PDF hash and physical page bindi
   assert.equal(isNettoOfficialViewerUrl(viewerUrl, '4371'), true);
   const page = fixturePage(79, [{ name: 'Milch', pack: '1 l', price: 0.66 }]);
   const result = await collectNettoOfficialProspect({ pdfUrl, viewerUrl, storeId: '4371', expectedAddress: 'Am Straßacker 1, 97291 Thüngersheim', validFrom: '2026-11-30', validUntil: '2026-12-05', fetchImpl: async (url) => ({ ok: true, status: 200, url, arrayBuffer: async () => new TextEncoder().encode('%PDF-test').buffer }), pdfReader: async () => [page] });
-  assert.equal(result.locationStatus, 'matched');
+  assert.equal(result.locationStatus, 'unknown');
+  assert.equal(result.visibleAddress, null);
+  assert.equal(result.routeSourceMode, null);
   assert.equal(result.storeId, '4371');
   assert.equal(result.pagesRead, 1);
   assert.equal(result.cards[0].sourcePageNumber, 79);
