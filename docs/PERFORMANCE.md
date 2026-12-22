@@ -49,6 +49,8 @@ Der Gesamtfeed wurde in beiden Läufen gegen den Vertrag geprüft und als `incom
 
 Eine unabhängige öffentliche Leseprüfung des [Netto-HZ52-Routingindex](https://scripts.publitas.com/netto-online/custom-routing/hz52.json) am 22.12.2026 um 03:41 UTC bestätigte HTTP 200 und 2.461 Filialschlüssel; `4371` war nicht enthalten. Damit ist der aktuelle Netto-Blocker eine fehlende Filialroute in der Quelle, nicht ein Parserfehler bei der JSON-Auswertung. Es gibt keinen Beleg, dass eine andere Filiale oder ein allgemeiner Prospekt für Thüngersheim gilt.
 
+Als mögliche offizielle Fallbackquelle wurde die Netto-Filialseite für `4371` einmal direkt gelesen. Der Abruf aus der VPS-Umgebung erhielt um 03:43 UTC HTTP 403 (439 Byte); das beweist nur eine Zugriffssperre dieser Abrufumgebung, nicht das Fehlen von Angeboten. Ohne lesbare aktuelle Karten-/Gültigkeitsbelege ist die Filialseite kein sicherer Ersatz für den Prospekt. Der Lauf blieb deshalb beim bestehenden, fail-closed Quellpfad.
+
 Externe Quellen, Runnerzuteilung und Netzwerkantwortzeiten bleiben variable Voraussetzungen; ein harter Echtzeitvertrag ist mit GitHub-hosted Actions nicht zugesichert. Die Schedule-Wartezeit ist nicht in der 15-/16-Sekunden-Marktzeit enthalten.
 
 ## Architekturvergleich
