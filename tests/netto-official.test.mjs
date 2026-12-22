@@ -91,8 +91,10 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
   const index = 'https://scripts.publitas.com/netto-online/custom-routing/hz50.json';
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
-    fetchImpl: async (url) => ({ ok: true, status: 200, url, json: async () => ({}) })
-  }), /eindeutigen aktuellen Prospekt/);
+    fetchImpl: async (url) => new URL(url).hostname === 'scripts.publitas.com'
+      ? { ok: true, status: 200, url, json: async () => ({}) }
+      : { ok: false, status: 404, url, text: async () => '' }
+  }), /Prospektviewer HZ50 antwortete mit HTTP 404/);
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: index.replace('hz50', 'hz49'), json: async () => ({ '4371': 'hz50_issue' }) })
@@ -101,6 +103,42 @@ test('Netto dynamic issue lookup fails closed for missing, wrong-week, and redir
     storeId: '4371', targetDate: '2026-12-09',
     fetchImpl: async (url) => ({ ok: true, status: 200, url: 'https://example.invalid/redirect', json: async () => ({ '4371': 'hz50_issue' }) })
   }), /Routingindex HZ50/);
+});
+
+test('Netto uses the verified default weekly issue when no custom route exists', async () => {
+  const viewerUrl = 'https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1';
+  const pdfUrl = 'https://view.publitas.com/100989/3621226/pdfs/920e94cc-d468-435a-b4f6-2a5074a9a646.pdf';
+  const viewerHtml = `<meta name="description" content="Montag 21.12. – Donnerstag 24.12.26"><script>{"downloadPdfUrl":"${pdfUrl}","numPages":72}</script>`;
+  const found = await discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22',
+    storeUrl: 'https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371',
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      if (parsed.hostname === 'www.netto-online.de') return { ok: false, status: 403, url: parsed.href, text: async () => '' };
+      assert.equal(parsed.href, viewerUrl);
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    }
+  });
+  assert.equal(found.status, 'available');
+  assert.equal(found.issuePath, 'hz52_kisa');
+  assert.equal(found.sourceMode, 'netto-official-default-week');
+  assert.equal(found.pdfUrl, pdfUrl);
+  assert.equal(found.pageCount, 72);
+  assert.equal(found.validFrom, '2026-12-21');
+  assert.equal(found.validUntil, '2026-12-24');
+});
+
+test('Netto default weekly issue still fails closed when viewer dates do not cover the target', async () => {
+  const viewerHtml = '<meta name="description" content="Montag 14.12. – Samstag 19.12.26"><script>{"downloadPdfUrl":"https://view.publitas.com/100989/3621226/pdfs/issue.pdf","numPages":72}</script>';
+  await assert.rejects(discoverNettoOfficialProspect({
+    storeId: '4371', targetDate: '2026-12-22',
+    fetchImpl: async (url) => {
+      const parsed = new URL(url);
+      if (parsed.hostname === 'scripts.publitas.com') return { ok: true, status: 200, url: parsed.href, json: async () => ({}) };
+      return { ok: true, status: 200, url: parsed.href, text: async () => viewerHtml };
+    }
+  }), /nicht eindeutig bestätigt \(target-date-not-listed\)/);
 });
 
 test('Netto discovers the current week route from the official store page when routing omits its store', async () => {
@@ -120,7 +158,7 @@ test('Netto discovers the current week route from the official store page when r
   await assert.rejects(discoverNettoOfficialProspect({
     storeId: '4371', targetDate: '2026-12-22', storeUrl,
     fetchImpl: async (url) => new URL(url).hostname === 'scripts.publitas.com'
-      ? { ok: true, status: 200, url, json: async () => ({}) }
+      ? { ok: true, status: 503, url, json: async () => ({}) }
       : { ok: false, status: 403, url, text: async () => '' }
   }), /Filialseite HTTP 403/);
   const browserFallback = await discoverNettoOfficialProspect({
