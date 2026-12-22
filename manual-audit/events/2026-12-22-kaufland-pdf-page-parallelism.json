@@ -1,0 +1,20 @@
+{
+  "eventId": "2026-12-22-kaufland-pdf-page-parallelism",
+  "type": "pdf-text-extraction-concurrency-prototype",
+  "marketKey": "Kaufland-Wuerzburg",
+  "source": "current official Kaufland prospect PDF",
+  "pdfSha256": "15d4d4a4dc45465f592848e9ee0d613c11fb2a73a1ee0e924e5669418b6cab3a",
+  "pdfBytes": 76767588,
+  "physicalPageCount": 118,
+  "method": "Compared the production PDF.js text-and-position reader with a standalone bounded four-worker prototype on the same cached PDF bytes. Each worker used document.getPage/getTextContent, preserved physical page order, and cleaned each page after extraction. No source was fetched during this comparison.",
+  "runs": [
+    { "mode": "serial-production-reader", "durationMs": 6502 },
+    { "mode": "four-concurrent-page-workers", "durationMs": 6779 }
+  ],
+  "outputComparison": {
+    "identicalNormalizedTextAndPositions": true,
+    "sha256": "932f8f2a871d00bebdbbbbed96a16d133c84105bcdf5f95034a84ceb5aad9082"
+  },
+  "result": "Four-way page concurrency was 277 ms slower in this single local comparison and was not adopted.",
+  "scopeLimit": "This measures PDF text/position extraction only, not PDF download, card classification, source latency, or full-market processing."
+}
