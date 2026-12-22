@@ -6,48 +6,51 @@ Stand: 22.12.2026. Ziel ist, die fünf konfigurierten Märkte nach Beginn der Ve
 
 Der Workflow startet die fünf Marktprozesse parallel auf einem GitHub-hosted Runner. Zuvor lagen die Märkte auf fünf Matrix-Jobs; dadurch kamen Runner-Zuteilung und unterschiedliche Setup-Zeiten zur kritischen Pfadzeit hinzu. Jetzt teilen die Prozesse npm-/Chromium-Setup und laufen gleichzeitig. Tests, Konfigurationsprüfung und `npm audit` laufen parallel zur Marktphase. Ein gemeinsamer PDF-Cache kann bei einem warmen Lauf bereits geladene Quelldateien wiederverwenden; Cacheinhalt ersetzt keine Prüfung von Quelle, Standort, Ausgabe und Gültigkeit.
 
-Für Netto bestimmt der Parser den Pfad je Planungstag. Er berechnet die passende HZ-Woche, fragt den offiziellen Publitas-Routingindex und die konfigurierte Filialseite parallel ab und akzeptiert bei fehlendem Indexeintrag nur einen eindeutigen aktuellen Wochenlink mit `storeid=4371`. Bei HTTP-Fehler wird die offizielle Filialseite zusätzlich mit Playwright versucht. Viewer, PDF-Metadaten, Seitenzahl und Gültigkeit müssen zum Planungstag passen. Alte oder mehrdeutige Pfade werden nicht geraten.
+Für Netto bestimmt der Parser den Pfad je Planungstag. Er berechnet die passende HZ-Woche, fragt Routingindex und konfigurierte offizielle Filialseite parallel ab und versucht anschließend mit Playwright dieselbe Filialseite. Wenn der gültige Routingindex keine spezielle Filialroute enthält, wird der offizielle Standardpfad `hz<week>_kisa` geprüft. Der Viewer muss die exakte `storeid`, eine offizielle PDF-URL, eine positive Seitenzahl und eine sichtbare Gültigkeit für den Planungstag bestätigen. Eine fehlende oder falsche Bestätigung lässt den Markt fehlschlagen.
 
 ## End-to-End-Messung
 
-Die folgenden echten `all-check`-Läufe verwenden denselben PR-Commit `11c7e6a2929a795bda4fa4323a4543742d11f277`. Verarbeitungszeit ist `MARKET_BATCH_START` bis `MARKET_BATCH_END` im Batch-Prozess, also einschließlich aller fünf parallelen Parser und ihrer Verifikation. Workflow-Schedulerlatenz und Runner-Provisionierung sind davon getrennt.
+Die folgenden echten nicht veröffentlichenden `all-check`-Läufe verwenden denselben PR-Commit `3f527b0085dc4c45c426b4079c77115e8e0a3007`. Verarbeitungszeit ist `MARKET_BATCH_START` bis `MARKET_BATCH_END` im Batch-Prozess, also einschließlich aller fünf parallelen Parser und ihrer Verifikation. Workflow-Schedulerlatenz und Runner-Provisionierung sind davon getrennt.
 
 | Cachemodus | Lauf | Start Batch | Ende Batch | Marktphase | Cachebeleg | Resultat |
 | --- | --- | --- | --- | ---: | --- | --- |
-| kalt | [#50977383205](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50977383205) | 05:04:00.829Z | 05:04:14.289Z | **13,460 s** | npm-/Playwright-/PDF-Cache-Wiederherstellung übersprungen; `npm ci` und Chromium-Installationsschritt liefen | 4/5 parse- und verifiziert; Netto fehlgeschlagen |
-| warm | [#50977020055](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50977020055) | 04:55:16.395Z | 04:55:30.310Z | **13,915 s** | npm, Browser und gemeinsamer PDF-Cache getroffen; PDF-Cache ca. 167 MB | 4/5 parse- und verifiziert; Netto fehlgeschlagen |
+| kalt | [#50981842299](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50981842299) | 05:33:02.663Z | 05:33:13.618Z | **10,955 s** | npm-/Playwright-/PDF-Cache-Wiederherstellung übersprungen; `npm ci` und Chromium-Installationsschritt liefen | 5/5 Parse- und Einzelverifikationen erfolgreich |
+| warm | [#50982204566](https://github.com/bndkxbqf2g-stack/kaufda-parser/actions/runs/50982204566) | 05:35:22.178Z | 05:35:32.819Z | **10,641 s** | npm-, Browser- und gemeinsamer PDF-Cache getroffen | 5/5 Parse- und Einzelverifikationen erfolgreich |
 
-Die kalte Verarbeitung dauerte 13,46 Sekunden und die warme 13,915 Sekunden. Beide lagen unter 30 Sekunden für die **Verarbeitungsphase**. Diese Messungen sind einzelne Läufe auf GitHub-hosted Ubuntu; sie beweisen keine harte tägliche Frist bei jeder Netz- und Runner-Situation. Die Cachemodi sind reproduzierbar, doch die Quellen können sich zwischen Tagen ändern.
+Beide Verarbeitungsphasen liegen unter 30 Sekunden. Das sind einzelne GitHub-hosted Ubuntu-Läufe und keine harte Echtzeitgarantie für künftige Runner- und Quellenantwortzeiten. Der komplette Workflow dauert länger als die Batchphase. Schedulerlatenz ist ebenfalls nicht darin enthalten.
 
-Im kalten Lauf startete der Batch etwa 14 Sekunden nach Jobbeginn. Der Ablauf im Workflow insgesamt dauerte deutlich länger als 30 Sekunden, weil Checkout, Node-Setup, `npm ci`, Chromium-Installationsschritt, Artefakttransport, Feedprüfung und Review-Bericht außerhalb des Batch-Zeitfensters liegen. Der tägliche `schedule`-Start ist nochmals getrennt: ein Lauf vom 21.12.2026 sollte um 08:15 Europe/Berlin laufen, startete laut Actions-Zeitstempel aber erst um 16:49:08 UTC, rund 9 Stunden 34 Minuten später. GitHub dokumentiert, dass Schedule-Läufe verzögert oder bei hoher Last ausgelassen werden können. Parserparallelität kann das nicht begrenzen.
+## Netto-Standardpfad und Quellbeleg
 
-## Korrektheit und Netto
+Der öffentliche HZ52-Routingindex antwortet HTTP 200, enthält aber keinen Eintrag für Filial-ID `4371`. Die offizielle [Netto-Filialseite Thüngersheim](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371) liefert aus der VPS- und Actions-Abrufumgebung HTTP 403. Der offizielle Publitas-Standardviewer [HZ52 mit storeid 4371](https://wochenprospekt.netto-online.de/hz52_kisa/page/1?storeid=4371&_crRouted=1) lieferte auf dem VPS dagegen HTTP 200; seine Metadaten nannten die offizielle PDF mit 72 Seiten und Gültigkeit 21.12.26 bis 24.12.26. Der Actions-Kalt- und Warmlauf haben den gleichen HZ52-Pfad ebenfalls erfolgreich verarbeitet und einzeln verifiziert.
 
-Der kalte Lauf #50977383205 führte `test-and-validate`, `verify-feed` und `parser-review-report` erfolgreich aus. Der Feed-Vertrag meldete jedoch `marketCount=4`, `expectedMarketCount=5`, fehlend `Netto-Thuengersheim`, `incompleteMarketCount=5` und `completenessStatus=incomplete`. Er enthielt 546 Lebensmittelangebote (305 planungsbereit, 241 in Prüfung). `publish` wurde übersprungen. Ein erfolgreiches Vertragsprüfprogramm bedeutet hier, dass der unvollständige Zustand korrekt erkannt wurde; es ist kein Nachweis vollständiger Prospekterfassung.
+Der Standardviewer lieferte im VPS-Lesevergleich dieselbe PDF-ID auch mit einer anderen Filial-ID. Da die offizielle Thüngersheimer Filialseite nicht abrufbar ist und der Routingindex keine explizite Filialroute trägt, ist der aktuelle PDF-/Datumsbeleg stärker als zuvor, aber die Filialzuordnung bleibt schwächer belegt als ein expliziter Eintrag oder Link von der Thüngersheimer Seite. Der Feed-Vertrag hat deshalb nicht `complete` gemeldet und es wurde nichts veröffentlicht. Eine aktuelle, explizite Filialzuordnung bleibt offen.
 
-Der offizielle HZ52-Routingindex lieferte HTTP 200, enthielt aber keinen Schlüssel `4371`. GitHub Actions erhielt beim Abruf der offiziellen [Netto-Filialseite Thüngersheim](https://www.netto-online.de/filialen/thuengersheim/am-strassacker-1/4371) HTTP 403, auch mit Playwright. Eine verfügbare Webkopie war mehrere Monate alt und zeigte einen historischen Prospektpfad; der Parser verwendet ihn nicht. Der KaufDA-Fallback war nicht sichtbar. Ein anderer offizieller, aktueller Prospektbeleg für genau diese Filiale wurde nicht gefunden.
+## Feed-Korrektheit
 
-Damit entscheidet der Parser selbst, welcher Pfad aktuell ist, wenn die offizielle Seite oder der Routingindex lesbar ist. Mit der derzeitigen 403-Antwort aus dem Actions-Netz kann er keine aktuelle Netto-Quelle belegen und bleibt fail-closed. Die 30-Sekunden-Zeit ist erreicht, das Gesamtziel „fünf Prospekte fehlerfrei“ aber nicht.
+Im kalten Lauf #50981842299 und warmen Lauf #50982204566 bestanden `test-and-validate`, `verify-feed` und `parser-review-report`. Beide Gesamtfeed-Prüfungen meldeten `marketCount=5`, `expectedMarketCount=5`, `missingMarketCount=0`, 1.079 erkannte Angebote und 570 Lebensmittelangebote. Sie meldeten zugleich `incompleteMarketCount=5`, `completenessStatus=incomplete`, 305 planungsbereite Angebote und 265 Angebote in Prüfung. Der Review-Bericht erstellte 1.965 manuelle Revieweinträge. `publish` blieb übersprungen.
 
-## Geprüfte Alternativen
+Damit ist belegt, dass alle fünf Marktprozesse innerhalb der 30-Sekunden-Grenze Daten erzeugen und ihre Einzelverifikation bestehen. Es ist **nicht** belegt, dass jedes Prospekt vollständig und jedes Angebot fehlerfrei gelesen wurde: der Feed-Vertrag weist bei allen fünf Märkten offene Abdeckungs-/Reviewzustände aus. Diese Zustände dürfen nicht zu `complete` umetikettiert werden.
+
+## Scheduler und Architekturvergleich
+
+Ein früherer GitHub-Schedule-Lauf war für 08:15 Europe/Berlin vorgesehen, startete laut Actions-Zeitstempel aber erst um 16:49:08 UTC, rund 9 Stunden 34 Minuten später. Das ist Schedulerverzug, keine Parserlaufzeit. GitHub dokumentiert, dass `schedule` bei hoher Last verzögert oder ausgelassen werden kann ([Scheduled workflow events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), [Workflow troubleshooting](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows)).
 
 | Ansatz | Befund |
 | --- | --- |
-| Fünf Matrix-Jobs | Frühere Messungen zeigten rund 30,6 s kalt und 14,7 s warm, mit Runner-Zuteilung als zusätzlichem kritischen Pfad. Durch den gemeinsamen Batchrunner ersetzt. |
-| Gemeinsamer Runner mit fünf Kindprozessen | Umgesetzt und in den kalten/warmen Läufen gemessen. Keine Runner-Zuteilung je Markt; alle Ergebnisse werden einzeln verifiziert. |
-| Cache/Vorababruf | npm, Playwright und PDFs werden wiederverwendet. Er spart Setup/Transfer, kann aber keine Aktualität belegen oder fehlende Netto-Routen ergänzen. Cold-Modus überspringt Cache-Wiederherstellung. |
-| Offizielle Händlerdatenquellen | Bestehende marktbezogene Quellen bleiben maßgeblich. Für Netto fehlt der Branch-Routing-Eintrag, die Filialseite ist für Actions gesperrt. Kein anderer belegter öffentlicher Endpunkt liefert dieselbe standortgebundene aktuelle Evidenz. |
-| KaufDA-Fallback | Im beobachteten Lauf keine sichtbare passende Angebotsansicht; daher nicht als Ersatzquelle verwendbar. |
-| Bezahlte Drittanbieter-API | Recherche ergab eine unabhängige API, die einen bezahlten Schlüssel und Guthaben voraussetzt. Sie ist keine offizielle Quelle und wurde nicht eingebaut. |
-| Warm gehaltener Browser/Prozess auf VPS | Im Projekt ist kein verwalteter Actions-Runner oder freigegebener Parserdienst belegt. Ein dauerhafter Dienst würde Betrieb, Überwachung und Zugangsdaten erfordern und löst den belegten Quellen-403 nicht automatisch. Nicht eingerichtet. |
-| Größerer/weiterer Hosted Runner | Kann Setupzeiten verändern, garantiert weder Schedulerstart noch Händlerantworten und behebt den Netto-403 nicht. Keine zusätzliche Runner-Infrastruktur aktiviert. |
+| Fünf Matrix-Jobs | Frühere Messung: etwa 30,6 s kalt und 14,7 s warm. Runner-Zuteilung und getrenntes Setup lagen im kritischen Pfad. Durch den gemeinsamen Batchrunner ersetzt. |
+| Gemeinsamer Runner mit fünf Kindprozessen | Umgesetzt und kalt/warm mit 5/5 Einzelprüfungen in 10,955 s bzw. 10,641 s gemessen. |
+| Cache/Vorababruf | npm, Playwright und PDFs werden wiederverwendet. Das spart Setup/Transfer, belegt aber keine Aktualität und ersetzt keine Validierung. |
+| Offizielle Händlerdatenquellen | Bestehende marktbezogene Quellen bleiben maßgeblich. Netto-Standardviewer ist aktuell erreichbar; die exakte Filialroute bleibt wegen HTTP 403 und fehlendem Routingeintrag unbestätigt. |
+| Bezahlte Drittanbieter-API | Unabhängige APIs verlangen Schlüssel bzw. Guthaben und sind keine offizielle Nettoquelle. Nicht eingebaut. |
+| Warm gehaltener Browser/Prozess auf VPS | Kein verwalteter Actions-Runner oder freigegebener Parserdienst im Projekt belegt. Ein Dienst würde Betrieb, Überwachung und Zugangsdaten erfordern und löst den Feed-Abdeckungsstatus nicht automatisch. Nicht eingerichtet. |
+| Zusätzlicher Hosted Runner/Container | Kann Setupzeiten verändern, garantiert weder Schedulerstart noch Händlerantworten. Keine zusätzliche Runner-Infrastruktur aktiviert. |
 
-GitHub-hosted Actions kann den Schedulerstart nicht auf 30 Sekunden garantieren. Ein selbst gehosteter Runner müsste dauerhaft laufen, GitHub erreichen und gewartet werden; ein vorhandener VPS-Desktop allein ist kein Nachweis eines eingerichteten, abgesicherten Runners. Es wurde kein Dienst, Timer oder Parserworkflow aktiviert.
+Ein selbst gehosteter Runner müsste dauerhaft laufen, GitHub erreichen und gewartet werden ([Self-hosted runners](https://docs.github.com/en/actions/reference/runners/self-hosted-runners)). Ein vorhandener VPS-Desktop allein ist kein Nachweis eines eingerichteten, abgesicherten Runners. Es wurde kein Dienst, Timer oder Parserworkflow aktiviert.
 
 ## Reproduzierbare Prüfung
 
 - Kaltlauf: `workflow_dispatch`, `scope=all-check`, `cache_mode=cold`.
-- Warmlauf: danach derselbe Commit mit `scope=all-check`, `cache_mode=warm`; Cachetreffer in den Joblogs prüfen.
-- E2E-Marktzeit: Batch-Startmarker bis Batch-Endmarker, nicht Schedulerlatenz, nicht Runner-Provisionierung und nicht vollständige Workflowdauer.
-- Korrektheit: alle fünf Marktartefakte und Einzelverifikationen müssen erfolgreich sein; anschließend muss die Gesamtfeedprüfung `complete` melden. `incomplete`, fehlende Märkte oder Prüfangebote dürfen nicht als vollständiger Erfolg gelten.
+- Warmlauf: derselbe Commit mit `scope=all-check`, `cache_mode=warm`; Cachetreffer in den Joblogs prüfen.
+- E2E-Marktzeit: Batch-Startmarker bis Batch-Endmarker, nicht Schedulerlatenz, Runner-Provisionierung oder vollständige Workflowdauer.
+- Korrektheit: alle fünf Marktartefakte und Einzelverifikationen müssen erfolgreich sein; zusätzlich muss die Gesamtfeedprüfung `complete` melden, alle fünf Märkte als vollständig abgedeckt ausweisen und keine ungeklärten Reviewfälle enthalten. `incomplete`, fehlende Märkte oder Prüfangebote gelten nicht als vollständiger Erfolg.
 - Die zwei Läufe oben sind ein aktueller Benchmarkbeleg, keine Garantie über zukünftige Netz-, Quellen- oder Runnerbedingungen.
