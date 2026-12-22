@@ -10,7 +10,7 @@ if (!Array.isArray(marketKeys) || marketKeys.length === 0 || marketKeys.some((ke
 }
 if (!cacheDir) throw new Error('PROSPECT_PDF_CACHE_DIR fehlt.');
 
-const directories = ['generated/parts', 'generated/diagnostics', 'generated/upload/parts', 'generated/upload/verified-parts', 'generated/upload/diagnostics'];
+const directories = ['generated/parts', 'generated/verified-parts', 'generated/diagnostics'];
 for (const directory of directories) fs.mkdirSync(directory, { recursive: true });
 
 function runNode(args, { logPath, append = false, env = process.env } = {}) {
@@ -82,19 +82,15 @@ const checks = await Promise.all(parseResults.map(async (parsed) => {
   const diagnosticPath = `generated/diagnostics/${parsed.marketKey}.json`;
   fs.writeFileSync(diagnosticPath, `${JSON.stringify(diagnostic, null, 2)}\n`);
   if (parsed.code === 0 && verify.code === 0 && hasResult) {
-    fs.copyFileSync(outputPath, `generated/upload/verified-parts/${parsed.marketKey}.json`);
+    fs.copyFileSync(outputPath, `generated/verified-parts/${parsed.marketKey}.json`);
   }
-  if (hasResult) fs.copyFileSync(outputPath, `generated/upload/parts/${parsed.marketKey}.json`);
-  fs.copyFileSync(diagnosticPath, `generated/upload/diagnostics/${parsed.marketKey}.json`);
-  fs.copyFileSync(`generated/diagnostics/${parsed.marketKey}.exit-code`, `generated/upload/diagnostics/${parsed.marketKey}.exit-code`);
-  fs.copyFileSync(parsed.logPath, `generated/upload/diagnostics/${parsed.marketKey}.log`);
   return { ...parsed, verifyExitCode: verify.code, verifyError: verify.error, hasResult };
 }));
 
 const endedAt = timestamp();
 const durationMs = Math.round(performance.now() - startedMs);
 const summary = { type: 'market-batch-summary', runStartedAt, endedAt, durationMs, results: checks.map(({ marketKey, startedAt, finishedAt, code, verifyExitCode, hasResult }) => ({ marketKey, startedAt, finishedAt, parseExitCode: code, verifyExitCode, hasResult })) };
-fs.writeFileSync('generated/upload/diagnostics/market-batch-summary.json', `${JSON.stringify(summary, null, 2)}\n`);
+fs.writeFileSync('generated/diagnostics/market-batch-summary.json', `${JSON.stringify(summary, null, 2)}\n`);
 console.log(`MARKET_BATCH_END ${endedAt} durationMs=${durationMs} parseOk=${checks.filter((item) => item.code === 0).length}/${marketKeys.length} verifyOk=${checks.filter((item) => item.verifyExitCode === 0).length}/${marketKeys.length}`);
 
 const lidl = checks.find((item) => item.marketKey === 'Lidl-Zellingen');

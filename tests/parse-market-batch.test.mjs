@@ -58,23 +58,23 @@ test('Market-Batch startet alle Quellen parallel und schreibt die geprüften Art
   assert.equal(starts.length, 3);
   assert.ok(starts.every((event) => event.time < firstEnd), 'alle Parserprozesse starten, bevor der erste endet');
   for (const market of ['Market-A', 'Market-B', 'Market-C']) {
-    await fs.access(path.join(root, 'generated/upload/verified-parts', `${market}.json`));
-    const diagnostic = JSON.parse(await fs.readFile(path.join(root, 'generated/upload/diagnostics', `${market}.json`), 'utf8'));
+    await fs.access(path.join(root, 'generated/verified-parts', `${market}.json`));
+    const diagnostic = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics', `${market}.json`), 'utf8'));
     assert.equal(diagnostic.exitCode, 0);
     assert.equal(diagnostic.verifyExitCode, 0);
   }
-  const summary = JSON.parse(await fs.readFile(path.join(root, 'generated/upload/diagnostics/market-batch-summary.json'), 'utf8'));
+  const summary = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics/market-batch-summary.json'), 'utf8'));
   assert.equal(summary.results.length, 3);
 });
 
 test('fehlgeschlagene Parse- und Verify-Läufe bleiben aus dem verifizierten Feed ausgeschlossen', async (t) => {
   const { root, result } = await batchFixture(t, { failParseMarket: 'Market-A', failVerifyMarket: 'Market-B' });
   assert.equal(result.status, 1);
-  await assert.rejects(fs.access(path.join(root, 'generated/upload/verified-parts/Market-A.json')));
-  await assert.rejects(fs.access(path.join(root, 'generated/upload/verified-parts/Market-B.json')));
-  await fs.access(path.join(root, 'generated/upload/verified-parts/Market-C.json'));
-  const a = JSON.parse(await fs.readFile(path.join(root, 'generated/upload/diagnostics/Market-A.json'), 'utf8'));
-  const b = JSON.parse(await fs.readFile(path.join(root, 'generated/upload/diagnostics/Market-B.json'), 'utf8'));
+  await assert.rejects(fs.access(path.join(root, 'generated/verified-parts/Market-A.json')));
+  await assert.rejects(fs.access(path.join(root, 'generated/verified-parts/Market-B.json')));
+  await fs.access(path.join(root, 'generated/verified-parts/Market-C.json'));
+  const a = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics/Market-A.json'), 'utf8'));
+  const b = JSON.parse(await fs.readFile(path.join(root, 'generated/diagnostics/Market-B.json'), 'utf8'));
   assert.equal(a.exitCode, 7);
   assert.equal(b.verifyExitCode, 9);
 });
