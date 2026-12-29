@@ -20,6 +20,7 @@ import {
   dedupeOffers,
   extractKauflandGridCards,
   extractPriceText,
+  hasPublishableFoodOffer,
   isLikelyFood,
   kaufdaPageFailure,
   marketCollectionStatus,
@@ -1339,6 +1340,7 @@ test('Lidl leitet fehlende Packungseinheit nur mit explizitem Einheitspreis ab',
   assert.equal(lidlResult.offer.pack, '1,5 l');
   assert.equal(lidlResult.offer.packSizeValue, 1.5);
   assert.equal(lidlResult.offer.fieldStatus.packSize, 'inferred');
+  assert.equal(lidlResult.offer.planningStatus, 'needs-review');
   assert.deepEqual(lidlResult.offer.evidence.packaging.inferenceSource, {
     type: 'unit-price', visibleText: 'Preis pro Einheit: 1 l = 0,53 €', unit: 'l'
   });
@@ -2299,6 +2301,42 @@ test('Kategorieumfang lässt unsichere Karten zu, blockiert aber klare Nichtlebe
   assert.equal(validateOutputDocument(document).valid, true);
 });
 
+test('Gesamtfeed mit ausschließlich unsicher klassifizierten Karten ist nicht veröffentlichbar', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured] });
+  const assessment = assessOffer({
+    cardId: 'category-uncertain-only',
+    name: 'Herzerwärmer',
+    priceText: '4,99 €',
+    packSizeText: '1 Stück',
+    sourceUrl: 'https://www.kaufda.de/angebote/category-uncertain-only'
+  }, configured, mergeConfig({ categoryScopeActive: true, offerCategoryMode: 'include-all' }), fixture.capturedAt);
+  assert.equal(assessment.offer.classification.label, 'uncertain');
+  const offer = { ...assessment.offer, marketLocationStatus: 'matched' };
+  const document = buildOffersDocument({
+    config,
+    results: [{ market: configured.label, marketKey: configured.key, store: configured.store,
+      visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach', locationStatus: 'matched',
+      categoryScoped: true, completenessStatus: 'complete', errors: [], offers: [offer], reviewItems: [] }],
+    offers: [offer], fetchedAt: fixture.capturedAt
+  });
+  assert.equal(validateFullOutputDocument(document, config, fixture.capturedAt).valid, true);
+  assert.equal(hasPublishableFoodOffer(document, fixture.capturedAt), false);
+  assert.throws(() => mergeMarketDocuments(config, [document], fixture.capturedAt.slice(0, 10)), /validiertes Lebensmittelangebot/);
+});
+
+test('Kategoriezuordnung ersetzt keinen belegten Packungsinhalt', () => {
+  const config = mergeConfig({ categoryScopeActive: true, offerCategoryMode: 'include-all' });
+  const assessment = assessOffer({
+    cardId: 'category-no-pack',
+    name: 'Vollmilch',
+    priceText: '1,99 €',
+    sourceUrl: 'https://www.kaufda.de/angebote/category-no-pack'
+  }, market, config, fixture.capturedAt);
+  assert.equal(assessment.offer.classification.label, 'food');
+  assert.equal(assessment.offer.planningStatus, 'needs-review');
+});
+
 test('Kaufland Verify verwirft uncertain/ready und nonfood/ready aus dem Lebensmittel-Reiter', () => {
   const kaufland = { ...market, key: 'Kaufland-Wuerzburg', label: 'Kaufland Würzburg-Lengfeld', store: 'Kaufland' };
   const config = mergeConfig({
@@ -2424,21 +2462,32 @@ test('Netto-Veröffentlichungsquelle erlaubt nur die offizielle Filiale und eine
   }
 });
 
-test('Teilfeed mit komplett ausgefallenem Markt wird nicht veröffentlicht', () => {
+test('Teilfeed mit ausgefallenem Markt und belegten Angeboten bleibt ausdrücklich unvollständig', () => {
   const offer = { ...normalizeOffer(fixture.cards[0], market, mergeConfig()), marketLocationStatus: 'matched' };
   const document = buildOffersDocument({
     config: mergeConfig(),
     results: [
-      { market: 'Lidl', marketKey: 'Lidl', locationStatus: 'matched', completenessStatus: 'complete', errors: [], offers: [offer], reviewItems: [] },
-      { market: 'Kaufland Würzburg', marketKey: 'Kaufland-Wuerzburg', locationStatus: 'unknown', completenessStatus: 'failed', errors: ['Einkaufshelfer Redirect'], offers: [], reviewItems: [] }
+      { market: 'Lidl', marketKey: 'Lidl', locationStatus: 'matched', completenessStatus: 'complete', errors: [], sourceProvenance: { primary: { status: 'failed', sourceMode: 'official', sourceUrl: 'https://example.test/?token=synthetic-secret', error: 'fallback synthetic-secret' }, fallback: { status: 'not-available', sourceUrl: 'https://example.test/?token=synthetic-secret', error: 'unavailable synthetic-secret' } }, warnings: ['fallback synthetic-secret', 'unavailable synthetic-secret', 'unrelated error synthetic-secret'], offers: [offer], reviewItems: [] },
+      { market: 'Kaufland Würzburg', marketKey: 'Kaufland-Wuerzburg', locationStatus: 'unknown', completenessStatus: 'failed', errors: ['Einkaufshelfer Redirect token=synthetic-secret'], sourceProvenance: { primary: { error: 'synthetic-secret' } }, offers: [], reviewItems: [{ text: 'synthetic-secret' }] }
     ],
     offers: [offer],
     fetchedAt: fixture.capturedAt
   });
   const validation = validateOutputDocument(document);
-  assert.equal(validation.valid, false);
-  assert.match(validation.errors.join(' '), /Kaufland Würzburg.*fehlgeschlagen/);
-  assert.match(validation.errors.join(' '), /Einkaufshelfer Redirect/);
+  assert.equal(validation.valid, true);
+  assert.equal(document.summary.completenessStatus, 'incomplete');
+  assert.match(validation.warnings.join(' '), /Kaufland Würzburg.*fehlgeschlagen/);
+  assert.match(validation.warnings.join(' '), /Marktprüfung fehlgeschlagen/);
+  assert.doesNotMatch(JSON.stringify(document), /Einkaufshelfer Redirect|synthetic-secret/);
+  const invalid = { ...document, offers: [{ ...document.offers[0], marketKey: 'Kaufland-Wuerzburg' }] };
+  assert.match(validateOutputDocument(invalid).errors.join(' '), /fehlgeschlagenen Markt/);
+  const failed = buildOffersDocument({
+    config: mergeConfig(),
+    results: [{ market: 'Kaufland Würzburg', marketKey: 'Kaufland-Wuerzburg', locationStatus: 'unknown', completenessStatus: 'failed', errors: ['Redirect'], offers: [], reviewItems: [] }],
+    offers: [],
+    fetchedAt: fixture.capturedAt
+  });
+  assert.equal(validateOutputDocument(failed, { allowEmptyOffers: true }).valid, false);
 });
 
 test('belegte Angebote aus einem unvollständigen Markt dürfen als Teilfeed erscheinen', () => {
@@ -2469,6 +2518,23 @@ test('belegte Angebote aus einem unvollständigen Markt dürfen als Teilfeed ers
   assert.match(verification.warnings.join(' '), /Marktabdeckung ist incomplete/);
 });
 
+test('Gesamtprüfung schließt einen ausgefallenen Markt mit falschem Standort aus', () => {
+  const configured = { ...market, location: { city: 'Zellingen', zip: '97225' } };
+  const failedMarket = { ...market, key: 'Lidl-AndererOrt', label: 'Lidl anderer Ort', location: { city: 'Zellingen', zip: '97225' } };
+  const config = mergeConfig({ markets: [configured, failedMarket] });
+  const offer = { ...assessOffer(fixture.cards[0], configured, config, fixture.capturedAt).offer, marketLocationStatus: 'matched' };
+  const results = [
+    { market: configured.label, marketKey: configured.key, store: configured.store, visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach', locationStatus: 'matched', completenessStatus: 'complete', errors: [] },
+    { market: failedMarket.label, marketKey: failedMarket.key, store: failedMarket.store, visibleLocation: '99999 Anderer Ort', locationStatus: 'mismatch', completenessStatus: 'failed', errors: ['Standort nicht bestätigt'] }
+  ];
+  const document = buildOffersDocument({ config, results, offers: [offer], fetchedAt: fixture.capturedAt });
+  const validation = validateFullOutputDocument(document, config, fixture.capturedAt);
+  assert.equal(validation.valid, true, validation.errors.join(' '));
+  assert.match(validation.warnings.join(' '), /Standort widerspricht/);
+  const invalid = { ...document, offers: [{ ...document.offers[0], marketKey: failedMarket.key }] };
+  assert.equal(validateFullOutputDocument(invalid, config, fixture.capturedAt).valid, false);
+});
+
 test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück', () => {
   const config = mergeConfig({
     location: { city: 'Zellingen', zip: '97225', lat: 49.9016992, lng: 9.812895 },
@@ -2484,7 +2550,7 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
       }
     ]
   });
-  const offer = { ...normalizeOffer(fixture.cards[0], config.markets[0], config), marketLocationStatus: 'matched' };
+  const offer = { ...assessOffer(fixture.cards[0], config.markets[0], config, fixture.capturedAt).offer, marketLocationStatus: 'matched' };
   const lidlDocument = buildOffersDocument({
     config,
     results: [{ market: 'Lidl Zellingen', marketKey: 'Lidl-Zellingen', store: 'Lidl', visibleLocation: 'Am Güßgraben 2, 97225 Zellingen-Retzbach', locationStatus: 'matched', completenessStatus: 'complete', errors: [], recognizedOfferCount: 1, offers: [offer], reviewItems: [] }],
@@ -2500,12 +2566,12 @@ test('Gesamtfeed weist einen Kaufland-Lauf ohne erkannte Produktpreise zurück',
 
   assert.equal(validateOutputDocument(kauflandDocument).valid, false);
   assert.equal(validateOutputDocument(kauflandDocument, { allowEmptyOffers: true }).valid, true);
-  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument]);
+  const withEmptyMarket = mergeMarketDocuments(config, [kauflandDocument, lidlDocument], fixture.capturedAt.slice(0, 10));
   assert.equal(withEmptyMarket.summary.completenessStatus, 'incomplete');
   assert.deepEqual(withEmptyMarket.summary.missingMarketKeys, []);
   assert.equal(withEmptyMarket.markets.length, 2);
   assert.equal(validateFullOutputDocument(withEmptyMarket, config, fixture.capturedAt).valid, true);
-  const missingMarket = mergeMarketDocuments(config, [lidlDocument]);
+  const missingMarket = mergeMarketDocuments(config, [lidlDocument], fixture.capturedAt.slice(0, 10));
   assert.equal(missingMarket.summary.marketCount, 1);
   assert.equal(missingMarket.summary.expectedMarketCount, 2);
   assert.equal(missingMarket.summary.missingMarketCount, 1);
@@ -2528,8 +2594,10 @@ test('Gesamtprüfung verlangt Markt, Standort, Kartenziel und gültige Planungsa
   };
   const document = buildOffersDocument({ config, results: [result], offers: [offer], fetchedAt: at.toISOString() });
   assert.equal(offer.planningStatus, 'ready');
+  assert.equal(hasPublishableFoodOffer(document, at), true);
   assert.equal(validateFullOutputDocument(document, config, at).valid, true);
   const nextDay = new Date('2026-11-21T23:00:00Z');
+  assert.equal(hasPublishableFoodOffer(document, nextDay), false);
   const expiredAssessment = assessOffer(fixture.cards[0], configured, config, nextDay.toISOString());
   assert.equal(expiredAssessment.offer.planningStatus, 'needs-review');
   assert.match(validateFullOutputDocument(document, config, nextDay).errors.join(' '), /außerhalb seiner Gültigkeit/);

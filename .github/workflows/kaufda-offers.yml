@@ -335,12 +335,14 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+          import { hasPublishableFoodOffer } from './src/index.mjs';
           const document = JSON.parse(fs.readFileSync('generated/offers.next.json', 'utf8'));
           const markets = Array.isArray(document.markets) ? document.markets : [];
           const invalidFeed = document.summary?.completenessStatus === 'failed'
             || markets.length === 0
             || !Number.isInteger(document.summary?.foodOfferCount)
-            || document.summary.foodOfferCount < 1;
+            || document.summary.foodOfferCount < 1
+            || !hasPublishableFoodOffer(document);
           if (invalidFeed) {
             console.error(JSON.stringify({
               message: 'Veröffentlichung gesperrt: es gibt keinen erfolgreich validierten Feed mit mindestens einem Lebensmittelangebot.',

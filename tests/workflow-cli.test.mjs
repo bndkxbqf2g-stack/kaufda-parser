@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { runStatus, runDoctor, runDocsVerify, runAppendStatus, runAllCheck, runCiDiagnose, runAuditPage } from '../src/workflow-cli.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -16,13 +17,27 @@ async function cli(fn, options = {}) {
 }
 
 test('status und doctor liefern reproduzierbare JSON-Diagnosen', async () => {
-  const status = await cli(runStatus);
-  assert.equal(status.command, 'status');
-  assert.ok(status.commit);
-  assert.equal(status.config.marketCount, 5);
-  const doctor = await cli(runDoctor);
-  assert.equal(doctor.command, 'doctor');
-  assert.equal(doctor.valid, true);
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'kaufda-status-'));
+  const previous = process.cwd();
+  try {
+    for (const file of ['AGENTS.md', 'README.md', 'HANDOFF.md', 'WORK_IMPORT_STATUS.md', 'kaufda-parser.config.json']) {
+      await fs.copyFile(path.join(root, file), path.join(temp, file));
+    }
+    execFileSync('git', ['-c', 'core.hooksPath=/dev/null', 'init', '-q'], { cwd: temp });
+    execFileSync('git', ['-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Test', '-c', 'user.email=test@localhost',
+      'commit', '-q', '--allow-empty', '-m', 'test fixture'], { cwd: temp });
+    process.chdir(temp);
+    const status = await cli(runStatus);
+    assert.equal(status.command, 'status');
+    assert.ok(status.commit);
+    assert.equal(status.config.marketCount, 5);
+    const doctor = await cli(runDoctor);
+    assert.equal(doctor.command, 'doctor');
+    assert.equal(doctor.valid, true);
+  } finally {
+    process.chdir(previous);
+    await fs.rm(temp, { recursive: true, force: true });
+  }
 });
 
 test('docs verify prüft vollständige lokale Lesbarkeit und Hash', async () => {
@@ -33,30 +48,34 @@ test('docs verify prüft vollständige lokale Lesbarkeit und Hash', async () => 
 });
 
 test('audit page filtert gezielt Seitenbelege ohne Parserdaten zu verändern', async () => {
-  const file = path.join(root, '.tmp-audit-page.md');
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'kaufda-audit-'));
+  const file = path.join(temp, 'audit-page.md');
   await fs.writeFile(file, 'Seite 18: Nachbar\nSeite 19: acht Karten\nsourcePage: 19\n');
   try {
     const result = await cli(runAuditPage, { file, page: '19' });
     assert.equal(result.matchCount, 2);
     assert.match(result.matches[0].text, /acht Karten/);
   } finally {
-    await fs.rm(file, { force: true });
+    await fs.rm(temp, { recursive: true, force: true });
   }
 });
 
 test('append-status ist standardmäßig dry-run und idempotent', async () => {
-  const temp = await fs.mkdtemp(path.join(root, '.tmp-workflow-'));
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'kaufda-workflow-'));
+  const previous = process.cwd();
   try {
-    const dry = await cli(runAppendStatus, { message: 'test event', 'events-dir': path.relative(root, temp), timestamp: '2026-11-30T00:00:00Z' });
+    process.chdir(temp);
+    const dry = await cli(runAppendStatus, { message: 'test event', 'events-dir': 'events', timestamp: '2026-11-30T00:00:00Z' });
     assert.equal(dry.dryRun, true);
     assert.equal((await fs.readdir(temp)).length, 0);
-    const written = await cli(runAppendStatus, { message: 'test event', 'events-dir': path.relative(root, temp), timestamp: '2026-11-30T00:00:00Z', write: true });
+    const written = await cli(runAppendStatus, { message: 'test event', 'events-dir': 'events', timestamp: '2026-11-30T00:00:00Z', write: true });
     assert.equal(written.dryRun, false);
-    assert.equal((await fs.readdir(temp)).length, 1);
-    const repeated = await cli(runAppendStatus, { message: 'test event', 'events-dir': path.relative(root, temp), timestamp: '2026-11-30T00:00:00Z', write: true });
+    assert.equal((await fs.readdir(path.join(temp, 'events'))).length, 1);
+    const repeated = await cli(runAppendStatus, { message: 'test event', 'events-dir': 'events', timestamp: '2026-11-30T00:00:00Z', write: true });
     assert.equal(repeated.idempotent, true);
-    assert.equal((await fs.readdir(temp)).length, 1);
+    assert.equal((await fs.readdir(path.join(temp, 'events'))).length, 1);
   } finally {
+    process.chdir(previous);
     await fs.rm(temp, { recursive: true, force: true });
   }
 });
