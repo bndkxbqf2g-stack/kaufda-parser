@@ -10,6 +10,7 @@
     "parse": "node ./src/cli.mjs parse",
     "init": "node ./src/cli.mjs init",
     "validate": "node ./src/cli.mjs validate",
+    "check": "node --check ./src/index.mjs && node --check ./src/cli.mjs && node ./src/cli.mjs validate --config kaufda-parser.config.json",
     "test": "node --test",
     "dispatch:github": "node ./scripts/dispatch-github-app.mjs"
   },

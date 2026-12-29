@@ -1790,11 +1790,7 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
   // Für die Rezept- und Einkaufsplanung sind Produkt, aktueller Angebotspreis
   // und Packungs-/Mengenangabe die Pflichtangaben. Eine bekannte Gültigkeit
   // begrenzt den Zeitraum für die Planung; ein fehlendes Datum bleibt offen.
-  // Die Aldi-Kategorie enthält auch lose Ware und variable Gewichte. Ohne
-  // eindeutig messbare Packungsgröße ist der Preis nicht planungsbereit.
-  const requiresExactPackForPlanning = !categoryScopeActive
-    || market.interpretationProfile === 'aldi-sued-v1'
-    || market.requirePackForPlanning === true;
+  // Auch eine Kategoriezuordnung belegt keine Packungsgröße.
   const packToleranceApplies = hasApprovedVariablePackTolerance({
     product: name,
     packSize: pack.text,
@@ -1803,9 +1799,11 @@ export function assessOffer(raw = {}, market = {}, configInput = {}, fetchedAt =
     sourcePage: raw.sourcePage,
     fieldStatus
   });
-  const packBlocksPlanning = requiresExactPackForPlanning
-    && (!pack.text || pack.value == null || pack.ambiguous)
-    && !packToleranceApplies;
+  const packBlocksPlanning = ((!pack.text || pack.value == null || pack.ambiguous) && !packToleranceApplies)
+    || !hasPlanningPackEvidence({
+      ...raw, product: name, packSize: pack.text, packSizeValue: pack.value,
+      packSizeUnit: pack.unit, fieldStatus, evidence
+    });
   const foodConfidenceBlocksPlanning = market.requireFoodConfidenceForPlanning === true
     && (classification.label !== 'food' || classification.confidence !== 'high');
   const planningReady = Boolean(
@@ -3667,8 +3665,41 @@ export async function runParser(configInput, { outputPath = null, marketKey = nu
   return document;
 }
 
+function failedMarketResult(result) {
+  return result.completenessStatus === 'failed' || (Array.isArray(result.errors) && result.errors.length > 0) || Boolean(result.error);
+}
+
+function publishedMarketResult(result) {
+  const { offers: _offers, reviewItems: _reviewItems, ...metadata } = result;
+  if (!failedMarketResult(result)) {
+    const provenance = result.sourceProvenance && Object.fromEntries(Object.entries(result.sourceProvenance).map(([key, source]) => {
+      if (!['failed', 'not-available'].includes(source?.status)) return [key, source];
+      return [key, { sourceMode: source.sourceMode, status: source.status, error: 'Quellenprüfung fehlgeschlagen.' }];
+    }));
+    return {
+      ...metadata,
+      ...(provenance ? { sourceProvenance: provenance } : {}),
+      ...(Array.isArray(result.warnings) ? { warnings: result.warnings.length ? ['Marktabdeckung oder Quelle prüfen.'] : [] } : {})
+    };
+  }
+  // Failed source diagnostics may contain URLs, credentials or arbitrary page text.
+  // Publish only the configured identity and the failure state.
+  return {
+    market: result.market,
+    marketKey: result.marketKey,
+    store: result.store,
+    location: result.location,
+    locationStatus: result.locationStatus,
+    completenessStatus: 'failed',
+    sourceStatus: 'failed',
+    errors: ['Marktprüfung fehlgeschlagen; Details stehen im lokalen Prüfbericht.'],
+    warnings: []
+  };
+}
+
 export function buildOffersDocument({ config: configInput, results = [], offers = [], fetchedAt = new Date().toISOString() }) {
   const config = mergeConfig(configInput);
+  const reviewResults = results.filter((result) => !failedMarketResult(result));
   const normalizedOffers = dedupeOffers(offers).map(selectPublishedOffer);
   const marketCount = results.length;
   const presentMarketKeys = new Set(results.map((result) => result.marketKey).filter(Boolean));
@@ -3700,9 +3731,9 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
     completenessStatus: successfulResultCount === 0 ? 'failed' : incompleteMarketCount ? 'incomplete' : 'complete',
     planningReadyOfferCount: normalizedOffers.filter((offer) => offer.planningStatus === 'ready').length,
     planningReviewOfferCount: normalizedOffers.filter((offer) => offer.planningStatus !== 'ready').length,
-    reviewItemCount: results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0),
-    reviewItemsTruncated: results.some((result) => result.reviewItemsTruncated === true)
-      || results.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0) > config.maxReviewItems,
+    reviewItemCount: reviewResults.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0),
+    reviewItemsTruncated: reviewResults.some((result) => result.reviewItemsTruncated === true)
+      || reviewResults.reduce((sum, result) => sum + (result.reviewItemCount ?? result.reviewItems?.length ?? 0), 0) > config.maxReviewItems,
     planningCompletenessStatus: incompleteMarketCount > 0
       ? 'partial'
       : normalizedOffers.length
@@ -3716,8 +3747,8 @@ export function buildOffersDocument({ config: configInput, results = [], offers 
     fetchedAt,
     location: config.location,
     summary,
-    markets: results.map(({ offers: _offers, reviewItems: _reviewItems, ...result }) => result),
-    reviewItems: results.flatMap((result) => result.reviewItems ?? []).slice(0, config.maxReviewItems),
+    markets: results.map(publishedMarketResult),
+    reviewItems: reviewResults.flatMap((result) => result.reviewItems ?? []).slice(0, config.maxReviewItems),
     offers: normalizedOffers
   };
 }
@@ -3760,6 +3791,9 @@ export function mergeMarketDocuments(configInput, documents = [], targetDate = n
   });
   const validation = validateFullOutputDocument(merged, config, planningDate, { requireFreshFetchedAt });
   if (!validation.valid) throw new Error(`Zusammengeführter Gesamtfeed ist ungültig: ${validation.errors.join('; ')}`);
+  if (!hasPublishableFoodOffer(merged, planningDate)) {
+    throw new Error('Gesamtfeed enthält kein validiertes Lebensmittelangebot; der bisherige Feed bleibt erhalten.');
+  }
   return merged;
 }
 
@@ -3825,6 +3859,7 @@ export function validateConfig(configInput) {
 export function validateOutputDocument(document, { allowEmptyOffers = false, targetDate = null, requireFreshFetchedAt = false } = {}) {
   const summary = document?.summary ?? {};
   const errors = [];
+  const warnings = [];
   const offers = Array.isArray(document?.offers) ? document.offers : [];
   const markets = Array.isArray(document?.markets) ? document.markets : [];
   if (!document || !Array.isArray(document.offers) || !Array.isArray(document.markets)) errors.push('Angebotsdokument ist unvollständig.');
@@ -3866,6 +3901,9 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
   if (summary.planningCompletenessStatus !== expectedPlanningStatus) errors.push('summary.planningCompletenessStatus stimmt nicht mit offers überein.');
   if (summary.completenessStatus === 'failed') errors.push('Alle Märkte sind fehlgeschlagen.');
   if (summary.completenessStatus === 'complete' && ((summary.missingMarketCount ?? 0) > 0 || (summary.incompleteMarketCount ?? 0) > 0)) errors.push('Vollständiger Feed weist fehlende oder unvollständige Märkte aus.');
+  const successfulMarkets = markets.filter((market) => market?.completenessStatus !== 'failed'
+    && !(Array.isArray(market?.errors) && market.errors.length > 0));
+  if (!successfulMarkets.length) errors.push('Kein erfolgreich geprüfter Markt im Feed vorhanden.');
   markets.forEach((market, index) => {
     const marketErrors = Array.isArray(market?.errors) ? market.errors : [];
     const sourceErrors = ['primary', 'fallback'].flatMap((key) => {
@@ -3884,7 +3922,13 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
     }
     if (market?.completenessStatus === 'failed' || marketErrors.length > 0) {
       const detail = [...marketErrors, ...sourceErrors].length ? ` ${[...marketErrors, ...sourceErrors].join(' ')}` : '';
-      errors.push(`markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) ist fehlgeschlagen; ein Teilfeed darf nicht veröffentlicht werden.${detail}`);
+      const message = `markets[${index}] (${market.market ?? market.marketKey ?? 'unbekannt'}) ist fehlgeschlagen.${detail}`;
+      const hasAssociatedOffers = !market?.marketKey || offers.some((offer) => offer?.marketKey === market.marketKey);
+      if (summary.completenessStatus !== 'incomplete' || !successfulMarkets.length || hasAssociatedOffers) {
+        errors.push(`${message} Angebote eines fehlgeschlagenen Markts dürfen nicht veröffentlicht werden.`);
+      } else {
+        warnings.push(message);
+      }
     }
   });
   const marketByKey = new Map(markets.map((market) => [market?.marketKey, market]));
@@ -3920,17 +3964,24 @@ export function validateOutputDocument(document, { allowEmptyOffers = false, tar
     if (!isValidDateOnly(offer.validFrom) || !isValidDateOnly(offer.validUntil)) errors.push(`${prefix} enthält ein ungültiges Gültigkeitsdatum.`);
     const unexpectedFields = Object.keys(offer).filter((field) => !PUBLISHED_OFFER_FIELDS.includes(field));
     if (unexpectedFields.length) errors.push(`${prefix} enthält nicht veröffentlichbare Felder: ${unexpectedFields.join(', ')}.`);
-    if (offer.planningStatus === 'ready' && (!categoryScoped && (!offer.pack && !offer.packSize || !hasPlanningPackEvidence(offer) || (offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct))) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
-      errors.push(`${prefix} darf nur mit gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs sind Packung und Bildbestätigung zusätzlich Pflicht.`);
+    if (offer.planningStatus === 'ready' && ((!offer.pack && !offer.packSize) || !hasPlanningPackEvidence(offer) || (!categoryScoped && offer.fieldStatus?.imageProduct != null && !['verified', 'not-required'].includes(offer.fieldStatus.imageProduct)) || offer.status !== 'verified' || offer.marketLocationStatus !== 'matched')) {
+      errors.push(`${prefix} darf nur mit belegter Packung, gültigem Kernstatus und bestätigtem Marktstandort planningStatus=ready tragen; außerhalb des Kategorieumfangs ist zusätzlich die Bildbestätigung Pflicht.`);
     }
     if (offer.planningStatus !== 'ready' && offer.status === 'verified') errors.push(`${prefix} darf mit planningStatus=needs-review nicht verified sein.`);
     if (offer.marketKey && marketByKey.get(offer.marketKey)?.locationStatus === 'mismatch') errors.push(`${prefix} verweist auf einen nicht passenden Marktstandort.`);
   });
-  const warnings = [];
   if (summary.completenessStatus === 'incomplete') warnings.push('Marktabdeckung ist unvollständig; planungsbereite Angebote sind nur die erkannten positiven Treffer. Fehlende Produkte sind kein negatives Angebotsergebnis.');
   if (summary.planningCompletenessStatus === 'partial') warnings.push('Ein Teil der Angebote benötigt noch eine Mengen-/Packungsprüfung.');
   if (offers.length && readyCount === 0) warnings.push('Kein Angebot ist aktuell für eine automatische Planung freigegeben.');
   return { valid: errors.length === 0, errors, warnings };
+}
+
+export function hasPublishableFoodOffer(document, referenceTime = new Date()) {
+  const date = resolvePlanningDate(referenceTime);
+  return Array.isArray(document?.offers) && document.offers.some((offer) =>
+    offer?.status === 'verified' && offer.planningStatus === 'ready'
+    && isPlanningReadyClassification(offer.classification) && hasPlanningPackEvidence(offer) && offer.marketLocationStatus === 'matched'
+    && !isOutsideOfferPeriod(offer, date));
 }
 
 export function validateFullOutputDocument(document, configInput, referenceTime = new Date(), { requireFreshFetchedAt = false } = {}) {
@@ -3959,7 +4010,10 @@ export function validateFullOutputDocument(document, configInput, referenceTime 
       errors.push(`${key}: Händler bzw. Marktname weicht von der Konfiguration ab.`);
     }
     if (market.locationStatus === 'mismatch' || (market.visibleLocation && matchVisibleLocation(market.visibleLocation, expected.location ?? config.location) === 'mismatch')) {
-      errors.push(`${key}: Der sichtbare Marktstandort widerspricht der Konfiguration.`);
+      const excludedFailedMarket = market.completenessStatus === 'failed'
+        && !(Array.isArray(document?.offers) && document.offers.some((offer) => offer?.marketKey === key));
+      if (excludedFailedMarket) warnings.push(`${key}: Standort widerspricht der Konfiguration; fehlgeschlagener Markt bleibt ausgeschlossen.`);
+      else errors.push(`${key}: Der sichtbare Marktstandort widerspricht der Konfiguration.`);
     } else if (market.locationStatus !== 'matched' || matchVisibleLocation(market.visibleLocation, expected.location ?? config.location) !== 'matched') {
       warnings.push(`${key}: Der sichtbare Marktstandort ist nicht bestätigt; betroffene Angebote müssen prüfpflichtig bleiben.`);
     }
